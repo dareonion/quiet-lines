@@ -15,9 +15,11 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **Counting:** number cards have a ten-frame that counts out loud as the child taps. The last one
   says what was counted: "five turtles", or 五隻烏龜.
 - **Tracing:** every shape, digit, letter and character can be traced with a finger. Tracing is
-  very forgiving: either direction, wobbly is fine, and progress stays when the finger lifts.
-  Shapes have no set order: their lines go in any order, and a closed shape (circle, square,
-  triangle, star) can start anywhere on it. Ink off the path fades. There is no wrong sound.
+  very forgiving: wobbly is fine, and progress stays when the finger lifts. Digits, letters and
+  characters keep their stroke order; in Easy mode (the default) each stroke can go either way, and
+  Normal follows the writing direction. Shapes have no set order in either mode: their lines go in
+  any order and either way. A loop (circle, square, triangle, star) can start anywhere on it; the
+  heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
 - **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws
   nothing, doesn't count toward a trace, and doesn't press buttons.
@@ -31,13 +33,16 @@ Home screen's corner shows ✓, it works with no connection at all.
 
 ## Voices
 
-The hosted app's voices are **computer-generated** with Microsoft Azure Speech, and every clip was
-listened to before release.
+The hosted app's voices are **computer-generated** with Microsoft Azure Speech. Before release, a
+person listened to and approved every clip: either the shipped file itself, or an earlier take that
+the shipped file matches almost exactly.
 
 - **English:** Jenny (the default), Guy or Andrew.
 - **Taiwan Mandarin:** HsiaoChen (the default), Yunfan or YunJhe. YunJhe can't say three of the words
   (一, 魚, 人) cleanly on their own, so those play in HsiaoChen's voice (the parent screen says so).
-  Yunfan is an HD voice: each clip is the take that passed a pitch check of its tones, then a listen.
+  Yunfan is an HD voice, which says a clip differently each time it is made. For one-syllable clips
+  (the numbers, the characters and 線), the kept take passed a pitch check of its tone, then a
+  listen; longer words and phrases had the listen only.
 
 See [voices/CREDITS.md](voices/CREDITS.md). These audio files are not under the code's MIT licence.
 

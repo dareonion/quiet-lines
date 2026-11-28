@@ -112,8 +112,10 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   4 dB. Guy's "nose" was 21 ms longer. Clips that don't carry need listening (`--direct`).
 - **New clips go straight to S0:** generate them on S0 (`--only`), listen to those exact files, and
   approve them with `--direct`. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
-  cream, in all six packs) were approved this way, one take each; the multi-syllable Yunfan HD
-  phrases weren't screened by `check_tones.py`, which judges single syllables only.
+  cream, in all six packs) were approved this way, one take each. `check_tones.py` judges single
+  syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
+  and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said
+  the check "passed" because it skipped them; corrected 2026-11-27).
 - **HD voices** (`…:DragonHDLatestNeural`) give a different take every request, sometimes with the
   wrong tone. Make several takes, keep the one `scripts/check_tones.py` passes, and approve the S0
   files themselves.
