@@ -9,13 +9,19 @@ Home screen's corner shows ✓, it works with no connection at all.
 
 ## What it is like
 
-- **Five areas:** Draw, Shapes, 123, ABC and 中文. Each screen offers at most six big choices.
+- **Five areas:** Draw, Shapes, 123, ABC and 中文. Each screen offers at most twelve big choices.
 - **Item cards:** every item has a card. Tapping the glyph says its name, and tapping the picture
-  says its word.
+  says its word. Letter cards show both cases ("Aa") and up to five pictures of words that start
+  with the letter (X's end with it: box, fox).
+- **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
+  with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
+  in and says the sound. There is no score and no wrong sound. I has no question yet: toddler
+  pictures for a short i are hard to find.
 - **Counting:** number cards have a ten-frame that counts out loud as the child taps. The last one
   says what was counted: "five turtles", or 五隻烏龜.
-- **Tracing:** every shape, digit, letter and character can be traced with a finger. Tracing is
-  very forgiving: wobbly is fine, and progress stays when the finger lifts. Digits, letters and
+- **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
+  a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
+  stays when the finger lifts. Digits, letters and
   characters keep their stroke order; in Easy mode (the default) each stroke can go either way, and
   Normal follows the writing direction. Shapes have no set order in either mode: their lines go in
   any order and either way. A loop (circle, square, triangle, star) can start anywhere on it; the

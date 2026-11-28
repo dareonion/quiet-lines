@@ -3,17 +3,29 @@ import { hasClip, playSequence, silence } from '../audio.js';
 import { clipsToSay, countClips, countDoneClips } from '../settings.js';
 import { pickerHashFor } from '../areas.js';
 import { glyphSVG } from '../glyph.js';
+import { question } from '../quiz.js';
+import { armPrompt } from './quiz.js';
 
 /**
  * Item card. Nothing plays until he taps:
  * - the big glyph says its name (numbers: in the chosen language(s));
- * - the picture says its word (letters) or its name (中文);
+ * - the picture says its word (中文: its name); letters show both cases ("Aa") and 4–5 pictures, each
+ *   saying its word, with a trace button per case and an ear button for the phonics quiz;
  * - numbers show a ten-frame to count instead of a picture (plan, "Counting").
  * Home, back to the list, and (where there is one) the trace button are always there.
  */
 export function renderCard(root, { item, catalog, glyphs, go }) {
   // Zero has an empty frame: nothing to count again, so no button that does nothing.
   const recount = item.kind === 'number' && countOf(item) > 0;
+  const letter = item.kind === 'letter';
+  // The quiz button shows only when a question can be heard (a self-hosted copy plays only what
+  // has been recorded).
+  const quiz = letter && question(item, catalog, 0, hasClip);
+  const traceBtns = !item.trace ? ''
+    : letter && item.lower
+      ? `<button class="round trace-btn trace-case" data-act="trace" aria-label="Trace ${item.text}">${glyphSVG(item.glyph, glyphs)}</button>`
+        + `<button class="round trace-btn trace-case" data-act="trace-lower" aria-label="Trace ${item.text.toLowerCase()}">${glyphSVG(item.lower, glyphs)}</button>`
+      : `<button class="round trace-btn" data-act="trace" aria-label="Trace it">${icons.trace}</button>`;
   const el = document.createElement('section');
   el.className = `screen card card-${item.kind}`;
   el.innerHTML = `
@@ -24,7 +36,8 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
       </div>
       <div class="bar-group">
         ${recount ? `<button class="round" data-act="recount" aria-label="Count again">${icons.restart}</button>` : ''}
-        ${item.trace ? `<button class="round trace-btn" data-act="trace" aria-label="Trace it">${icons.trace}</button>` : ''}
+        ${traceBtns}
+        ${quiz ? `<button class="round quiz-btn" data-act="quiz" aria-label="Hear the question">${icons.ear}</button>` : ''}
       </div>
     </div>
     <div class="card-body">
@@ -32,7 +45,8 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
       <div class="card-picture"></div>
     </div>`;
   const glyphBtn = el.querySelector('[data-act="say"]');
-  glyphBtn.innerHTML = glyphSVG(item.glyph, glyphs) || `<span class="glyph-text">${item.text ?? ''}</span>`;
+  glyphBtn.innerHTML = (glyphSVG(item.glyph, glyphs) || `<span class="glyph-text">${item.text ?? ''}</span>`)
+    + (letter && item.lower ? glyphSVG(item.lower, glyphs) : '');
   // A quick second tap interrupts the first clip: only the latest tap's clip clears the highlight.
   let speaking = 0;
   const speak = async (btn, ids) => {
@@ -52,6 +66,18 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
       frame.remove();
       frame = renderCounting(picture, item);
     });
+  } else if (letter && item.words?.length) {
+    picture.classList.add('card-words');
+    picture.style.setProperty('--cols', item.words.length > 4 ? 3 : 2);   // landscape: 2×2 or 3+2
+    picture.style.setProperty('--n', item.words.length);                    // portrait: one row
+    for (const w of item.words) {
+      const pic = document.createElement('button');
+      pic.className = 'card-emoji word-pic';
+      pic.textContent = w.emoji;
+      pic.setAttribute('aria-label', w.word);
+      pic.addEventListener('click', () => speak(pic, [w.clip]));
+      picture.append(pic);
+    }
   } else if (item.emoji) {
     const pic = document.createElement('button');
     pic.className = 'card-emoji';
@@ -67,6 +93,8 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
   el.querySelector('[data-act="home"]').addEventListener('click', () => go('#/'));
   el.querySelector('[data-act="back"]').addEventListener('click', () => go(pickerHashFor(catalog, item)));
   el.querySelector('[data-act="trace"]')?.addEventListener('click', () => go(`#/trace/${item.id}`));
+  el.querySelector('[data-act="trace-lower"]')?.addEventListener('click', () => go(`#/trace/${item.id}/lower`));
+  el.querySelector('[data-act="quiz"]')?.addEventListener('click', () => { armPrompt(); go(`#/quiz/${item.id}`); });
   root.append(el);
   return () => silence();
 }

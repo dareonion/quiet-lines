@@ -1,7 +1,34 @@
 import { icons } from './icons.js';
 
-/** The five things on Home. A picker shows 6 items a page (calm rule 5). */
-export const PAGE = 6;
+/** The five things on Home. A picker shows up to 12 items a page (calm rule 5). */
+export const PAGE = 12;
+
+/** Pages for n items, spread evenly: the first pages take one more where it doesn't divide
+ *  (26 letters: 9/9/8, not 12/12/2; 31 characters: 11/10/10). */
+export function pageCount(n) {
+  return Math.max(1, Math.ceil(n / PAGE));
+}
+
+/** [start, end) of page p for n items. */
+export function pageRange(n, p) {
+  const pages = pageCount(n);
+  const size = Math.floor(n / pages);
+  const extra = n % pages;
+  const start = p * size + Math.min(p, extra);
+  return [start, start + size + (p < extra ? 1 : 0)];
+}
+
+/** The page that shows item `index` of n. */
+export function pageOf(n, index) {
+  for (let p = 0; p < pageCount(n); p++) if (index < pageRange(n, p)[1]) return p;
+  return 0;
+}
+
+/** Grid columns for a page of n tiles: up to 4 across in landscape, 3 in portrait, rows even. */
+export function columns(n, across) {
+  const rows = Math.max(1, Math.ceil(n / across));
+  return Math.max(1, Math.ceil(n / rows));
+}
 
 export const AREAS = [
   { id: 'draw', icon: icons.draw, label: 'Draw' },
@@ -22,7 +49,7 @@ export function itemsOf(catalog, kind) {
 /** The picker page an item sits on, for the "back to the list" button. */
 export function pickerHashFor(catalog, item) {
   const list = itemsOf(catalog, item.kind);
-  const page = Math.max(0, Math.floor(list.findIndex((i) => i.id === item.id) / PAGE));
+  const page = pageOf(list.length, Math.max(0, list.findIndex((i) => i.id === item.id)));
   return `#/area/${areaOf(item.kind).id}/${page}`;
 }
 

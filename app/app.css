@@ -147,14 +147,27 @@ button {
   padding: 16px 20px 32px;
   min-height: 0;
 }
+/* Up to 12 tiles: 4 across by 3 down in landscape, 3 by 4 in portrait (picker.js sets the columns
+   for an even page). Sized for the smallest iPad, 744 × 1133 pt: tiles stay well over 88 pt. */
 .picker-grid {
   display: grid;
-  grid-template-columns: repeat(3, min(22vw, 30vh, 210px));
-  gap: 28px;
+  grid-template-columns: repeat(var(--cols-wide, 4), min(16vw, 22vh, 190px));
+  gap: 20px;
 }
 @media (orientation: portrait) {
-  .picker-grid { grid-template-columns: repeat(2, min(30vw, 20vh, 210px)); }
+  /* Arrows go under the grid in portrait, so the tiles can use the width. */
+  .picker-body {
+    display: grid;
+    grid-template-areas: "grid grid" "prev next";
+    justify-content: center;
+    align-content: center;
+    gap: 28px 0;
+  }
+  .picker-grid { grid-area: grid; grid-template-columns: repeat(var(--cols-tall, 3), min(27vw, 16vh, 210px)); gap: 18px; }
+  .picker-body [data-act="prev"] { grid-area: prev; justify-self: start; }
+  .picker-body [data-act="next"] { grid-area: next; justify-self: end; }
 }
+.picker-body .arrow { flex-shrink: 0; }
 .arrow[hidden] { visibility: hidden; display: grid; }
 .item-tile svg.glyph-svg { width: 66%; height: 66%; color: var(--ink); }
 .picker-shapes .item-tile svg.glyph-svg { color: var(--done); }
@@ -196,6 +209,56 @@ button {
 .card-emoji { font-size: min(24vmin, 240px); line-height: 1; }
 .card-glyph.speaking, .card-emoji.speaking { background: var(--paper-deep); }
 .trace-btn svg { stroke: var(--dot); }
+
+/* letters: "Aa" in one tile (it says the letter's name), 4–5 picture words, a dotted A and a to trace */
+.card-letter .card-glyph { width: min(40vw, 66vh, 480px); aspect-ratio: 3 / 2; grid-auto-flow: column; padding: 0 5%; }
+.card-letter .card-glyph svg.glyph-svg { width: 100%; height: 84%; }
+.card-words { display: grid; grid-template-columns: repeat(var(--cols, 2), var(--pic)); gap: 16px;
+  --pic: min(13vw, 22vh, 170px); }
+.card-words .word-pic { width: var(--pic); border-radius: 32px; font-size: calc(var(--pic) * 0.56); }
+@media (orientation: portrait) {
+  .card-letter .card-glyph { width: min(76vw, 40vh, 560px); }
+  .card-words { grid-template-columns: repeat(var(--n, 5), var(--pic)); gap: 12px; --pic: min(17vw, 13vh, 160px); }
+}
+.trace-case svg.glyph-svg { width: 64%; height: 64%; color: var(--dot); }
+.trace-case svg.glyph-svg path { stroke-dasharray: 0.1 13; }
+.quiz-btn svg { stroke: var(--dot); }
+
+/* ---------- phonics quiz: three pictures, one fits ---------- */
+.quiz-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 16px 20px 32px;
+  min-height: 0;
+}
+.quiz-body .arrow { flex-shrink: 0; }
+.quiz-choices { display: flex; gap: 28px; }
+.quiz-pic {
+  width: min(22vw, 48vh, 260px);
+  aspect-ratio: 1;
+  border-radius: 40px;
+  background: var(--tile);
+  border: 2px solid var(--tile-edge);
+  box-shadow: var(--shadow);
+  font-size: min(13vw, 28vh, 150px);
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background-color 250ms ease-out, box-shadow 250ms ease-out;
+}
+.quiz-pic.speaking { background: var(--paper-deep); }
+.quiz-pic.found { background: #dfe8dc; box-shadow: inset 0 0 0 4px var(--done), var(--shadow); }
+@media (orientation: portrait) {
+  .quiz-body { display: grid; grid-template-areas: "pics pics" "prev next"; align-content: center;
+    justify-content: center; gap: 36px 0; }
+  .quiz-choices { grid-area: pics; gap: 20px; }
+  .quiz-body [data-act="prev"] { grid-area: prev; justify-self: start; }
+  .quiz-body [data-act="next"] { grid-area: next; justify-self: end; }
+  .quiz-pic { width: min(28vw, 20vh, 240px); font-size: min(16vw, 12vh, 140px); }
+}
 
 /* ten-frame: two rows of five */
 .ten-frame {

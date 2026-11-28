@@ -1,4 +1,4 @@
-import { parsePath, polylineLength, samplePath } from '../js/trace/path.js';
+import { isDotPath, parsePath, polylineLength, samplePath } from '../js/trace/path.js';
 
 const colors = [
   '#596f83', '#a16a51', '#6c8057', '#93728f', '#548381', '#ac843f',
@@ -48,11 +48,13 @@ function startLabel(group, positions, [x, y], index, color) {
   svg(group, 'text', {x:px, y:py, 'text-anchor':'middle', dy:'.35em'}).textContent = index + 1;
 }
 
-function markedStroke(layers, d, index, positions, report) {
+function markedStroke(layers, d, index, positions, report, expectsDot) {
   checkSyntax(d);
   const points = samplePath(d, 0.5);
   const length = polylineLength(points);
-  if (length < 12) report('Stroke ' + (index + 1) + ' is ' + length.toFixed(1) + ' units');
+  if (expectsDot) {
+    if (!isDotPath(d)) report('Expected a tap dot');
+  } else if (length < 12) report('Stroke ' + (index + 1) + ' is ' + length.toFixed(1) + ' units');
   const color = colors[index % colors.length];
   svg(layers.guide, 'path', {d, 'stroke-width':6});
   svg(layers.ink, 'path', {d, stroke:color, 'stroke-width':2});
@@ -95,6 +97,7 @@ async function tile(grid, id, items, latin, clips) {
     let strokes;
     if (family === 'latin') {
       strokes = latin.glyphs[name].strokes;
+      if ((name === 'i' || name === 'j') && strokes.length !== 2) report('Expected a stem and a dot');
     } else {
       const filename = name.codePointAt(0).toString(16) + '.json';
       const data = await json('../content/glyphs/hanzi/' + filename);
@@ -122,7 +125,8 @@ async function tile(grid, id, items, latin, clips) {
     const positions = [];
     if (!strokes.length) report('No strokes');
     strokes.forEach((d, i) => {
-      try { markedStroke(layers, d, i, positions, report); }
+      const expectsDot = (id === 'latin:i' || id === 'latin:j') && i === 1;
+      try { markedStroke(layers, d, i, positions, report, expectsDot); }
       catch (err) { report('Stroke ' + (i + 1) + ': ' + err.message); }
     });
   } catch (err) { report(err.message); }
@@ -133,8 +137,10 @@ async function render() {
   const groups = new Map();
   const records = new Map();
   for (const item of catalog.items) {
-    if (!records.has(item.glyph)) records.set(item.glyph, {kind:item.kind, items:[]});
-    records.get(item.glyph).items.push(item);
+    for (const id of [item.glyph, item.lower].filter(Boolean)) {
+      if (!records.has(id)) records.set(id, {kind:item.kind, items:[]});
+      records.get(id).items.push(item);
+    }
   }
   for (const name of Object.keys(latin.glyphs)) {
     const id = 'latin:' + name;

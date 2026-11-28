@@ -8,6 +8,9 @@ export const icons = {
   prev: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 12 L20 32 L40 52"/></svg>',
   next: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 12 L44 32 L24 52"/></svg>',
   newPage: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8 H38 L48 18 V56 H18 Z"/><path d="M38 8 V18 H48"/></svg>',
+  // The letter quiz ("listen, then find it"), and saying its question again.
+  ear: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 26 C20 14 28 8 36 8 C46 8 52 16 52 25 C52 34 44 37 42 44 C40 51 36 56 30 56 C25 56 22 53 21 49"/><path d="M29 26 C29 20 32 17 36 17 C41 17 44 21 44 25 C44 29 40 31 38 34"/></svg>',
+  speaker: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26 H22 L34 16 V48 L22 38 H12 Z"/><path d="M42 24 C46 28 46 36 42 40"/><path d="M48 18 C55 26 55 38 48 46"/></svg>',
   // Home tiles: drawn, not written. Colours are the app's muted palette.
   draw: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 70 C 30 40, 45 80, 58 50 S 78 40, 84 30" fill="none" stroke="#6f8fad" stroke-width="7" stroke-linecap="round"/><path d="M22 84 C 40 76, 60 88, 80 78" fill="none" stroke="#c98b6b" stroke-width="7" stroke-linecap="round"/></svg>',
   shapes: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="38" r="18" fill="none" stroke="#7f9f7b" stroke-width="7"/><path d="M60 78 L74 52 L88 78 Z" fill="none" stroke="#c98b6b" stroke-width="7" stroke-linejoin="round"/><rect x="18" y="62" width="26" height="22" rx="2" fill="none" stroke="#6f8fad" stroke-width="7"/></svg>',

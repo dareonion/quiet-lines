@@ -18,9 +18,9 @@ children of about 2 to 4. It runs two ways from one codebase:
    clip stops the previous one; clips never overlap. No music and no per-tap effects.
 4. No rewards economy: no stars, points, streaks, stickers, scores, timers or unlocks. When a trace is
    finished, the glyph fills in softly and the voice says its name once. Then the app waits.
-5. Nothing autoplays or auto-advances. A screen offers at most 6 content choices; a Home button
-   and, where needed, big prev/next arrows don't count toward that. Targets are at least 88 pt
-   with wide spacing. The child never has to read text to get around, and can always leave or start
+5. Nothing autoplays or auto-advances. A screen offers at most 12 content choices (6 until
+   2026-11-27, when more per screen was asked for); a Home button and, where needed, big prev/next
+   arrows don't count toward that. Targets are at least 88 pt with wide spacing. The child never has to read text to get around, and can always leave or start
    over without an adult.
 6. No fail states. Ink always appears, and ink off the path fades out. There is no "wrong" sound,
    and the child can make marks freely whether or not a trace completes.
@@ -39,12 +39,18 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 - `app/`: the PWA. Static, no build step, ES modules. `content/catalog.json` is the contract between
   the app, the recorder and the server:
   - `clips`: clip id → `{lang: "en"|"zh", text, prompt}`. Ids match `^[a-z0-9][a-z0-9._-]{0,63}$`.
+    A letter's sound (`sound.b.en`) and quiz question (`quiz.b.en`) also carry `ipa`, and the
+    question `at: start|end`; the voice generator says the sound with SSML `<phoneme>`.
   - `items`: `{id, kind: shape|number|letter|hanzi, glyph: "latin:<name>"|"hanzi:<char>", label?,
-    emoji?, word?, count_emoji? and count_clips? (numbers 1–10: {en, zh}, said after the last object),
-    strokes? (hanzi), clips: {en?, zh?, word?}, trace}`.
-    Every item opens a card; tracing starts from the card.
+    emoji?, word?, count_emoji? and count_clips? (numbers 1–10: {en, zh}, said after the last
+    object), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
+    ("latin:a"–"latin:z"), `words` ({word, emoji, clip, ipa, first, last, quiz, also?}; the first is
+    the item's own `word`; `also` lists other names a child gives the picture) and `phonics` ({ipa, at, first, last, sound, prompt}: the quiz's sound and
+    clips). Every item opens a card; tracing starts from the card.
   - `content/glyphs/latin.json` holds SVG path strokes in a 100-unit box, in stroke order, each
-    drawn in its writing direction (M L H V C Q Z only, one M per stroke).
+    drawn in its writing direction (M L H V C Q Z only, one M per stroke). Lowercase: ascenders at
+    y=12, x-height y=34, baseline y=80, descenders to about y=95. The dots of i and j are
+    zero-length lines (round caps), traced by a tap (`engine.js`).
   - `content/glyphs/hanzi/<codepoint>.json` comes from `uv run scripts/vendor_hanzi.py`. The data is
     hanzi-writer-data@2.0.1 under the Arphic Public License, kept in that folder: filled outlines plus
     medians, in a 1024 box, y up. Cards, pickers and the trace guide all draw from this data
@@ -74,9 +80,12 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- v1 has 81 items and 136 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice
-  cream's English reuses the letter I's "ice cream"), 0–10, A–Z, and 31 characters. Every item is traceable: 魚 鳥 馬 雨
-  (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were asked for.
+- 81 items and 262 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+  English reuses the letter I's "ice cream"), 0–10, A–Z with a–z and 104 picture words, and 31
+  characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
+  questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`). Every item is
+  traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
+  asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
   standard is 8 strokes. Picture words: I is 🍦 ice cream and V is 🚐 van ("insect" and "violin" were
   the draft's picks).
@@ -97,6 +106,25 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   `app/js/trace/engine.js`). Numbers, letters and characters keep their stroke order; Easy lets each
   stroke go either way, Normal only forwards.
 - Self-hosted copies play recorded voices only: a clip nobody has recorded plays nothing.
+- Letters (asked for on 2026-11-27): lowercase on the same card (the tile shows "Aa"; a dotted A
+  and a dotted a each open a trace), 4–5 picture words per letter (Z has 3: zombie was dropped as
+  not calm), and a phonics quiz behind the card's ear button: "Which one starts with /b/?" with
+  three pictures (`app/js/quiz.js`).
+  - Exactly one picture fits: the others come from other letters' quiz words whose first phoneme
+    differs from the sound's, by every name a child gives the picture (S rules out "star" too, T
+    rules out 🎩 "top hat", Q's /kw/ rules out cat and kite). 🐰 rabbit isn't a quiz answer
+    for R ("bunny"). X asks
+    "Which one ends with /ks/?" (box, fox, socks, six), since toddler words don't start with it.
+  - Short vowels for A E I O U. I has no picture a child names with a short i (ice cream and ice
+    are long; 🐞 reads as "bug"), so I has no quiz yet. Q's only quiz picture is ❓ "question
+    mark": 🦆 "quack" stays on the card but reads as "duck". A picture is used once, and a 中文
+    card's emoji only with the same meaning (🐘 and 🐜 mean 大 and 小 there).
+  - Calm rules: the question is said only after a tap (the ear button, the ‹ › arrows or the
+    speaker), never on a direct load, reload or history visit. Any picture says its word; the
+    right one fills in and then says the sound ("ball… b"), a word-then-sound sequence like
+    counting's last tap. No mark or sound for the others, no score, no auto-advance.
+  - A self-hosted copy offers a question only when its prompt, sound and three pictures are
+    recorded; otherwise the card has no ear button, and a saved quiz address opens the card.
 
 ## Voices (2026-11-22/23)
 

@@ -49,7 +49,7 @@ def test_named_pack_generation(tmp_path, monkeypatch):
         requested.append(ssml)
         raw.write_bytes(b"synthetic")
 
-    def process(raw, out):
+    def process(raw, out, min_duration=0.2):
         out.write_bytes(raw.read_bytes())
         return 1
 
@@ -153,3 +153,33 @@ def test_tone_reference(tmp_path, monkeypatch, capsys, audio_tools):
     with pytest.raises(SystemExit) as exc:
         check_tones.main()
     assert exc.value.code == 2 and "same voice" in capsys.readouterr().err
+
+
+def test_letter_sounds_and_questions_say_the_sound():
+    """Letter names stay spelled as letters (their approved files depend on the exact SSML); a letter's
+    sound and its quiz question say the sound in IPA, which a pack's recipe may adjust."""
+    import generate_voices as gv
+
+    clips = json.loads((SCRIPTS.parent / "app/content/catalog.json").read_bytes())["clips"]
+    speak = "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='{}'>{}</prosody></voice></speak>"
+    assert gv.ssml_for("letter.b.en", clips["letter.b.en"])[1] == speak.format(
+        "-10%", "<say-as interpret-as='characters'>B</say-as>")
+    assert gv.ssml_for("sound.b.en", clips["sound.b.en"])[1] == speak.format(
+        "-10%", "<phoneme alphabet='ipa' ph='b'>b</phoneme>")
+    assert gv.ssml_for("quiz.x.en", clips["quiz.x.en"])[1] == speak.format(
+        "-10%", "Which one ends with <phoneme alphabet='ipa' ph='ks'>x</phoneme>?")
+    assert gv.ssml_for("sound.m.en", clips["sound.m.en"], recipe={"ipa": "mː", "rate": "-50%"})[1] == speak.format(
+        "-50%", "<phoneme alphabet='ipa' ph='mː'>m</phoneme>")
+
+
+def test_a_short_letter_sound_is_kept(tmp_path, recording):
+    """Trimming keeps about 0.1 s of quiet at each end, so a lone /b/ came out at 0.25 s in the pilot.
+    A sound clip may still be shorter than a word's 0.2 s floor, as a margin: here, a 0.1 s burst."""
+    from toddler_ipad.audio import AudioError, min_duration_for, process
+
+    short = tmp_path / "b.wav"
+    short.write_bytes(recording("wav", tone=0.1, pad=0.0))
+    assert min_duration_for("sound.b.en") < 0.1 <= min_duration_for("word.ball.en")
+    assert process(short, tmp_path / "b.m4a", min_duration_for("sound.b.en")) < 0.2
+    with pytest.raises(AudioError):
+        process(short, tmp_path / "ball.m4a", min_duration_for("word.ball.en"))

@@ -19,6 +19,9 @@ Per-clip recipes, in OUT/recipes.json (optional), fix a voice's weak words (see 
                        consonant (a listener heard it on 三個, 七個 and 山頂, 2026-11-23).
   {"contour": "(0%,-8%) (40%,-6%) (100%,+30%)"}  force the pitch shape with SSML prosody.
   {"skip": true}        don't make this clip: the app plays the language's default voice instead.
+  {"ipa": "bə"}          for a letter sound (sound.b.en) or quiz question (quiz.b.en): say the sound
+                       with this IPA instead of the catalog's (the catalog's `ipa` is the default).
+  {"rate": "-50%"}      a different speaking rate (default -10%), e.g. a held /m/.
 Carrier cuts need the `voices` dependency group: uv run --group voices python scripts/...
 
 Release terms (checked 2026-11-22): Microsoft grants use of prebuilt-voice output to customers of
@@ -42,7 +45,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from toddler_ipad.audio import AudioError, process  # noqa: E402
+from toddler_ipad.audio import AudioError, min_duration_for, process  # noqa: E402
 
 VOICES = {"en": ("en-US", "en-US-JennyNeural"), "zh": ("zh-TW", "zh-TW-HsiaoChenNeural")}
 RATE = "-10%"          # a little slower than default, for small listeners
@@ -81,8 +84,14 @@ def ssml_for(clip_id: str, clip: dict, voices: dict = VOICES, recipe: dict | Non
     if clip_id.startswith("letter."):
         # A lone "A" can be read as the article; spell it as a letter name.
         text = f"<say-as interpret-as='characters'>{text}</say-as>"
+    elif "ipa" in clip:
+        # A letter's sound (sound.b.en) or its quiz question (quiz.b.en, "Which one starts with b?"):
+        # the letter is said as its sound, in IPA. A recipe may change the IPA (e.g. "bə").
+        letter = clip["text"] if clip_id.startswith("sound.") else clip["text"].rstrip("?").rsplit(" ", 1)[1]
+        sound = f"<phoneme alphabet='ipa' ph='{escape(recipe.get('ipa', clip['ipa']))}'>{escape(letter)}</phoneme>"
+        text = sound if clip_id.startswith("sound.") else escape(clip["text"].rstrip("?").rsplit(" ", 1)[0]) + f" {sound}?"
     contour = f" contour='{recipe['contour']}'" if recipe.get("contour") else ""
-    body = f"<prosody rate='{RATE}'{contour}>{text}</prosody>"
+    body = f"<prosody rate='{recipe.get('rate', RATE)}'{contour}>{text}</prosody>"
     if not voice.startswith(lang + "-"):
         # A multilingual voice from another locale (e.g. zh-CN-Yunfan:DragonHDLatestNeural speaking
         # Taiwan Mandarin) is told the language explicitly.
@@ -231,6 +240,7 @@ def main() -> None:
         if (not args.force and out.exists() and old.get("ssml") == ssml and old.get("tier") == tier
                 and old.get("voice") == voice
                 and old.get("recipe", {}) == recipe
+                and old.get("ipa") == clips[clip_id].get("ipa")
                 and old.get("sha256") == hashlib.sha256(out.read_bytes()).hexdigest()):
             skipped += 1
             continue
@@ -246,11 +256,12 @@ def main() -> None:
                     raise SystemExit(f"{clip_id}: carrier {recipe['carrier']}: {exc}") from None
                 raw = trimmed
             try:
-                duration = process(raw, out)
+                duration = process(raw, out, min_duration_for(clip_id))
             except AudioError as exc:
                 raise SystemExit(f"{clip_id}: {exc.message}") from None
         source[clip_id] = {
             "text": clips[clip_id]["text"], "voice": voice, "ssml": ssml, "tier": tier,
+            **({"ipa": clips[clip_id]["ipa"]} if "ipa" in clips[clip_id] else {}),
             **({"recipe": recipe} if recipe else {}), **({"cut": cut} if cut else {}),
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "duration": round(duration, 3), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),

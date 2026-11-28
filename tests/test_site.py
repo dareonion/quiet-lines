@@ -162,10 +162,16 @@ def test_build_requires_matching_source(tmp_path, voice_pack, field):
         build_site(tmp_path / "site", voice_pack)
 
 
-@pytest.mark.parametrize("change", ["text", "recipe"])
+@pytest.mark.parametrize("change", ["text", "ipa", "recipe"])
 def test_build_requires_clips_made_for_todays_word_and_recipe(tmp_path, voice_pack, change):
-    """A catalog edit or a new per-word recipe, without regenerating, must not ship the old clip."""
-    if change == "text":
+    """A catalog edit or a new per-word recipe, without regenerating, must not ship the old clip.
+    A letter sound's pronunciation can change while its text ("b") doesn't."""
+    if change == "ipa":
+        path = voice_pack / "en-jenny/source.json"
+        source = json.loads(path.read_bytes())
+        source["sound.b.en"]["ipa"] = "bə"
+        path.write_text(json.dumps(source))
+    elif change == "text":
         path = voice_pack / "en-guy/source.json"
         source = json.loads(path.read_bytes())
         source["num.1.en"]["text"] = "an older word"
@@ -175,7 +181,7 @@ def test_build_requires_clips_made_for_todays_word_and_recipe(tmp_path, voice_pa
         recipes = json.loads(path.read_bytes())
         recipes["num.1.en"] = {"carrier": "one two"}
         path.write_text(json.dumps(recipes))
-    with pytest.raises(ValueError, match="different word or recipe"):
+    with pytest.raises(ValueError, match="different word, sound or recipe"):
         build_site(tmp_path / "site", voice_pack)
 
 

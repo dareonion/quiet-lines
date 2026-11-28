@@ -680,6 +680,714 @@
       "lang": "zh",
       "text": "下",
       "prompt": "請說：下（xià）"
+    },
+    "word.ambulance.en": {
+      "lang": "en",
+      "text": "ambulance",
+      "prompt": "Say: ambulance"
+    },
+    "word.alligator.en": {
+      "lang": "en",
+      "text": "alligator",
+      "prompt": "Say: alligator"
+    },
+    "word.anchor.en": {
+      "lang": "en",
+      "text": "anchor",
+      "prompt": "Say: anchor"
+    },
+    "sound.a.en": {
+      "lang": "en",
+      "text": "a",
+      "ipa": "æ",
+      "prompt": "Say the sound A makes, as in “apple”: just the sound /æ/, not the letter's name"
+    },
+    "quiz.a.en": {
+      "lang": "en",
+      "text": "Which one starts with a?",
+      "ipa": "æ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /æ/?” (say A's sound, as in “apple”, not its name)"
+    },
+    "word.baby.en": {
+      "lang": "en",
+      "text": "baby",
+      "prompt": "Say: baby"
+    },
+    "word.banana.en": {
+      "lang": "en",
+      "text": "banana",
+      "prompt": "Say: banana"
+    },
+    "word.bus.en": {
+      "lang": "en",
+      "text": "bus",
+      "prompt": "Say: bus"
+    },
+    "sound.b.en": {
+      "lang": "en",
+      "text": "b",
+      "ipa": "b",
+      "prompt": "Say the sound B makes, as in “ball”: just the sound /b/, not the letter's name"
+    },
+    "quiz.b.en": {
+      "lang": "en",
+      "text": "Which one starts with b?",
+      "ipa": "b",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /b/?” (say B's sound, as in “ball”, not its name)"
+    },
+    "word.car.en": {
+      "lang": "en",
+      "text": "car",
+      "prompt": "Say: car"
+    },
+    "word.cake.en": {
+      "lang": "en",
+      "text": "cake",
+      "prompt": "Say: cake"
+    },
+    "word.cookie.en": {
+      "lang": "en",
+      "text": "cookie",
+      "prompt": "Say: cookie"
+    },
+    "sound.c.en": {
+      "lang": "en",
+      "text": "c",
+      "ipa": "k",
+      "prompt": "Say the sound C makes, as in “cat”: just the sound /k/, not the letter's name"
+    },
+    "quiz.c.en": {
+      "lang": "en",
+      "text": "Which one starts with c?",
+      "ipa": "k",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /k/?” (say C's sound, as in “cat”, not its name)"
+    },
+    "word.donut.en": {
+      "lang": "en",
+      "text": "donut",
+      "prompt": "Say: donut"
+    },
+    "word.drum.en": {
+      "lang": "en",
+      "text": "drum",
+      "prompt": "Say: drum"
+    },
+    "word.dinosaur.en": {
+      "lang": "en",
+      "text": "dinosaur",
+      "prompt": "Say: dinosaur"
+    },
+    "sound.d.en": {
+      "lang": "en",
+      "text": "d",
+      "ipa": "d",
+      "prompt": "Say the sound D makes, as in “dog”: just the sound /d/, not the letter's name"
+    },
+    "quiz.d.en": {
+      "lang": "en",
+      "text": "Which one starts with d?",
+      "ipa": "d",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /d/?” (say D's sound, as in “dog”, not its name)"
+    },
+    "word.eggplant.en": {
+      "lang": "en",
+      "text": "eggplant",
+      "prompt": "Say: eggplant"
+    },
+    "word.elf.en": {
+      "lang": "en",
+      "text": "elf",
+      "prompt": "Say: elf"
+    },
+    "word.ear.en": {
+      "lang": "en",
+      "text": "ear",
+      "prompt": "Say: ear"
+    },
+    "sound.e.en": {
+      "lang": "en",
+      "text": "e",
+      "ipa": "ɛ",
+      "prompt": "Say the sound E makes, as in “egg”: just the sound /ɛ/, not the letter's name"
+    },
+    "quiz.e.en": {
+      "lang": "en",
+      "text": "Which one starts with e?",
+      "ipa": "ɛ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /ɛ/?” (say E's sound, as in “egg”, not its name)"
+    },
+    "word.frog.en": {
+      "lang": "en",
+      "text": "frog",
+      "prompt": "Say: frog"
+    },
+    "word.foot.en": {
+      "lang": "en",
+      "text": "foot",
+      "prompt": "Say: foot"
+    },
+    "word.fire.en": {
+      "lang": "en",
+      "text": "fire",
+      "prompt": "Say: fire"
+    },
+    "sound.f.en": {
+      "lang": "en",
+      "text": "f",
+      "ipa": "f",
+      "prompt": "Say the sound F makes, as in “fish”: just the sound /f/, not the letter's name"
+    },
+    "quiz.f.en": {
+      "lang": "en",
+      "text": "Which one starts with f?",
+      "ipa": "f",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /f/?” (say F's sound, as in “fish”, not its name)"
+    },
+    "word.grapes.en": {
+      "lang": "en",
+      "text": "grapes",
+      "prompt": "Say: grapes"
+    },
+    "word.gorilla.en": {
+      "lang": "en",
+      "text": "gorilla",
+      "prompt": "Say: gorilla"
+    },
+    "word.goose.en": {
+      "lang": "en",
+      "text": "goose",
+      "prompt": "Say: goose"
+    },
+    "sound.g.en": {
+      "lang": "en",
+      "text": "g",
+      "ipa": "ɡ",
+      "prompt": "Say the sound G makes, as in “goat”: just the sound /ɡ/, not the letter's name"
+    },
+    "quiz.g.en": {
+      "lang": "en",
+      "text": "Which one starts with g?",
+      "ipa": "ɡ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /ɡ/?” (say G's sound, as in “goat”, not its name)"
+    },
+    "word.hammer.en": {
+      "lang": "en",
+      "text": "hammer",
+      "prompt": "Say: hammer"
+    },
+    "word.horse.en": {
+      "lang": "en",
+      "text": "horse",
+      "prompt": "Say: horse"
+    },
+    "word.house.en": {
+      "lang": "en",
+      "text": "house",
+      "prompt": "Say: house"
+    },
+    "sound.h.en": {
+      "lang": "en",
+      "text": "h",
+      "ipa": "h",
+      "prompt": "Say the sound H makes, as in “hat”: just the sound /h/, not the letter's name"
+    },
+    "quiz.h.en": {
+      "lang": "en",
+      "text": "Which one starts with h?",
+      "ipa": "h",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /h/?” (say H's sound, as in “hat”, not its name)"
+    },
+    "word.insect.en": {
+      "lang": "en",
+      "text": "insect",
+      "prompt": "Say: insect"
+    },
+    "word.ice.en": {
+      "lang": "en",
+      "text": "ice",
+      "prompt": "Say: ice"
+    },
+    "word.island.en": {
+      "lang": "en",
+      "text": "island",
+      "prompt": "Say: island"
+    },
+    "sound.i.en": {
+      "lang": "en",
+      "text": "i",
+      "ipa": "ɪ",
+      "prompt": "Say the sound I makes, as in “itch”: just the sound /ɪ/, not the letter's name"
+    },
+    "quiz.i.en": {
+      "lang": "en",
+      "text": "Which one starts with i?",
+      "ipa": "ɪ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /ɪ/?” (say I's sound, as in “itch”, not its name)"
+    },
+    "word.jar.en": {
+      "lang": "en",
+      "text": "jar",
+      "prompt": "Say: jar"
+    },
+    "word.jellyfish.en": {
+      "lang": "en",
+      "text": "jellyfish",
+      "prompt": "Say: jellyfish"
+    },
+    "word.jeans.en": {
+      "lang": "en",
+      "text": "jeans",
+      "prompt": "Say: jeans"
+    },
+    "sound.j.en": {
+      "lang": "en",
+      "text": "j",
+      "ipa": "dʒ",
+      "prompt": "Say the sound J makes, as in “juice”: just the sound /dʒ/, not the letter's name"
+    },
+    "quiz.j.en": {
+      "lang": "en",
+      "text": "Which one starts with j?",
+      "ipa": "dʒ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /dʒ/?” (say J's sound, as in “juice”, not its name)"
+    },
+    "word.key.en": {
+      "lang": "en",
+      "text": "key",
+      "prompt": "Say: key"
+    },
+    "word.koala.en": {
+      "lang": "en",
+      "text": "koala",
+      "prompt": "Say: koala"
+    },
+    "word.kangaroo.en": {
+      "lang": "en",
+      "text": "kangaroo",
+      "prompt": "Say: kangaroo"
+    },
+    "sound.k.en": {
+      "lang": "en",
+      "text": "k",
+      "ipa": "k",
+      "prompt": "Say the sound K makes, as in “kite”: just the sound /k/, not the letter's name"
+    },
+    "quiz.k.en": {
+      "lang": "en",
+      "text": "Which one starts with k?",
+      "ipa": "k",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /k/?” (say K's sound, as in “kite”, not its name)"
+    },
+    "word.lion.en": {
+      "lang": "en",
+      "text": "lion",
+      "prompt": "Say: lion"
+    },
+    "word.lemon.en": {
+      "lang": "en",
+      "text": "lemon",
+      "prompt": "Say: lemon"
+    },
+    "word.leg.en": {
+      "lang": "en",
+      "text": "leg",
+      "prompt": "Say: leg"
+    },
+    "sound.l.en": {
+      "lang": "en",
+      "text": "l",
+      "ipa": "l",
+      "prompt": "Say the sound L makes, as in “leaf”: just the sound /l/, not the letter's name"
+    },
+    "quiz.l.en": {
+      "lang": "en",
+      "text": "Which one starts with l?",
+      "ipa": "l",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /l/?” (say L's sound, as in “leaf”, not its name)"
+    },
+    "word.moon.en": {
+      "lang": "en",
+      "text": "moon",
+      "prompt": "Say: moon"
+    },
+    "word.monkey.en": {
+      "lang": "en",
+      "text": "monkey",
+      "prompt": "Say: monkey"
+    },
+    "word.milk.en": {
+      "lang": "en",
+      "text": "milk",
+      "prompt": "Say: milk"
+    },
+    "sound.m.en": {
+      "lang": "en",
+      "text": "m",
+      "ipa": "m",
+      "prompt": "Say the sound M makes, as in “mouse”: just the sound /m/, not the letter's name"
+    },
+    "quiz.m.en": {
+      "lang": "en",
+      "text": "Which one starts with m?",
+      "ipa": "m",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /m/?” (say M's sound, as in “mouse”, not its name)"
+    },
+    "word.nest.en": {
+      "lang": "en",
+      "text": "nest",
+      "prompt": "Say: nest"
+    },
+    "word.noodles.en": {
+      "lang": "en",
+      "text": "noodles",
+      "prompt": "Say: noodles"
+    },
+    "word.newspaper.en": {
+      "lang": "en",
+      "text": "newspaper",
+      "prompt": "Say: newspaper"
+    },
+    "sound.n.en": {
+      "lang": "en",
+      "text": "n",
+      "ipa": "n",
+      "prompt": "Say the sound N makes, as in “nose”: just the sound /n/, not the letter's name"
+    },
+    "quiz.n.en": {
+      "lang": "en",
+      "text": "Which one starts with n?",
+      "ipa": "n",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /n/?” (say N's sound, as in “nose”, not its name)"
+    },
+    "word.otter.en": {
+      "lang": "en",
+      "text": "otter",
+      "prompt": "Say: otter"
+    },
+    "word.olive.en": {
+      "lang": "en",
+      "text": "olive",
+      "prompt": "Say: olive"
+    },
+    "word.owl.en": {
+      "lang": "en",
+      "text": "owl",
+      "prompt": "Say: owl"
+    },
+    "sound.o.en": {
+      "lang": "en",
+      "text": "o",
+      "ipa": "ɑ",
+      "prompt": "Say the sound O makes, as in “octopus”: just the sound /ɑ/, not the letter's name"
+    },
+    "quiz.o.en": {
+      "lang": "en",
+      "text": "Which one starts with o?",
+      "ipa": "ɑ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /ɑ/?” (say O's sound, as in “octopus”, not its name)"
+    },
+    "word.panda.en": {
+      "lang": "en",
+      "text": "panda",
+      "prompt": "Say: panda"
+    },
+    "word.pear.en": {
+      "lang": "en",
+      "text": "pear",
+      "prompt": "Say: pear"
+    },
+    "word.pizza.en": {
+      "lang": "en",
+      "text": "pizza",
+      "prompt": "Say: pizza"
+    },
+    "sound.p.en": {
+      "lang": "en",
+      "text": "p",
+      "ipa": "p",
+      "prompt": "Say the sound P makes, as in “pig”: just the sound /p/, not the letter's name"
+    },
+    "quiz.p.en": {
+      "lang": "en",
+      "text": "Which one starts with p?",
+      "ipa": "p",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /p/?” (say P's sound, as in “pig”, not its name)"
+    },
+    "word.question-mark.en": {
+      "lang": "en",
+      "text": "question mark",
+      "prompt": "Say: question mark"
+    },
+    "word.queen.en": {
+      "lang": "en",
+      "text": "queen",
+      "prompt": "Say: queen"
+    },
+    "word.quiet.en": {
+      "lang": "en",
+      "text": "quiet",
+      "prompt": "Say: quiet"
+    },
+    "sound.q.en": {
+      "lang": "en",
+      "text": "q",
+      "ipa": "kw",
+      "prompt": "Say the sound Q makes, as in “question mark”: just the sound /kw/, not the letter's name"
+    },
+    "quiz.q.en": {
+      "lang": "en",
+      "text": "Which one starts with q?",
+      "ipa": "kw",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /kw/?” (say Q's sound, as in “question mark”, not its name)"
+    },
+    "word.rainbow.en": {
+      "lang": "en",
+      "text": "rainbow",
+      "prompt": "Say: rainbow"
+    },
+    "word.robot.en": {
+      "lang": "en",
+      "text": "robot",
+      "prompt": "Say: robot"
+    },
+    "word.ring.en": {
+      "lang": "en",
+      "text": "ring",
+      "prompt": "Say: ring"
+    },
+    "sound.r.en": {
+      "lang": "en",
+      "text": "r",
+      "ipa": "ɹ",
+      "prompt": "Say the sound R makes, as in “rainbow”: just the sound /ɹ/, not the letter's name"
+    },
+    "quiz.r.en": {
+      "lang": "en",
+      "text": "Which one starts with r?",
+      "ipa": "ɹ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /ɹ/?” (say R's sound, as in “rainbow”, not its name)"
+    },
+    "word.snake.en": {
+      "lang": "en",
+      "text": "snake",
+      "prompt": "Say: snake"
+    },
+    "word.spoon.en": {
+      "lang": "en",
+      "text": "spoon",
+      "prompt": "Say: spoon"
+    },
+    "sound.s.en": {
+      "lang": "en",
+      "text": "s",
+      "ipa": "s",
+      "prompt": "Say the sound S makes, as in “sun”: just the sound /s/, not the letter's name"
+    },
+    "quiz.s.en": {
+      "lang": "en",
+      "text": "Which one starts with s?",
+      "ipa": "s",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /s/?” (say S's sound, as in “sun”, not its name)"
+    },
+    "word.tiger.en": {
+      "lang": "en",
+      "text": "tiger",
+      "prompt": "Say: tiger"
+    },
+    "word.taco.en": {
+      "lang": "en",
+      "text": "taco",
+      "prompt": "Say: taco"
+    },
+    "word.tomato.en": {
+      "lang": "en",
+      "text": "tomato",
+      "prompt": "Say: tomato"
+    },
+    "sound.t.en": {
+      "lang": "en",
+      "text": "t",
+      "ipa": "t",
+      "prompt": "Say the sound T makes, as in “turtle”: just the sound /t/, not the letter's name"
+    },
+    "quiz.t.en": {
+      "lang": "en",
+      "text": "Which one starts with t?",
+      "ipa": "t",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /t/?” (say T's sound, as in “turtle”, not its name)"
+    },
+    "word.underwear.en": {
+      "lang": "en",
+      "text": "underwear",
+      "prompt": "Say: underwear"
+    },
+    "word.unicorn.en": {
+      "lang": "en",
+      "text": "unicorn",
+      "prompt": "Say: unicorn"
+    },
+    "word.up.en": {
+      "lang": "en",
+      "text": "up",
+      "prompt": "Say: up"
+    },
+    "sound.u.en": {
+      "lang": "en",
+      "text": "u",
+      "ipa": "ʌ",
+      "prompt": "Say the sound U makes, as in “umbrella”: just the sound /ʌ/, not the letter's name"
+    },
+    "quiz.u.en": {
+      "lang": "en",
+      "text": "Which one starts with u?",
+      "ipa": "ʌ",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /ʌ/?” (say U's sound, as in “umbrella”, not its name)"
+    },
+    "word.volcano.en": {
+      "lang": "en",
+      "text": "volcano",
+      "prompt": "Say: volcano"
+    },
+    "word.violin.en": {
+      "lang": "en",
+      "text": "violin",
+      "prompt": "Say: violin"
+    },
+    "word.vest.en": {
+      "lang": "en",
+      "text": "vest",
+      "prompt": "Say: vest"
+    },
+    "sound.v.en": {
+      "lang": "en",
+      "text": "v",
+      "ipa": "v",
+      "prompt": "Say the sound V makes, as in “van”: just the sound /v/, not the letter's name"
+    },
+    "quiz.v.en": {
+      "lang": "en",
+      "text": "Which one starts with v?",
+      "ipa": "v",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /v/?” (say V's sound, as in “van”, not its name)"
+    },
+    "word.wheel.en": {
+      "lang": "en",
+      "text": "wheel",
+      "prompt": "Say: wheel"
+    },
+    "word.watermelon.en": {
+      "lang": "en",
+      "text": "watermelon",
+      "prompt": "Say: watermelon"
+    },
+    "word.worm.en": {
+      "lang": "en",
+      "text": "worm",
+      "prompt": "Say: worm"
+    },
+    "sound.w.en": {
+      "lang": "en",
+      "text": "w",
+      "ipa": "w",
+      "prompt": "Say the sound W makes, as in “whale”: just the sound /w/, not the letter's name"
+    },
+    "quiz.w.en": {
+      "lang": "en",
+      "text": "Which one starts with w?",
+      "ipa": "w",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /w/?” (say W's sound, as in “whale”, not its name)"
+    },
+    "word.fox.en": {
+      "lang": "en",
+      "text": "fox",
+      "prompt": "Say: fox"
+    },
+    "word.socks.en": {
+      "lang": "en",
+      "text": "socks",
+      "prompt": "Say: socks"
+    },
+    "sound.x.en": {
+      "lang": "en",
+      "text": "x",
+      "ipa": "ks",
+      "prompt": "Say the sound X makes, as in “box”: just the sound /ks/, not the letter's name"
+    },
+    "quiz.x.en": {
+      "lang": "en",
+      "text": "Which one ends with x?",
+      "ipa": "ks",
+      "at": "end",
+      "prompt": "Ask: “Which one ends with /ks/?” (say X's sound, as in “box”, not its name)"
+    },
+    "word.yo-yo.en": {
+      "lang": "en",
+      "text": "yo-yo",
+      "prompt": "Say: yo-yo"
+    },
+    "word.yellow.en": {
+      "lang": "en",
+      "text": "yellow",
+      "prompt": "Say: yellow"
+    },
+    "word.yawn.en": {
+      "lang": "en",
+      "text": "yawn",
+      "prompt": "Say: yawn"
+    },
+    "sound.y.en": {
+      "lang": "en",
+      "text": "y",
+      "ipa": "j",
+      "prompt": "Say the sound Y makes, as in “yarn”: just the sound /j/, not the letter's name"
+    },
+    "quiz.y.en": {
+      "lang": "en",
+      "text": "Which one starts with y?",
+      "ipa": "j",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /j/?” (say Y's sound, as in “yarn”, not its name)"
+    },
+    "word.zipper.en": {
+      "lang": "en",
+      "text": "zipper",
+      "prompt": "Say: zipper"
+    },
+    "sound.z.en": {
+      "lang": "en",
+      "text": "z",
+      "ipa": "z",
+      "prompt": "Say the sound Z makes, as in “zebra”: just the sound /z/, not the letter's name"
+    },
+    "quiz.z.en": {
+      "lang": "en",
+      "text": "Which one starts with z?",
+      "ipa": "z",
+      "at": "start",
+      "prompt": "Ask: “Which one starts with /z/?” (say Z's sound, as in “zebra”, not its name)"
     }
   },
   "items": [
@@ -1042,305 +1750,1592 @@
       "kind": "letter",
       "text": "A",
       "glyph": "latin:A",
+      "lower": "latin:a",
       "emoji": "🍎",
       "word": "apple",
       "clips": {
         "en": "letter.a.en",
         "word": "word.apple.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "apple",
+          "emoji": "🍎",
+          "clip": "word.apple.en",
+          "ipa": "ˈæpəl",
+          "first": "æ",
+          "last": "l",
+          "quiz": true
+        },
+        {
+          "word": "ambulance",
+          "emoji": "🚑",
+          "clip": "word.ambulance.en",
+          "ipa": "ˈæmbjələns",
+          "first": "æ",
+          "last": "s",
+          "quiz": true
+        },
+        {
+          "word": "alligator",
+          "emoji": "🐊",
+          "clip": "word.alligator.en",
+          "ipa": "ˈæləˌɡeɪtəɹ",
+          "first": "æ",
+          "last": "ɹ",
+          "quiz": true,
+          "also": [
+            {
+              "word": "crocodile",
+              "ipa": "ˈkɹɑkəˌdaɪl",
+              "first": "k",
+              "last": "l"
+            }
+          ]
+        },
+        {
+          "word": "anchor",
+          "emoji": "⚓",
+          "clip": "word.anchor.en",
+          "ipa": "ˈæŋkɚ",
+          "first": "æ",
+          "last": "ɚ",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "æ",
+        "at": "start",
+        "first": "æ",
+        "last": "æ",
+        "sound": "sound.a.en",
+        "prompt": "quiz.a.en"
+      }
     },
     {
       "id": "letter.b",
       "kind": "letter",
       "text": "B",
       "glyph": "latin:B",
+      "lower": "latin:b",
       "emoji": "⚽",
       "word": "ball",
       "clips": {
         "en": "letter.b.en",
         "word": "word.ball.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "ball",
+          "emoji": "⚽",
+          "clip": "word.ball.en",
+          "ipa": "bɔl",
+          "first": "b",
+          "last": "l",
+          "quiz": true,
+          "also": [
+            {
+              "word": "soccer ball",
+              "ipa": "ˈsɑkɚ ˌbɔl",
+              "first": "s",
+              "last": "l"
+            }
+          ]
+        },
+        {
+          "word": "baby",
+          "emoji": "👶",
+          "clip": "word.baby.en",
+          "ipa": "ˈbeɪbi",
+          "first": "b",
+          "last": "i",
+          "quiz": true
+        },
+        {
+          "word": "banana",
+          "emoji": "🍌",
+          "clip": "word.banana.en",
+          "ipa": "bəˈnænə",
+          "first": "b",
+          "last": "ə",
+          "quiz": true
+        },
+        {
+          "word": "bus",
+          "emoji": "🚌",
+          "clip": "word.bus.en",
+          "ipa": "bʌs",
+          "first": "b",
+          "last": "s",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "b",
+        "at": "start",
+        "first": "b",
+        "last": "b",
+        "sound": "sound.b.en",
+        "prompt": "quiz.b.en"
+      }
     },
     {
       "id": "letter.c",
       "kind": "letter",
       "text": "C",
       "glyph": "latin:C",
+      "lower": "latin:c",
       "emoji": "🐱",
       "word": "cat",
       "clips": {
         "en": "letter.c.en",
         "word": "word.cat.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "cat",
+          "emoji": "🐱",
+          "clip": "word.cat.en",
+          "ipa": "kæt",
+          "first": "k",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "car",
+          "emoji": "🚗",
+          "clip": "word.car.en",
+          "ipa": "kɑɹ",
+          "first": "k",
+          "last": "ɹ",
+          "quiz": true
+        },
+        {
+          "word": "cake",
+          "emoji": "🎂",
+          "clip": "word.cake.en",
+          "ipa": "keɪk",
+          "first": "k",
+          "last": "k",
+          "quiz": true,
+          "also": [
+            {
+              "word": "birthday cake",
+              "ipa": "ˈbɝθˌdeɪ ˌkeɪk",
+              "first": "b",
+              "last": "k"
+            }
+          ]
+        },
+        {
+          "word": "cookie",
+          "emoji": "🍪",
+          "clip": "word.cookie.en",
+          "ipa": "ˈkʊki",
+          "first": "k",
+          "last": "i",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "k",
+        "at": "start",
+        "first": "k",
+        "last": "k",
+        "sound": "sound.c.en",
+        "prompt": "quiz.c.en"
+      }
     },
     {
       "id": "letter.d",
       "kind": "letter",
       "text": "D",
       "glyph": "latin:D",
+      "lower": "latin:d",
       "emoji": "🐶",
       "word": "dog",
       "clips": {
         "en": "letter.d.en",
         "word": "word.dog.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "dog",
+          "emoji": "🐶",
+          "clip": "word.dog.en",
+          "ipa": "dɔɡ",
+          "first": "d",
+          "last": "ɡ",
+          "quiz": true,
+          "also": [
+            {
+              "word": "puppy",
+              "ipa": "ˈpʌpi",
+              "first": "p",
+              "last": "i"
+            }
+          ]
+        },
+        {
+          "word": "donut",
+          "emoji": "🍩",
+          "clip": "word.donut.en",
+          "ipa": "ˈdoʊnʌt",
+          "first": "d",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "clip": "word.drum.en",
+          "ipa": "dɹʌm",
+          "first": "d",
+          "last": "m",
+          "quiz": true
+        },
+        {
+          "word": "dinosaur",
+          "emoji": "🦕",
+          "clip": "word.dinosaur.en",
+          "ipa": "ˈdaɪnəˌsɔɹ",
+          "first": "d",
+          "last": "ɹ",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "d",
+        "at": "start",
+        "first": "d",
+        "last": "d",
+        "sound": "sound.d.en",
+        "prompt": "quiz.d.en"
+      }
     },
     {
       "id": "letter.e",
       "kind": "letter",
       "text": "E",
       "glyph": "latin:E",
+      "lower": "latin:e",
       "emoji": "🥚",
       "word": "egg",
       "clips": {
         "en": "letter.e.en",
         "word": "word.egg.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "egg",
+          "emoji": "🥚",
+          "clip": "word.egg.en",
+          "ipa": "ɛɡ",
+          "first": "ɛ",
+          "last": "ɡ",
+          "quiz": true
+        },
+        {
+          "word": "eggplant",
+          "emoji": "🍆",
+          "clip": "word.eggplant.en",
+          "ipa": "ˈɛɡˌplænt",
+          "first": "ɛ",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "elf",
+          "emoji": "🧝",
+          "clip": "word.elf.en",
+          "ipa": "ɛlf",
+          "first": "ɛ",
+          "last": "f",
+          "quiz": true,
+          "also": [
+            {
+              "word": "fairy",
+              "ipa": "ˈfɛɹi",
+              "first": "f",
+              "last": "i"
+            }
+          ]
+        },
+        {
+          "word": "ear",
+          "emoji": "👂",
+          "clip": "word.ear.en",
+          "ipa": "ɪɹ",
+          "first": "ɪ",
+          "last": "ɹ",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "ɛ",
+        "at": "start",
+        "first": "ɛ",
+        "last": "ɛ",
+        "sound": "sound.e.en",
+        "prompt": "quiz.e.en"
+      }
     },
     {
       "id": "letter.f",
       "kind": "letter",
       "text": "F",
       "glyph": "latin:F",
+      "lower": "latin:f",
       "emoji": "🐟",
       "word": "fish",
       "clips": {
         "en": "letter.f.en",
         "word": "word.fish.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "clip": "word.fish.en",
+          "ipa": "fɪʃ",
+          "first": "f",
+          "last": "ʃ",
+          "quiz": true
+        },
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "clip": "word.frog.en",
+          "ipa": "fɹɑɡ",
+          "first": "f",
+          "last": "ɡ",
+          "quiz": true
+        },
+        {
+          "word": "foot",
+          "emoji": "🦶",
+          "clip": "word.foot.en",
+          "ipa": "fʊt",
+          "first": "f",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "fire",
+          "emoji": "🔥",
+          "clip": "word.fire.en",
+          "ipa": "faɪɚ",
+          "first": "f",
+          "last": "ɚ",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "f",
+        "at": "start",
+        "first": "f",
+        "last": "f",
+        "sound": "sound.f.en",
+        "prompt": "quiz.f.en"
+      }
     },
     {
       "id": "letter.g",
       "kind": "letter",
       "text": "G",
       "glyph": "latin:G",
+      "lower": "latin:g",
       "emoji": "🐐",
       "word": "goat",
       "clips": {
         "en": "letter.g.en",
         "word": "word.goat.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "goat",
+          "emoji": "🐐",
+          "clip": "word.goat.en",
+          "ipa": "ɡoʊt",
+          "first": "ɡ",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "grapes",
+          "emoji": "🍇",
+          "clip": "word.grapes.en",
+          "ipa": "ɡɹeɪps",
+          "first": "ɡ",
+          "last": "s",
+          "quiz": true
+        },
+        {
+          "word": "gorilla",
+          "emoji": "🦍",
+          "clip": "word.gorilla.en",
+          "ipa": "ɡəˈɹɪlə",
+          "first": "ɡ",
+          "last": "ə",
+          "quiz": true,
+          "also": [
+            {
+              "word": "monkey",
+              "ipa": "ˈmʌŋki",
+              "first": "m",
+              "last": "i"
+            }
+          ]
+        },
+        {
+          "word": "goose",
+          "emoji": "🪿",
+          "clip": "word.goose.en",
+          "ipa": "ɡus",
+          "first": "ɡ",
+          "last": "s",
+          "quiz": true,
+          "also": [
+            {
+              "word": "duck",
+              "ipa": "dʌk",
+              "first": "d",
+              "last": "k"
+            },
+            {
+              "word": "bird",
+              "ipa": "bɝd",
+              "first": "b",
+              "last": "d"
+            }
+          ]
+        }
+      ],
+      "phonics": {
+        "ipa": "ɡ",
+        "at": "start",
+        "first": "ɡ",
+        "last": "ɡ",
+        "sound": "sound.g.en",
+        "prompt": "quiz.g.en"
+      }
     },
     {
       "id": "letter.h",
       "kind": "letter",
       "text": "H",
       "glyph": "latin:H",
+      "lower": "latin:h",
       "emoji": "🎩",
       "word": "hat",
       "clips": {
         "en": "letter.h.en",
         "word": "word.hat.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "hat",
+          "emoji": "🎩",
+          "clip": "word.hat.en",
+          "ipa": "hæt",
+          "first": "h",
+          "last": "t",
+          "quiz": true,
+          "also": [
+            {
+              "word": "top hat",
+              "ipa": "ˈtɑp ˌhæt",
+              "first": "t",
+              "last": "t"
+            }
+          ]
+        },
+        {
+          "word": "hammer",
+          "emoji": "🔨",
+          "clip": "word.hammer.en",
+          "ipa": "ˈhæmɚ",
+          "first": "h",
+          "last": "ɚ",
+          "quiz": true
+        },
+        {
+          "word": "horse",
+          "emoji": "🐴",
+          "clip": "word.horse.en",
+          "ipa": "hɔɹs",
+          "first": "h",
+          "last": "s",
+          "quiz": true,
+          "also": [
+            {
+              "word": "pony",
+              "ipa": "ˈpoʊni",
+              "first": "p",
+              "last": "i"
+            }
+          ]
+        },
+        {
+          "word": "house",
+          "emoji": "🏠",
+          "clip": "word.house.en",
+          "ipa": "haʊs",
+          "first": "h",
+          "last": "s",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "h",
+        "at": "start",
+        "first": "h",
+        "last": "h",
+        "sound": "sound.h.en",
+        "prompt": "quiz.h.en"
+      }
     },
     {
       "id": "letter.i",
       "kind": "letter",
       "text": "I",
       "glyph": "latin:I",
+      "lower": "latin:i",
       "emoji": "🍦",
       "word": "ice cream",
       "clips": {
         "en": "letter.i.en",
         "word": "word.ice-cream.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "ice cream",
+          "emoji": "🍦",
+          "clip": "word.ice-cream.en",
+          "ipa": "ˈaɪs ˌkɹim",
+          "first": "aɪ",
+          "last": "m",
+          "quiz": false
+        },
+        {
+          "word": "insect",
+          "emoji": "🐞",
+          "clip": "word.insect.en",
+          "ipa": "ˈɪnsɛkt",
+          "first": "ɪ",
+          "last": "t",
+          "quiz": false
+        },
+        {
+          "word": "ice",
+          "emoji": "🧊",
+          "clip": "word.ice.en",
+          "ipa": "aɪs",
+          "first": "aɪ",
+          "last": "s",
+          "quiz": false
+        },
+        {
+          "word": "island",
+          "emoji": "🏝️",
+          "clip": "word.island.en",
+          "ipa": "ˈaɪlənd",
+          "first": "aɪ",
+          "last": "d",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "ɪ",
+        "at": "start",
+        "first": "ɪ",
+        "last": "ɪ",
+        "sound": "sound.i.en",
+        "prompt": "quiz.i.en"
+      }
     },
     {
       "id": "letter.j",
       "kind": "letter",
       "text": "J",
       "glyph": "latin:J",
+      "lower": "latin:j",
       "emoji": "🧃",
       "word": "juice",
       "clips": {
         "en": "letter.j.en",
         "word": "word.juice.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "juice",
+          "emoji": "🧃",
+          "clip": "word.juice.en",
+          "ipa": "dʒus",
+          "first": "dʒ",
+          "last": "s",
+          "quiz": true
+        },
+        {
+          "word": "jar",
+          "emoji": "🫙",
+          "clip": "word.jar.en",
+          "ipa": "dʒɑɹ",
+          "first": "dʒ",
+          "last": "ɹ",
+          "quiz": true
+        },
+        {
+          "word": "jellyfish",
+          "emoji": "🪼",
+          "clip": "word.jellyfish.en",
+          "ipa": "ˈdʒɛliˌfɪʃ",
+          "first": "dʒ",
+          "last": "ʃ",
+          "quiz": true
+        },
+        {
+          "word": "jeans",
+          "emoji": "👖",
+          "clip": "word.jeans.en",
+          "ipa": "dʒinz",
+          "first": "dʒ",
+          "last": "z",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "dʒ",
+        "at": "start",
+        "first": "dʒ",
+        "last": "dʒ",
+        "sound": "sound.j.en",
+        "prompt": "quiz.j.en"
+      }
     },
     {
       "id": "letter.k",
       "kind": "letter",
       "text": "K",
       "glyph": "latin:K",
+      "lower": "latin:k",
       "emoji": "🪁",
       "word": "kite",
       "clips": {
         "en": "letter.k.en",
         "word": "word.kite.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "kite",
+          "emoji": "🪁",
+          "clip": "word.kite.en",
+          "ipa": "kaɪt",
+          "first": "k",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "clip": "word.key.en",
+          "ipa": "ki",
+          "first": "k",
+          "last": "i",
+          "quiz": true
+        },
+        {
+          "word": "koala",
+          "emoji": "🐨",
+          "clip": "word.koala.en",
+          "ipa": "koʊˈɑlə",
+          "first": "k",
+          "last": "ə",
+          "quiz": true,
+          "also": [
+            {
+              "word": "bear",
+              "ipa": "bɛɹ",
+              "first": "b",
+              "last": "ɹ"
+            }
+          ]
+        },
+        {
+          "word": "kangaroo",
+          "emoji": "🦘",
+          "clip": "word.kangaroo.en",
+          "ipa": "ˌkæŋɡəˈɹu",
+          "first": "k",
+          "last": "u",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "k",
+        "at": "start",
+        "first": "k",
+        "last": "k",
+        "sound": "sound.k.en",
+        "prompt": "quiz.k.en"
+      }
     },
     {
       "id": "letter.l",
       "kind": "letter",
       "text": "L",
       "glyph": "latin:L",
+      "lower": "latin:l",
       "emoji": "🍁",
       "word": "leaf",
       "clips": {
         "en": "letter.l.en",
         "word": "word.leaf.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "leaf",
+          "emoji": "🍁",
+          "clip": "word.leaf.en",
+          "ipa": "lif",
+          "first": "l",
+          "last": "f",
+          "quiz": true,
+          "also": [
+            {
+              "word": "maple leaf",
+              "ipa": "ˈmeɪpəl ˌlif",
+              "first": "m",
+              "last": "f"
+            }
+          ]
+        },
+        {
+          "word": "lion",
+          "emoji": "🦁",
+          "clip": "word.lion.en",
+          "ipa": "ˈlaɪən",
+          "first": "l",
+          "last": "n",
+          "quiz": true
+        },
+        {
+          "word": "lemon",
+          "emoji": "🍋",
+          "clip": "word.lemon.en",
+          "ipa": "ˈlɛmən",
+          "first": "l",
+          "last": "n",
+          "quiz": true
+        },
+        {
+          "word": "leg",
+          "emoji": "🦵",
+          "clip": "word.leg.en",
+          "ipa": "lɛɡ",
+          "first": "l",
+          "last": "ɡ",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "l",
+        "at": "start",
+        "first": "l",
+        "last": "l",
+        "sound": "sound.l.en",
+        "prompt": "quiz.l.en"
+      }
     },
     {
       "id": "letter.m",
       "kind": "letter",
       "text": "M",
       "glyph": "latin:M",
+      "lower": "latin:m",
       "emoji": "🐭",
       "word": "mouse",
       "clips": {
         "en": "letter.m.en",
         "word": "word.mouse.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "mouse",
+          "emoji": "🐭",
+          "clip": "word.mouse.en",
+          "ipa": "maʊs",
+          "first": "m",
+          "last": "s",
+          "quiz": true,
+          "also": [
+            {
+              "word": "rat",
+              "ipa": "ɹæt",
+              "first": "ɹ",
+              "last": "t"
+            }
+          ]
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "clip": "word.moon.en",
+          "ipa": "mun",
+          "first": "m",
+          "last": "n",
+          "quiz": true
+        },
+        {
+          "word": "monkey",
+          "emoji": "🐒",
+          "clip": "word.monkey.en",
+          "ipa": "ˈmʌŋki",
+          "first": "m",
+          "last": "i",
+          "quiz": true
+        },
+        {
+          "word": "milk",
+          "emoji": "🥛",
+          "clip": "word.milk.en",
+          "ipa": "mɪlk",
+          "first": "m",
+          "last": "k",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "m",
+        "at": "start",
+        "first": "m",
+        "last": "m",
+        "sound": "sound.m.en",
+        "prompt": "quiz.m.en"
+      }
     },
     {
       "id": "letter.n",
       "kind": "letter",
       "text": "N",
       "glyph": "latin:N",
+      "lower": "latin:n",
       "emoji": "👃",
       "word": "nose",
       "clips": {
         "en": "letter.n.en",
         "word": "word.nose.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "nose",
+          "emoji": "👃",
+          "clip": "word.nose.en",
+          "ipa": "noʊz",
+          "first": "n",
+          "last": "z",
+          "quiz": true
+        },
+        {
+          "word": "nest",
+          "emoji": "🪹",
+          "clip": "word.nest.en",
+          "ipa": "nɛst",
+          "first": "n",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "noodles",
+          "emoji": "🍜",
+          "clip": "word.noodles.en",
+          "ipa": "ˈnudəlz",
+          "first": "n",
+          "last": "z",
+          "quiz": false
+        },
+        {
+          "word": "newspaper",
+          "emoji": "📰",
+          "clip": "word.newspaper.en",
+          "ipa": "ˈnuzˌpeɪpɚ",
+          "first": "n",
+          "last": "ɚ",
+          "quiz": false
+        },
+        {
+          "word": "nine",
+          "emoji": "9️⃣",
+          "clip": "num.9.en",
+          "ipa": "naɪn",
+          "first": "n",
+          "last": "n",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "n",
+        "at": "start",
+        "first": "n",
+        "last": "n",
+        "sound": "sound.n.en",
+        "prompt": "quiz.n.en"
+      }
     },
     {
       "id": "letter.o",
       "kind": "letter",
       "text": "O",
       "glyph": "latin:O",
+      "lower": "latin:o",
       "emoji": "🐙",
       "word": "octopus",
       "clips": {
         "en": "letter.o.en",
         "word": "word.octopus.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "octopus",
+          "emoji": "🐙",
+          "clip": "word.octopus.en",
+          "ipa": "ˈɑktəpəs",
+          "first": "ɑ",
+          "last": "s",
+          "quiz": true
+        },
+        {
+          "word": "otter",
+          "emoji": "🦦",
+          "clip": "word.otter.en",
+          "ipa": "ˈɑtɚ",
+          "first": "ɑ",
+          "last": "ɚ",
+          "quiz": true
+        },
+        {
+          "word": "olive",
+          "emoji": "🫒",
+          "clip": "word.olive.en",
+          "ipa": "ˈɑlɪv",
+          "first": "ɑ",
+          "last": "v",
+          "quiz": true
+        },
+        {
+          "word": "owl",
+          "emoji": "🦉",
+          "clip": "word.owl.en",
+          "ipa": "aʊl",
+          "first": "aʊ",
+          "last": "l",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "ɑ",
+        "at": "start",
+        "first": "ɑ",
+        "last": "ɑ",
+        "sound": "sound.o.en",
+        "prompt": "quiz.o.en"
+      }
     },
     {
       "id": "letter.p",
       "kind": "letter",
       "text": "P",
       "glyph": "latin:P",
+      "lower": "latin:p",
       "emoji": "🐷",
       "word": "pig",
       "clips": {
         "en": "letter.p.en",
         "word": "word.pig.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "pig",
+          "emoji": "🐷",
+          "clip": "word.pig.en",
+          "ipa": "pɪɡ",
+          "first": "p",
+          "last": "ɡ",
+          "quiz": true
+        },
+        {
+          "word": "panda",
+          "emoji": "🐼",
+          "clip": "word.panda.en",
+          "ipa": "ˈpændə",
+          "first": "p",
+          "last": "ə",
+          "quiz": true,
+          "also": [
+            {
+              "word": "bear",
+              "ipa": "bɛɹ",
+              "first": "b",
+              "last": "ɹ"
+            }
+          ]
+        },
+        {
+          "word": "pear",
+          "emoji": "🍐",
+          "clip": "word.pear.en",
+          "ipa": "pɛɹ",
+          "first": "p",
+          "last": "ɹ",
+          "quiz": true
+        },
+        {
+          "word": "pizza",
+          "emoji": "🍕",
+          "clip": "word.pizza.en",
+          "ipa": "ˈpitsə",
+          "first": "p",
+          "last": "ə",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "p",
+        "at": "start",
+        "first": "p",
+        "last": "p",
+        "sound": "sound.p.en",
+        "prompt": "quiz.p.en"
+      }
     },
     {
       "id": "letter.q",
       "kind": "letter",
       "text": "Q",
       "glyph": "latin:Q",
+      "lower": "latin:q",
       "emoji": "🦆",
       "word": "quack",
       "clips": {
         "en": "letter.q.en",
         "word": "word.quack.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "quack",
+          "emoji": "🦆",
+          "clip": "word.quack.en",
+          "ipa": "kwæk",
+          "first": "k",
+          "last": "k",
+          "quiz": false
+        },
+        {
+          "word": "question mark",
+          "emoji": "❓",
+          "clip": "word.question-mark.en",
+          "ipa": "ˈkwɛstʃən ˌmɑɹk",
+          "first": "k",
+          "last": "k",
+          "quiz": true
+        },
+        {
+          "word": "queen",
+          "emoji": "🫅",
+          "clip": "word.queen.en",
+          "ipa": "kwin",
+          "first": "k",
+          "last": "n",
+          "quiz": false
+        },
+        {
+          "word": "quiet",
+          "emoji": "🤫",
+          "clip": "word.quiet.en",
+          "ipa": "ˈkwaɪət",
+          "first": "k",
+          "last": "t",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "kw",
+        "at": "start",
+        "first": "k",
+        "last": "w",
+        "sound": "sound.q.en",
+        "prompt": "quiz.q.en"
+      }
     },
     {
       "id": "letter.r",
       "kind": "letter",
       "text": "R",
       "glyph": "latin:R",
+      "lower": "latin:r",
       "emoji": "🐰",
       "word": "rabbit",
       "clips": {
         "en": "letter.r.en",
         "word": "word.rabbit.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "rabbit",
+          "emoji": "🐰",
+          "clip": "word.rabbit.en",
+          "ipa": "ˈɹæbɪt",
+          "first": "ɹ",
+          "last": "t",
+          "quiz": false,
+          "also": [
+            {
+              "word": "bunny",
+              "ipa": "ˈbʌni",
+              "first": "b",
+              "last": "i"
+            }
+          ]
+        },
+        {
+          "word": "rainbow",
+          "emoji": "🌈",
+          "clip": "word.rainbow.en",
+          "ipa": "ˈɹeɪnˌboʊ",
+          "first": "ɹ",
+          "last": "oʊ",
+          "quiz": true
+        },
+        {
+          "word": "robot",
+          "emoji": "🤖",
+          "clip": "word.robot.en",
+          "ipa": "ˈɹoʊˌbɑt",
+          "first": "ɹ",
+          "last": "t",
+          "quiz": true
+        },
+        {
+          "word": "ring",
+          "emoji": "💍",
+          "clip": "word.ring.en",
+          "ipa": "ɹɪŋ",
+          "first": "ɹ",
+          "last": "ŋ",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "ɹ",
+        "at": "start",
+        "first": "ɹ",
+        "last": "ɹ",
+        "sound": "sound.r.en",
+        "prompt": "quiz.r.en"
+      }
     },
     {
       "id": "letter.s",
       "kind": "letter",
       "text": "S",
       "glyph": "latin:S",
+      "lower": "latin:s",
       "emoji": "☀️",
       "word": "sun",
       "clips": {
         "en": "letter.s.en",
         "word": "word.sun.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "sun",
+          "emoji": "☀️",
+          "clip": "word.sun.en",
+          "ipa": "sʌn",
+          "first": "s",
+          "last": "n",
+          "quiz": true
+        },
+        {
+          "word": "star",
+          "emoji": "⭐",
+          "clip": "shape.star.en",
+          "ipa": "stɑɹ",
+          "first": "s",
+          "last": "ɹ",
+          "quiz": true
+        },
+        {
+          "word": "snake",
+          "emoji": "🐍",
+          "clip": "word.snake.en",
+          "ipa": "sneɪk",
+          "first": "s",
+          "last": "k",
+          "quiz": true
+        },
+        {
+          "word": "spoon",
+          "emoji": "🥄",
+          "clip": "word.spoon.en",
+          "ipa": "spun",
+          "first": "s",
+          "last": "n",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "s",
+        "at": "start",
+        "first": "s",
+        "last": "s",
+        "sound": "sound.s.en",
+        "prompt": "quiz.s.en"
+      }
     },
     {
       "id": "letter.t",
       "kind": "letter",
       "text": "T",
       "glyph": "latin:T",
+      "lower": "latin:t",
       "emoji": "🐢",
       "word": "turtle",
       "clips": {
         "en": "letter.t.en",
         "word": "word.turtle.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "turtle",
+          "emoji": "🐢",
+          "clip": "word.turtle.en",
+          "ipa": "ˈtɝtəl",
+          "first": "t",
+          "last": "l",
+          "quiz": true
+        },
+        {
+          "word": "tiger",
+          "emoji": "🐯",
+          "clip": "word.tiger.en",
+          "ipa": "ˈtaɪɡɚ",
+          "first": "t",
+          "last": "ɚ",
+          "quiz": true,
+          "also": [
+            {
+              "word": "cat",
+              "ipa": "kæt",
+              "first": "k",
+              "last": "t"
+            }
+          ]
+        },
+        {
+          "word": "taco",
+          "emoji": "🌮",
+          "clip": "word.taco.en",
+          "ipa": "ˈtɑkoʊ",
+          "first": "t",
+          "last": "oʊ",
+          "quiz": true
+        },
+        {
+          "word": "tomato",
+          "emoji": "🍅",
+          "clip": "word.tomato.en",
+          "ipa": "təˈmeɪtoʊ",
+          "first": "t",
+          "last": "oʊ",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "t",
+        "at": "start",
+        "first": "t",
+        "last": "t",
+        "sound": "sound.t.en",
+        "prompt": "quiz.t.en"
+      }
     },
     {
       "id": "letter.u",
       "kind": "letter",
       "text": "U",
       "glyph": "latin:U",
+      "lower": "latin:u",
       "emoji": "☂️",
       "word": "umbrella",
       "clips": {
         "en": "letter.u.en",
         "word": "word.umbrella.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "umbrella",
+          "emoji": "☂️",
+          "clip": "word.umbrella.en",
+          "ipa": "ˌʌmˈbɹɛlə",
+          "first": "ʌ",
+          "last": "ə",
+          "quiz": true
+        },
+        {
+          "word": "underwear",
+          "emoji": "🩲",
+          "clip": "word.underwear.en",
+          "ipa": "ˈʌndɚˌwɛɹ",
+          "first": "ʌ",
+          "last": "ɹ",
+          "quiz": true,
+          "also": [
+            {
+              "word": "pants",
+              "ipa": "pænts",
+              "first": "p",
+              "last": "s"
+            }
+          ]
+        },
+        {
+          "word": "unicorn",
+          "emoji": "🦄",
+          "clip": "word.unicorn.en",
+          "ipa": "ˈjunɪˌkɔɹn",
+          "first": "j",
+          "last": "n",
+          "quiz": false
+        },
+        {
+          "word": "up",
+          "emoji": "⬆️",
+          "clip": "word.up.en",
+          "ipa": "ʌp",
+          "first": "ʌ",
+          "last": "p",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "ʌ",
+        "at": "start",
+        "first": "ʌ",
+        "last": "ʌ",
+        "sound": "sound.u.en",
+        "prompt": "quiz.u.en"
+      }
     },
     {
       "id": "letter.v",
       "kind": "letter",
       "text": "V",
       "glyph": "latin:V",
+      "lower": "latin:v",
       "emoji": "🚐",
       "word": "van",
       "clips": {
         "en": "letter.v.en",
         "word": "word.van.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "van",
+          "emoji": "🚐",
+          "clip": "word.van.en",
+          "ipa": "væn",
+          "first": "v",
+          "last": "n",
+          "quiz": true,
+          "also": [
+            {
+              "word": "bus",
+              "ipa": "bʌs",
+              "first": "b",
+              "last": "s"
+            },
+            {
+              "word": "car",
+              "ipa": "kɑɹ",
+              "first": "k",
+              "last": "ɹ"
+            }
+          ]
+        },
+        {
+          "word": "volcano",
+          "emoji": "🌋",
+          "clip": "word.volcano.en",
+          "ipa": "vɑlˈkeɪnoʊ",
+          "first": "v",
+          "last": "oʊ",
+          "quiz": true,
+          "also": [
+            {
+              "word": "mountain",
+              "ipa": "ˈmaʊntən",
+              "first": "m",
+              "last": "n"
+            }
+          ]
+        },
+        {
+          "word": "violin",
+          "emoji": "🎻",
+          "clip": "word.violin.en",
+          "ipa": "ˌvaɪəˈlɪn",
+          "first": "v",
+          "last": "n",
+          "quiz": true,
+          "also": [
+            {
+              "word": "guitar",
+              "ipa": "ɡɪˈtɑɹ",
+              "first": "ɡ",
+              "last": "ɹ"
+            }
+          ]
+        },
+        {
+          "word": "vest",
+          "emoji": "🦺",
+          "clip": "word.vest.en",
+          "ipa": "vɛst",
+          "first": "v",
+          "last": "t",
+          "quiz": true,
+          "also": [
+            {
+              "word": "jacket",
+              "ipa": "ˈdʒækɪt",
+              "first": "dʒ",
+              "last": "t"
+            }
+          ]
+        }
+      ],
+      "phonics": {
+        "ipa": "v",
+        "at": "start",
+        "first": "v",
+        "last": "v",
+        "sound": "sound.v.en",
+        "prompt": "quiz.v.en"
+      }
     },
     {
       "id": "letter.w",
       "kind": "letter",
       "text": "W",
       "glyph": "latin:W",
+      "lower": "latin:w",
       "emoji": "🐳",
       "word": "whale",
       "clips": {
         "en": "letter.w.en",
         "word": "word.whale.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "whale",
+          "emoji": "🐳",
+          "clip": "word.whale.en",
+          "ipa": "weɪl",
+          "first": "w",
+          "last": "l",
+          "quiz": true,
+          "also": [
+            {
+              "word": "fish",
+              "ipa": "fɪʃ",
+              "first": "f",
+              "last": "ʃ"
+            }
+          ]
+        },
+        {
+          "word": "wheel",
+          "emoji": "🛞",
+          "clip": "word.wheel.en",
+          "ipa": "wil",
+          "first": "w",
+          "last": "l",
+          "quiz": true,
+          "also": [
+            {
+              "word": "tire",
+              "ipa": "taɪɚ",
+              "first": "t",
+              "last": "ɚ"
+            }
+          ]
+        },
+        {
+          "word": "watermelon",
+          "emoji": "🍉",
+          "clip": "word.watermelon.en",
+          "ipa": "ˈwɔtɚˌmɛlən",
+          "first": "w",
+          "last": "n",
+          "quiz": true
+        },
+        {
+          "word": "worm",
+          "emoji": "🪱",
+          "clip": "word.worm.en",
+          "ipa": "wɝm",
+          "first": "w",
+          "last": "m",
+          "quiz": true,
+          "also": [
+            {
+              "word": "snake",
+              "ipa": "sneɪk",
+              "first": "s",
+              "last": "k"
+            }
+          ]
+        }
+      ],
+      "phonics": {
+        "ipa": "w",
+        "at": "start",
+        "first": "w",
+        "last": "w",
+        "sound": "sound.w.en",
+        "prompt": "quiz.w.en"
+      }
     },
     {
       "id": "letter.x",
       "kind": "letter",
       "text": "X",
       "glyph": "latin:X",
+      "lower": "latin:x",
       "emoji": "📦",
       "word": "box",
       "clips": {
@@ -1348,33 +3343,196 @@
         "word": "word.box.en"
       },
       "trace": true,
-      "word_note": "ends with x"
+      "word_note": "ends with x",
+      "words": [
+        {
+          "word": "box",
+          "emoji": "📦",
+          "clip": "word.box.en",
+          "ipa": "bɑks",
+          "first": "b",
+          "last": "s",
+          "quiz": true,
+          "also": [
+            {
+              "word": "package",
+              "ipa": "ˈpækɪdʒ",
+              "first": "p",
+              "last": "dʒ"
+            }
+          ]
+        },
+        {
+          "word": "fox",
+          "emoji": "🦊",
+          "clip": "word.fox.en",
+          "ipa": "fɑks",
+          "first": "f",
+          "last": "s",
+          "quiz": true,
+          "also": [
+            {
+              "word": "dog",
+              "ipa": "dɔɡ",
+              "first": "d",
+              "last": "ɡ"
+            }
+          ]
+        },
+        {
+          "word": "socks",
+          "emoji": "🧦",
+          "clip": "word.socks.en",
+          "ipa": "sɑks",
+          "first": "s",
+          "last": "s",
+          "quiz": true
+        },
+        {
+          "word": "six",
+          "emoji": "6️⃣",
+          "clip": "num.6.en",
+          "ipa": "sɪks",
+          "first": "s",
+          "last": "s",
+          "quiz": true
+        }
+      ],
+      "phonics": {
+        "ipa": "ks",
+        "at": "end",
+        "first": "k",
+        "last": "s",
+        "sound": "sound.x.en",
+        "prompt": "quiz.x.en"
+      }
     },
     {
       "id": "letter.y",
       "kind": "letter",
       "text": "Y",
       "glyph": "latin:Y",
+      "lower": "latin:y",
       "emoji": "🧶",
       "word": "yarn",
       "clips": {
         "en": "letter.y.en",
         "word": "word.yarn.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "yarn",
+          "emoji": "🧶",
+          "clip": "word.yarn.en",
+          "ipa": "jɑɹn",
+          "first": "j",
+          "last": "n",
+          "quiz": true,
+          "also": [
+            {
+              "word": "ball",
+              "ipa": "bɔl",
+              "first": "b",
+              "last": "l"
+            }
+          ]
+        },
+        {
+          "word": "yo-yo",
+          "emoji": "🪀",
+          "clip": "word.yo-yo.en",
+          "ipa": "ˈjoʊˌjoʊ",
+          "first": "j",
+          "last": "oʊ",
+          "quiz": true
+        },
+        {
+          "word": "yellow",
+          "emoji": "🟡",
+          "clip": "word.yellow.en",
+          "ipa": "ˈjɛloʊ",
+          "first": "j",
+          "last": "oʊ",
+          "quiz": false
+        },
+        {
+          "word": "yawn",
+          "emoji": "🥱",
+          "clip": "word.yawn.en",
+          "ipa": "jɔn",
+          "first": "j",
+          "last": "n",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "j",
+        "at": "start",
+        "first": "j",
+        "last": "j",
+        "sound": "sound.y.en",
+        "prompt": "quiz.y.en"
+      }
     },
     {
       "id": "letter.z",
       "kind": "letter",
       "text": "Z",
       "glyph": "latin:Z",
+      "lower": "latin:z",
       "emoji": "🦓",
       "word": "zebra",
       "clips": {
         "en": "letter.z.en",
         "word": "word.zebra.en"
       },
-      "trace": true
+      "trace": true,
+      "words": [
+        {
+          "word": "zebra",
+          "emoji": "🦓",
+          "clip": "word.zebra.en",
+          "ipa": "ˈzibɹə",
+          "first": "z",
+          "last": "ə",
+          "quiz": true,
+          "also": [
+            {
+              "word": "horse",
+              "ipa": "hɔɹs",
+              "first": "h",
+              "last": "s"
+            }
+          ]
+        },
+        {
+          "word": "zero",
+          "emoji": "0️⃣",
+          "clip": "num.0.en",
+          "ipa": "ˈzɪɹoʊ",
+          "first": "z",
+          "last": "oʊ",
+          "quiz": true
+        },
+        {
+          "word": "zipper",
+          "emoji": "🤐",
+          "clip": "word.zipper.en",
+          "ipa": "ˈzɪpɚ",
+          "first": "z",
+          "last": "ɚ",
+          "quiz": false
+        }
+      ],
+      "phonics": {
+        "ipa": "z",
+        "at": "start",
+        "first": "z",
+        "last": "z",
+        "sound": "sound.z.en",
+        "prompt": "quiz.z.en"
+      }
     },
     {
       "id": "char.yi1",

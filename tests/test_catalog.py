@@ -34,7 +34,10 @@ def test_catalog_ids_and_recordings(catalog):
     assert len({item["id"] for item in items}) == len(items)
     used = set()
     for item in items:
-        for role, key in [*item["clips"].items(), *item.get("count_clips", {}).items()]:
+        roles = [*item["clips"].items(), *item.get("count_clips", {}).items(),
+                 *(("word", w["clip"]) for w in item.get("words", [])),
+                 *(("en", item["phonics"][k]) for k in ("sound", "prompt") if "phonics" in item)]
+        for role, key in roles:
             assert key in clips, (item["id"], key)
             assert clips[key]["lang"] == ("en" if role == "word" else role)
             used.add(key)
@@ -42,7 +45,13 @@ def test_catalog_ids_and_recordings(catalog):
     for key, clip in clips.items():
         lang, text, prompt = clip["lang"], clip["text"], clip["prompt"]
         assert text and key.endswith("." + lang)
-        if lang == "en":
+        # Letter sounds and quiz questions carry the sound in IPA, for the voice generator.
+        phonic = key.startswith(("sound.", "quiz."))
+        assert set(clip) == {"lang", "text", "prompt"} | ({"ipa"} if phonic else set()) | (
+            {"at"} if key.startswith("quiz.") else set()), key
+        if phonic:
+            assert lang == "en" and f"/{clip['ipa']}/" in prompt, key
+        elif lang == "en":
             assert prompt == ("Say the letter: " if key.startswith("letter.") else "Say: ") + text
         else:
             assert lang == "zh" and re.fullmatch(r"請說：" + re.escape(text) + r"（[^（）]+）", prompt)
@@ -71,6 +80,10 @@ def test_v1_sequence_and_glyph_references(catalog):
     for kind, glyph in expected:
         if kind != "hanzi":
             assert glyph.removeprefix("latin:") in glyphs
+    for item in catalog["items"]:
+        if item["kind"] == "letter":
+            assert item["lower"] == item["glyph"].lower()
+            assert item["lower"].removeprefix("latin:") in glyphs
 
 
 def test_counting_and_picture_words(catalog):
@@ -111,24 +124,67 @@ def test_counting_and_picture_words(catalog):
             assert item["trace"] is True
 
 
+# Broad US IPA: affricates and diphthongs are one phoneme; /kw/ and /ks/ are two.
+PHONE = re.compile(r"dʒ|tʃ|aɪ|aʊ|eɪ|oʊ|ɔɪ|[ɑæʌɔəɛɚɝɪiʊubdfɡhjklmnpɹsʃtθðvwzʒŋ]")
+
+
+def test_letter_words_and_phonics(catalog):
+    """4–5 picture words per letter (Z has 3 a toddler can name from a picture), the card's first
+    word unchanged, no picture used twice or with another meaning, and every quiz word really starts
+    (X: ends) with its letter's sound, so a question has exactly one right picture (app/js/quiz.js)."""
+    clips = catalog["clips"]
+    # A 中文 card's picture may appear only with the same meaning (👂 ear is 耳; 🐘 is 大, "big").
+    hanzi_emoji = {i["emoji"]: i["label"]["en"] for i in catalog["items"] if i["kind"] == "hanzi" and i.get("emoji")}
+    seen = set()
+    for item in catalog["items"]:
+        if item["kind"] != "letter":
+            assert "words" not in item and "phonics" not in item
+            continue
+        letter, words, ph = item["text"], item["words"], item["phonics"]
+        assert (3 if letter == "Z" else 4) <= len(words) <= 5, letter
+        first = words[0]
+        assert (first["word"], first["emoji"], first["clip"]) == (item["word"], item["emoji"], item["clips"]["word"])
+        phones = PHONE.findall(ph["ipa"])
+        assert "".join(phones) == ph["ipa"] and (ph["first"], ph["last"]) == (phones[0], phones[-1])
+        assert ph["at"] == ("end" if letter == "X" else "start")
+        assert (ph["sound"], ph["prompt"]) == (f"sound.{letter.lower()}.en", f"quiz.{letter.lower()}.en")
+        assert clips[ph["sound"]]["ipa"] == clips[ph["prompt"]]["ipa"] == ph["ipa"]
+        assert clips[ph["prompt"]]["at"] == ph["at"]
+        for w in words:
+            assert set(w) - {"also"} == {"word", "emoji", "clip", "ipa", "first", "last", "quiz"}, w
+            for name in w.get("also", []):   # other names a child gives the picture (🐰 bunny)
+                alt = PHONE.findall(name["ipa"])
+                assert set(name) == {"word", "ipa", "first", "last"} and (name["first"], name["last"]) == (alt[0], alt[-1])
+            assert clips[w["clip"]]["lang"] == "en" and clips[w["clip"]]["text"].lower() == w["word"].lower()
+            assert w["emoji"] not in seen and hanzi_emoji.get(w["emoji"], w["word"]) == w["word"], w["emoji"]
+            seen.add(w["emoji"])
+            sound = PHONE.findall(w["ipa"])
+            assert (w["first"], w["last"]) == (sound[0], sound[-1]), w["word"]
+            if w["quiz"]:
+                said = "".join(sound)
+                assert said.endswith(ph["ipa"]) if ph["at"] == "end" else said.startswith(ph["ipa"]), w["word"]
+
+
 def test_latin_paths():
     # Use the same parser and curve sampler as the canvas. Reject unsupported
     # tokens separately because the app tokenizer silently skips unknown letters.
     script = """
         import assert from 'node:assert/strict';
         import fs from 'node:fs';
-        import {samplePath, polylineLength} from './app/js/trace/path.js';
+        import {samplePath, polylineLength, isDotPath} from './app/js/trace/path.js';
         const {box, glyphs} = JSON.parse(fs.readFileSync(process.argv[1]));
         assert.equal(box, 100);
         for (const [name, glyph] of Object.entries(glyphs)) {
           assert.ok(glyph.strokes.length, name);
-          for (const d of glyph.strokes) {
+          if (name === 'i' || name === 'j') assert.equal(glyph.strokes.length, 2, name);
+          for (const [i, d] of glyph.strokes.entries()) {
             const label = name + ': ' + d;
             assert.match(d, /^M[MLHVCQZ0-9., +\\s-]+$/, label);
             assert.equal(d.match(/M/g).length, 1, label);
             const pts = samplePath(d, 0.1);
             assert.ok(pts.every(p => p.every(n => n >= 0 && n <= box)), label);
-            assert.ok(polylineLength(pts) >= 12, label);
+            if ((name === 'i' || name === 'j') && i === 1) assert.ok(isDotPath(d), label);
+            else assert.ok(polylineLength(pts) >= 12, label);
           }
         }
     """

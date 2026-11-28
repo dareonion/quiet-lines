@@ -1,12 +1,12 @@
 import { icons } from '../icons.js';
-import { AREAS, PAGE, itemsOf, itemHash } from '../areas.js';
+import { AREAS, columns, itemsOf, itemHash, pageCount, pageRange } from '../areas.js';
 import { glyphSVG } from '../glyph.js';
 
-/** A page of six items, with big prev/next arrows where there's more. Nothing to read. */
+/** A page of up to 12 items, with big prev/next arrows where there's more. Nothing to read. */
 export function renderPicker(root, { catalog, glyphs, go, areaId, page }) {
   const area = AREAS.find((a) => a.id === areaId);
   const items = itemsOf(catalog, area.kind);
-  const pages = Math.max(1, Math.ceil(items.length / PAGE));
+  const pages = pageCount(items.length);
   const p = Math.min(Math.max(0, page | 0), pages - 1);
   const el = document.createElement('section');
   el.className = `screen picker picker-${area.id}`;
@@ -21,7 +21,10 @@ export function renderPicker(root, { catalog, glyphs, go, areaId, page }) {
       <button class="round arrow" data-act="next" aria-label="Next page" ${p >= pages - 1 ? 'hidden' : ''}>${icons.next}</button>
     </div>`;
   const grid = el.querySelector('.picker-grid');
-  for (const item of items.slice(p * PAGE, p * PAGE + PAGE)) {
+  const shown = items.slice(...pageRange(items.length, p));
+  grid.style.setProperty('--cols-wide', columns(shown.length, 4));
+  grid.style.setProperty('--cols-tall', columns(shown.length, 3));
+  for (const item of shown) {
     const b = document.createElement('button');
     b.className = 'tile item-tile';
     b.dataset.item = item.id;

@@ -56,7 +56,7 @@ def _record(data_dir: Path, clip_id: str, speaker: str, mime: str | None, conten
         raw_file.unlink()
         raise
     try:
-        duration = audio.process(raw_file, out)
+        duration = audio.process(raw_file, out, audio.min_duration_for(clip_id))
     except audio.AudioError as exc:
         with db.connect(data_dir) as conn:
             conn.execute("UPDATE takes SET error=? WHERE take_id=?", (str(exc), take_id))

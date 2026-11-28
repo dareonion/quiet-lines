@@ -17,6 +17,28 @@ function drag(tracer, pts, id = 1) {
 
 const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 
+for (const mode of ['easy', 'normal']) {
+  test(mode + ': a dot needs one fresh dab after the stem', () => {
+    const dot = samplePath('M100 25 H100', 4);
+    assert.deepEqual(dot, [[100, 25]]);
+    const t = createTracer([line, dot], { mode, tolerance: 26 });
+    assert.deepEqual(drag(t, dot), []);  // out of order
+    t.pointerDown(1, ...line[0]);
+    for (const p of line.slice(1)) t.pointerMove(1, ...p);
+    assert.deepEqual(t.startPoints(), dot);
+    assert.deepEqual(t.pointerMove(1, ...dot[0]), []);  // carrying the stem over the dot
+    assert.deepEqual(t.pointerDown(2, ...dot[0]), []);  // a second finger
+    t.pointerUp(2);
+    t.pointerUp(1);
+    assert.deepEqual(drag(t, [[127, 25]]), []);  // just outside tolerance
+    const restored = createTracer([line, dot], { mode, tolerance: 26 }, t.snapshot());
+    assert.deepEqual(restored.pointerDown(1, 126, 25), [{ type: 'strokeDone', index: 1 }, { type: 'complete' }]);
+    assert.deepEqual(restored.pointerUp(1, 126, 25), []);
+    assert.deepEqual(restored.coverage()[1], { done: true, ranges: [[0, 0]] });
+    assert.ok(restored.complete);
+  });
+}
+
 test('path sampling keeps endpoints and even spacing', () => {
   assert.deepEqual(line[0], [100, 100]);
   assert.deepEqual(line.at(-1), [100, 500]);

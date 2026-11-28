@@ -30,8 +30,9 @@ PCM = ["-f", "f32le", "-ar", "48000", "-ac", "1"]
 
 
 def _levels(input_args: list, duration: float) -> tuple[float, float]:
-    # R128 needs a 400 ms block. Repeat a very short word for the meter only.
-    repeat = "aloop=loop=2:size=24000," if duration < 0.4 else ""
+    # R128 needs a 400 ms block. Repeat a short word (a letter sound can be under 0.15 s) for the
+    # meter only, as often as that block needs.
+    repeat = f"aloop=loop={min(40, max(2, math.ceil(0.45 / max(duration, 0.01))))}:size=24000," if duration < 0.4 else ""
     result = _run([*FFMPEG, *input_args, "-af", repeat + "loudnorm=print_format=json",
                    "-f", "null", "-"])
     try:
@@ -41,7 +42,13 @@ def _levels(input_args: list, duration: float) -> tuple[float, float]:
         raise AudioError("The recording could not be measured. Please try again.", result.stderr) from exc
 
 
-def process(raw: Path, out: Path) -> float:
+def min_duration_for(clip_id: str) -> float:
+    """A letter sound (sound.b.en) can be a 0.1 s burst; every other clip is a word of 0.2 s or more."""
+    return 0.05 if clip_id.startswith("sound.") else 0.2
+
+
+def process(raw: Path, out: Path, min_duration: float = 0.2) -> float:
+    """Trim, level and encode a take. `min_duration` is lower for letter sounds (a lone /b/ is short)."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as work:
         pcm = Path(work) / "trimmed.f32"
@@ -53,7 +60,7 @@ def process(raw: Path, out: Path) -> float:
               "-format_whitelist", "mov,matroska,webm,ogg,wav,mp3,aac,flac", "-i", raw,
               "-map", "0:a:0", "-af", trim, "-t", "6.01", *PCM, pcm])
         duration = pcm.stat().st_size / (48000 * 4)
-        if duration < 0.2:
+        if duration < min_duration:
             raise AudioError("The recording was silent or too short. Please say the word again.")
         if duration > 6:
             raise AudioError("The recording was too long. Please keep the word under six seconds.")
@@ -82,7 +89,7 @@ def process(raw: Path, out: Path) -> float:
         except ValueError as exc:
             raise AudioError("The recording length could not be verified. Please try again.",
                              probe.stderr) from exc
-        if not 0.2 <= duration <= 6:
-            raise AudioError("Please record a take between 0.2 and 6 seconds long.")
+        if not min_duration <= duration <= 6:
+            raise AudioError(f"Please record a take between {min_duration:g} and 6 seconds long.")
         encoded.replace(out)
         return duration

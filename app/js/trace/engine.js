@@ -3,10 +3,10 @@
 // Rules (CLAUDE.md, plan "Tracing engine"; hardened by three Codex reviews):
 // - Strokes are polylines resampled at even spacing. Tolerance is in screen points (about a
 //   fingertip), not a fraction of the glyph, so short strokes aren't swallowed.
-// - Progress comes from MOVEMENT only. Touching down picks the stroke up but credits nothing, and
-//   nothing is credited until the finger has dragged MIN_DRAG px (so taps, even jittery ones, never
-//   advance it). Each move credits up to the stroke sample NEAREST the finger (within tolerance),
-//   searched in a window around the frontier, and progress within one gesture is capped at 1.5x
+// - A single-point ordered stroke (the dot of i or j) takes a fresh touch within tolerance.
+//   For a line or curve, touching down picks the stroke up and progress starts after MIN_DRAG px
+//   (so taps, even jittery ones, never advance it). Each move credits up to the stroke sample NEAREST
+//   the finger (within tolerance), searched in a window around the frontier. Progress in one gesture is capped at 1.5x
 //   the finger's travel (fingers cut corners). Lifting keeps progress.
 // - Only movement ALONG the stroke counts: a move earns credit only if it goes the stroke's way at
 //   that point: within about 105 degrees of the path's direction there, smoothed over a fingertip
@@ -222,14 +222,19 @@ export function createTracer(strokes, opts = {}, snap = null) {
         const lead = s.cands.reduce((m, c) => (c.p > m.p ? c : m));
         if (lead.p < Math.ceil(doneFraction * s.pts.length)) continue;
         choose(field(), { i, c: lead });
-        s.done = true;
-        events.push({ type: 'strokeDone', index: i });
-        active = firstOpen();
-        if (active >= state.length) events.push({ type: 'complete' });
-        else { pickUp(pt, true); more = free; }  // the same finger can carry straight on into the next stroke
+        finishStroke(i, pt, events);
+        more = free;
         break;
       }
     }
+  }
+
+  function finishStroke(i, pt, events) {
+    state[i].done = true;
+    events.push({ type: 'strokeDone', index: i });
+    active = firstOpen();
+    if (active >= state.length) events.push({ type: 'complete' });
+    else pickUp(pt, true);  // the same finger can carry straight on into the next stroke
   }
 
   // Keep candidate `top`: its stroke's other candidates go. The other strokes in play lose what
@@ -313,13 +318,18 @@ export function createTracer(strokes, opts = {}, snap = null) {
   }
 
   return {
-    /** Picks the stroke up if near it. Credits nothing: progress needs movement. */
+    /** Picks the stroke up if near it. A dab completes an ordered single-point stroke. */
     pointerDown(id, x, y) {
       if (active >= state.length) return [];
       const pt = [x, y];
       if (pointer !== null || !nearOpen(pt)) { loose.set(id, pt); return []; }
       pointer = id;
       last = pt;
+      if (!free && state[active].pts.length === 1) {
+        const events = [];
+        finishStroke(active, pt, events);
+        return events;
+      }
       pickUp(pt, false);
       return [];
     },

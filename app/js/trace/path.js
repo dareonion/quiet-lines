@@ -58,6 +58,13 @@ export function parsePath(d) {
 
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
+/** A round-capped, zero-length SVG line paints a dot. A moveto alone paints nothing. */
+export function isDotPath(d) {
+  const [start, line, extra] = parsePath(d);
+  return start?.type === 'M' && line?.type === 'L' && !extra &&
+    start.pts[0].every((value, axis) => value === line.pts[0][axis]);
+}
+
 function curvePoint(type, p0, pts, t) {
   if (type === 'Q') {
     const [p1, p2] = pts;

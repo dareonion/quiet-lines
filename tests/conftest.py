@@ -91,7 +91,8 @@ def voice_pack(tmp_path, recording):
             approved[key] = hashlib.sha256(audio).hexdigest()
         (directory / "approved.json").write_text(json.dumps(approved))
         (directory / "source.json").write_text(json.dumps({
-            key: {"tier": "S0", "voice": label + "Test", "sha256": digest, "text": clips[key]["text"]}
+            key: {"tier": "S0", "voice": label + "Test", "sha256": digest, "text": clips[key]["text"],
+                  **({"ipa": clips[key]["ipa"]} if "ipa" in clips[key] else {})}
             for key, digest in approved.items()
         }))
     return root

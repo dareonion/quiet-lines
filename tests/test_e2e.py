@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import socket
 import subprocess
@@ -96,7 +97,10 @@ def server(tmp_path, voice_pack, request):
     port = _free_port()
     base = f"http://localhost:{port}"
     app = create_app(app_dir, data_dir, {base})
-    srv = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    # A long keep-alive: the tests' API client reuses its connection, and uvicorn's default 5 s
+    # closes one that a slow test left idle just as the next request goes out ("socket hang up").
+    srv = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning",
+                                        timeout_keep_alive=120))
     th = threading.Thread(target=srv.run, daemon=True)
     th.start()
     for _ in range(100):
@@ -602,17 +606,108 @@ def test_shapes_trace_in_any_order_and_letters_in_order(server, page, ease):
 def test_pickers_page_and_cards_open(server, page):
     _home(page, server)
     page.locator('.tile[data-area="letters"]').click()
-    expect(page.locator(".item-tile")).to_have_count(6)      # retries: the page renders after the tap
+    expect(page.locator(".item-tile")).to_have_count(9)      # 26 letters: pages of 9, 9, 8 (A–I first)
     expect(page.locator('[data-act="prev"]')).to_be_hidden()
-    for _ in range(4):
+    for _ in range(2):
         page.locator('[data-act="next"]').click()
-    expect(page.locator(".item-tile")).to_have_count(2)      # Y, Z
+    expect(page.locator(".item-tile")).to_have_count(8)      # S–Z
     expect(page.locator('[data-act="next"]')).to_be_hidden()
     page.locator('.tile[data-item="letter.z"]').click()
     page.wait_for_selector(".card-letter .card-emoji")
     page.locator('[data-act="back"]').click()
     page.wait_for_selector('.tile[data-item="letter.z"]')     # back to the same page
 
+
+
+def _letter(name: str) -> dict:
+    catalog = json.loads((Path(__file__).resolve().parents[1] / "app/content/catalog.json").read_bytes())
+    return next(i for i in catalog["items"] if i["id"] == f"letter.{name}")
+
+
+@static_host
+def test_letter_card_shows_both_cases_words_and_traces_lowercase(server, page):
+    _home(page, server)
+    page.goto(server["base"] + "/#/card/letter.i")
+    page.wait_for_selector(".card-letter .card-words")
+    assert page.locator(".card-glyph svg").count() == 2                  # I and i in one tile
+    words = _letter("i")["words"]
+    expect(page.locator(".card-words .word-pic")).to_have_count(len(words))
+    page.evaluate("window.__plays = []")
+    page.locator(".card-words .word-pic").nth(2).click()
+    assert page.evaluate("window.__plays") == [[f"en-jenny/{words[2]['clip']}"]]
+    page.locator('[data-act="trace-lower"]').click()
+    page.wait_for_function("window.__trace && window.__trace.strokePts")
+    assert page.evaluate("window.__trace.strokePts.length") == 2            # the stem, then the dot
+    assert page.evaluate("window.__trace.strokePts[1].length") == 1
+    _trace(page)                                                            # the dot is a tap
+    assert page.evaluate("window.__trace.tracer.complete")
+    page.locator('[data-act="back"]').click()
+    page.locator('[data-act="trace"]').click()                              # and the capital
+    page.wait_for_function("window.__trace && window.__trace.strokePts.length === 3")
+
+
+@static_host
+def test_quiz_asks_only_after_a_tap_and_marks_only_the_right_picture(server, page):
+    page.add_init_script("window.__plays = []")                            # logged from the first render
+    catalog = json.loads((Path(__file__).resolve().parents[1] / "app/content/catalog.json").read_bytes())
+    clip_of = {w["word"]: w["clip"] for i in catalog["items"] for w in i.get("words", [])}
+    _home(page, server)
+    page.goto(server["base"] + "/#/quiz/letter.b")                          # straight to the address
+    page.wait_for_selector(".quiz-pic")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []                            # silent: nobody tapped
+    page.reload()                                                           # a cold load of it: silent too
+    _ready(page)
+    page.wait_for_selector(".quiz-pic")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []
+    page.locator('[data-act="back"]').click()
+    page.wait_for_selector(".card-letter")
+    page.locator('[data-act="quiz"]').click()                               # the ear: asked on arrival
+    page.wait_for_selector(".quiz-pic")
+    assert page.evaluate("window.__plays") == [["en-jenny/quiz.b.en"]]
+    expect(page.locator(".quiz-pic")).to_have_count(3)
+    expect(page.locator(".quiz-pic[data-right]")).to_have_count(1)
+    first_target = page.locator(".quiz-pic[data-right]").get_attribute("aria-label")
+    wrong = page.locator(".quiz-pic:not([data-right])").first
+    wrong_word = wrong.get_attribute("aria-label")
+    wrong.click()
+    assert page.evaluate("window.__plays.at(-1)") == [f"en-jenny/{clip_of[wrong_word]}"]   # just its word
+    assert page.locator(".quiz-pic.found").count() == 0                     # no mark, no wrong sound
+    right = page.locator(".quiz-pic[data-right]")
+    right.click()
+    expect(right).to_have_class(re.compile(r"\bfound\b"))
+    assert page.evaluate("window.__plays.at(-1)") == [f"en-jenny/{clip_of[first_target]}", "en-jenny/sound.b.en"]
+    page.locator('[data-act="ask"]').click()
+    assert page.evaluate("window.__plays.at(-1)") == ["en-jenny/quiz.b.en"]
+    page.locator('[data-act="back"]').click()                               # another visit: another word
+    page.locator('[data-act="quiz"]').click()
+    page.wait_for_selector(".quiz-pic")
+    assert page.locator(".quiz-pic[data-right]").get_attribute("aria-label") != first_target
+    page.locator('[data-act="next"]').click()
+    page.wait_for_function("location.hash === '#/quiz/letter.c'")
+    assert page.evaluate("window.__plays.at(-1)") == ["en-jenny/quiz.c.en"]
+    count = page.evaluate("window.__plays.length")
+    page.go_back()                                                          # history: silent
+    page.wait_for_function("location.hash === '#/quiz/letter.b'")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays.length") == count
+    page.goto(server["base"] + "/#/quiz/letter.i")                          # I has no question yet:
+    page.wait_for_function("location.hash === '#/card/letter.i'")           # its card, silently
+    assert page.locator('[data-act="quiz"]').count() == 0
+    assert page.evaluate("window.__plays.length") == count
+
+
+@pytest.mark.parametrize("server", ["fastapi"], indirect=True)
+def test_quiz_waits_for_its_recordings(server, page):
+    """A self-hosted copy plays only what was recorded: with nothing recorded, no quiz to open."""
+    _home(page, server)
+    page.goto(server["base"] + "/#/card/letter.b")
+    page.wait_for_selector(".card-letter .card-words")
+    assert page.locator('[data-act="quiz"]').count() == 0
+    page.goto(server["base"] + "/#/quiz/letter.b")                          # a saved link: the card instead
+    page.wait_for_function("location.hash === '#/card/letter.b'")
+    page.wait_for_selector(".card-letter .card-words")
 
 @pytest.mark.parametrize(
     "lang,expected",
@@ -669,16 +764,18 @@ def test_draw_leaves_ink_and_new_page_clears(server, page):
     assert page.evaluate("window.__draw.strokes.length") == 0
 
 
-VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024},
-             {"width": 1180, "height": 820}, {"width": 1024, "height": 768}]
-CHILD_TARGETS = ".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji"
+VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
+             {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
+CHILD_TARGETS = ".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic"
 
 
+@static_host   # the hosted voices: the quiz button and pictures appear only when they can be heard
 @pytest.mark.parametrize("vp", VIEWPORTS, ids=lambda v: f"{v['width']}x{v['height']}")
 def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     page.set_viewport_size(vp)
     _home(page, server)
-    for h in ["#/", "#/area/letters/0", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
+    for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
+              "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
               "#/trace/char.shan1", "#/draw"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
@@ -689,6 +786,8 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
                              return {c: e.className, w: r.width, h: r.height, r: r.right, b: r.bottom}; })""",
             CHILD_TARGETS,
         )
+        if h == "#/quiz/letter.b":
+            assert sum("quiz-pic" in b["c"].split() for b in boxes) == 3, boxes   # measured, not hidden
         small = [b for b in boxes if b["w"] < 87.5 or b["h"] < 87.5]
         assert not small, f"{h}: under 88 pt: {small}"
         off = [b for b in boxes if b["r"] > vp["width"] + 0.5 or b["b"] > vp["height"] + 0.5]

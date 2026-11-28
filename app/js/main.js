@@ -2,6 +2,7 @@ import { setAvailable, unlock } from './audio.js';
 import { renderHome } from './screens/home.js';
 import { renderCard } from './screens/card.js';
 import { renderTrace } from './screens/trace.js';
+import { disarmPrompt, renderQuiz } from './screens/quiz.js';
 import { renderParent } from './screens/parent.js';
 import { renderPicker } from './screens/picker.js';
 import { renderDraw } from './screens/draw.js';
@@ -163,10 +164,12 @@ function route() {
   if (reloadOnHome && onHome() && !registration?.waiting) { location.reload(); return; }
   cleanup();
   root.replaceChildren();
+  if (screen !== 'quiz') disarmPrompt();   // a question is said only on arrival from a tap
   const item = id && screen !== 'area' ? ctx.catalog.items.find((i) => i.id === decodeURIComponent(id)) : null;
   const args = { ...ctx, item, go };
   if (screen === 'card' && item) cleanup = renderCard(root, args);
-  else if (screen === 'trace' && item?.trace && item?.glyph) cleanup = renderTrace(root, args);
+  else if (screen === 'trace' && item?.trace && item?.glyph) cleanup = renderTrace(root, { ...args, lower: page === 'lower' });
+  else if (screen === 'quiz' && item?.kind === 'letter') cleanup = renderQuiz(root, args);
   else if (screen === 'area' && AREAS.some((a) => a.id === id && a.kind)) cleanup = renderPicker(root, { ...args, areaId: id, page: Number(page) || 0 });
   else if (screen === 'draw') cleanup = renderDraw(root, args);
   else if (screen === 'parent') cleanup = renderParent(root, { ...args, go: leaveParent, swStatus, onSwStatus, checkForUpdate });

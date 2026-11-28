@@ -5,8 +5,9 @@ import { TraceSurface } from '../trace/surface.js';
 import { resolveGlyph } from '../glyph.js';
 
 /** Trace screen: the glyph's faint guide, a start dot, Home, back, and Start over. */
-export function renderTrace(root, { item, glyphs, go }) {
-  const glyph = resolveGlyph(item.glyph, glyphs);
+export function renderTrace(root, { item, glyphs, go, lower = false }) {
+  // Letters trace either case from their card: #/trace/letter.a is A, #/trace/letter.a/lower is a.
+  const glyph = resolveGlyph(lower && item.lower ? item.lower : item.glyph, glyphs);
   const back = `#/card/${item.id}`;
   const el = document.createElement('section');
   el.className = 'screen trace';

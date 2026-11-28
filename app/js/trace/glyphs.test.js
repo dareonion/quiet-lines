@@ -62,10 +62,10 @@ const traceable = catalog.items.filter((i) => i.trace);
 
 test('there are traceable items', () => assert.ok(traceable.length > 50));
 
-for (const item of traceable) {
-  test(`${item.id} traces to completion at every iPad size`, () => {
+for (const ref of traceable.flatMap((item) => item.lower ? [item.glyph, item.lower] : [item.glyph])) {
+  test(`${ref} traces to completion at every iPad size`, () => {
     for (const side of SIDES) {
-      const strokes = screenStrokes(item.glyph, side);
+      const strokes = screenStrokes(ref, side);
       for (const [i, every] of SPARSE.entries()) {
         const where = `side ${side}, sparsity ${i}`;
         if (NORMAL_SPARSE.includes(every)) assert.ok(traceAll(strokes, 'normal', { every }), `normal, as drawn, ${where}`);
