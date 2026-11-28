@@ -1,5 +1,6 @@
 import { playSequence, selectedVoice, silence } from '../audio.js';
 import { getSettings, saveSettings } from '../settings.js';
+import { mountParentPhotos } from './parent-photos.js';
 
 /** Parent area (behind the 3-second hold): offline status and settings. */
 export function renderParent(root, { go, release, catalog, swStatus, onSwStatus, checkForUpdate }) {
@@ -18,6 +19,18 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       <div class="seg" data-setting="ease">
         <button data-value="easy">Easy (either direction, wide)</button><button data-value="normal">Normal</button>
       </div>
+      <div data-role="photos"></div>
+      <h2>Puzzle pieces</h2>
+      <div class="seg" data-setting="pieces" data-number>
+        <button data-value="4">4</button><button data-value="6">6</button><button data-value="9">9</button><button data-value="12">12</button>
+      </div>
+      <h2>Picture under the pieces</h2>
+      <div class="seg" data-setting="under">
+        <button data-value="faint">Faint</button><button data-value="off">Off</button>
+      </div>
+      <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.
+        Add them in the Home Screen app: a Safari tab keeps a separate copy. Deleting the app deletes
+        them; the originals stay in Photos.</p>
       <p class="note">Keep your child in the app with Guided Access (Settings → Accessibility → Guided
         Access), which can also end the session after a set time.${release?.recorder
           ? ' Recordings are made at <b>/record</b> on this app\'s address, from a phone or a computer.' : ''}</p>
@@ -94,19 +107,23 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
   const settings = getSettings();
   for (const seg of el.querySelectorAll('[data-setting]')) {
     const key = seg.dataset.setting;
-    const paint = (v) => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+    const paint = (v) => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(v))));
     paint(settings[key]);
     seg.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      saveSettings({ [key]: b.dataset.value });
+      // A number setting (puzzle pieces) is kept as a number, not the button's string.
+      saveSettings({ [key]: seg.hasAttribute('data-number') ? Number(b.dataset.value) : b.dataset.value });
       paint(b.dataset.value);
     });
   }
   el.querySelector('[data-act="update"]').addEventListener('click', () => {
     Promise.resolve(checkForUpdate()).finally(() => showStatus(swStatus()));
   });
-  el.querySelector('[data-act="done"]').addEventListener('click', () => go('#/'));
+  const done = el.querySelector('[data-act="done"]');
+  done.addEventListener('click', () => { if (!done.disabled) go('#/'); });
+  // While photos are being added, Done waits: leaving would stop the import part-way.
+  const unPhotos = mountParentPhotos(el.querySelector('[data-role="photos"]'), { busy: (on) => { done.disabled = on; } });
   root.append(el);
-  return () => { off(); silence(); };
+  return () => { off(); unPhotos(); silence(); };
 }

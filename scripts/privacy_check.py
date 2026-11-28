@@ -13,6 +13,24 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 AUDIO = {".m4a", ".wav", ".mp3", ".ogg", ".webm", ".aac", ".flac", ".caf", ".bin"}   # .bin: a raw recorder take
+# Picture files are refused outright, so a family photo (the puzzles use them, on the iPad only) can't
+# be committed or published by accident. Only the app's three icons are allowed, at their own paths and
+# with their own SHA-256 (a photo saved over an icon fails; a redrawn icon adds its digest here). Common photo, raw and
+# image formats are known by name (compared in lower case: IMG_1234.HEIC) and by their first bytes,
+# since iOS can convert a photo and keep its old name. A format in neither list would get through.
+IMAGES = {".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".heic", ".heif", ".hif", ".webp", ".gif", ".avif",
+          ".tif", ".tiff", ".bmp", ".jxl", ".jp2", ".j2k", ".jpf", ".jpx", ".psd", ".ico", ".icns",
+          # camera raw files
+          ".dng", ".cr2", ".cr3", ".crw", ".nef", ".nrw", ".arw", ".srf", ".sr2", ".orf", ".rw2", ".raf",
+          ".pef", ".srw", ".x3f", ".3fr", ".erf", ".kdc", ".mrw", ".raw"}
+ICONS = {
+    "apple-touch-icon.png": {"fd2f318400fd92537fb1e46a262973f520c225276a42cec43fb082ea18708c39"},
+    "icon-192.png": {"e26b51d2bbf7bcc848027afcb51590f4a875eda70c8d9383853e90c6330ce477"},
+    "icon-512.png": {"e84eee558b190cb2a6594d14e1dfb60ed4a8022654ca46347665f19e9cba8c8a"},
+}
+# ISO-BMFF brands of still images. An approved .m4a is ISO-BMFF too, with audio brands (M4A, mp42).
+HEIF_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1", b"avif", b"avis",
+               b"crx ", b"jp2 ", b"jpx ", b"jpm "}   # also Canon CR3 and JPEG 2000
 PACK = re.compile(r"voices/([a-z0-9][a-z0-9._-]*)/([a-z0-9][a-z0-9._-]{0,63})\.m4a")
 NOREPLY = re.compile(rb"[^@\s]+@users\.noreply\.github\.com", re.I)
 # Check the whole domain, including any further labels after an apparent public suffix.
@@ -97,6 +115,34 @@ def forbidden(path):
             or "recordings" in path.as_posix().lower()
             or name in {"private.md", ".privacy-patterns", ".env"}
             or name.endswith((".db", "-wal", ".env")) or ".sqlite" in name or name.startswith(".env."))
+
+
+def image_bytes(data: bytes) -> bool:
+    """Whether the bytes start like a picture: JPEG, PNG, GIF, WebP, TIFF (and the raw formats built on
+    it: DNG, CR2, NEF, ARW), Olympus/Panasonic/Fuji raw, Photoshop, BMP, JPEG XL, JPEG 2000, or ISO-BMFF
+    stills (HEIF, AVIF, CR3)."""
+    if data.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n", b"GIF87a", b"GIF89a", b"II*\x00", b"MM\x00*",
+                        b"IIRO", b"IIRS", b"MMOR", b"IIU\x00", b"FUJIFILMCCD-RAW", b"8BPS",
+                        b"\xff\x0a", b"\x00\x00\x00\x0cJXL \r\n\x87\n",
+                        b"\x00\x00\x00\x0cjP  \r\n\x87\n", b"\xff\x4f\xff\x51")):
+        return True
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return True
+    if data[:2] == b"BM" and len(data) >= 18 and int.from_bytes(data[14:18], "little") in {12, 40, 52, 56, 108, 124}:
+        return True
+    if data[4:8] == b"ftyp":
+        size = int.from_bytes(data[:4], "big")
+        box = data[8:max(16, min(size, len(data), 256))]
+        brands = {box[i:i + 4] for i in range(0, len(box) - 3, 4)}   # major, minor version, compatible
+        return bool(brands & HEIF_BRANDS)
+    return False
+
+
+def picture(path: Path, digest: str, looks_like_image: bool, built_site: bool) -> bool:
+    folder = "icons" if built_site else "app/icons"
+    if path.parent.as_posix() == folder and digest in ICONS.get(path.name, ()):
+        return False
+    return path.suffix.lower() in IMAGES or looks_like_image
 
 
 def scan_files(directory, patterns):
@@ -193,13 +239,18 @@ def scan_snapshot(work, patterns, scope, entries, *, root=Path("."), metadata=No
                 labels[number] = str(path).encode("unicode_escape").decode("ascii")
                 audio = path.suffix.lower() in AUDIO
                 # scanned: blob -> (digest, what was text-scanned: 0 nothing, 1 its tags, 2 its raw bytes,
-                # its tags as text if it was probed as a clip, or False if it isn't a readable audio clip)
-                digest, level, tags = (scanned.get(entry.blob, (None, 0, None)) if scanned is not None
-                                       else (None, 0, None))
+                # its tags as text if it was probed as a clip, or False if it isn't a readable audio clip,
+                # whether its bytes start like a picture)
+                digest, level, tags, looks = (scanned.get(entry.blob, (None, 0, None, None)) if scanned is not None
+                                              else (None, 0, None, None))
                 data = None
                 if digest is None:
                     data = contents(root, path, entry)
                     digest = hashlib.sha256(data).hexdigest()
+                if looks is None:
+                    if data is None:
+                        data = contents(root, path, entry)
+                    looks = not entry.link and image_bytes(data)
                 cleared = audio and not entry.link and approved_audio(
                     path, digest, sources, manifests, approvals_from is not None)
                 # Approved paid-tier audio is speech a person heard, pinned by hash. Its compressed frames
@@ -222,8 +273,8 @@ def scan_snapshot(work, patterns, scope, entries, *, root=Path("."), metadata=No
                         (stage / number).write_bytes(data)
                         level = 2
                 if scanned is not None:
-                    scanned[entry.blob] = (digest, level, tags)
-                if forbidden(path) or (audio and not cleared):
+                    scanned[entry.blob] = (digest, level, tags, looks)
+                if forbidden(path) or (audio and not cleared) or picture(path, digest, looks, approvals_from is not None):
                     hits.add((number, 1))
         if metadata is not None:
             (stage / "metadata").write_bytes(metadata)

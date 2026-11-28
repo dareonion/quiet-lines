@@ -6,6 +6,9 @@ import { disarmPrompt, renderQuiz } from './screens/quiz.js';
 import { renderParent } from './screens/parent.js';
 import { renderPicker } from './screens/picker.js';
 import { renderDraw } from './screens/draw.js';
+import { renderPhotos } from './screens/photos.js';
+import { renderPuzzle } from './screens/puzzle.js';
+import { loadPhotos } from './photos.js';
 import { loadGlyphs } from './glyph.js';
 import { AREAS } from './areas.js';
 import { installPalmGuard } from './pen.js';
@@ -157,6 +160,13 @@ function leaveParent() {
   location.replace('#/');
 }
 
+const CATALOG_ROUTES = new Set(['card', 'trace', 'quiz']);
+
+/** An address part, decoded; a malformed one (a stray %) is nothing rather than an error. */
+function decoded(part) {
+  try { return decodeURIComponent(part); } catch { return ''; }
+}
+
 function route() {
   const [, screen, id, page] = (location.hash || '#/').split('/');
   if (screen === 'parent' && !parentUnlocked) { location.replace('#/'); return; }
@@ -165,13 +175,15 @@ function route() {
   cleanup();
   root.replaceChildren();
   if (screen !== 'quiz') disarmPrompt();   // a question is said only on arrival from a tap
-  const item = id && screen !== 'area' ? ctx.catalog.items.find((i) => i.id === decodeURIComponent(id)) : null;
+  const item = id && CATALOG_ROUTES.has(screen) ? ctx.catalog.items.find((i) => i.id === decoded(id)) : null;
   const args = { ...ctx, item, go };
   if (screen === 'card' && item) cleanup = renderCard(root, args);
   else if (screen === 'trace' && item?.trace && item?.glyph) cleanup = renderTrace(root, { ...args, lower: page === 'lower' });
   else if (screen === 'quiz' && item?.kind === 'letter') cleanup = renderQuiz(root, args);
   else if (screen === 'area' && AREAS.some((a) => a.id === id && a.kind)) cleanup = renderPicker(root, { ...args, areaId: id, page: Number(page) || 0 });
   else if (screen === 'draw') cleanup = renderDraw(root, args);
+  else if (screen === 'photos') cleanup = renderPhotos(root, { go, page: Number(id) || 0 });
+  else if (screen === 'puzzle' && id) cleanup = renderPuzzle(root, { go, id: decoded(id) });
   else if (screen === 'parent') cleanup = renderParent(root, { ...args, go: leaveParent, swStatus, onSwStatus, checkForUpdate });
   else cleanup = renderHome(root, { ...args, openParent, swStatus, onSwStatus });
   root.dataset.screen = screen || 'home';
@@ -186,6 +198,7 @@ async function boot() {
     const [catalog, release] = await Promise.all([
       fetch('content/catalog.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch('release.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      loadPhotos(1500),   // the puzzle photos (on this iPad only); never rejects, unknown if slow
     ]);
     const glyphs = await loadGlyphs(catalog);
     setAvailable(release.clips, release.voices, catalog.clips);

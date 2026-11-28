@@ -1,10 +1,12 @@
 import { icons } from '../icons.js';
 import { AREAS } from '../areas.js';
 import { palm } from '../pen.js';
+import { loadPhotos, photoList } from '../photos.js';
 
 const HOLD_MS = 3000;
 
-/** Home: five big tiles (Draw, Shapes, 123, ABC, 中文), the parent corner and a tiny status tag. */
+/** Home: big tiles (Draw, Shapes, 123, ABC, 中文, and Puzzles once there are photos), the parent
+ *  corner and a tiny status tag. */
 export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
   const el = document.createElement('section');
   el.className = 'screen home';
@@ -13,13 +15,18 @@ export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
     <button class="parent-corner" aria-label="Parents: press and hold">${icons.gear}</button>
     <div class="release-tag"></div>`;
   const grid = el.querySelector('.home-grid');
+  const photos = photoList();
+  // Storage not read yet (slow or failed at launch): try again now. A tile that comes of it appears on
+  // the next visit to Home, never while Home is showing (calm rule 2).
+  if (!photos) loadPhotos();
   for (const area of AREAS) {
+    if (area.photos && !photos?.length) continue;
     const b = document.createElement('button');
     b.className = 'tile';
     b.dataset.area = area.id;
     b.setAttribute('aria-label', area.label);
     b.innerHTML = area.icon ?? `<span class="glyph area-text">${area.text}</span>`;
-    b.addEventListener('click', () => go(area.id === 'draw' ? '#/draw' : `#/area/${area.id}/0`));
+    b.addEventListener('click', () => go(area.hash ?? `#/area/${area.id}/0`));
     grid.append(b);
   }
 

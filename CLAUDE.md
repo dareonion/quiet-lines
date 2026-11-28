@@ -55,6 +55,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     hanzi-writer-data@2.0.1 under the Arphic Public License, kept in that folder: filled outlines plus
     medians, in a 1024 box, y up. Cards, pickers and the trace guide all draw from this data
     (`app/js/glyph.js`), never a font.
+- Puzzles (`app/js/photos.js`, `app/js/jigsaw/`, `app/js/screens/photos.js` and `puzzle.js`): a
+  parent adds photos from the iPad's Photos in the parent area (`screens/parent-photos.js`). They
+  stay on the iPad, in IndexedDB (database `quiet-lines:<app folder>`; stores `photos` for metadata,
+  `thumbs` and `images` for JPEG bytes). They're never uploaded and never in a release, and the
+  service worker never sees them. `jigsaw/cut.js` cuts a photo into pieces (a closed outline plus a
+  home rectangle in board units; any later cutter, such as fun shapes or people's outlines, returns the
+  same format), and `jigsaw/board.js` lays out the board and slots and moves pieces. Both are pure
+  and tested with `node --test`.
 - `app/debug/glyphs.html` is the contact sheet: every glyph with numbered starts and direction arrows.
   It isn't part of the offline release.
 - `src/toddler_ipad/`: FastAPI. Serves `app/` at `/`, the release-stamped `/sw.js`, `/release.json`,
@@ -100,6 +108,20 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (a self-hosted copy without them recorded), it says the number again, as before. "Count again"
   resets the frame.
 - Every item opens a card (shapes too, so a child can hear a shape's name without tracing it).
+- Puzzles (asked for on 2026-11-28):
+  - **Where:** a Home tile, shown once a photo has been added (a Home tile rather than a separate app,
+    so Guided Access doesn't lock the child out of either).
+  - **Photos:** a parent adds them from the iPad's Photos. Each is centre-cropped to between 3:4 and
+    4:3, shrunk to 2048 px and re-encoded as JPEG, which also drops its EXIF and location. Up to 24.
+  - **Pieces:** 4, 6, 9 (default) or 12 classic jigsaw pieces. More would break the 88-pt and
+    12-choice rules on the iPad mini, so it needs another layout.
+  - **Play:** the pieces start in slots around the board, never on it, and never within snapping
+    distance of their place. A piece dropped within half its shorter side (at least 56 pt) of its
+    place glides in (200 ms) and stays; anywhere else it stays where dropped.
+  - **The end:** when the last piece is in, the seams fade (300 ms) and the photo is whole. No sound,
+    since a photo has no clip.
+  - **Start over** appears once a piece is placed, so a fresh puzzle shows at most 12 pieces plus Home
+    and Back.
 - Shapes have no handwriting order (asked for on 2026-11-23: the diagonal and heart either way, the cross
   either line first, the star from any corner). In both tracing modes a shape's strokes go in any
   order and from either end, and a closed one starts wherever it's picked up (`free` in
@@ -184,7 +206,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   code. A clip it hasn't loaded yet may come from the new release (the newer recording of the same
   word, or silence). It reloads cleanly on the next visit to Home.
 - Safari tabs and the Home Screen app keep separate storage. Only the Home Screen app's ✓ counts;
-  a browser tab's tag says "(browser tab)".
+  a browser tab's tag says "(browser tab)". Puzzle photos are in that storage too, so they must be
+  added in the Home Screen app, and iOS may still clear them when the iPad is short of space
+  (`navigator.storage.persist()` is asked for, not relied on).
 - The update hand-over assumes one window (the Home Screen app). With two Safari tabs, a lesson in one
   can keep old code after Home in the other takes over.
 - The release gate trusts the tier that the credentials file declares (`AZURE_SPEECH_TIER`);
@@ -205,7 +229,9 @@ uv run --group voices python scripts/generate_voices.py voices/en-guy --env-file
 uv run --group voices python scripts/check_tones.py voices/zh-yunjhe --male   # Mandarin tones by pitch
 uv run --group voices python scripts/carry_approvals.py voices/en-guy        # after an S0 regeneration
     # reads the immutable heard approvals in voices-heard/<pack>/approved.json; refuses HD voices
-scripts/privacy_check.sh [HEAD [site]]   # before any push: private patterns, data files, credentials
+scripts/privacy_check.sh [HEAD [site]]   # before any push: private patterns, data files, credentials,
+    # and picture files other than the three app icons (common photo, raw and image formats, by name or
+    # first bytes), so no family photo goes out
     # audio must be an approved S0 pack clip (audio-only MP4); only its tags are text-scanned (needs rg, ffprobe)
 ```
 

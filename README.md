@@ -9,7 +9,8 @@ Home screen's corner shows ✓, it works with no connection at all.
 
 ## What it is like
 
-- **Five areas:** Draw, Shapes, 123, ABC and 中文. Each screen offers at most twelve big choices.
+- **Six areas:** Draw, Shapes, 123, ABC, 中文 and Puzzles (once a parent adds a photo). Each screen
+  offers at most twelve big choices.
 - **Item cards:** every item has a card. Tapping the glyph says its name, and tapping the picture
   says its word. Letter cards show both cases ("Aa") and up to five pictures of words that start
   with the letter (X's end with it: box, fox).
@@ -27,6 +28,11 @@ Home screen's corner shows ✓, it works with no connection at all.
   any order and either way. A loop (circle, square, triangle, star) can start anywhere on it; the
   heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
 - **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure.
+- **Puzzles:** jigsaws of your own photos, with 4, 6, 9 (the default) or 12 pieces. A parent adds
+  photos from the iPad's Photos in the parent area. The pieces start around the board, which shows a
+  faint copy of the photo (it can be turned off). A piece dropped near its place glides in and stays;
+  anywhere else, it stays where it was dropped. When the last piece is in, the photo is whole, and the
+  app waits. There's no sound and no score.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws
   nothing, doesn't count toward a trace, and doesn't press buttons.
 - **Calm by design:** sound plays only when the child taps. Nothing autoplays, and motion follows
@@ -34,7 +40,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   rules are in [CLAUDE.md](CLAUDE.md).
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
-  both), how strict tracing is, and which voice speaks each language (tap one to hear it). Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  both), how strict tracing is, which voice speaks each language (tap one to hear it), and the
+  puzzle photos and pieces. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 
 ## Voices
@@ -58,8 +65,11 @@ from a phone or computer. A self-hosted copy plays only your recordings.
 ## Privacy
 
 Lessons run entirely on the iPad once it's installed. The app contacts its website only to install
-and to check for updates when it opens. Settings stay in the iPad's browser storage. Nothing about
-the child is collected or sent anywhere. GitHub Pages hosts the files and, like any web host, sees
+and to check for updates when it opens. Settings stay in the iPad's browser storage. Puzzle photos
+stay there too: they are shrunk and saved as new pictures without their camera details (such as
+location), and never uploaded. Add them in the Home Screen app, since a Safari tab keeps a separate
+copy; deleting the app deletes them, and the originals stay in Photos. Nothing about the child is
+collected or sent anywhere. GitHub Pages hosts the files and, like any web host, sees
 the requests for them.
 
 ## Self-hosting, with your own recorded voices

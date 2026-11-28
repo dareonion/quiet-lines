@@ -332,6 +332,43 @@ button {
   touch-action: none;
 }
 
+/* ---------- puzzles ---------- */
+/* Photo tiles: the thumbnail as a background (an <img> would start iPadOS's own long-press drag). */
+.photo-tile { background-size: cover; background-position: center; overflow: hidden; }
+.puzzle-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  transition: opacity 150ms ease-out;      /* Start over: out and in, 300 ms in all */
+}
+.puzzle-stage.clearing { opacity: 0; }
+.puzzle-board {
+  position: absolute;
+  background: var(--tile);
+  box-shadow: 0 0 0 2px var(--tile-edge);
+  border-radius: 4px;
+}
+/* The faint photo under the pieces (or none). When the last piece is in it shows fully, so the hairline
+   seams between pieces' edges disappear and the photo is whole. */
+.puzzle-board canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; transition: opacity 300ms ease-out; }
+.puzzle-board.bare canvas { opacity: 0; }
+.puzzle.done .puzzle-board canvas { opacity: 1; }
+.puzzle [data-act="restart"][hidden] { visibility: hidden; }   /* .round's display would show it */
+.puzzle-board svg, .piece svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.puzzle-board svg path { fill: none; stroke: var(--guide); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.piece { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.piece canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.piece svg path { fill: none; stroke: rgba(74, 64, 54, 0.35); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.piece.held svg path { stroke: rgba(74, 64, 54, 0.75); stroke-width: 2.5; }
+.piece.placed svg path { stroke: rgba(74, 64, 54, 0.18); }
+.piece.gliding { transition: transform 200ms ease-out; }
+/* The last piece is in: the seams fade while it glides, and the photo is whole. */
+.puzzle-board svg, .piece svg { transition: opacity 300ms ease-out; }
+.puzzle.done .puzzle-board svg, .puzzle.done .piece svg { opacity: 0; }
+.puzzle.resetting .puzzle-board canvas, .puzzle.resetting svg, .puzzle.resetting .piece { transition: none; }
+
 /* ---------- parent area (for adults: ordinary text is fine here) ---------- */
 .parent { overflow-y: auto; -webkit-user-select: text; user-select: text; }
 .parent-body { max-width: 640px; margin: 0 auto; padding: 32px 24px 48px; }
@@ -356,3 +393,12 @@ button {
 #boot-fallback[hidden] { display: none; }
 #boot-fallback button { width: 120px; height: 120px; margin: 0 auto 16px; border-radius: 50%;
   background: var(--tile); border: 2px solid var(--tile-edge); font-size: 48px; color: var(--ink-soft); }
+
+/* the parent's puzzle photos */
+.parent .photo-list { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.parent .photo-item {
+  width: 132px; height: 132px; border-radius: 14px; background: var(--paper-deep) center / cover no-repeat;
+  border: 2px solid var(--tile-edge); display: flex; align-items: flex-end; justify-content: center; padding: 6px;
+}
+.parent .photo-item .pbtn { font-size: 13px; padding: 8px 10px; background: rgba(251, 248, 242, 0.92); }
+.parent .pbtn:disabled { opacity: 0.5; }

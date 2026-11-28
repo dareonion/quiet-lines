@@ -14,5 +14,6 @@ export const icons = {
   // Home tiles: drawn, not written. Colours are the app's muted palette.
   draw: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 70 C 30 40, 45 80, 58 50 S 78 40, 84 30" fill="none" stroke="#6f8fad" stroke-width="7" stroke-linecap="round"/><path d="M22 84 C 40 76, 60 88, 80 78" fill="none" stroke="#c98b6b" stroke-width="7" stroke-linecap="round"/></svg>',
   shapes: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="38" r="18" fill="none" stroke="#7f9f7b" stroke-width="7"/><path d="M60 78 L74 52 L88 78 Z" fill="none" stroke="#c98b6b" stroke-width="7" stroke-linejoin="round"/><rect x="18" y="62" width="26" height="22" rx="2" fill="none" stroke="#6f8fad" stroke-width="7"/></svg>',
+  puzzle: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 36 H40 C36 20 64 20 60 36 H76 V52 C92 48 92 76 76 72 V84 H24 Z" fill="none" stroke="#d4b36a" stroke-width="7" stroke-linejoin="round"/></svg>',
   vline: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14 L50 86" stroke="#e2d8c8" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="50" cy="14" r="8" fill="#c98b6b"/></svg>',
 };

@@ -12,6 +12,8 @@
  *   if the prompt, the sound or every right picture is silent, and silent pictures are never offered.
  */
 
+import { seeded } from './random.js';
+
 export function fits(word, phonics) {
   const one = (w) => (phonics.at === 'end' ? w.last === phonics.last : w.first === phonics.first);
   return one(word) || (word.also || []).some(one);
@@ -46,17 +48,4 @@ export function question(item, catalog, visit = 0, playable = () => true) {
 /** Letters in order that have a question now (for the quiz's ‹ › arrows). */
 export function quizLetters(catalog, playable = () => true) {
   return catalog.items.filter((i) => i.kind === 'letter' && question(i, catalog, 0, playable));
-}
-
-// A small deterministic generator (mulberry32 over a string hash): the same letter and visit give
-// the same three pictures in the same places, so a test can predict them.
-function seeded(text) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
-  return () => {
-    h = (h + 0x6d2b79f5) | 0;
-    let t = Math.imul(h ^ (h >>> 15), 1 | h);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }

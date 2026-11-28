@@ -764,6 +764,256 @@ def test_draw_leaves_ink_and_new_page_clears(server, page):
     assert page.evaluate("window.__draw.strokes.length") == 0
 
 
+
+# ---------- puzzles (photos kept on the device; generated here, never committed) ----------
+
+_PHOTO = """async ([w, h]) => {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#c98b6b'); grad.addColorStop(1, '#6f8fad');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#7f9f7b'; g.beginPath(); g.arc(w * 0.3, h * 0.4, h * 0.2, 0, 7); g.fill();
+  const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9));
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let s = '';
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s);
+}"""
+
+
+def _photo(page, w: int = 1600, h: int = 1200) -> bytes:
+    import base64
+    return base64.b64decode(page.evaluate(_PHOTO, [w, h]))
+
+
+def _turned(jpeg: bytes) -> bytes:
+    """The same JPEG marked EXIF Orientation 6 (shown turned a quarter clockwise), as a camera does."""
+    tiff = b"MM\x00\x2a\x00\x00\x00\x08" + b"\x00\x01" + b"\x01\x12\x00\x03\x00\x00\x00\x01\x00\x06\x00\x00" + bytes(4)
+    exif = b"Exif\x00\x00" + tiff
+    return jpeg[:2] + b"\xff\xe1" + (len(exif) + 2).to_bytes(2, "big") + exif + jpeg[2:]
+
+
+def _add_photo(page, w: int = 1600, h: int = 1200) -> str:
+    """Add a photo straight through photos.js (the parent screen is tested on its own). Its id."""
+    return page.evaluate(_PHOTO.replace("return btoa(s);", """
+  const m = await import('./js/photos.js');
+  await m.loadPhotos();
+  await m.addPhotos([new File([blob], 'photo.jpg', {type: 'image/jpeg'})]);
+  return m.photoList().at(-1).id;"""), [w, h])
+
+
+def _open_parent(page):
+    box = page.locator(".parent-corner").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.wait_for_timeout(3300)
+    page.mouse.up()
+    page.wait_for_selector(".parent")
+
+
+def _pieces(page) -> list[dict]:
+    return page.evaluate("window.__puzzle.pieces()")
+
+
+def _centre_of(p: dict) -> tuple[float, float]:
+    return p["x"] + p["w"] / 2, p["y"] + p["h"] / 2
+
+
+def _home_centre(p: dict, dx: float = 0, dy: float = 0) -> tuple[float, float]:
+    return p["home"]["x"] + p["w"] / 2 + dx, p["home"]["y"] + p["h"] / 2 + dy
+
+
+def test_puzzle_photos_are_added_and_removed_in_the_parent_area(server, page):
+    _home(page, server)
+    assert page.locator(".home .tile").count() == 5          # no photos yet: no puzzle tile
+    landscape = _photo(page, 2400, 1800)
+    _open_parent(page)
+    page.locator('[data-role="file"]').set_input_files([
+        {"name": "beach.jpg", "mimeType": "image/jpeg", "buffer": landscape},
+        {"name": "IMG_0001.JPG", "mimeType": "image/jpeg", "buffer": _turned(landscape)},
+        {"name": "IMG_0002.HEIC", "mimeType": "image/heic", "buffer": b"not a picture at all"},
+    ])
+    expect(page.locator('[data-role="photo-status"]')).to_have_text("Added 2 photos. 1 couldn't be read.")
+    expect(page.locator(".parent .photo-item")).to_have_count(2)
+    # Shrunk to a long side of 2048, and the camera's quarter turn applied: it came in upright.
+    sizes = page.evaluate("import('./js/photos.js').then(m => m.photoList().map(p => [p.w, p.h]))")
+    assert sorted(sizes) == [[1536, 2048], [2048, 1536]]
+    page.locator('.seg[data-setting="pieces"] button[data-value="12"]').click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('toddler.settings.v1')).pieces") == 12
+    page.locator('[data-act="done"]').click()
+    expect(page.locator(".home .tile")).to_have_count(6)
+    page.locator('.tile[data-area="puzzles"]').click()
+    expect(page.locator(".photo-tile")).to_have_count(2)
+    page.wait_for_function(
+        "[...document.querySelectorAll('.photo-tile')].every(t => t.style.backgroundImage.startsWith('url('))")
+    page.locator(".photo-tile").first.click()
+    page.wait_for_function("window.__puzzle?.ready()")
+    assert page.evaluate("window.__puzzle.grid") == {"cols": 4, "rows": 3}   # 12 pieces of a 4:3 photo
+    page.reload()                                             # kept on the device
+    page.wait_for_function("window.__puzzle?.ready()")
+    first, second = page.evaluate("import('./js/photos.js').then(m => m.photoList().map(p => p.id))")
+
+    page.evaluate("location.hash = '#/'")
+    _open_parent(page)
+    remove = page.locator(f'.photo-item[data-photo="{first}"] .photo-remove')
+    remove.click()                                            # the first tap only asks
+    expect(remove).to_have_text("Tap again to remove")
+    expect(page.locator(".parent .photo-item")).to_have_count(2)
+    remove.click()
+    expect(page.locator(".parent .photo-item")).to_have_count(1)
+    page.locator('[data-act="done"]').click()
+    page.evaluate(f"location.hash = '#/puzzle/{first}'")      # a saved address of a removed photo
+    page.wait_for_function("location.hash === '#/photos/0'")
+    expect(page.locator(".photo-tile")).to_have_count(1)
+
+    page.evaluate("location.hash = '#/'")
+    _open_parent(page)
+    last = page.locator(f'.photo-item[data-photo="{second}"] .photo-remove')
+    last.click()
+    page.evaluate("""() => {
+        const done = document.querySelector('[data-act="done"]');
+        window.__doneStates = [];
+        new MutationObserver(() => window.__doneStates.push(done.disabled)).observe(done, {attributes: true});
+    }""")
+    last.click()
+    expect(page.locator(".parent .photo-item")).to_have_count(0)
+    # Done waited while the photo was being removed, so Home can't show a tile for it.
+    assert page.evaluate("window.__doneStates") == [True, False]
+    page.locator('[data-act="done"]').click()
+    expect(page.locator(".home .tile")).to_have_count(5)
+    page.evaluate("location.hash = '#/photos/0'")             # nothing to show: Home
+    page.wait_for_function("location.hash === '#/' || location.hash === ''")
+
+
+def test_a_puzzle_is_played_by_touch_to_the_end(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    photo = _add_photo(page)
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    assert page.evaluate("window.__puzzle.grid") == {"cols": 3, "rows": 3}    # 9 by default
+    restart = page.locator('[data-act="restart"]')
+    expect(restart).to_be_hidden()                            # nothing to start over yet
+    hand = _Hand(page)
+    start = _pieces(page)
+    board = page.evaluate("window.__puzzle.board()")
+    assert not any(p["placed"] for p in start)
+
+    # A drop on the board but far from its place stays exactly where it was dropped: no bounce.
+    a = start[0]
+    far = (board["x"] + board["w"] - a["w"] / 2 - 4, board["y"] + board["h"] - a["h"] / 2 - 4)
+    if a["home"]["x"] > board["x"] + board["w"] / 3:
+        far = (board["x"] + a["w"] / 2 + 4, far[1])
+    piece_box = lambda: page.locator(f'.piece[data-piece="{a["id"]}"]').bounding_box()   # noqa: E731
+    was = piece_box()
+    hand.drag([(_centre_of(a), far)])
+    moved = _pieces(page)[0]
+    assert not moved["placed"]
+    assert moved["x"] == pytest.approx(a["x"] + far[0] - _centre_of(a)[0], abs=1)
+    assert moved["y"] == pytest.approx(a["y"] + far[1] - _centre_of(a)[1], abs=1)
+    now_box = piece_box()                                     # and what's drawn moved with it
+    assert now_box["x"] - was["x"] == pytest.approx(moved["x"] - a["x"], abs=1)
+    assert now_box["y"] - was["y"] == pytest.approx(moved["y"] - a["y"], abs=1)
+    # The piece shows the photo: its middle is opaque and the photo's colour, not the paper.
+    r, g, b, alpha = page.evaluate(f"""() => {{
+        const c = document.querySelector('.piece[data-piece="{a["id"]}"] canvas');
+        return [...c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data];
+    }}""")
+    assert alpha == 255 and not (r > 230 and g > 225 and b > 215), (r, g, b)
+
+    # Two fingers, two pieces at once, each dropped a little off its place: both go in.
+    b, c = start[1], start[2]
+    hand.drag([(_centre_of(b), _home_centre(b, 12, -9)), (_centre_of(c), _home_centre(c, -10, 8))])
+    page.wait_for_timeout(300)
+    now = _pieces(page)
+    assert now[1]["placed"] and now[2]["placed"]
+    assert now[1]["x"] == pytest.approx(b["home"]["x"], abs=0.5) and now[2]["y"] == pytest.approx(c["home"]["y"], abs=0.5)
+    expect(restart).to_be_visible()                           # once a piece is in
+
+    # Rotation mid-puzzle: placed pieces stay placed; loose ones go around the board, not on it.
+    page.set_viewport_size(PORTRAIT)
+    page.wait_for_timeout(300)
+    board = page.evaluate("window.__puzzle.board()")
+    for p in _pieces(page):
+        if p["placed"]:
+            assert (p["x"], p["y"]) == (pytest.approx(p["home"]["x"], abs=0.5), pytest.approx(p["home"]["y"], abs=0.5))
+        else:
+            off = (p["x"] + p["w"] <= board["x"] + 0.5 or p["x"] >= board["x"] + board["w"] - 0.5
+                   or p["y"] + p["h"] <= board["y"] + 0.5 or p["y"] >= board["y"] + board["h"] - 0.5)
+            assert off, p
+    assert sum(p["placed"] for p in _pieces(page)) == 2
+
+    for p in _pieces(page):
+        if not p["placed"]:
+            hand.drag([(_centre_of(p), _home_centre(p, 6, 5))])
+    page.wait_for_timeout(400)
+    assert page.evaluate("window.__puzzle.done()")
+    assert page.locator(".puzzle.done").count() == 1
+    # The finished photo is whole: the board under the pieces shows it fully, seams gone.
+    assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board canvas')).opacity") == "1"
+    assert page.evaluate("getComputedStyle(document.querySelector('.piece svg')).opacity") == "0"
+    assert page.evaluate("window.__plays") == []              # no sound anywhere in a puzzle
+
+    # Start over: everything back around the board, in a new arrangement.
+    restart.click()
+    page.wait_for_timeout(450)
+    again = _pieces(page)
+    assert not any(p["placed"] for p in again) and page.locator(".puzzle.done").count() == 0
+    expect(restart).to_be_hidden()
+    page.set_viewport_size(LANDSCAPE)
+    page.wait_for_timeout(300)
+    page.evaluate(f"location.hash = '#/photos/0'")
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")      # a new visit: another arrangement
+    page.wait_for_function("window.__puzzle?.ready()")
+    assert [(p["x"], p["y"]) for p in _pieces(page)] != [(p["x"], p["y"]) for p in start]
+
+
+@pytest.mark.parametrize("stall", ["open", "read"])
+def test_photo_storage_that_never_answers_breaks_nothing(server, page, stall):
+    # WebKit's IndexedDB has been known to hang, opening or reading: launch goes on without photos.
+    page.add_init_script("indexedDB.open = () => ({})" if stall == "open"
+                         else "IDBObjectStore.prototype.getAll = function () { return {}; }")
+    _home(page, server)
+    assert page.locator(".home .tile").count() == 5
+    page.evaluate("location.hash = '#/photos/0'")
+    page.wait_for_function("location.hash === '#/' || location.hash === ''")
+    _open_parent(page)
+    expect(page.locator('[data-role="photo-status"]')).to_contain_text("can't reach its storage", timeout=10000)
+
+
+
+def test_a_stalled_removal_lets_go_of_done(server, page):
+    """Done waits while a photo is removed, but storage that never answers doesn't trap the parent."""
+    _home(page, server)
+    _add_photo(page)
+    page.evaluate("location.hash = '#/'")
+    _open_parent(page)
+    expect(page.locator(".parent .photo-item")).to_have_count(1)
+    page.evaluate("""() => {
+        const store = {delete: () => ({}), put: () => ({}), get: () => ({}), getAll: () => ({}), count: () => ({})};
+        IDBDatabase.prototype.transaction = function () { return {objectStore: () => store, abort() {}}; };
+    }""")
+    remove = page.locator(".photo-remove")
+    remove.click()
+    remove.click()
+    done = page.locator('[data-act="done"]')
+    expect(done).to_be_disabled()
+    expect(done).to_be_enabled(timeout=20000)                 # each try is abandoned after 4 s
+    expect(page.locator('[data-role="photo-status"]')).to_contain_text("couldn't be removed")
+
+@static_host
+def test_a_puzzle_opens_offline(server, page):
+    _home(page, server)
+    photo = _add_photo(page)
+    page.context.set_offline(True)
+    page.reload()
+    _ready(page)
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    assert len(_pieces(page)) == 9
+
 VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
 CHILD_TARGETS = ".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic"
@@ -774,11 +1024,18 @@ CHILD_TARGETS = ".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .
 def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     page.set_viewport_size(vp)
     _home(page, server)
+    photo = _add_photo(page, 1200, 1600)                     # a portrait photo; its puzzle has 9 pieces
     for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
-              "#/trace/char.shan1", "#/draw"]:
+              "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
+        if h.startswith("#/puzzle/"):
+            page.wait_for_function("window.__puzzle?.ready()")
+            pieces = _pieces(page)
+            assert pieces and all(p["w"] >= 88 and p["h"] >= 88 for p in pieces), pieces
+            assert all(p["x"] >= 0 and p["y"] >= 0 and p["x"] + p["w"] <= vp["width"] + 0.5
+                       and p["y"] + p["h"] <= vp["height"] + 0.5 for p in pieces), pieces
         boxes = page.evaluate(
             """(sel) => [...document.querySelectorAll(sel)]
                  .filter(e => !e.hidden && e.offsetParent !== null)
@@ -788,6 +1045,8 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         )
         if h == "#/quiz/letter.b":
             assert sum("quiz-pic" in b["c"].split() for b in boxes) == 3, boxes   # measured, not hidden
+        if h == "#/":
+            assert sum("tile" in b["c"].split() for b in boxes) == 6, boxes       # Puzzles too, now
         small = [b for b in boxes if b["w"] < 87.5 or b["h"] < 87.5]
         assert not small, f"{h}: under 88 pt: {small}"
         off = [b for b in boxes if b["r"] > vp["width"] + 0.5 or b["b"] > vp["height"] + 0.5]
@@ -870,6 +1129,19 @@ class _Hand:
     def tap(self, x, y):
         self.touch("touchStart", x, y)
         self.touch("touchEnd")
+
+    def fingers(self, kind, points):
+        """Several fingers at once: points [(x, y), ...], each keeping its id across calls."""
+        touch_points = [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(points, start=1)]
+        self.cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": touch_points})
+
+    def drag(self, moves, steps: int = 8):
+        """Fingers moving together in a straight line: moves [((x0, y0), (x1, y1)), ...], then lifted."""
+        self.fingers("touchStart", [a for a, _ in moves])
+        for i in range(1, steps + 1):
+            self.fingers("touchMove", [(a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps)
+                                       for a, b in moves])
+        self.fingers("touchEnd", [])
 
 
 def _centre(page, selector):

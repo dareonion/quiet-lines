@@ -1,6 +1,6 @@
 import { icons } from './icons.js';
 
-/** The five things on Home. A picker shows up to 12 items a page (calm rule 5). */
+/** A picker shows up to 12 items a page (calm rule 5). */
 export const PAGE = 12;
 
 /** Pages for n items, spread evenly: the first pages take one more where it doesn't divide
@@ -30,12 +30,14 @@ export function columns(n, across) {
   return Math.max(1, Math.ceil(n / rows));
 }
 
+/** The things on Home. Puzzles shows only once a parent has added a photo (photos.js). */
 export const AREAS = [
-  { id: 'draw', icon: icons.draw, label: 'Draw' },
+  { id: 'draw', icon: icons.draw, label: 'Draw', hash: '#/draw' },
   { id: 'shapes', kind: 'shape', icon: icons.shapes, label: 'Shapes' },
   { id: 'numbers', kind: 'number', text: '123', label: 'Numbers' },
   { id: 'letters', kind: 'letter', text: 'ABC', label: 'Letters' },
   { id: 'hanzi', kind: 'hanzi', text: '中文', label: 'Chinese' },
+  { id: 'puzzles', icon: icons.puzzle, label: 'Puzzles', hash: '#/photos/0', photos: true },
 ];
 
 export function areaOf(kind) {

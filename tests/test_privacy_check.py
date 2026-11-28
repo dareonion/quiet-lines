@@ -112,6 +112,59 @@ def test_history_checks_commit_metadata(repo, message, env):
     assert MARKER not in output and "person@" not in output
 
 
+PNG = b"\x89PNG\r\n\x1a\n" + bytes(16)
+JPEG = b"\xff\xd8\xff\xe0" + bytes(16)
+HEIC = (24).to_bytes(4, "big") + b"ftypheic" + bytes(4) + b"mif1heic"
+
+
+@pytest.mark.parametrize("name,data", [
+    ("photos/IMG_1234.HEIC", b"not even an image"), ("app/content/beach.JPG", JPEG), ("notes/scan.webp", b"x"),
+    ("app/icons/extra.png", PNG),          # only the app's three icons are allowed
+    ("icons/icon-192.png", PNG),            # ... and only where the repo keeps them
+    ("renamed.txt", JPEG), ("export", HEIC), ("anim", b"GIF89a" + bytes(8)),
+    ("riff", b"RIFF" + bytes(4) + b"WEBPVP8 "), ("raw", b"II*\x00" + bytes(8)),
+    ("DCIM/IMG_0001.CR3", b"x"), ("export.jp2", b"x"),
+    ("renamed-cr3", (24).to_bytes(4, "big") + b"ftypcrx " + bytes(4) + b"crx isom"),
+    ("renamed-jp2", b"\x00\x00\x00\x0cjP  \r\n\x87\n" + bytes(8)),
+])
+def test_photos_are_never_committed(repo, name, data):
+    """The puzzles use family photos (kept on the iPad only): a picture file anywhere is refused, by
+    name or by its first bytes."""
+    path = repo / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    check(repo, ok=False)
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "fixture")
+    check(repo, "HEAD", ok=False)
+
+
+def test_the_app_icons_are_the_only_pictures_allowed(repo):
+    icons = repo / "app" / "icons"
+    icons.mkdir(parents=True)
+    for name in ("apple-touch-icon.png", "icon-192.png", "icon-512.png"):
+        shutil.copyfile(SCRIPTS.parent / "app" / "icons" / name, icons / name)
+    (repo / "notes.txt").write_text("BM: plain notes that start the way a bitmap does\n")
+    check(repo, ok=True)
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "icons")
+    site = repo / "site"
+    (site / "icons").mkdir(parents=True)
+    shutil.copyfile(icons / "icon-192.png", site / "icons" / "icon-192.png")
+    check(repo, "HEAD", "site", ok=True)
+    (site / "icons" / "photo.png").write_bytes(PNG)
+    check(repo, "HEAD", "site", ok=False)
+    (site / "icons" / "photo.png").unlink()
+    (site / "js").mkdir()
+    (site / "js" / "app.js").write_bytes(JPEG)       # a photo saved under a code name
+    check(repo, "HEAD", "site", ok=False)
+    (site / "js" / "app.js").unlink()
+    (site / "icons" / "icon-192.png").write_bytes(PNG)   # a photo saved over an icon
+    check(repo, "HEAD", "site", ok=False)
+    (icons / "icon-512.png").write_bytes(PNG)
+    check(repo, ok=False)
+
+
 def test_approved_audio_uses_manifest_from_each_snapshot(repo):
     pack = repo / "voices" / "test"
     pack.mkdir(parents=True)

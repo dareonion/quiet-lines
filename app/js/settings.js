@@ -2,7 +2,8 @@
 // cleared site data), so every access is guarded and defaults always work.
 
 const KEY = 'toddler.settings.v1';
-const DEFAULTS = { lang: 'both', ease: 'easy', voices: {} };
+// pieces: about how many pieces a puzzle has (4, 6, 9, 12); under: the faint photo under the pieces.
+const DEFAULTS = { lang: 'both', ease: 'easy', voices: {}, pieces: 9, under: 'faint' };
 
 export function getSettings() {
   try {
