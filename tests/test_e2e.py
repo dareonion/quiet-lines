@@ -695,7 +695,8 @@ def test_quiz_asks_only_after_a_tap_and_marks_only_the_right_picture(server, pag
     page.wait_for_selector(".quiz-pic")
     assert page.locator(".quiz-pic[data-right]").get_attribute("aria-label") != first_target
     page.locator('[data-act="next"]').click()
-    page.wait_for_function("location.hash === '#/quiz/letter.c'")
+    # The screen renders (and asks) on hashchange, a moment after the address changes: wait for the ask.
+    page.wait_for_function("location.hash === '#/quiz/letter.c' && window.__plays.at(-1)?.[0] === 'en-jenny/quiz.c.en'")
     assert page.evaluate("window.__plays.at(-1)") == ["en-jenny/quiz.c.en"]
     count = page.evaluate("window.__plays.length")
     page.go_back()                                                          # history: silent
