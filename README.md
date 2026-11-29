@@ -13,7 +13,7 @@ Home screen's corner shows ✓, it works with no connection at all.
   offers at most twelve big choices.
 - **Item cards:** every item has a card. Tapping the glyph says its name, and tapping the picture
   says its word. Letter cards show both cases ("Aa") and up to five pictures of words that start
-  with the letter (X's end with it: box, fox).
+  with the letter (X's end with its sound: box, socks).
 - **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Two pictures with no emoji, an
@@ -36,8 +36,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   When the last piece is in, the photo is whole, and the app waits. There's no score.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws
   nothing, doesn't count toward a trace, and doesn't press buttons.
-- **Calm by design:** sound plays only when the child taps. Nothing autoplays, and motion follows
-  the child's touch. There are no rewards, scores, timers, ads, accounts or analytics. The full calm
+- **Calm by design:** sound plays only in answer to the child's touch. Nothing autoplays, and
+  motion follows the child's touch. There are no rewards, scores, timers, ads, accounts or analytics. The full calm
   rules are in [CLAUDE.md](CLAUDE.md).
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
@@ -66,7 +66,8 @@ from a phone or computer. A self-hosted copy plays only your recordings.
 ## Privacy
 
 Lessons run entirely on the iPad once it's installed. The app contacts its website only to install
-and to check for updates when it opens. Settings stay in the iPad's browser storage. Puzzle photos
+and to check for and download updates: when it opens or comes back on screen, or when a parent taps
+"Check for an update". Settings stay in the iPad's browser storage. Puzzle photos
 stay there too: they are shrunk and saved as new pictures without their camera details (such as
 location), and never uploaded. Add them in the Home Screen app, since a Safari tab keeps a separate
 copy; deleting the app deletes them, and the originals stay in Photos. Nothing about the child is
@@ -96,7 +97,7 @@ stored in `data/`, which git ignores. Back them up yourself.
 
 ```sh
 uv run pytest                       # server, catalog, and Playwright end-to-end tests
-node --test 'app/js/**/*.test.js'   # tracing engine, paths, and every traceable glyph
+node --test 'app/js/**/*.test.js'   # tracing engine, quiz, puzzle pieces, and every traceable glyph
 uv run toddler-ipad-build site --voices voices            # the static site, as GitHub Pages serves it
 ```
 

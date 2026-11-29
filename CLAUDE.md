@@ -119,14 +119,16 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - **Pieces:** 4, 6, 9 (default) or 12 classic jigsaw pieces. More would break the 88-pt and
     12-choice rules on the iPad mini, so it needs another layout.
   - **Play:** the pieces start in slots around the board, never on it, and never within snapping
-    distance of their place. A piece dropped within half its shorter side (at least 56 pt) of its
+    distance of their place (tested at iPad sizes; a window far too small for 88-pt pieces can
+    leave one near). A piece dropped within half its shorter side (at least 56 pt) of its
     place glides in (200 ms) and stays; anywhere else it stays where dropped. The play area is a faint
     tray, and a dragged piece stops whole at its edge (it used to slide out of sight under the buttons).
   - **The frame** can show a faint copy of the photo, the pieces' shapes, both or neither (an empty
     frame), as the parent chooses.
   - **"To each other"** (a parent setting, added the same day): no frame. A piece or group dropped
     within that distance of where it belongs next to a neighbour glides to it and joins; anything
-    else that then fits joins too. A group moves, and stops at the tray's edge, as one. When all are
+    else that then fits joins too. A piece or group another finger is holding is left out until it
+    is dropped. A group moves, and stops at the tray's edge, as one. When all are
     one group the photo is whole and stays put. A group can come to rest over a loose piece (after a
     rotation, say); the child moves it to find the piece.
   - **The end:** when the last piece is in, the seams fade (300 ms) and the photo is whole.
@@ -158,14 +160,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     drawn inchworm was passed over: it would read as W's 🪱 worm.
     Q's are ❓ question mark, 🫅 queen (also "king", "princess", "prince") and a drawn quilt (also
     "blanket"); the igloo is also "house". 🦆 "quack" and 🤫 "quiet" stay on the card ("duck",
-    "shh"). Answers a child may name another way are accepted for these two letters only: the card
-    shows the same pictures, and tapping one says its name (nothing plays it unasked, so a child
-    who opens the quiz straight away may not have heard it). A picture is used once, and a 中文
-    card's emoji only with the same meaning (🐘 and 🐜 mean 大 and 小 there).
+    "shh"). These answers may be named another way, like 🐼 ("bear") or 🐞 ("bug") on other
+    letters: the card shows the same pictures, and tapping one says its name (nothing plays it
+    unasked, so a child who opens the quiz straight away may not have heard it). A picture is used
+    once, and a 中文 card's emoji only with the same meaning (🐘 and 🐜 mean 大 and 小 there).
   - Calm rules: the question is said only after a tap (the ear button, the ‹ › arrows or the
     speaker), never on a direct load, reload or history visit. Any picture says its word; the
     right one fills in and then says the sound ("ball… b"), a word-then-sound sequence like
-    counting's last tap. No mark or sound for the others, no score, no auto-advance.
+    counting's last tap. No mark and no other sound for the others, no score, no auto-advance.
   - A self-hosted copy offers a question only when its prompt, sound and three pictures are
     recorded; otherwise the card has no ear button, and a saved quiz address opens the card.
 
@@ -242,7 +244,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 uv run toddler-ipad            # serves on $PORT (8019, from .envrc); set TODDLER_APP_DIR=app for dev
 uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): about
     # 1.5 min, in parallel (pytest-xdist, a worker per core up to 8); `-n 0` runs serially (about 9 min)
-node --test 'app/js/**/*.test.js'   # engine and path unit tests, plus every traceable glyph traced 3 ways
+node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw),
+    # plus every traceable glyph traced 3 ways
 scripts/deploy.sh              # tests, then snapshot and switch the self-hosted server (scripts/rollback.sh undoes)
 uv run toddler-ipad-build site --voices voices [--preview]   # the static site for GitHub Pages
 uv run --group voices python scripts/generate_voices.py voices/en-guy --env-file <azure env>
