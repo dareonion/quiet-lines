@@ -28,7 +28,34 @@ const quilt = `
     <rect x="9" y="11" width="82" height="74" rx="6"/>
   </g>`;
 
-export const ART = { igloo, quilt };
+// A zipper on a jacket front: brass teeth closed down the middle, opening into a V at the bottom,
+// and a slider with its pull tab. (The only zipper emoji is a face, 🤐; the owner found it odd.)
+const FABRIC = '#6f8fad';
+const FABRIC_EDGE = '#4f6070';
+const TEETH = '#d9b968';
+const TEETH_EDGE = '#9a7b3a';
+const METAL = '#a9b1b8';
+const METAL_EDGE = '#5f6a73';
+const tooth = (x, y) => `<rect x="${x}" y="${y}" width="7" height="3.6" rx="1"/>`;
+const closed = Array.from({ length: 9 }, (_, i) => tooth(i % 2 ? 49 : 44, 8 + i * 5)).join('');
+const open = Array.from({ length: 6 }, (_, i) => tooth(-3.5, 6 + i * 5.4)).join('');
+const zipper = `
+  <ellipse cx="50" cy="93" rx="40" ry="4" fill="#e6dccb"/>
+  <path d="M41 58 L50 58 L59 58 L64 91 L36 91 Z" fill="#e8d3a3"/>
+  <path d="M50 58 V4 H20 Q12 4 12 12 V91 H36 Z" fill="${FABRIC}" stroke="${FABRIC_EDGE}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 58 V4 H80 Q88 4 88 12 V91 H64 Z" fill="${FABRIC}" stroke="${FABRIC_EDGE}" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="${TEETH}" stroke="${TEETH_EDGE}" stroke-width="1">
+    ${closed}
+    <g transform="translate(50 58) rotate(23)">${open}</g>
+    <g transform="translate(50 58) rotate(-23)">${open}</g>
+  </g>
+  <g fill="${METAL}" stroke="${METAL_EDGE}" stroke-width="2" stroke-linejoin="round">
+    <path d="M42 48 H58 L56 62 H44 Z"/>
+    <rect x="45" y="60" width="10" height="24" rx="4"/>
+  </g>
+  <rect x="48" y="71" width="4" height="9" rx="2" fill="${METAL_EDGE}"/>`;
+
+export const ART = { igloo, quilt, zipper };
 
 /** Show a picture word in `el`: its drawing, or its emoji. */
 export function showPicture(el, word) {

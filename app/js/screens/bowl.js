@@ -17,7 +17,7 @@ export function renderBowl(root, { go, sayNow }) {
   const el = playScreen(root, go, 'bowl', `
     <div class="bowl-body">
       <div class="bear-and-sign">
-        <button data-act="bear" aria-label="How many strawberries does Bear have?">🐻</button>
+        <button data-act="bear" aria-label="Give Bear the bowl">🐻</button>
         <button data-act="sign" aria-label="Repeat Bear’s request"></button>
       </div>
       <div class="berry-trays">
@@ -48,9 +48,33 @@ export function renderBowl(root, { go, sayNow }) {
       { transform: `translate(${before.left - after.left}px, ${before.top - after.top}px)` },
       { transform: 'none' },
     ], { duration: 180, easing: 'ease-out' });
+    unmark();
     bowl.classList.remove('found');
     if (bowl.childElementCount) say(`num.${bowl.childElementCount}`);
     else silence();
+  }
+
+  const unmark = () => { for (const b of el.querySelectorAll('.berry.counted')) b.classList.remove('counted'); };
+
+  // Tapping Bear hands him the bowl. He counts it aloud, marking each strawberry as its number is
+  // said, and names the total ("one, two, three, four. Bear has four strawberries."): counting, then
+  // the whole set named. When that's what he asked for, the bowl fills in softly as the total is said.
+  // When it isn't, he asks again, with nothing else to mark it.
+  function give() {
+    const berries = [...bowl.children], count = berries.length, right = count === request;
+    unmark();
+    bowl.classList.remove('found');   // a second handover counts afresh, and fills again at its total
+    const ids = [];
+    for (let k = 1; k <= count; k++) ids.push(...playClips(`num.${k}`, langs));
+    ids.push(...playClips(`bowl.has.${count}`, langs));
+    if (!right) ids.push(...playClips(`bowl.ask.${request}`, langs));
+    playSequence(ids, {
+      onClip(id) {
+        const number = /^num\.(\d+)\./.exec(id);
+        if (number) berries[number[1] - 1]?.classList.add('counted');
+        else if (right && id.startsWith('bowl.has.')) bowl.classList.add('found');
+      },
+    });
   }
 
   function newRound() {
@@ -75,11 +99,7 @@ export function renderBowl(root, { go, sayNow }) {
   }
   el.querySelector('[data-act="ask"]').onclick = ask;
   sign.onclick = ask;
-  el.querySelector('[data-act="bear"]').onclick = () => {
-    const count = bowl.childElementCount;
-    if (count === request) bowl.classList.add('found');
-    say(`bowl.has.${count}`);
-  };
+  el.querySelector('[data-act="bear"]').onclick = give;
   el.querySelector('[data-act="next"]').onclick = () => { newRound(); ask(); };
   newRound();
   if (sayNow) ask();

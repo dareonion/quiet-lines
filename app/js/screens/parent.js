@@ -19,6 +19,9 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       <div class="seg" data-setting="bowl" data-number>
         <button data-value="3">3</button><button data-value="5">5</button><button data-value="10">10</button>
       </div>
+      <p class="voice-note">In Bear's bowl, tap a strawberry to put it in the bowl (or back), then tap
+        Bear to give him the bowl. He counts the strawberries aloud and says how many he has. When it's
+        what he asked for, the bowl turns green; if not, he asks again.</p>
       <h2>Tracing</h2>
       <div class="seg" data-setting="ease">
         <button data-value="easy">Easy (either direction, wide)</button><button data-value="normal">Normal</button>
@@ -31,6 +34,10 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       <h2>Piece edges</h2>
       <div class="seg" data-setting="edges">
         <button data-value="classic">Classic</button><button data-value="wavy">Wavy</button>
+      </div>
+      <h2>Turned pieces</h2>
+      <div class="seg" data-setting="turn">
+        <button data-value="off">Off</button><button data-value="on">On</button>
       </div>
       <h2>How pieces fit</h2>
       <div class="seg" data-setting="join">
@@ -50,7 +57,9 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       </div>
       <p class="voice-note">With both off the frame is empty. "To each other" has no frame: pieces join
         when one is put next to where it belongs, and then move together. Above 12 pieces, up to 12 are
-        out at a time, and more come as pieces go in.</p>
+        out at a time, and more come as pieces go in. With Turned pieces on, tap a piece or group to
+        turn it a quarter turn. Pieces fit the frame upright. In “To each other”, matching edges join
+        when the pieces face the same way. Turn the whole photo upright to finish.</p>
       <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.
         Add them in the Home Screen app: a Safari tab keeps a separate copy. Deleting the app deletes
         them; the originals stay in Photos.</p>

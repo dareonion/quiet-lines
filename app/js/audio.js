@@ -20,7 +20,7 @@ let packs = {};
 let defaults = {};             // language -> shipped default pack id
 const buffers = new Map();     // "clip@take" -> AudioBuffer (successes only)
 let token = 0;                 // bumps on every play/sequence/silence; stale work gives up
-let held = null;               // {ids, at}: asked to play before audio was running
+let held = null;               // {ids, at, onClip}: asked to play before audio was running
 
 /** Install the release's recordings and the catalog used to resolve their language. */
 export function setAvailable(clips, voices, catalogClips) {
@@ -84,9 +84,9 @@ export function unlock() {
     src.start(0);
   } catch { /* nothing to unlock with */ }
   if (held && performance.now() - held.at < 6000) {
-    const ids = held.ids;
+    const { ids, onClip } = held;
     held = null;
-    playSequence(ids);
+    playSequence(ids, { onClip });
   }
   held = null;
 }
@@ -120,7 +120,7 @@ function stopCurrent() {
 }
 
 /** Plays one clip; resolves true when it finished, false if missing/interrupted. */
-async function playOne(id, mine) {
+async function playOne(id, mine, starting) {
   const buf = await bufferFor(id);
   if (!buf || mine !== token) return false;
   if (ctx.state !== 'running') await ctx.resume().catch(() => {});
@@ -132,11 +132,17 @@ async function playOne(id, mine) {
     current = { src, resolve };
     src.onended = () => { if (current?.src === src) current = null; resolve(true); };
     src.start(0);
+    window.__started?.push(id);   // test hook: what actually started, in order
+    starting?.();
   });
 }
 
-/** Says clips one after another (e.g. English then 中文). Any later call cancels this one. */
-export async function playSequence(ids) {
+/**
+ * Says clips one after another (e.g. English then 中文). Any later call cancels this one. `onClip`,
+ * if given, hears each clip's id (without its voice pack) as that clip starts, so a screen can mark
+ * what is being said: Bear's count marks each strawberry as its number is said.
+ */
+export async function playSequence(ids, { onClip } = {}) {
   const choices = getSettings().voices;
   const resolved = ids.map((id) => resolveClip(id, choices));
   window.__plays?.push(resolved);       // test hook: what was asked for, before missing clips drop out
@@ -146,14 +152,14 @@ export async function playSequence(ids) {
   const wanted = resolved.filter((id) => available[id]);
   if (!wanted.length) return;
   if (!running()) {
-    held = { ids: wanted, at: performance.now() };   // the coming pointerup will play it
+    held = { ids: wanted, at: performance.now(), onClip };   // the coming pointerup will play it
     if (ctx) await ctx.resume().catch(() => {});
     if (!running() || mine !== token) return;
     held = null;
   }
   for (const id of wanted) {
     if (mine !== token) return;
-    if (!(await playOne(id, mine))) return;
+    if (!(await playOne(id, mine, onClip && (() => onClip(id.slice(id.indexOf('/') + 1)))))) return;
   }
 }
 

@@ -1144,6 +1144,322 @@ def test_free_puzzle_pieces_join_each_other_and_move_together(server, page):
     assert _pieces(page)[0]["x"] == pytest.approx(first["x"], abs=0.5)   # finished: it stays
 
 
+def _turned_puzzle(page, server, *, free=False, parent=False):
+    page.add_init_script("window.__clicks = []; window.__plays = []")
+    _home(page, server)
+    photo = _add_photo(page)
+    if parent:
+        _open_parent(page)
+        row = page.locator('[data-setting="turn"]')
+        expect(row.get_by_text("Off", exact=True)).to_have_attribute("aria-pressed", "true")
+        row.get_by_text("On", exact=True).click()
+        expect(row.get_by_text("On", exact=True)).to_have_attribute("aria-pressed", "true")
+        page.locator('[data-setting="pieces"] [data-value="4"]').click()
+        page.locator('[data-act="done"]').click()
+    else:
+        page.evaluate("s => localStorage.setItem('toddler.settings.v1', JSON.stringify(s))",
+                      {"turn": "on", "pieces": 4, "join": "free" if free else "frame"})
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    return _Hand(page)
+
+
+def _turn_to(page, hand, i, turn=0):
+    p = _pieces(page)[i]
+    for _ in range((turn - p["turn"]) % 4):
+        hand.tap(*_centre_of(p))
+        after = _pieces(page)[i]
+        assert after["angle"] == p["angle"] + 90
+        assert after["turn"] == (p["turn"] + 1) % 4
+        p = after
+    wrap = page.locator(f'.piece[data-piece="{p["id"]}"]')
+    page.wait_for_function("""([id, turn]) => {
+        const m = new DOMMatrixReadOnly(getComputedStyle(document.querySelector('[data-piece="' + id + '"]')).transform);
+        return Math.abs(m.a - [1,0,-1,0][turn]) < 0.00001 && Math.abs(m.b - [0,1,0,-1][turn]) < 0.00001;
+    }""", arg=[p["id"], turn])
+    assert f'rotate({p["angle"]}deg)' in wrap.evaluate("e => e.style.transform")
+
+
+def test_turned_puzzle_solved_in_the_frame(server, page):
+    hand = _turned_puzzle(page, server, parent=True)
+    pieces = _pieces(page)
+    i = next(i for i, p in enumerate(pieces) if p["turn"])
+    assert any(p["turn"] == 0 for p in pieces)
+    hand.drag([(_centre_of(pieces[i]), _home_centre(pieces[i]))])
+    near = _pieces(page)[i]
+    assert _centre_of(near) == pytest.approx(_home_centre(near), abs=1)
+    assert not near["placed"]
+    _turn_to(page, hand, i)
+    assert not _pieces(page)[i]["placed"]
+    expect(page.locator('[data-act="restart"]')).to_be_hidden()
+    assert page.evaluate("window.__clicks") == []
+    for j in [i, *(k for k in range(len(pieces)) if k != i)]:
+        _turn_to(page, hand, j)
+        p = _pieces(page)[j]
+        hand.drag([(_centre_of(p), _home_centre(p, 18, 4))])
+        assert _pieces(page)[j]["placed"]
+    page.wait_for_function("window.__clicks.length === 4")
+    assert page.evaluate("window.__puzzle.done() && window.__plays.length === 0")
+
+
+def test_turned_puzzle_rejects_non_taps_other_fingers_and_palms(server, page):
+    hand = _turned_puzzle(page, server)
+    p = _pieces(page)[0]
+    x, y = _centre_of(p)
+    hand.touch("touchStart", x, y)
+    page.wait_for_timeout(530)
+    hand.touch("touchEnd")
+    hand.touch("touchStart", x, y)
+    hand.touch("touchMove", x + 21, y)
+    page.wait_for_function("x => Math.abs(window.__puzzle.pieces()[0].x - x) > 8", arg=p["x"])
+    hand.touch("touchMove", x, y)
+    hand.touch("touchEnd")
+    assert _pieces(page)[0]["angle"] == p["angle"]
+
+    # A held piece belongs to just one finger. Two quick contacts produce a single turn.
+    hand.fingers("touchStart", [(x, y)])
+    hand.fingers("touchStart", [(x, y), (x + 3, y + 2)])
+    hand.fingers("touchEnd", [])
+    assert _pieces(page)[0]["angle"] == p["angle"] + 90
+    page.wait_for_timeout(250)
+    p = _pieces(page)[0]
+    x, y = _centre_of(p)
+    hand.touch("touchStart", x, y)
+    hand.cdp.send("Input.dispatchTouchEvent", {"type": "touchCancel", "touchPoints": []})
+    assert _pieces(page)[0]["angle"] == p["angle"]
+
+    # Release a real capture and deliver a small move before lifting.
+    page.evaluate("document.querySelector('.puzzle-stage').addEventListener('pointerdown', e => window.__pid = e.pointerId, {once:true})")
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 2, y)
+    page.evaluate("document.querySelector('.puzzle-stage').releasePointerCapture(window.__pid)")
+    page.mouse.move(x + 3, y)
+    expect(page.locator(".piece.held")).to_have_count(0)
+    page.mouse.up()
+    assert _pieces(page)[0]["angle"] == p["angle"]
+
+    hand.touch("touchStart", x, y)
+    hand.touch("touchMove", x + 24, y)
+    page.wait_for_function("x => Math.abs(window.__puzzle.pieces()[0].x - x) > 8", arg=p["x"])
+    board = page.evaluate("window.__puzzle.board()")
+    pen = board["x"] + board["w"] / 2, board["y"] + board["h"] / 2
+    hand.pen("mousePressed", *pen)
+    hand.touch("touchEnd")
+    hand.pen("mouseReleased", *pen)
+    after = _pieces(page)[0]
+    assert _centre_of(after) == pytest.approx((x, y), abs=1)
+    assert after["angle"] == p["angle"]
+    assert page.evaluate("window.__clicks") == []
+
+
+def _freeze_puzzle_motion(page, selector):
+    # Sample the real CSS transition at a reproducible instant. The paused page clock
+    # keeps the app's 250 ms class-cleanup timer from racing the next browser input.
+    page.evaluate("""selector => document.querySelector('.puzzle-stage').addEventListener('pointerup', () => {
+        const e = document.querySelector(selector);
+        const animation = e.getAnimations().find(a => a.transitionProperty === 'transform');
+        animation.pause();
+        animation.currentTime = 68;  // close to 45 degrees on the 200 ms ease-out turn
+    }, { once: true })""", selector)
+
+
+def test_turned_puzzle_quick_second_tap_and_a_drag_by_a_moving_knob(server, page):
+    page.clock.install(time="2026-01-01T00:00:00Z")
+    _turned_puzzle(page, server)
+    # Find an outermost knob sample on the actual SVG cut, in its own board coordinates.
+    i, point = page.evaluate("""() => {
+        const board = __puzzle.board(), pieces = __puzzle.pieces();
+        let best = -Infinity, found;
+        for (const [i, path] of [...document.querySelectorAll('.piece path')].entries()) {
+            const p = pieces[i], hx = p.home.x - board.x, hy = p.home.y - board.y;
+            const length = path.getTotalLength();
+            for (let k = 0; k < 360; ++k) {
+                const v = path.getPointAtLength(length * k / 360);
+                const x = v.x * board.h - hx, y = v.y * board.h - hy;
+                const outside = Math.max(-x, x - p.w, -y, y - p.h);
+                if (outside > best) { best = outside; found = [i, [v.x, v.y]]; }
+            }
+        }
+        if (best < 16) throw Error('expected a knob beyond the body');
+        return found;
+    }""")
+    p = _pieces(page)[i]
+    board = page.evaluate("window.__puzzle.board()")
+    centre = board["x"] + board["w"] / 2, board["y"] + board["h"] / 2
+    page.mouse.move(*_centre_of(p))
+    page.mouse.down()
+    page.mouse.move(*centre, steps=4)
+    page.mouse.up()
+    selector = f'.piece[data-piece="{p["id"]}"]'
+    page.clock.pause_at("2026-01-01T00:10:00Z")
+    for tap in (1, 2):
+        _freeze_puzzle_motion(page, selector)
+        page.mouse.click(*centre)
+        current = _pieces(page)[i]
+        assert current["angle"] == p["angle"] + tap * 90
+        angle = page.locator(selector).evaluate("""e => {
+            const m = new DOMMatrixReadOnly(getComputedStyle(e).transform);
+            return Math.atan2(m.b, m.a) * 180 / Math.PI;
+        }""")
+        assert (current["angle"] - angle) % 360 == pytest.approx(45, abs=4)
+    path = page.locator(selector + " path")
+
+    def knob():
+        return path.evaluate("""(path, [x,y]) => {
+            const p = new DOMPoint(x,y).matrixTransform(path.getScreenCTM());
+            return [p.x, p.y];
+        }""", point)
+
+    x, y = knob()
+    page.mouse.move(x, y)
+    page.mouse.down()
+    assert page.locator(selector + ".held").count() == 1
+    assert page.locator(selector + ".turning").count() == 0
+    assert knob() == pytest.approx((x, y), abs=1)
+    page.mouse.move(x + 30, y + 22)
+    assert knob() == pytest.approx((x + 30, y + 22), abs=1)
+    page.mouse.up()
+    assert _pieces(page)[i]["angle"] == current["angle"]
+
+
+def test_turned_puzzle_rotation_settles_motion_and_preserves_the_partial_deal(server, page):
+    page.set_viewport_size({"width": 1024, "height": 768})
+    page.clock.install(time="2026-01-01T00:00:00Z")
+    _home(page, server)
+    photo = _add_photo(page, 1200, 1200)
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({turn: 'on', pieces: 12}))")
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    pieces = _pieces(page)
+    assert len(_out(pieces)) < 12
+    i = next(i for i, p in enumerate(pieces) if p["turn"] and not p["waiting"])
+    p = pieces[i]
+    _Hand(page).drag([(_centre_of(p), _home_centre(p))])
+    page.clock.pause_at("2026-01-01T00:10:00Z")
+    selector = f'.piece[data-piece="{p["id"]}"]'
+    _freeze_puzzle_motion(page, selector)
+    page.mouse.click(*_home_centre(p))
+    assert page.locator(selector + ".turning").count() == 1
+    before = _pieces(page)
+    page.set_viewport_size({"width": 768, "height": 1024})
+    page.clock.run_for(32)
+    expect(page.locator(".piece.turning, .piece.gliding, .piece.held")).to_have_count(0)
+    after = _pieces(page)
+    assert before[i]["w"] != after[i]["w"]
+    assert [(p["turn"], p["angle"], p["waiting"]) for p in before] == [
+        (p["turn"], p["angle"], p["waiting"]) for p in after]
+    assert min(after[i]["w"], after[i]["h"]) >= 88
+
+
+def test_free_puzzle_rejects_mixed_turns_and_a_gliding_group_can_be_grabbed(server, page):
+    page.clock.install(time="2026-01-01T00:00:00Z")
+    hand = _turned_puzzle(page, server, free=True)
+    pieces = _pieces(page)
+    i, j = next((i, j) for i, a in enumerate(pieces) for j, b in enumerate(pieces)
+                if not a["turn"] and b["turn"]
+                and abs(i // 2 - j // 2) + abs(i % 2 - j % 2) == 1)
+    a, b = pieces[i], pieces[j]
+    hand.drag([(_centre_of(a), _home_centre(a))])
+    hand.drag([(_centre_of(b), _home_centre(b))])
+    assert _pieces(page)[j]["group"] != _pieces(page)[i]["group"]
+    _turn_to(page, hand, j)
+    assert _pieces(page)[j]["group"] != _pieces(page)[i]["group"]
+    assert page.evaluate("window.__clicks") == []
+
+    # Drop towards its flat outer edge. Tap that moving edge while it is still
+    # more than the 16-pt tolerance outside the model's settled outline.
+    direction = 1 if j % 2 else -1
+    selector = f'.piece[data-piece="{b["id"]}"]'
+    page.clock.pause_at("2026-01-01T00:10:00Z")
+    _freeze_puzzle_motion(page, selector)
+    page.mouse.move(*_home_centre(b))
+    page.mouse.down()
+    page.mouse.move(*_home_centre(b, direction * 48), steps=3)
+    page.locator(selector).bounding_box()  # commit the drop's starting transform before the glide
+    page.mouse.up()
+    box = page.locator(selector).bounding_box()
+    x = box["x"] + (box["width"] - 1 if direction > 0 else 1)
+    y = _home_centre(b)[1]
+    assert direction * (x - _home_centre(b, direction * b["w"] / 2)[0]) > 16
+    group = _pieces(page)
+    assert group[i]["group"] == group[j]["group"]
+    page.mouse.move(x, y)
+    page.mouse.down()
+    assert page.locator(".piece.held").count() == 2
+    assert page.locator(".piece.gliding").count() == 0            # the glide stops where it's drawn
+    held_at = page.locator(selector).bounding_box()
+    page.clock.run_for(300)                                       # held still: nothing slides away
+    assert page.locator(selector).bounding_box() == pytest.approx(held_at, abs=1)
+    page.mouse.move(x + 20, y, steps=2)                           # and a drag carries it from there
+    assert page.locator(selector).bounding_box()["x"] == pytest.approx(held_at["x"] + 20, abs=1.5)
+    page.mouse.up()
+    after = _pieces(page)
+    assert after[i]["group"] == after[j]["group"]                 # still joined
+    page.clock.run_for(300)
+    assert len(page.evaluate("window.__clicks")) == 1             # the join's one click, no more
+
+
+def test_sideways_neighbours_click_together_and_group_taps_finish_the_photo(server, page):
+    hand = _turned_puzzle(page, server, free=True)
+    board = page.evaluate("window.__puzzle.board()")
+    cx, cy = board["x"] + board["w"] / 2, board["y"] + board["h"] / 2
+    # Assemble away from the frame's usual spot, rotated 90 degrees about the photo centre.
+    for i, piece in enumerate(_pieces(page)):
+        _turn_to(page, hand, i, 1)
+        hx, hy = _home_centre(piece)
+        x, y = cx + 23 - (hy - cy), cy - 12 + (hx - cx)
+        if i == 1:
+            page.evaluate("""document.querySelector('.puzzle-stage').addEventListener('pointerup', () => {
+                const e = document.querySelector('[data-piece="r0c1"]');
+                window.__joinGlide = [e.classList.contains('gliding'), getComputedStyle(e).transitionDuration];
+            }, {once: true})""")
+        hand.drag([(_centre_of(_pieces(page)[i]), (x + (16 if i else 0), y))])
+        joined = _pieces(page)
+        assert len({p["group"] for p in joined[:i + 1]}) == 1
+        assert _centre_of(joined[i]) == pytest.approx((x, y), abs=1)
+        page.wait_for_function("n => window.__clicks.length === n", arg=i)
+        if i == 1:
+            assert page.evaluate("window.__joinGlide") == [True, "0.2s"]
+
+    expect(page.locator(".puzzle-board")).to_be_hidden()
+    assert not page.evaluate("window.__puzzle.done()")
+    for turn in (2, 3, 0):
+        before = _pieces(page)
+        # Read the drawn pose in the pointerup event, before an accidental transition could finish.
+        page.evaluate("""document.querySelector('.puzzle-stage').addEventListener('pointerup', () => {
+            const b = __puzzle.board(), pieces = __puzzle.pieces();
+            window.__drawnGroup = [...document.querySelectorAll('.piece')].map((el, i) => {
+                const p = pieces[i], m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+                const centre = new DOMPoint((p.home.x + p.w/2 - b.x)/b.h, (p.home.y + p.h/2 - b.y)/b.h)
+                    .matrixTransform(el.querySelector('path').getScreenCTM());
+                return [centre.x, centre.y, m.a, m.b, el.matches('.turning, .gliding')];
+            });
+        }, {once: true})""")
+        hand.tap(*_centre_of(before[1]))
+        after = _pieces(page)
+        drawn = page.evaluate("window.__drawnGroup")
+        for p, q, (x, y, cos, sin, moving) in zip(before, after, drawn, strict=True):
+            assert q["turn"] == turn and q["angle"] == p["angle"] + 90
+            px, py = _centre_of(p)
+            pivot_x, pivot_y = cx + 23, cy - 12
+            assert _centre_of(q) == pytest.approx((pivot_x - (py - pivot_y), pivot_y + (px - pivot_x)), abs=1)
+            assert (x, y) == pytest.approx(_centre_of(q), abs=1)
+            assert (cos, sin) == pytest.approx(((1, 0), (0, 1), (-1, 0), (0, -1))[turn])
+            assert not moving
+        assert page.evaluate("window.__puzzle.done()") == (turn == 0)
+
+    frame = page.locator(".puzzle.done .puzzle-board")
+    expect(frame).to_be_visible()
+    expect(frame.locator("canvas")).to_have_css("opacity", "1")
+    expect(page.locator(".piece svg").first).to_have_css("opacity", "0")
+    box = frame.bounding_box()
+    assert (box["x"], box["y"]) == pytest.approx((after[0]["x"], after[0]["y"]), abs=1)
+    hand.tap(*_centre_of(after[0]))
+    assert _pieces(page) == after
+    assert len(page.evaluate("window.__clicks")) == 3
+
+
 def _out(pieces: list[dict]) -> list[dict]:
     return [p for p in pieces if not p["waiting"]]
 
@@ -1317,6 +1633,18 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         assert not small, f"{h}: under 88 pt: {small}"
         off = [b for b in boxes if b["r"] > vp["width"] + 0.5 or b["b"] > vp["height"] + 0.5]
         assert not off, f"{h}: off screen: {off}"
+
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({turn: 'on', pieces: 12}))")
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    out = _out(_pieces(page))
+    assert any(p["turn"] for p in out)
+    assert all(min(p["w"], p["h"]) >= 88 for p in out)
+    tray = page.locator(".puzzle-stage").bounding_box()
+    for box in page.locator(".piece:not(.waiting)").evaluate_all(
+            "els => els.map(e => e.getBoundingClientRect().toJSON())"):
+        assert box["left"] >= tray["x"] and box["top"] >= tray["y"]
+        assert box["right"] <= tray["x"] + tray["width"] and box["bottom"] <= tray["y"] + tray["height"]
 
 
 def _pixel(page, x: float, y: float) -> list[int]:
@@ -1725,7 +2053,7 @@ def test_teens_count_the_first_ten_then_say_ten_and_some_more(server, page):
 
 @static_host
 def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page):
-    page.add_init_script("window.__plays = []")
+    page.add_init_script("window.__plays = []; window.__started = []")
     _home(page, server)
     page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en', bowl: 3}))")
     page.goto(server["base"] + "/#/play/bowl")                    # straight to the address: silent
@@ -1745,18 +2073,40 @@ def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page
     for k in range(1, n + 1):
         page.locator(".berry-supply .berry").first.click()
         assert _plays_en(page)[-1] == [f"num.{k}.en"]              # the running count
+    counting = lambda k: [f"num.{j}.en" for j in range(1, k + 1)]  # noqa: E731
+    # Bear takes the bowl: he counts it aloud, marking each strawberry, and names the total. A match
+    # fills the bowl as the total is said.
     page.locator('[data-act="bear"]').click()
-    assert _plays_en(page)[-1] == [f"bowl.has.{n}.en"]
+    assert _plays_en(page)[-1] == counting(n) + [f"bowl.has.{n}.en"]
     expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
+    expect(page.locator(".berry-bowl .berry.counted")).to_have_count(n)
     page.locator(".berry-bowl .berry").first.click()              # one back: no longer a match
     expect(page.locator(".berry-bowl")).not_to_have_class(re.compile(r"\bfound\b"))
-    page.locator('[data-act="bear"]').click()
-    assert _plays_en(page)[-1] == [f"bowl.has.{n - 1}.en"]
+    assert page.locator(".berry.counted").count() == 0            # a change clears Bear's count
+    page.locator('[data-act="bear"]').click()                     # too few: he counts, then asks again
+    assert _plays_en(page)[-1] == counting(n - 1) + [f"bowl.has.{n - 1}.en", f"bowl.ask.{n}.en"]
     page.locator(".berry-supply .berry").first.click()
-    page.locator(".berry-supply .berry").first.click()            # one too many: just the count
+    page.locator(".berry-supply .berry").first.click()            # one too many: the same
+    before = page.evaluate("window.__started.length")
     page.locator('[data-act="bear"]').click()
-    assert _plays_en(page)[-1] == [f"bowl.has.{n + 1}.en"]
-    assert page.locator(".berry-bowl.found").count() == 0
+    expected = counting(n + 1) + [f"bowl.has.{n + 1}.en", f"bowl.ask.{n}.en"]
+    assert _plays_en(page)[-1] == expected
+    # Marked one at a time as each number is said, not all at once, and the request really plays. (A
+    # strawberry's own clip may start just before Bear's sequence, so only the tail is Bear's.)
+    page.wait_for_function("document.querySelectorAll('.berry.counted').length === 1")
+    page.wait_for_function(f"window.__started.slice({before}).some((id) => id.endsWith('bowl.ask.{n}.en'))")
+    started = [s.split("/")[-1] for s in page.evaluate("window.__started")[before:]]
+    assert started[-len(expected):] == expected
+    assert page.locator(".berry-bowl .berry.counted").count() == n + 1 and page.locator(".berry-bowl.found").count() == 0
+    page.locator(".berry-bowl .berry").first.click()              # back to the match
+    page.locator('[data-act="bear"]').click()
+    expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
+    before = page.evaluate("window.__started.length")
+    page.locator('[data-act="bear"]').click()                     # handed over again: counts afresh
+    assert page.locator(".berry-bowl.found").count() == 0         # unfilled until the new total
+    page.wait_for_function(f"window.__started.slice({before}).some((id) => id.endsWith('bowl.has.{n}.en'))")
+    assert [s.split("/")[-1] for s in page.evaluate("window.__started")[before:]][-(n + 1):] == counting(n) + [f"bowl.has.{n}.en"]
+    expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
     page.locator('[data-act="sign"]').click()                     # the sign repeats the request
     assert _plays_en(page)[-1] == [f"bowl.ask.{n}.en"]
     page.locator('[data-act="next"]').click()                     # a new round: an empty bowl

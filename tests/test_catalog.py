@@ -175,7 +175,7 @@ def test_letter_words_and_phonics(catalog):
     clips = catalog["clips"]
     # A 中文 card's picture may appear only with the same meaning (👂 ear is 耳; 🐘 is 大, "big").
     hanzi_emoji = {i["emoji"]: i["label"]["en"] for i in catalog["items"] if i["kind"] == "hanzi" and i.get("emoji")}
-    # A word without an emoji has a drawing instead (app/js/art.js: igloo, quilt).
+    # A word without an emoji has a drawing instead (app/js/art.js: igloo, quilt, zipper).
     art = set(re.search(r"export const ART = \{([^}]*)\}", (ROOT / "app/js/art.js").read_text()).group(1).replace(" ", "").split(","))
     seen = set()
     for item in catalog["items"]:

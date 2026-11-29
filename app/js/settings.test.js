@@ -1,7 +1,7 @@
 // What the last counted object says (settings.js countDoneClips).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { countDoneClips } from './settings.js';
+import { countDoneClips, getSettings, saveSettings } from './settings.js';
 
 const five = { kind: 'number', clips: { en: 'num.5.en', zh: 'num.5.zh' }, count_clips: { en: 'count.5.en', zh: 'count.5.zh' } };
 const has = (ids) => (id) => ids.includes(id);
@@ -31,4 +31,20 @@ test('teen counts finish each language before the next and need every chosen cli
     assert.deepEqual(countDoneClips(item, 14, (id) => id !== missing, { lang: 'both' }),
       ['num.14.en', 'num.14.zh', 'num.14.en', 'num.14.zh']);
   }
+});
+
+test('old settings start with turned pieces off and remember a parent’s choice', (t) => {
+  let stored = '{"edges":"wavy"}';
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: () => stored, setItem: (_, value) => { stored = value; },
+  } });
+  t.after(() => {
+    if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor);
+    else delete globalThis.localStorage;
+  });
+  assert.equal(getSettings().turn, 'off');
+  saveSettings({ turn: 'on' });
+  assert.equal(getSettings().turn, 'on');
+  assert.equal(getSettings().edges, 'wavy');
 });

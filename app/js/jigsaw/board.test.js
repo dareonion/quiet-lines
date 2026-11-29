@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { grid, cut, inside } from './cut.js';
 import { MIN_BODY, GAP, MARGIN, snapDistance, layout, chooseGrid, createPuzzle, pickAt, moveTo,
-  drop, cancel, putBack, relayout, restart, isDone, homeOf, groupOf } from './board.js';
+  drop, cancel, putBack, relayout, restart, isDone, homeOf, groupOf, turnPiece, outlineBox } from './board.js';
 
 const eps = 1e-8;
 const near = (a, b) => assert.ok(Math.abs(a - b) < eps, `${a} should equal ${b}`);
@@ -25,8 +25,8 @@ function checkLayout(lay, stage, puzzle, minSize, minSlots = puzzle.pieces.lengt
   const w = board.w / puzzle.cols, h = board.h / puzzle.rows;
   const side = Math.min(w, h);
   assert.ok(side >= minSize - eps);
-  near(slot.w, w + 2 * 0.22 * side);
-  near(slot.h, h + 2 * 0.22 * side);
+  near(slot.w, (lay.turn ? Math.max(w, h) : w) + 2 * 0.22 * side);
+  near(slot.h, (lay.turn ? Math.max(w, h) : h) + 2 * 0.22 * side);
   assert.ok(slots.length >= minSlots);
 
   const rects = [board, ...slots.map((p) => ({ ...p, ...slot }))];
@@ -321,10 +321,26 @@ function dragOffset(state, i, dx, dy) {
   moveBody(state, i, 1, home.x + dx, home.y + dy);
 }
 
+function quarter(x, y, turn) {
+  return [[x, y], [-y, x], [-x, -y], [y, -x]][turn];
+}
+
+// Top-left model position on a complete photo centred in the stage.
+function rotatedHome(state, i, turn) {
+  const { board, stage } = state.lay, a = homeOf(state, i);
+  const [x, y] = quarter(a.x + a.w / 2 - board.x - board.w / 2, a.y + a.h / 2 - board.y - board.h / 2, turn);
+  return { x: stage.w / 2 + x - a.w / 2, y: stage.h / 2 + y - a.h / 2 };
+}
+
+function joinGap(state, i, j, pos = state.pieces[i]) {
+  const p = state.pieces[i], q = state.pieces[j];
+  if (p.turn !== q.turn) return Infinity;
+  const a = rotatedHome(state, i, p.turn), b = rotatedHome(state, j, p.turn);
+  return Math.hypot(pos.x - a.x - q.x + b.x, pos.y - a.y - q.y + b.y);
+}
+
 function aligned(state, i, j) {
-  const a = state.puzzle.pieces[i].home, b = state.puzzle.pieces[j].home;
-  near(state.pieces[j].x - state.pieces[i].x, (b.x - a.x) * state.lay.scale);
-  near(state.pieces[j].y - state.pieces[i].y, (b.y - a.y) * state.lay.scale);
+  near(joinGap(state, i, j), 0);
 }
 
 function outline(state, members) {
@@ -332,8 +348,9 @@ function outline(state, members) {
   for (const i of members) {
     const { home, poly } = state.puzzle.pieces[i];
     for (const [x, y] of poly) {
-      xs.push(state.pieces[i].x + (x - home.x) * state.lay.scale);
-      ys.push(state.pieces[i].y + (y - home.y) * state.lay.scale);
+      const [dx, dy] = quarter(x - home.x - home.w / 2, y - home.y - home.h / 2, state.pieces[i].turn);
+      xs.push(state.pieces[i].x + (dx + home.w / 2) * state.lay.scale);
+      ys.push(state.pieces[i].y + (dy + home.h / 2) * state.lay.scale);
     }
   }
   return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
@@ -470,6 +487,30 @@ test('free joins at the edge clamp the merged outline and report every shifted p
   near(outline(state, [0, 1]).left, 0);
 });
 
+for (const turn of [0, 1]) {
+  test(`at turn ${turn}, clamping the joined pair brings a third piece within reach`, () => {
+    const puzzle = puzzleOf(4, 1), lay = layout({ w: 1156, h: 800 }, puzzle, { turn: true });
+    const state = createPuzzle(puzzle, lay, 'tray edge', null, { free: true });
+    const side = homeOf(state, 0).w;
+    assert.equal(Math.round(snapDistance(puzzle.pieces[0], lay.scale)), 112);
+    state.pieces[2].turn = (turn + 1) % 4;
+    // The top-left piece belongs 35 pt outside the tray when aligned to piece 1.
+    // Piece 3 is 132 pt from alignment with 1, which becomes 97 pt after clamping.
+    for (const [i, along, across] of [[0, 5, 0], [1, side - 35, 0], [3, side + 97, side]]) {
+      const [dx, dy] = quarter(along, across, turn);
+      Object.assign(state.pieces[i], { x: (turn ? 600 : 0) + dx, y: (turn ? 0 : 250) + dy, turn });
+    }
+    const axis = turn ? 'y' : 'x', anchor = state.pieces[1][axis];
+    near(joinGap(state, 1, 3), 132);
+    grab(state, 0, 1);
+    assert.deepEqual(drop(state, 1).moved, [0, 1, 3]);
+    near(state.pieces[1][axis] - anchor, 35);
+    assert.deepEqual(groupOf(state, 0), [0, 1, 3]);
+    aligned(state, 0, 1);
+    aligned(state, 1, 3);
+  });
+}
+
 test('free rotation scales group offsets, preserves the relative centre, and clamps at the edges', () => {
   const state = freeExample(), members = [0, 1];
   joinTop(state);
@@ -573,10 +614,23 @@ function checkDeal(state, before, dealt, prior) {
     assert.ok(!out.has(i) && !state.pieces[i].waiting);
     assert.ok([...out].some((j) => adjacent(state.puzzle, i, j)), 'deal comes from frontier');
     assert.ok([...out].every((j) => state.pieces[j].z < state.pieces[i].z));
-    slotOf(state, i);
+    const slot = slotOf(state, i);
+    if (state.free) {
+      const body = homeOf(state, i), { lay, puzzle } = state;
+      const safe = (s) => {
+        const pos = { x: s.x + (lay.slot.w - body.w) / 2, y: s.y + (lay.slot.h - body.h) / 2 };
+        return [...out].every((j) => !adjacent(puzzle, i, j) ||
+          joinGap(state, i, j, pos) > snapDistance(puzzle.pieces[i], lay.scale));
+      };
+      assert.ok(safe(slot) || !lay.slots.some(safe), 'refill keeps rotated join clearance when possible');
+    }
     out.add(i);
   }
   assert.deepEqual(new Set(visible(state)), out);
+}
+
+function turnUpright(state, i) {
+  while (state.pieces[i].turn) assert.ok(turnPiece(state, i));
 }
 
 function playFrame(state) {
@@ -586,6 +640,7 @@ function playFrame(state) {
     assert.ok(loose.length > 0 && loose.length <= state.lay.slots.length);
     const i = loose[step++ % loose.length];
     const prior = looseOf(state, out);
+    turnUpright(state, i);
     dragOffset(state, i, 0, 0);
     const result = drop(state, 1);
     assert.ok(result.placed);
@@ -601,6 +656,7 @@ function playFrame(state) {
 
 function playFree(state) {
   const anchor = visible(state)[0];
+  turnUpright(state, anchor);
   dragOffset(state, anchor, 0, 0);
   cancel(state, 1);
   while (!isDone(state)) {
@@ -610,6 +666,7 @@ function playFree(state) {
     const i = out.find((j) => !group.includes(j) && group.some((k) => adjacent(state.puzzle, j, k)));
     assert.ok(i !== undefined, 'another out piece can join the assembled group');
     const prior = looseOf(state, out);
+    turnUpright(state, i);
     dragOffset(state, i, 0, 0);
     const result = drop(state, 1);
     assert.ok(result.joined);
@@ -730,17 +787,6 @@ test('one free drop absorbs a patch and deals several frontier pieces, each clea
   assert.equal(result.dealt.length, Math.min(out.length - 1, 10));   // one group plus at most 10
   checkDeal(state, out, result.dealt, prior);
   assert.deepEqual(groupOf(state, out[0]), out);
-  for (const i of result.dealt) {
-    const p = state.pieces[i], a = homeOf(state, i);
-    const gap = (s, j) => {
-      const b = homeOf(state, j), q = state.pieces[j];
-      return Math.hypot(s.x + (lay.slot.w - a.w) / 2 - a.x - q.x + b.x,
-        s.y + (lay.slot.h - a.h) / 2 - a.y - q.y + b.y);
-    };
-    const others = visible(state).filter((j) => state.pieces[j].z < p.z && adjacent(puzzle, i, j));
-    const safe = (s) => others.every((j) => gap(s, j) > snapDistance(puzzle.pieces[i], lay.scale));
-    assert.ok(!lay.slots.some(safe) || safe(slotOf(state, i)));
-  }
 });
 
 test('rotation keeps waiting pieces, positions and groups, and dealing waits for the smaller tray', () => {
@@ -860,4 +906,393 @@ test('a big puzzle never starts with a piece in snapping or joining reach, acros
     }
   }
   assert.ok(checked > 1000);
+});
+
+const viewports = [[820, 1180], [768, 1024], [744, 1133]];
+// .bar is 108 pt high, and .puzzle-stage has 12 pt margins at the sides and bottom.
+const playArea = ([w, h]) => ({ w: w - 24, h: h - 120 });
+
+test('square slots fit 88-pt bodies both ways up; record every count fallback and solve each deal', () => {
+  const fallbacks = [];
+  for (const viewport of viewports) {
+    const pair = [viewport, viewport.slice().reverse()].map(playArea);
+    for (const aspect of [3 / 4, 0.8884, 0.8885, 0.9, 1, 1.0386, 1.0387, 1.05, 1.1, 4 / 3]) {
+      for (const n of [4, 6, 9, 12, 16, 20, 24]) {
+        const opts = { turn: true };
+        const g = n <= 12 ? grid(n, aspect) : chooseGrid(n, aspect, pair, opts);
+        if (g.cols * g.rows !== n) fallbacks.push([viewport[0], aspect, n, g.cols * g.rows]);
+        const puzzle = cut({ ...g, aspect, seed: 'turned' });
+        for (const stage of pair) {
+          const lay = layout(stage, puzzle, opts);
+          checkLayout(lay, stage, puzzle, MIN_BODY, Math.min(6, n));
+          assert.ok(lay.board.h <= stage.w && lay.board.w <= stage.h, 'the whole sideways photo fits');
+          if (n === 12 && aspect === 1 && stage.w === 1000) assert.ok(lay.slots.length < n);
+          for (const free of [true, false]) {
+            const state = createPuzzle(puzzle, lay, 'first', null, { free });
+            const out = visible(state);
+            assert.equal(out.length, Math.min(lay.slots.length, puzzle.pieces.length));
+            checkPatch(puzzle, out);
+            assert.ok(out.some((i) => state.pieces[i].turn));
+            const upright = out.filter((i) => !state.pieces[i].turn);
+            assert.ok(upright.length);
+            if (free) assert.ok(upright.some((i) => upright.some((j) => adjacent(puzzle, i, j))));
+            for (const i of out) {
+              const { home } = puzzle.pieces[i], p = state.pieces[i], slot = slotOf(state, i);
+              const box = outlineBox(puzzle.pieces[i], p.turn);
+              const x = p.x + (box.x - home.x) * lay.scale, y = p.y + (box.y - home.y) * lay.scale;
+              assert.ok(x >= slot.x - eps && x + box.w * lay.scale <= slot.x + lay.slot.w + eps);
+              assert.ok(y >= slot.y - eps && y + box.h * lay.scale <= slot.y + lay.slot.h + eps);
+              const a = homeOf(state, i), reach = snapDistance(puzzle.pieces[i], lay.scale);
+              assert.ok(Math.hypot(p.x - a.x, p.y - a.y) > reach);
+              if (free) for (const j of out.filter((k) => adjacent(puzzle, i, k))) {
+                assert.ok(joinGap(state, i, j) > reach);
+              }
+            }
+            if (free) playFree(state);
+            else playFrame(state);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(fallbacks, [0.8885, 0.9, 1, 1.0386].map((a) => [768, a, 24, 25]));
+});
+
+test('opening join clearance applies to small free puzzles in either setting', () => {
+  const puzzle = puzzleOf(12, 1.1);
+  for (const turn of [false, true]) {
+    const lay = layout({ w: 1000, h: 648 }, puzzle, { turn });
+    for (const seed of ['first', ...Array.from({ length: 128 }, (_, i) => String(i))]) {
+      const state = createPuzzle(puzzle, lay, seed, null, { free: true });
+      for (const i of visible(state)) for (const j of visible(state)) {
+        if (!adjacent(puzzle, i, j)) continue;
+        assert.ok(joinGap(state, i, j) > snapDistance(puzzle.pieces[i], lay.scale));
+      }
+    }
+  }
+});
+
+test('the opening deal separates the quarter-turned neighbours on a square 12-piece photo', () => {
+  const puzzle = puzzleOf(12, 1), lay = layout(playArea([768, 1024]), puzzle, { turn: true });
+  const state = createPuzzle(puzzle, lay, '17', null, { free: true });
+  for (const i of [4, 8]) {
+    assert.equal(state.pieces[i].waiting, false);
+    assert.equal(state.pieces[i].turn, 1);
+  }
+  assert.ok(joinGap(state, 4, 8) > snapDistance(puzzle.pieces[4], lay.scale));
+});
+
+test('turns have their own repeatable stream across deals, restarts and relayouts', () => {
+  const puzzle = puzzleOf(12, 1), stage = playArea([1024, 768]);
+  const lay = layout(stage, puzzle, { turn: true });
+  const make = (seed) => createPuzzle(puzzle, lay, seed);
+  const a = make('first'), b = make('first');
+  const turns = (s) => s.pieces.map((p) => p.turn);
+  assert.equal(a.start, createPuzzle(puzzle, lay, 'first', null, { turn: false }).start);
+  assert.deepEqual(turns(a), turns(b));
+  const later = [];
+  for (const s of [a, b]) {
+    const dealtTurns = [];
+    while (!isDone(s)) {
+      const i = visible(s).find((i) => !s.pieces[i].placed);
+      turnUpright(s, i);
+      dragOffset(s, i, 0, 0);
+      for (const j of drop(s, 1).dealt) dealtTurns.push(s.pieces[j].turn);
+    }
+    later.push(dealtTurns);
+  }
+  assert.ok(later[0].length && later[0].some(Boolean));
+  assert.deepEqual(...later);
+  const first = turns(make('first'));
+  restart(a, 'another visit');
+  assert.notDeepEqual(turns(a), first);
+  const old = turns(a), out = visible(a);
+  const portrait = layout(playArea([768, 1024]), puzzle, { turn: true });
+  relayout(a, portrait);
+  assert.deepEqual(turns(a), old);
+  assert.deepEqual(visible(a), out);
+  // Restart from the larger tray, then rotate before placing anything.
+  restart(a, 'portrait');
+  assert.equal(visible(a).length, 12);
+  const before = turns(a);
+  relayout(a, lay);
+  assert.deepEqual(turns(a), before);
+  assert.equal(visible(a).length, 12);
+});
+
+test('only loose unheld pieces turn in frame mode and only upright pieces go in', () => {
+  assert.equal(turnPiece(example(), 0), null);
+  const puzzle = puzzleOf(12, 1), lay = layout(playArea([1024, 768]), puzzle, { turn: true });
+  const state = createPuzzle(puzzle, lay, 'first'), out = visible(state);
+  assert.equal(turnPiece(state, state.pieces.findIndex((p) => p.waiting)), null);
+  const i = out.find((j) => state.pieces[j].turn), p = state.pieces[i], initial = p.turn;
+  grab(state, i, 1);
+  assert.equal(turnPiece(state, i), null);
+  cancel(state, 1);
+  for (let step = 1; step <= 4; step++) {
+    assert.ok(turnPiece(state, i));
+    assert.equal(p.turn, (initial + step) % 4);
+  }
+  dragOffset(state, i, 0, 0);
+  assert.equal(drop(state, 1).placed, false);
+  turnUpright(state, i);
+  assert.ok(!p.placed);
+  assert.deepEqual(visible(state), out);
+  dragOffset(state, i, 4, 5);
+  assert.ok(drop(state, 1).placed);
+  assert.equal(turnPiece(state, i), null);
+});
+
+function turnedFour(turn) {
+  const puzzle = puzzleOf(4, 4 / 3), lay = layout({ w: 1156, h: 700 }, puzzle, { turn: true });
+  const state = createPuzzle(puzzle, lay, 'rotate neighbours', null, { free: true });
+  for (const p of state.pieces) p.turn = turn;
+  return state;
+}
+
+function moveNearHome(state, i, dx = 0, dy = 0) {
+  const target = rotatedHome(state, i, state.pieces[i].turn);
+  grab(state, i, 1);
+  moveBody(state, i, 1, target.x + dx, target.y + dy);
+}
+
+for (const turn of [0, 1, 2, 3]) {
+  test(`at turn ${turn}, neighbours join at 0.9 times the reach and stay loose at 1.1`, () => {
+    for (const fraction of [0.9, 1.1]) {
+      const state = turnedFour(turn);
+      for (const i of [2, 3]) state.pieces[i].turn = (turn + 1) % 4;
+      const reach = snapDistance(state.puzzle.pieces[0], state.lay.scale);
+      moveNearHome(state, 1);
+      cancel(state, 1);
+      moveNearHome(state, 0, fraction * reach);
+      near(joinGap(state, 0, 1), fraction * reach);
+      assert.equal(drop(state, 1).joined, fraction < 1);
+      assert.deepEqual(groupOf(state, 0), fraction < 1 ? [0, 1] : [0]);
+    }
+  });
+
+  test(`at turn ${turn}, two pairs join, and the whole photo finishes upright`, () => {
+    const state = turnedFour(turn);
+    moveNearHome(state, 1);
+    cancel(state, 1);
+    moveNearHome(state, 0, 10);
+    assert.equal(drop(state, 1).joined, true);
+    aligned(state, 0, 1);
+    // Hold the first pair clear of the second join, then drag it to the other pair.
+    grab(state, 1, 2);
+    assert.equal(turnPiece(state, 0), null);
+    moveNearHome(state, 2);
+    cancel(state, 1);
+    moveNearHome(state, 3, -10);
+    assert.equal(drop(state, 1).joined, true);
+    assert.deepEqual(groupOf(state, 3), [2, 3]);
+    const target = rotatedHome(state, 1, turn);
+    moveBody(state, 1, 2, target.x + 15, target.y);
+    const r = drop(state, 2);
+    assert.ok(r.joined);
+    assert.deepEqual(r.moved, [0, 1]);
+    assert.deepEqual(groupOf(state, 0), [0, 1, 2, 3]);
+    for (let t = turn; ; t = (t + 1) % 4) {
+      for (const [i, p] of state.pieces.entries()) {
+        assert.equal(p.turn, t);
+        aligned(state, 0, i);
+      }
+      assert.equal(isDone(state), t === 0);
+      if (!t) break;
+      assert.deepEqual(turnPiece(state, 3), { animate: false });
+    }
+    assert.equal(turnPiece(state, 0), null);
+  });
+
+  test(`at turn ${turn}, a drop gathers both neighbours and a single joins the group`, () => {
+    const state = turnedFour(turn);
+    for (const [i, dx] of [[1, 0], [2, 24]]) {
+      moveNearHome(state, i, dx);
+      cancel(state, 1);
+    }
+    moveNearHome(state, 0, 5);
+    assert.deepEqual(drop(state, 1).moved, [0, 2]);  // land beside 1, then pull 2 into place
+    assert.deepEqual(groupOf(state, 0), [0, 1, 2]);
+    moveNearHome(state, 3, -12);
+    assert.ok(drop(state, 1).joined);
+    for (const j of [1, 2, 3]) aligned(state, 0, j);
+  });
+}
+
+test('a mismatch never joins, even at the exact place for either orientation', () => {
+  for (const turn of [0, 1, 2, 3]) for (const other of [0, 1, 2, 3]) {
+    if (turn === other) continue;
+    for (const alignment of [turn, other]) {
+      const state = turnedFour(turn);
+      state.pieces[1].turn = other;
+      for (const i of [0, 1]) {
+        Object.assign(state.pieces[i], rotatedHome(state, i, alignment));
+      }
+      grab(state, 0, 1);
+      assert.equal(drop(state, 1).joined, false);
+    }
+  }
+});
+
+test('a group turns about its outline centre, stays rigid across relayout and centres any oversized axis', () => {
+  const state = turnedFour(0), pair = [0, 1];
+  moveNearHome(state, 0);
+  cancel(state, 1);
+  moveNearHome(state, 1, 10);
+  assert.ok(drop(state, 1).joined);
+  const start = pair.map((i) => ({ ...state.pieces[i] }));
+  const original = outline(state, pair);
+  for (let step = 1; step <= 4; step++) {
+    assert.deepEqual(turnPiece(state, pair[step % 2]), { animate: false });
+    const box = outline(state, pair);
+    near(box.left + box.right, original.left + original.right);
+    near(box.top + box.bottom, original.top + original.bottom);
+    assert.equal(state.pieces[0].turn, step % 4);
+    aligned(state, 0, 1);
+  }
+  for (const i of pair) {
+    near(state.pieces[i].x, start[i].x);
+    near(state.pieces[i].y, start[i].y);
+  }
+  turnPiece(state, 0);
+  const box = outline(state, pair), old = state.lay;
+  relayout(state, layout({ w: 796, h: 1060 }, state.puzzle, { turn: true }));
+  const portrait = outline(state, pair);
+  near((box.left + box.right) / old.stage.w, (portrait.left + portrait.right) / state.lay.stage.w);
+  near((box.top + box.bottom) / old.stage.h, (portrait.top + portrait.bottom) / state.lay.stage.h);
+  assert.equal(state.pieces[0].turn, 1);
+  aligned(state, 0, 1);
+  grab(state, 0, 1);
+  moveTo(state, 1, -999, 500);
+  cancel(state, 1);
+  turnPiece(state, 1);
+  near(outline(state, pair).left, 0);   // the box grew wider at the edge
+  aligned(state, 0, 1);
+  // Make a tray that just fits the short side. Turning the long side into it leaves equal overhangs.
+  const height = (original.right - original.left + original.bottom - original.top) / 2;
+  relayout(state, { ...old, stage: { w: old.stage.w, h: height } });
+  turnPiece(state, 1);
+  const oversize = outline(state, pair);
+  assert.ok(oversize.top < 0);
+  near(oversize.top + oversize.bottom, height);
+  aligned(state, 0, 1);
+});
+
+test('turned outline, 16-pt hit slop, clamped edges and swept-circle clearance', () => {
+  const puzzle = puzzleOf(4, 4 / 3), lay = layout({ w: 1400, h: 1100 }, puzzle, { turn: true });
+  const state = createPuzzle(puzzle, lay, 'corners'), i = 0, p = state.pieces[i];
+  const piece = puzzle.pieces[i], { home, poly } = piece, body = homeOf(state, i);
+  const cx = home.x + home.w / 2, cy = home.y + home.h / 2;
+  const radius = Math.max(...poly.map(([x, y]) => Math.hypot(x - cx, y - cy))) * lay.scale;
+  for (let turn = 0; turn < 4; turn++) {
+    const a = turn * Math.PI / 2;
+    const pts = poly.map(([x, y]) => [cx + Math.cos(a) * (x - cx) - Math.sin(a) * (y - cy),
+      cy + Math.sin(a) * (x - cx) + Math.cos(a) * (y - cy)]);
+    const xs = pts.map(([x]) => x), ys = pts.map(([, y]) => y);
+    const box = outlineBox(piece, turn);
+    near(box.x, Math.min(...xs)); near(box.y, Math.min(...ys));
+    near(box.w, Math.max(...xs) - box.x); near(box.h, Math.max(...ys) - box.y);
+    p.turn = turn;
+    // Probe just outside the furthest outline point, with the other pieces still in their slots.
+    setOffset(state, i, 0, 0);
+    const tip = pts.find(([x]) => Math.abs(x - box.x - box.w) < eps);
+    const px = p.x + (tip[0] - home.x) * lay.scale, py = p.y + (tip[1] - home.y) * lay.scale;
+    assert.equal(pickAt(state, px + 17, py, 1), -1);
+    assert.equal(pickAt(state, px + 15, py, 1), i);
+    moveTo(state, 1, -1000, -1000);
+    near(p.x + (box.x - home.x) * lay.scale, 0);
+    near(p.y + (box.y - home.y) * lay.scale, 0);
+    cancel(state, 1);
+    assert.equal(turnPiece(state, i).animate, false);
+    const end = outlineBox(piece, p.turn);
+    assert.ok(p.x + (end.x - home.x) * lay.scale >= -eps && p.y + (end.y - home.y) * lay.scale >= -eps);
+    // Both end boxes fit, but a corner would swing outside the tray in between.
+    p.x = radius - body.w / 2 - 1; p.y = 400;
+    assert.ok(p.x + (end.x - home.x) * lay.scale > 0);
+    assert.equal(turnPiece(state, i).animate, false);
+    p.x += 2;
+    assert.equal(turnPiece(state, i).animate, true);
+  }
+});
+
+test('a refill sees the sliver of a square slot covered only by a rotated outline', () => {
+  const puzzle = puzzleOf(16, 0.8), lay = layout(playArea([820, 1180]), puzzle, { turn: true });
+  for (const turn of [0, 1]) {
+    const state = createPuzzle(puzzle, lay, 'occupancy'), out = visible(state);
+    // All but two visible pieces are in the frame. The dealer considers the first slot first.
+    const i = out.find((j) => {
+      const piece = puzzle.pieces[j];
+      return outlineBox(piece, 1).x < piece.bbox.x - 0.01;
+    });
+    assert.ok(i !== undefined);
+    const land = out.find((j) => i !== j);
+    for (const j of out) {
+      setOffset(state, j, 0, 0);
+      state.pieces[j].placed = j !== i && j !== land;
+      state.pieces[j].turn = 0;
+    }
+    const slot = lay.slots[0], piece = puzzle.pieces[i];
+    const mid = (piece.bbox.x + outlineBox(piece, 1).x) / 2;
+    Object.assign(state.pieces[i], { x: slot.x + lay.slot.w - (mid - piece.home.x) * lay.scale,
+      y: slot.y + (lay.slot.h - piece.home.h * lay.scale) / 2, turn });
+    grab(state, land, 1);
+    const { dealt } = drop(state, 1);
+    assert.equal(dealt.length, 1);
+    assert.equal(slotOf(state, dealt[0]) === slot, turn === 0);
+  }
+});
+
+test('a refill skips an empty slot within rotated joining reach on each iPad', () => {
+  const puzzle = puzzleOf(16, 1);
+  for (const viewport of viewports) for (const size of [viewport, viewport.slice().reverse()]) {
+    const lay = layout(playArea(size), puzzle, { turn: true });
+    for (const incomingTurn of [1, 2]) {
+      const state = createPuzzle(puzzle, lay, 'refill reach', null, { free: true });
+      const incoming = 5, neighbour = 1, first = lay.slots[0];
+      // Piece 1 belongs above 5 upright, so it belongs to the right at turn 1. Its outline
+      // clears the first slot entirely, but a piece dealt there would already be in reach.
+      const body = homeOf(state, neighbour), reach = snapDistance(puzzle.pieces[incoming], lay.scale);
+      for (const [i, p] of state.pieces.entries()) {
+        p.waiting = ![neighbour, 10, 11].includes(i);
+        p.turn = 0;
+      }
+      Object.assign(state.pieces[neighbour], {
+        x: first.x + (lay.slot.w - body.w) / 2 + body.h + reach * 0.95,
+        y: first.y + (lay.slot.h - body.h) / 2, turn: 1,
+      });
+      state.dealOrder = [incoming];
+      state.turnRandom = () => incomingTurn / 4;
+      setOffset(state, 10, 0, 0);
+      setOffset(state, 11, 5, 0);
+      grab(state, 11, 1);
+      assert.deepEqual(drop(state, 1).dealt, [incoming]);
+      assert.equal(slotOf(state, incoming) === first, incomingTurn !== 1);
+      assert.ok(joinGap(state, incoming, neighbour) > reach);
+    }
+  }
+});
+
+test('a pickup uses the moving knob and retains that point when its turn finishes', () => {
+  const puzzle = puzzleOf(4, 4 / 3), lay = layout({ w: 1800, h: 1300 }, puzzle, { turn: true });
+  const state = createPuzzle(puzzle, lay, 'knobs'), s = lay.scale;
+  const c = Math.SQRT1_2;
+  for (const [i, { home, poly }] of puzzle.pieces.entries()) {
+    const p = state.pieces[i], body = homeOf(state, i);
+    const cx = 900, cy = 650;
+    Object.assign(p, { turn: 1, x: cx - body.w / 2, y: cy - body.h / 2 });
+    for (const [x, y] of poly) {
+      const u = (x - home.x - home.w / 2) * s, v = (y - home.y - home.h / 2) * s;
+      if (Math.max(Math.abs(u) - body.w / 2, Math.abs(v) - body.h / 2) < 16) continue;
+      const px = cx + c * (u - v), py = cy + c * (u + v);   // 45° on screen
+      if (pickAt(state, px, py, 1) !== -1) { cancel(state, 1); continue; }
+      const pose = new Map([[i, { x: p.x, y: p.y, turn: 0.5 }]]);
+      assert.equal(pickAt(state, px, py, 1, pose), i);
+      moveTo(state, 1, px + 30, py + 20);
+      near(p.x + body.w / 2 - v, px + 30);                   // the same knob, at 90°
+      near(p.y + body.h / 2 + u, py + 20);
+      return;
+    }
+    p.placed = true;
+  }
+  assert.fail('expected a knob beyond the final outline and its 16-pt tolerance');
 });

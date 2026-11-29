@@ -6,7 +6,7 @@ import { getSettings } from '../settings.js';
 import { photoImage, photoList } from '../photos.js';
 import { cut, grid } from '../jigsaw/cut.js';
 import {
-  cancel, chooseGrid, createPuzzle, drop, groupOf, homeOf, isDone, layout, moveTo, pickAt, putBack, relayout, restart,
+  cancel, chooseGrid, createPuzzle, drop, groupOf, homeOf, isDone, layout, moveTo, pickAt, putBack, relayout, restart, turnPiece,
 } from '../jigsaw/board.js';
 
 /**
@@ -22,6 +22,7 @@ import {
  *   back to where it started.
  */
 const GLIDE_MS = 200;
+const TAP_MS = 500;
 const FADE_MS = 150;          // Start over: out, then in (300 ms in all)
 const visits = new Map();     // this session's visits per photo: Start over and returning reshuffle
 const lastStart = new Map();  // each photo's last starting arrangement, so the next visit differs
@@ -34,6 +35,7 @@ export function renderPuzzle(root, { go, id }) {
   const settings = getSettings();
   // "To each other": no frame; pieces join their neighbours and then move together (board.js).
   const free = settings.join === 'free';
+  const turn = settings.turn === 'on';
   const el = document.createElement('section');
   el.className = `screen puzzle${free ? ' free' : ''}`;
   el.innerHTML = `
@@ -68,7 +70,7 @@ export function renderPuzzle(root, { go, id }) {
   const aspect = photo.w / photo.h;
   const wanted = Number(settings.pieces) || 9;
   // Above 12, the grid is measured against this iPad's play area, both ways up (board.js).
-  const { cols, rows } = wanted > 12 ? chooseGrid(wanted, aspect, bothWays()) : grid(wanted, aspect);
+  const { cols, rows } = wanted > 12 ? chooseGrid(wanted, aspect, bothWays(), { turn }) : grid(wanted, aspect);
   const style = settings.edges === 'wavy' ? 'wavy' : 'classic';
   const puzzle = cut({ cols, rows, aspect, seed: `${photo.id}:${cols}x${rows}`, style });
   const seedFor = () => {
@@ -81,7 +83,7 @@ export function renderPuzzle(root, { go, id }) {
   let bitmap = null;
   let state = null;
   let lay = null;
-  const els = [];               // per piece: {wrap, canvas, svg}
+  const els = [];               // per piece: {wrap, canvas, svg, angle}
   const timers = new Set();
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
 
@@ -107,6 +109,9 @@ export function renderPuzzle(root, { go, id }) {
     const s = lay.scale;
     const dpr = window.devicePixelRatio || 1;
     const b = piece.bbox;
+    const cx = (piece.home.x + piece.home.w / 2 - b.x) * s;
+    const cy = (piece.home.y + piece.home.h / 2 - b.y) * s;
+    wrap.style.transformOrigin = `${cx}px ${cy}px`;
     wrap.style.width = `${b.w * s}px`;
     wrap.style.height = `${b.h * s}px`;
     canvas.width = Math.max(1, Math.round(b.w * s * dpr));
@@ -130,7 +135,7 @@ export function renderPuzzle(root, { go, id }) {
     const x = pos.x + (piece.bbox.x - piece.home.x) * s;
     const y = pos.y + (piece.bbox.y - piece.home.y) * s;
     const { wrap } = els[i];
-    wrap.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    wrap.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${els[i].angle}deg)`;
     wrap.style.zIndex = String(pos.placed ? 1 : 10 + pos.z);
     wrap.classList.toggle('placed', pos.placed);
     wrap.classList.toggle('waiting', !!pos.waiting);   // a big puzzle's pieces not yet out
@@ -153,7 +158,7 @@ export function renderPuzzle(root, { go, id }) {
   const placeGroup = (i) => { for (const j of groupOf(state, i)) place(j); };
 
   function build() {
-    lay = layout(stageSize(), puzzle);
+    lay = layout(stageSize(), puzzle, { turn });
     state = createPuzzle(puzzle, lay, seedFor(), lastStart.get(`${photo.id}:${cols}x${rows}`) ?? null, { free });
     lastStart.set(`${photo.id}:${cols}x${rows}`, state.start);
     for (let i = 0; i < puzzle.pieces.length; i++) {
@@ -161,7 +166,7 @@ export function renderPuzzle(root, { go, id }) {
       wrap.className = 'piece';
       wrap.dataset.piece = puzzle.pieces[i].id;
       wrap.innerHTML = '<canvas></canvas><svg aria-hidden="true"></svg>';
-      els.push({ wrap, canvas: wrap.querySelector('canvas'), svg: wrap.querySelector('svg') });
+      els.push({ wrap, angle: state.pieces[i].turn * 90, canvas: wrap.querySelector('canvas'), svg: wrap.querySelector('svg') });
       stage.append(wrap);
     }
     drawBoard();
@@ -180,20 +185,26 @@ export function renderPuzzle(root, { go, id }) {
   // Where each finger came down, and whether it has really moved since: a tap without a drag never
   // places, joins or clicks (calm rule 3: sound after the child's own drop, never on a tap).
   const TAP_SLOP = 8;
-  const touches = new Map();  // pointerId -> {x, y, moved}
-  // Glides end on a timer per piece (a newer glide replaces an older one's), and a pending click is
+  const touches = new Map();  // pointerId -> {x, y, moved, start}
+  // Glides and turns end on a timer per piece (a newer glide replaces an older one's), and a pending click is
   // dropped by Start over or by the app going into the background.
-  const glideTimers = new Map();
+  const motionTimers = new Map();
   const clickTimers = new Set();
-  const glide = (j) => {
-    clearTimeout(glideTimers.get(j));
-    els[j].wrap.classList.add('gliding');
-    glideTimers.set(j, setTimeout(() => { glideTimers.delete(j); els[j].wrap.classList.remove('gliding'); }, GLIDE_MS + 50));
+  const settle = (j) => {
+    clearTimeout(motionTimers.get(j));
+    motionTimers.delete(j);
+    els[j].wrap.classList.remove('gliding', 'turning');
   };
-  const unglide = (j) => {
-    clearTimeout(glideTimers.get(j));
-    glideTimers.delete(j);
-    els[j].wrap.classList.remove('gliding');
+  const animate = (j, motion) => {
+    clearTimeout(motionTimers.get(j));
+    els[j].wrap.classList.add(motion);
+    motionTimers.set(j, setTimeout(() => settle(j), GLIDE_MS + 50));
+  };
+  const dragTo = (i, pointerId, x, y) => {
+    if (motionTimers.size) {
+      for (const j of groupOf(state, i)) settle(j);
+    }
+    moveTo(state, pointerId, x, y);
   };
   const clickSoon = () => {
     const t = setTimeout(() => { clickTimers.delete(t); click(); }, GLIDE_MS);   // as it lands
@@ -214,28 +225,30 @@ export function renderPuzzle(root, { go, id }) {
     if (!state || resetting || palm.isPalm(e.pointerId)) return;
     if (free && isDone(state)) return;            // finished: it stays as it is, like a filled frame
     const [x, y] = local(e);
-    // A piece still gliding (200 ms) is grabbed where it's drawn, not where it's going: the model
-    // briefly takes the drawn places for the hit test, then keeps its own (aligned) ones, and the
-    // grip stays where the finger landed on the piece.
+    // CSS translations are measured before transform-origin is applied. The origin
+    // is the body centre, so rotation never changes the translation of that centre.
     const drawn = new Map();
-    if (glideTimers.size) {
-      const sr = stage.getBoundingClientRect(), s = lay.scale;
-      for (const j of glideTimers.keys()) {
-        const r = els[j].wrap.getBoundingClientRect(), { bbox, home } = puzzle.pieces[j];
-        drawn.set(j, { x: state.pieces[j].x, y: state.pieces[j].y });
-        state.pieces[j].x = r.left - sr.left - (bbox.x - home.x) * s;
-        state.pieces[j].y = r.top - sr.top - (bbox.y - home.y) * s;
-      }
+    for (const j of motionTimers.keys()) {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(els[j].wrap).transform);
+      const { home, bbox } = puzzle.pieces[j];
+      drawn.set(j, {
+        x: matrix.e + (home.x - bbox.x) * lay.scale,
+        y: matrix.f + (home.y - bbox.y) * lay.scale,
+        turn: Math.atan2(matrix.b, matrix.a) / (Math.PI / 2),
+      });
     }
-    const i = pickAt(state, x, y, e.pointerId);
-    for (const [j, at] of drawn) Object.assign(state.pieces[j], at);
-    const hold = state.held.get(e.pointerId);
-    for (const o of hold?.origins ?? []) if (drawn.has(o.i)) Object.assign(o, drawn.get(o.i));
+    const i = pickAt(state, x, y, e.pointerId, drawn);
     if (i < 0) return;
     e.preventDefault();
     stage.setPointerCapture?.(e.pointerId);
-    touches.set(e.pointerId, { x, y, moved: false });
-    for (const j of groupOf(state, i)) unglide(j);
+    touches.set(e.pointerId, { x, y, moved: false, start: e.timeStamp });
+    // A group still turning or gliding stops where it's drawn, with the touched point under the finger:
+    // otherwise it would slide away under a still finger and jump back on the first move.
+    const moving = groupOf(state, i).filter((j) => motionTimers.has(j));
+    if (moving.length) {
+      for (const j of moving) settle(j);
+      moveTo(state, e.pointerId, x, y);
+    }
     for (let j = 0; j < els.length; j++) place(j);   // it goes on top (with its group)
   });
   stage.addEventListener('pointermove', (e) => {
@@ -243,9 +256,15 @@ export function renderPuzzle(root, { go, id }) {
     if (i < 0) return;
     e.preventDefault();
     const [x, y] = local(e), t = touches.get(e.pointerId);
-    if (t && Math.hypot(x - t.x, y - t.y) > TAP_SLOP) t.moved = true;
+    if (t && !t.moved) {
+      const samples = e.getCoalescedEvents?.() ?? [];
+      t.moved = Math.hypot(x - t.x, y - t.y) > TAP_SLOP || samples.some((sample) => {
+        const [sx, sy] = local(sample);
+        return Math.hypot(sx - t.x, sy - t.y) > TAP_SLOP;
+      });
+    }
     if (t && !t.moved) return;                    // a wobble isn't a drag: the piece doesn't budge
-    moveTo(state, e.pointerId, x, y);
+    dragTo(i, e.pointerId, x, y);
     placeGroup(i);
   });
   stage.addEventListener('pointerup', (e) => {
@@ -254,21 +273,40 @@ export function renderPuzzle(root, { go, id }) {
     const [x, y] = local(e), t = touches.get(e.pointerId);
     touches.delete(e.pointerId);
     if (t && Math.hypot(x - t.x, y - t.y) > TAP_SLOP) t.moved = true;
-    if (!t?.moved) {                               // only a tap: it stays put, nothing snaps
+    if (!t?.moved) {                               // a still press never fits or clicks
       cancel(state, e.pointerId);
+      if (t && e.timeStamp - t.start < TAP_MS) {
+        const result = turnPiece(state, i);
+        if (result) {
+          if (result.animate) {
+            // Commit the settled pose on rapid re-taps before starting a fresh transition.
+            void els[i].wrap.offsetWidth;
+            animate(i, 'turning');
+          }
+          for (const j of groupOf(state, i)) {
+            if (!result.animate) settle(j);
+            els[j].angle += 90;
+          }
+          paintAll();                              // turning a whole photo upright finishes it
+          return;
+        }
+      }
       placeGroup(i);
       return;
     }
-    moveTo(state, e.pointerId, x, y);
+    dragTo(i, e.pointerId, x, y);
     const r = drop(state, e.pointerId);
     if (!r) return;
     if (r.placed || r.joined) {
       // Into place, or onto its neighbours: it glides the last bit (200 ms), then one light click.
-      for (const j of free ? r.moved : [r.index]) glide(j);
+      for (const j of free ? r.moved : [r.index]) animate(j, 'gliding');
       if (settings.click !== 'off') clickSoon();
     }
     // A big puzzle: the next piece fades into a slot (200 ms), as part of this drop.
-    for (const j of r.dealt ?? []) arrive(j);
+    for (const j of r.dealt) {
+      els[j].angle = state.pieces[j].turn * 90;
+      arrive(j);
+    }
     paintAll();   // the finishing fade, if this was the last piece, starts with the glide
   });
   // A cancelled touch (a system gesture), or capture lost without a lift: the piece stays where it is,
@@ -306,7 +344,10 @@ export function renderPuzzle(root, { go, id }) {
       restart(state, seedFor());
       lastStart.set(`${photo.id}:${cols}x${rows}`, state.start);
       el.classList.add('resetting');
-      for (let j = 0; j < els.length; j++) unglide(j);
+      for (let j = 0; j < els.length; j++) {
+        settle(j);
+        els[j].angle = state.pieces[j].turn * 90;
+      }
       paintAll();
       void el.offsetWidth;             // apply the new state before transitions come back
       el.classList.remove('resetting');
@@ -320,10 +361,13 @@ export function renderPuzzle(root, { go, id }) {
     if (!state) return;
     const size = stageSize();
     if (!size.w || !size.h) return;
-    lay = layout(size, puzzle);
+    lay = layout(size, puzzle, { turn });
     relayout(state, lay);
     touches.clear();
-    for (let j = 0; j < els.length; j++) unglide(j);
+    for (let j = 0; j < els.length; j++) {
+      settle(j);
+      els[j].wrap.classList.remove('arriving');
+    }
     drawBoard();
     for (let i = 0; i < els.length; i++) drawPiece(i);
     paintAll();
@@ -354,7 +398,7 @@ export function renderPuzzle(root, { go, id }) {
       return state.pieces.map((p, i) => {
         const h = homeOf(state, i);
         return {
-          id: puzzle.pieces[i].id, placed: p.placed, group: p.group, waiting: !!p.waiting,
+          id: puzzle.pieces[i].id, turn: p.turn, angle: els[i].angle, placed: p.placed, group: p.group, waiting: !!p.waiting,
           x: r.left + p.x, y: r.top + p.y, w: h.w, h: h.h, home: { x: r.left + h.x, y: r.top + h.y },
         };
       });
@@ -374,7 +418,7 @@ export function renderPuzzle(root, { go, id }) {
   return () => {
     alive = false;
     for (const t of timers) clearTimeout(t);
-    for (const t of glideTimers.values()) clearTimeout(t);
+    for (const t of motionTimers.values()) clearTimeout(t);
     hush();
     document.removeEventListener('visibilitychange', onHidden);
     window.removeEventListener('resize', onResize);

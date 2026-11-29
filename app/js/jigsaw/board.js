@@ -59,14 +59,16 @@ function ring(w, h, bw, bh, sw, sh, count) {
   return null;
 }
 
-export function layout(stage, puzzle) {
+export function layout(stage, puzzle, opts = {}) {
+  const turn = opts.turn === true || opts.turn === 'on';
   const w = stage.w - 2 * MARGIN, h = stage.h - 2 * MARGIN;
   const { cols, rows, aspect } = puzzle, count = cols * rows;
   const pad = 0.22 * Math.min(aspect / cols, 1 / rows);
   let slotCount = Math.min(count, 12);
   function at(scale) {
     const bw = aspect * scale, bh = scale;
-    const sw = (aspect / cols + 2 * pad) * scale, sh = (1 / rows + 2 * pad) * scale;
+    let sw = (aspect / cols + 2 * pad) * scale, sh = (1 / rows + 2 * pad) * scale;
+    if (turn) sw = sh = Math.max(sw, sh);
     let result = trays(w, h, bw, bh, sw, sh, slotCount);
     if (!result) {
       const across = trays(h, w, bh, bw, sh, sw, slotCount);
@@ -74,9 +76,9 @@ export function layout(stage, puzzle) {
     }
     result ??= ring(w, h, bw, bh, sw, sh, slotCount);
     if (!result) return null;
-    const slots = count > 12 ? result.slots.slice(0, slotCount) : result.slots;
+    const slots = slotCount < count ? result.slots.slice(0, slotCount) : result.slots;
     return {
-      stage: { w: stage.w, h: stage.h },
+      stage: { w: stage.w, h: stage.h }, turn,
       scale, board: { x: MARGIN + result.x, y: MARGIN + result.y, w: bw, h: bh },
       slot: { w: sw, h: sh }, slots: slots.map(({ x, y }) => ({ x: MARGIN + x, y: MARGIN + y })),
     };
@@ -84,7 +86,7 @@ export function layout(stage, puzzle) {
 
   // Shrinking preserves a fit. Search below the touch target too, for small windows.
   let low = 0, high = Math.min(w / aspect, h);
-  if (count > 12) {
+  if (slotCount < count || turn) {
     const minimum = MIN_BODY / Math.min(aspect / cols, 1 / rows);
     while (slotCount > 6 && !at(minimum)) slotCount--;
     if (at(minimum)) low = minimum;
@@ -104,7 +106,7 @@ export function layout(stage, puzzle) {
  * away, taking the first whose pieces reach MIN_BODY on every stage. If none does (a small window),
  * the squarest exact grid.
  */
-export function chooseGrid(n, aspect, stages) {
+export function chooseGrid(n, aspect, stages, opts) {
   const grids = [];
   for (let cols = 2; cols <= 6; cols++) {
     for (let rows = 2; rows <= 6; rows++) {
@@ -116,7 +118,7 @@ export function chooseGrid(n, aspect, stages) {
   const skew = (a, b) => (Math.abs(a.skew - b.skew) > 1e-9 ? a.skew - b.skew : 0);
   grids.sort((a, b) => a.off - b.off || skew(a, b) || (aspect >= 1 ? b.cols - a.cols : a.cols - b.cols));
   const fits = ({ cols, rows }) => stages.every((stage) => {
-    const lay = layout(stage, { cols, rows, aspect });
+    const lay = layout(stage, { cols, rows, aspect }, opts);
     return lay && Math.min(aspect / cols, 1 / rows) * lay.scale >= MIN_BODY - 1e-9;
   });
   const { cols, rows } = grids.find(fits) ?? grids[0];
@@ -135,8 +137,9 @@ function inSlot(state, index, slot) {
 }
 
 /** `avoid`: the previous visit's starting arrangement (`state.start`), so a new visit looks new. */
-export function createPuzzle(puzzle, lay, seed, avoid = null, { free = false } = {}) {
-  const state = { puzzle, lay, free, pieces: puzzle.pieces.map(({ id }) => ({ id, waiting: false })), held: new Map(), start: avoid };
+export function createPuzzle(puzzle, lay, seed, avoid = null, { free = false, turn = lay.turn } = {}) {
+  const pieces = puzzle.pieces.map(({ id }) => ({ id }));
+  const state = { puzzle, lay, free, turn: turn === true || turn === 'on', pieces, held: new Map(), start: avoid };
   restart(state, seed);
   return state;
 }
@@ -160,23 +163,57 @@ function arrange(state, seed) {
     const j = Math.floor(rand() * (i + 1));
     [slots[i], slots[j]] = [slots[j], slots[i]];
   }
-  if (state.pieces.length > 12) {
-    for (const [i, p] of state.pieces.entries()) {
-      Object.assign(p, { x: 0, y: 0, z: -1, placed: false, waiting: true, group: i });
-    }
+  state.turnRandom = seeded(`${seed}|turn`);
+  state.dealOrder = null;
+  for (const [i, p] of state.pieces.entries()) {
+    Object.assign(p, { x: 0, y: 0, z: -1, placed: false, waiting: true, group: i, turn: 0 });
+  }
+  const slotOf = new Map();
+  let out = [...state.pieces.keys()];
+  if (slots.length < out.length) {
     state.dealOrder = connectedOrder(state.puzzle, rand);
-    const slotOf = new Map();
-    while (slots.length) {
-      const i = state.dealOrder.shift();
+    out = state.dealOrder.splice(0, slots.length);
+  }
+  if (state.dealOrder && state.free) {
+    if (state.turn) dealStartingTurns(state, out);
+    for (const i of out) {
       const slot = dealOne(state, i, slots);
       slotOf.set(i, slot);
       slots.splice(slots.indexOf(slot), 1);
     }
-    clearReach(state, slotOf);
-    const where = Array(state.pieces.length).fill('-');
-    for (const [i, slot] of slotOf) where[i] = state.lay.slots.indexOf(slot);
-    return where.join(' ');
+  } else {
+    for (const [slot, i] of assignSlots(state, slots, out)) {
+      Object.assign(state.pieces[i], inSlot(state, i, slot), { z: out.indexOf(i), waiting: false });
+      slotOf.set(i, slot);
+    }
+    if (state.turn) dealStartingTurns(state, [...slotOf.keys()]);
   }
+  if (state.free) separateNeighbours(state, slotOf);
+  const where = Array(state.pieces.length).fill('-');
+  for (const [i, slot] of slotOf) where[i] = state.lay.slots.indexOf(slot);
+  return where.join(' ');
+}
+
+// Orientation has its own stream. Repair only the missing opening actions.
+function dealStartingTurns(state, out) {
+  const upright = (i) => state.pieces[i].turn === 0;
+  for (const i of out) state.pieces[i].turn = Math.floor(state.turnRandom() * 4);
+  if (!out.some(upright)) state.pieces[out[0]].turn = 0;
+  if (state.free) {
+    const beside = (i, j) => neighbours(state.puzzle.pieces[i], state.puzzle.pieces[j]);
+    if (!out.some((i) => upright(i) && out.some((j) => upright(j) && beside(i, j)))) {
+      const i = out.find(upright);
+      state.pieces[out.find((j) => beside(i, j))].turn = 0;
+    }
+  }
+  // The opening patch is connected. Keep an adjacent pair upright even on an all-zero draw.
+  if (out.every(upright)) {
+    const neighbour = out.find((j) => neighbours(state.puzzle.pieces[out[0]], state.puzzle.pieces[j]));
+    state.pieces[out.find((i) => i !== out[0] && i !== neighbour)].turn = 1;
+  }
+}
+
+function assignSlots(state, slots, out) {
   // Only a small window can put a slot within snapping distance. If a piece has
   // no safe free slot, try moving an earlier piece to make room for it.
   const safe = state.pieces.map((_, i) => {
@@ -204,22 +241,28 @@ function arrange(state, seed) {
     }
     return false;
   }
-  for (const i of state.pieces.keys()) {
+  for (const i of out) {
     if (!assign(i, new Set())) sparePieces.push(i);
   }
   // Below the minimum target size even the best assignment may have unavoidable near homes.
   const spareSlots = slots.filter((s) => !owner.has(s));
   sparePieces.forEach((i, j) => owner.set(spareSlots[j], i));
-  const where = [];
-  for (const [slot, i] of owner) {
-    Object.assign(state.pieces[i], inSlot(state, i, slot), { placed: false, z: i, group: i });
-    where[i] = state.lay.slots.indexOf(slot);
-  }
-  return where.join(' ');
+  return owner;
 }
 
 function neighbours(a, b) {
   return Math.abs(a.row - b.row) + Math.abs(a.col - b.col) === 1;
+}
+
+// Body top-left offset in stage pixels when the two home centres turn together.
+function homeOffset(state, from, to) {
+  const a = state.puzzle.pieces[from].home, b = state.puzzle.pieces[to].home;
+  const turn = state.pieces[from].turn, scale = state.lay.scale;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  if (!turn) return [dx * scale, dy * scale];
+  const dw = (b.w - a.w) / 2, dh = (b.h - a.h) / 2;
+  const [x, y] = rotate(dx + dw, dy + dh, turn);
+  return [(x - dw) * scale, (y - dh) * scale];
 }
 
 // Every prefix of this order is connected, regardless of how play groups or places its members.
@@ -263,11 +306,12 @@ function dealOne(state, index, slots) {
   const boxes = [];
   for (const [j, p] of state.pieces.entries()) {
     if (p.waiting) continue;
-    const other = state.puzzle.pieces[j], { home, bbox } = other;
+    const other = state.puzzle.pieces[j], { home } = other, bbox = outlineBox(other, p.turn);
     const left = p.x + (bbox.x - home.x) * scale, top = p.y + (bbox.y - home.y) * scale;
     boxes.push({ left, top, right: left + bbox.w * scale, bottom: top + bbox.h * scale });
-    if (state.free && neighbours(piece, other)) {
-      targets.push({ x: p.x + (piece.home.x - home.x) * scale, y: p.y + (piece.home.y - home.y) * scale });
+    if (state.free && p.turn === state.pieces[index].turn && neighbours(piece, other)) {
+      const [dx, dy] = homeOffset(state, j, index);
+      targets.push({ x: p.x + dx, y: p.y + dy });
     }
   }
   let best;
@@ -301,47 +345,31 @@ function looseCount(state) {
   return new Set(state.pieces.filter((p) => !p.waiting && !p.placed).map((p) => p.group)).size;
 }
 
-// Whether piece i, where it is, starts out of reach: of its home (frame mode), or of where it would sit
-// beside each neighbour that is out (free mode). A pick-up and release then never snaps or joins.
-function clear(state, i) {
-  const { scale } = state.lay, piece = state.puzzle.pieces[i], p = state.pieces[i];
-  const reach = snapDistance(piece, scale);
-  if (!state.free) {
-    const home = homeOf(state, i);
-    return Math.hypot(p.x - home.x, p.y - home.y) > reach;
-  }
-  for (const [j, q] of state.pieces.entries()) {
-    if (q.waiting || j === i || !neighbours(piece, state.puzzle.pieces[j])) continue;
-    const other = state.puzzle.pieces[j];
-    const x = q.x + (piece.home.x - other.home.x) * scale, y = q.y + (piece.home.y - other.home.y) * scale;
-    if (Math.hypot(p.x - x, p.y - y) <= reach) return false;
-  }
-  return true;
-}
-
-// The opening deal places pieces one at a time, so an early choice can leave a later piece in reach
-// with no safe slot left. Swap slots between two dealt pieces where that clears both.
-function clearReach(state, slotOf) {
-  const dealt = [...slotOf.keys()];
-  const stuck = () => dealt.filter((k) => !clear(state, k)).length;
-  const put = (i, slot) => Object.assign(state.pieces[i], inSlot(state, i, slot));
-  for (const i of dealt) {
-    if (clear(state, i)) continue;
-    const before = stuck();
-    for (const j of dealt) {
-      if (j === i) continue;
-      const a = slotOf.get(i), b = slotOf.get(j);
-      put(i, b);
-      put(j, a);
-      if (clear(state, i) && stuck() < before) {
-        slotOf.set(i, b);
-        slotOf.set(j, a);
-        break;
+// Swap neighbours already within reach. Within each turn, each swap strictly increases
+// the sum of squared distances from the rotated homes, so the swaps terminate.
+function separateNeighbours(state, slotOf) {
+  const { cols, pieces } = state.puzzle, scale = state.lay.scale;
+  let swapped;
+  do {
+    swapped = false;
+    for (const [i] of slotOf) {
+      const p = state.pieces[i], a = pieces[i], reach = snapDistance(a, scale);
+      for (const j of [i + 1, i + cols]) {
+        if (!slotOf.has(j) || !neighbours(a, pieces[j])) continue;
+        const q = state.pieces[j];
+        if (p.turn !== q.turn) continue;
+        const dx = q.x - p.x, dy = q.y - p.y;
+        const [hx, hy] = homeOffset(state, i, j);
+        if (dx * hx + dy * hy <= 0 || Math.hypot(dx - hx, dy - hy) > reach) continue;
+        const first = slotOf.get(i), second = slotOf.get(j);
+        slotOf.set(i, second);
+        slotOf.set(j, first);
+        Object.assign(p, inSlot(state, i, second));
+        Object.assign(q, inSlot(state, j, first));
+        swapped = true;
       }
-      put(i, a);
-      put(j, b);
     }
-  }
+  } while (swapped);
 }
 
 // After a drop that placed a piece or joined groups: deal one piece for each thing the drop took out
@@ -353,6 +381,7 @@ function refill(state, freed) {
   const dealt = [];
   while (state.dealOrder.length && dealt.length < freed && loose < cap) {
     const i = state.dealOrder.shift();
+    if (state.turn) state.pieces[i].turn = Math.floor(state.turnRandom() * 4);
     dealOne(state, i, state.lay.slots);
     dealt.push(i);
     loose++;
@@ -371,30 +400,60 @@ function heldGroups(state) {
   return new Set(Array.from(state.held.values(), ({ index }) => state.pieces[index].group));
 }
 
-export function pickAt(state, x, y, pointerId) {
+// Outline bounds in the cut's coordinate system, rotated about the body's centre.
+// At quarter turns these are exact. During a transition they enclose the drawn outline.
+export function outlineBox({ home, bbox }, turn) {
+  if (!turn) return bbox;
+  const a = turn * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+  const cx = home.x + home.w / 2, cy = home.y + home.h / 2;
+  const dx = bbox.x + bbox.w / 2 - cx, dy = bbox.y + bbox.h / 2 - cy;
+  const w = Math.abs(c) * bbox.w + Math.abs(s) * bbox.h;
+  const h = Math.abs(s) * bbox.w + Math.abs(c) * bbox.h;
+  return { x: cx + c * dx - s * dy - w / 2, y: cy + s * dx + c * dy - h / 2, w, h };
+}
+
+// Rotate a vector in the screen's clockwise coordinate system.
+function rotate(x, y, turn) {
+  const a = turn * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+  return [c * x - s * y, s * x + c * y];
+}
+
+// A drawn pose during a glide or turn may differ from the settled model pose.
+export function pickAt(state, x, y, pointerId, drawn) {
   if (state.held.has(pointerId)) return -1;
   const busy = heldGroups(state);
-  const scale = state.lay.scale;
-  let index = -1;
+  const scale = state.lay.scale, slop = 16 / scale;
+  let index = -1, dx, dy;
   for (const [i, p] of state.pieces.entries()) {
     if (p.waiting || p.placed || busy.has(p.group) || (index >= 0 && p.z <= state.pieces[index].z)) continue;
-    const { home, poly } = state.puzzle.pieces[i];
-    const px = home.x + (x - p.x) / scale, py = home.y + (y - p.y) / scale;
-    if (inside(poly, px, py) || distance(poly, px, py) <= 16 / scale) index = i;
+    const piece = state.puzzle.pieces[i], { home, poly } = piece;
+    const pose = drawn?.get(i) ?? p, box = outlineBox(piece, pose.turn);
+    const px = home.x + (x - pose.x) / scale, py = home.y + (y - pose.y) / scale;
+    if (px < box.x - slop || px > box.x + box.w + slop || py < box.y - slop || py > box.y + box.h + slop) continue;
+    const cx = home.x + home.w / 2, cy = home.y + home.h / 2;
+    const [u, v] = rotate(px - cx, py - cy, -pose.turn);
+    if (!inside(poly, cx + u, cy + v) && distance(poly, cx + u, cy + v) > slop) continue;
+    index = i;
+    // Keep this point of the picture under the finger as its turn finishes.
+    const [gx, gy] = rotate(u, v, p.turn);
+    dx = (home.w / 2 + gx) * scale;
+    dy = (home.h / 2 + gy) * scale;
   }
   if (index >= 0) {
-    const p = state.pieces[index];
     const members = groupOf(state, index).sort((a, b) => state.pieces[a].z - state.pieces[b].z);
     const origins = members.map((i) => ({ i, x: state.pieces[i].x, y: state.pieces[i].y, z: state.pieces[i].z }));
-    state.held.set(pointerId, { index, origins, dx: x - p.x, dy: y - p.y });
+    state.held.set(pointerId, { index, origins, dx, dy });
     let z = Math.max(...state.pieces.map((piece) => piece.z));
     for (const i of members) state.pieces[i].z = ++z;
   }
   return index;
 }
 
-// The group's outline in board units, including knobs. Joined pieces keep their home offsets.
-function bounds(state, members) {
+// At a quarter turn, rotating the group's upright bounding box gives its exact
+// turned bounds. Use the reference body's centre as the common rotation origin.
+function bounds(state, members, reference) {
+  const piece = state.puzzle.pieces[reference], turn = state.pieces[reference].turn;
+  if (members.length === 1) return outlineBox(piece, turn);
   let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
   for (const i of members) {
     const { x, y, w, h } = state.puzzle.pieces[i].bbox;
@@ -403,25 +462,57 @@ function bounds(state, members) {
     right = Math.max(right, x + w);
     bottom = Math.max(bottom, y + h);
   }
-  return { left, top, right, bottom };
+  const bbox = { x: left, y: top, w: right - left, h: bottom - top };
+  return outlineBox({ home: piece.home, bbox }, turn);
 }
 
 // Place members relative to the top-left of a reference piece's body at (x, y).
 function positionGroup(state, members, reference, x, y) {
-  const base = state.puzzle.pieces[reference].home;
   for (const i of members) {
-    const home = state.puzzle.pieces[i].home;
-    state.pieces[i].x = x + (home.x - base.x) * state.lay.scale;
-    state.pieces[i].y = y + (home.y - base.y) * state.lay.scale;
+    const [dx, dy] = homeOffset(state, reference, i);
+    state.pieces[i].x = x + dx;
+    state.pieces[i].y = y + dy;
   }
+}
+
+function clampAxis(value, min, max) {
+  return min > max ? (min + max) / 2 : Math.max(min, Math.min(value, max));
 }
 
 function clamp(state, index, { x, y } = state.pieces[index]) {
   const members = groupOf(state, index), { scale, stage } = state.lay;
-  const { left, top, right, bottom } = bounds(state, members), home = state.puzzle.pieces[index].home;
-  x = Math.max((home.x - left) * scale, Math.min(x, stage.w - (right - home.x) * scale));
-  y = Math.max((home.y - top) * scale, Math.min(y, stage.h - (bottom - home.y) * scale));
-  if (x !== state.pieces[index].x || y !== state.pieces[index].y) positionGroup(state, members, index, x, y);
+  const box = bounds(state, members, index), home = state.puzzle.pieces[index].home;
+  const minX = (home.x - box.x) * scale, minY = (home.y - box.y) * scale;
+  x = clampAxis(x, minX, minX + stage.w - box.w * scale);
+  y = clampAxis(y, minY, minY + stage.h - box.h * scale);
+  if (x === state.pieces[index].x && y === state.pieces[index].y) return false;
+  positionGroup(state, members, index, x, y);
+  return true;
+}
+
+/** Singles turn about their body centre. Groups turn instantly about their outline centre. */
+export function turnPiece(state, i) {
+  const p = state.pieces[i];
+  if (!state.turn || p.waiting || p.placed || heldGroups(state).has(p.group) || isDone(state)) return null;
+  const { home, poly } = state.puzzle.pieces[i], { stage, scale } = state.lay;
+  const members = groupOf(state, i), turn = (p.turn + 1) % 4;
+  if (members.length > 1) {
+    const box = bounds(state, members, i);
+    const dx = (box.x + box.w / 2 - home.x - home.w / 2) * scale;
+    const dy = (box.y + box.h / 2 - home.y - home.h / 2) * scale;
+    for (const j of members) state.pieces[j].turn = turn;
+    // From body centre to pivot is (dx, dy), and back after a clockwise turn is (dy, -dx).
+    positionGroup(state, members, i, p.x + dx + dy, p.y + dy - dx);
+    clamp(state, i);
+    return { animate: false };
+  }
+  const cx = home.x + home.w / 2, cy = home.y + home.h / 2;
+  const radius = Math.max(...poly.map(([x, y]) => Math.hypot(x - cx, y - cy))) * scale;
+  const x = p.x + home.w / 2 * scale, y = p.y + home.h / 2 * scale;
+  const animate = radius <= Math.min(x, y, stage.w - x, stage.h - y);
+  p.turn = turn;
+  clamp(state, i);
+  return { animate };
 }
 
 /** Stop the whole group at the edge and follow again when the finger comes back. */
@@ -438,12 +529,11 @@ function closestNeighbour(state, index, busy) {
     const p = state.pieces[i], a = state.puzzle.pieces[i];
     const reach = snapDistance(a, scale);
     for (const [j, q] of state.pieces.entries()) {
-      if (q.waiting || p.group === q.group || busy.has(q.group)) continue;
+      if (q.turn !== p.turn || q.waiting || p.group === q.group || busy.has(q.group)) continue;
       const b = state.puzzle.pieces[j];
       if (!neighbours(a, b)) continue;
-      const dx = q.x - (p.x + (b.home.x - a.home.x) * scale);
-      const dy = q.y - (p.y + (b.home.y - a.home.y) * scale);
-      const gap = Math.hypot(dx, dy);
+      const [dx, dy] = homeOffset(state, i, j);
+      const gap = Math.hypot(q.x - (p.x + dx), q.y - (p.y + dy));
       if (gap <= reach && (!best || gap < best.gap)) best = { member: i, neighbour: j, gap };
     }
   }
@@ -462,11 +552,13 @@ function dropFree(state, index) {
   const busy = heldGroups(state);
   const first = closestNeighbour(state, index, busy);
   if (first) {
-    // The dropped group goes to its first neighbour. From then on it stays still and others join it.
+    // The dropped group goes to its first neighbour. Further neighbours come to the merged group.
     joinTo(state, first.member, first.neighbour);
-    let next;
-    while ((next = closestNeighbour(state, index, busy))) joinTo(state, next.neighbour, next.member);
-    clamp(state, index);
+    // A clamp can bring another neighbour into reach. Without another join the next clamp is a no-op.
+    do {
+      let next;
+      while ((next = closestNeighbour(state, index, busy))) joinTo(state, next.neighbour, next.member);
+    } while (clamp(state, index));
     // One layer for the whole joined group, on top (in its old order), so nothing sits between members.
     const members = groupOf(state, index).sort((a, b) => state.pieces[a].z - state.pieces[b].z);
     let z = Math.max(...state.pieces.map((piece) => piece.z));
@@ -480,7 +572,7 @@ function dropFrame(state, index) {
   const p = state.pieces[index], home = homeOf(state, index);
   clamp(state, index);
   // Body and home have equal dimensions, so their centres differ by this same offset.
-  p.placed = Math.hypot(p.x - home.x, p.y - home.y) <= snapDistance(state.puzzle.pieces[index], state.lay.scale);
+  p.placed = !p.turn && Math.hypot(p.x - home.x, p.y - home.y) <= snapDistance(state.puzzle.pieces[index], state.lay.scale);
   if (p.placed) Object.assign(p, { x: home.x, y: home.y });
   return { index, placed: p.placed };
 }
@@ -524,9 +616,9 @@ export function relayout(state, lay) {
   if (state.free) {
     for (const [i, p] of state.pieces.entries()) {
       if (p.waiting || p.group !== i) continue;
-      const members = groupOf(state, i), { left, top, right, bottom } = bounds(state, members);
+      const members = groupOf(state, i), box = bounds(state, members, i);
       const home = state.puzzle.pieces[i].home;
-      const cx = (left + right) / 2 - home.x, cy = (top + bottom) / 2 - home.y;
+      const cx = box.x + box.w / 2 - home.x, cy = box.y + box.h / 2 - home.y;
       const x = (p.x + cx * old.scale) / before.w * after.w - cx * lay.scale;
       const y = (p.y + cy * old.scale) / before.h * after.h - cy * lay.scale;
       positionGroup(state, members, i, x, y);
@@ -545,7 +637,7 @@ export function relayout(state, lay) {
     const body = state.puzzle.pieces[i].home;
     const targetX = (p.x + body.w * old.scale / 2) / before.w * after.w;
     const targetY = (p.y + body.h * old.scale / 2) / before.h * after.h;
-    if (state.dealOrder) {
+    if (state.dealOrder || lay.slots.length < state.pieces.length) {
       clamp(state, i, { x: targetX - body.w * lay.scale / 2, y: targetY - body.h * lay.scale / 2 });
       continue;
     }
@@ -558,6 +650,6 @@ export function relayout(state, lay) {
 
 export function isDone(state) {
   if (state.pieces.some((p) => p.waiting)) return false;
-  if (state.free) return state.pieces.every((p) => p.group === state.pieces[0].group);
+  if (state.free) return state.pieces[0].turn === 0 && state.pieces.every((p) => p.group === state.pieces[0].group);
   return state.pieces.every((piece) => piece.placed);
 }

@@ -16,15 +16,16 @@ Home screen's corner shows ✓, it works with no connection at all.
   with the letter (X's end with its sound: box, socks).
 - **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
-  in and says the sound. There is no score and no wrong sound. Two pictures with no emoji, an
-  igloo and a quilt, are drawn.
+  in and says the sound. There is no score and no wrong sound. Three pictures with no emoji, an
+  igloo, a quilt and a zipper, are drawn.
 - **Counting:** number cards from 0 to 20 have a ten-frame (two for 11–20) that counts out loud as
   the child taps. The last one says what was counted: "five turtles", or 五隻烏龜. From 11, the
   first ten are counted first, and the end says "ten and four more… fourteen cookies".
 - **Number play:** small games for the next steps after counting, chosen from early-math research.
   Dot cards for seeing 1–5 at a glance; Bear's bowl ("Can you give Bear three strawberries?"), for
-  making a set of a given size; and a pond where one duck comes in or goes out ("One more… four
-  ducks"). Each says what happened. Nothing is scored.
+  making a set of a given size (tap Bear to give him the bowl: he counts it aloud and says how many,
+  the bowl turns green when it's what he asked for, and otherwise he asks again); and a pond where
+  one duck comes in or goes out ("One more… four ducks"). Each says what happened. Nothing is scored.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
   a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
   stays when the finger lifts. Digits, letters and
@@ -33,13 +34,18 @@ Home screen's corner shows ✓, it works with no connection at all.
   any order and either way. A loop (circle, square, triangle, star) can start anywhere on it; the
   heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
 - **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure.
-- **Puzzles:** jigsaws of your own photos, with 4 to 24 pieces (9 is the default), classic or wavy.
+- **Puzzles:** jigsaws of your own photos, with a choice of about 4 to 24 pieces (9 is the default), classic or wavy.
   Above 12, up to 12 pieces are out at a time, and more come as pieces go in. A parent adds photos
   from the iPad's Photos in the parent area. The pieces start around the frame, which can show
   a faint copy of the photo, the pieces' shapes, both or neither. A piece dropped near its place glides
   in with a light click (which can be turned off) and stays; anywhere else, it stays where it was
   dropped. Or, with no frame, pieces join their neighbours when put next to them and then move together.
-  When the last piece is in, the photo is whole, and the app waits. There's no score.
+  With **Turned pieces** on, some pieces start sideways or upside down. A tap silently turns a piece
+  or a joined group a quarter turn clockwise.
+  Pieces go into the frame upright. In free play, neighbours turned the same way click together
+  when their edges line up. If the whole photo is sideways or upside down, tap it until it's upright
+  to finish. Fewer pieces may be out at a time, since turned pieces need more room.
+  Once the puzzle is finished, the seams fade and the app waits. There's no score.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws
   nothing, doesn't count toward a trace, and doesn't press buttons.
 - **Calm by design:** sound plays only in answer to the child's touch. Nothing autoplays, and
@@ -48,7 +54,7 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
   both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest
-  number Bear asks for, and the puzzle photos, pieces and how puzzles play. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  number Bear asks for, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 
 ## Voices

@@ -46,7 +46,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     emoji?, word?, count_emoji? and count_clips? (numbers 1–20: {en, zh}, said after the last
     object), teen_clips? (11–20: {en, zh}, "ten and four more", said before it), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
     ("latin:a"–"latin:z"), `words` ({word, emoji or art, clip, ipa, first, last, quiz, also?}; `art` names a drawing in
-    `app/js/art.js`, for a word with no emoji: igloo, quilt; the first is
+    `app/js/art.js`, for a word with no emoji: igloo, quilt, zipper (drawn on 2026-11-29: the only
+    zipper emoji, 🤐, is a face, and the owner found it odd); the first is
     the item's own `word`; `also` lists other names a child gives the picture) and `phonics` ({ipa, at, first, last, sound, prompt}: the quiz's sound and
     clips). Every item opens a card; tracing starts from the card.
   - `content/glyphs/latin.json` holds SVG path strokes in a 100-unit box, in stroke order, each
@@ -64,7 +65,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   service worker never sees them. `jigsaw/cut.js` cuts a photo into pieces (a closed outline plus a
   home rectangle in board units; any later cutter, such as fun shapes or people's outlines, returns the
   same format; `style: 'wavy'` is the first), and `jigsaw/board.js` lays out the board and slots, chooses
-  a big puzzle's grid for the iPad (`chooseGrid`), deals a big puzzle's pieces a few at a time, and
+  a big puzzle's grid for the iPad (`chooseGrid`), deals pieces a few at a time when tray space is limited, and
   moves pieces (into the frame, or in free mode joined into groups that move as one). Both are pure
   and tested with `node --test`.
 - Number play (`app/js/play.js`, pure and tested; `app/js/screens/play.js`, `dots.js`, `bowl.js`,
@@ -132,10 +133,20 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - **Pieces:** 4, 6, 9 (default), 12, 16, 20 or 24 (16–24 asked for on 2026-11-29), classic or wavy
     (a parent setting: wavy edges are gentle waves with no knob). Above 12, `chooseGrid` measures this
     iPad both ways up and takes the exact count's squarest grid whose pieces reach 88 pt, else the
-    nearest count that does (every offered count is exact on the six iPad sizes tested).
+    nearest count that does (with turning off, every offered count is exact on the six iPad sizes tested).
+  - **Turned pieces** (asked for on 2026-11-29; that evening the owner asked that pieces turned the same way join too) is off by default. When a parent switches it on, a
+    short tap silently turns a piece or group a quarter turn clockwise. A single piece turns about its
+    body centre in 200 ms (instantly near an edge). A group turns instantly about its outline centre.
+    Pieces fit the frame upright. In free play, neighbours turned the same way join at the matching
+    edge in any of the four orientations. Turn the assembled photo upright to finish. Each
+    opening deal has a turned piece and an upright piece (two upright neighbours in free play).
+    Square slots keep turned outlines off the board. If the pieces would be smaller than 88 pt, even
+    a small puzzle can use fewer slots, down to six, and deal the rest during play. Across the six
+    tested iPad viewports, the only count change with turning on is 24 to 25 on the 768 × 1024 iPad
+    in either orientation, for photo width/height ratios between about 0.88848 and 1.03861.
   - **Big puzzles** keep at most 12 pieces out (fewer, not under 6, where 12 slots and 88-pt pieces
     don't both fit). The rest wait, unseen. The deal is a connected patch of the grid that grows from
-    its edge, so in "To each other" a join is always possible. Each placement or join brings one piece
+    its edge, so in "To each other" a neighbouring piece is always available. Each placement or join brings one piece
     for each thing it took out of play (a fade of 200 ms, as part of the drop), never more, and the
     loose pieces stay at 11 or fewer once Start over shows: 12 things to touch. A new piece goes in an
     empty slot out of snapping and joining reach if there is one, else the least covered, on top.
@@ -149,10 +160,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - **"To each other"** (a parent setting, added the same day): no frame. A piece or group dropped
     within that distance of where it belongs next to a neighbour glides to it and joins; anything
     else that then fits joins too. A piece or group another finger is holding is left out until it
-    is dropped. A group moves, and stops at the tray's edge, as one. When all are
-    one group the photo is whole and stays put. A group can come to rest over a loose piece (after a
-    rotation, say); the child moves it to find the piece.
-  - **The end:** when the last piece is in, the seams fade (300 ms) and the photo is whole.
+    is dropped. A group moves, and stops at the tray's edge, as one. A group wider or taller than
+    the tray stays centred along that dimension. When all are one upright group the photo stays put.
+    A group can come to rest over a loose piece (after a rotation, say); the child moves it to find
+    the piece.
+  - **The end:** once the photo is whole and upright, the seams fade (300 ms).
   - **Sound:** a light click as a piece lands in place or joins another (asked for on 2026-11-28; a
     parent setting turns it off). It is calm rule 3's one soft tone, after the child's own drop, never
     on a tap. It is made in the browser (`click()` in `app/js/audio.js`), not a file. No voice: a photo
@@ -169,9 +181,13 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - **Bear's bowl:** making a set of N on request ("Can you give Bear three strawberries?" /
     可以給小熊三顆草莓嗎？). The question is said only after a tap (the tile, ›, the ear button or
     Bear's sign, which shows the numeral). A strawberry tapped goes into the bowl, or back, and the
-    running count is said (support; stopping at the number is the child's). Tapping Bear says how many
-    Bear has; when it matches, the bowl fills in softly, like the quiz's right answer, and nothing
-    marks a mismatch. A parent setting caps the request at 3, 5 (default) or 10; the supply is two
+    running count is said (support; stopping at the number is the child's). Tapping Bear (framed like a
+    button) hands him the bowl: he counts it aloud, marking each strawberry as its number is said, and
+    names the total ("one, two, three, four. Bear has four strawberries": counting, then the set named,
+    the modelling the research favours). When it matches, the bowl fills in softly as the total is
+    said, like the quiz's right answer; when it doesn't, he asks again, with no other mark. (Until
+    2026-11-29 Bear only said the total, and the owner couldn't tell how to hand over the bowl or
+    whether it was right; the parent screen now says how.) A parent setting caps the request at 3, 5 (default) or 10; the supply is two
     more than the cap (up to 12 strawberries: like a frame's counters, one activity, not 12 choices).
   - **More and fewer:** a pond of 0–10 ducks in two rows of five. One control brings a duck in, one
     takes one out ("One more… four ducks"; at zero "no ducks"); the one that can't act is faded.
