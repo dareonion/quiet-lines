@@ -135,6 +135,8 @@ def test_letter_words_and_phonics(catalog):
     clips = catalog["clips"]
     # A 中文 card's picture may appear only with the same meaning (👂 ear is 耳; 🐘 is 大, "big").
     hanzi_emoji = {i["emoji"]: i["label"]["en"] for i in catalog["items"] if i["kind"] == "hanzi" and i.get("emoji")}
+    # A word without an emoji has a drawing instead (app/js/art.js: igloo, quilt).
+    art = set(re.search(r"export const ART = \{([^}]*)\}", (ROOT / "app/js/art.js").read_text()).group(1).replace(" ", "").split(","))
     seen = set()
     for item in catalog["items"]:
         if item["kind"] != "letter":
@@ -151,13 +153,16 @@ def test_letter_words_and_phonics(catalog):
         assert clips[ph["sound"]]["ipa"] == clips[ph["prompt"]]["ipa"] == ph["ipa"]
         assert clips[ph["prompt"]]["at"] == ph["at"]
         for w in words:
-            assert set(w) - {"also"} == {"word", "emoji", "clip", "ipa", "first", "last", "quiz"}, w
+            picture = "art" if "art" in w else "emoji"
+            assert set(w) - {"also"} == {"word", picture, "clip", "ipa", "first", "last", "quiz"}, w
+            assert picture == "emoji" or w["art"] in art, w
             for name in w.get("also", []):   # other names a child gives the picture (🐰 bunny)
                 alt = PHONE.findall(name["ipa"])
                 assert set(name) == {"word", "ipa", "first", "last"} and (name["first"], name["last"]) == (alt[0], alt[-1])
             assert clips[w["clip"]]["lang"] == "en" and clips[w["clip"]]["text"].lower() == w["word"].lower()
-            assert w["emoji"] not in seen and hanzi_emoji.get(w["emoji"], w["word"]) == w["word"], w["emoji"]
-            seen.add(w["emoji"])
+            key = w.get("emoji") or f"art:{w['art']}"
+            assert key not in seen and hanzi_emoji.get(key, w["word"]) == w["word"], key
+            seen.add(key)
             sound = PHONE.findall(w["ipa"])
             assert (w["first"], w["last"]) == (sound[0], sound[-1]), w["word"]
             if w["quiz"]:

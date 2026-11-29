@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { pictureKey } from './art.js';
 import { fits, question, quizLetters } from './quiz.js';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../content/catalog.json', import.meta.url)));
@@ -16,7 +17,7 @@ test('every question has three different pictures and exactly one that fits', ()
       if (!targets.length) { assert.equal(q, null, item.id); continue; }
       asked++;
       assert.equal(q.choices.length, 3, item.id);
-      assert.equal(new Set(q.choices.map((w) => w.emoji)).size, 3, item.id);
+      assert.equal(new Set(q.choices.map(pictureKey)).size, 3, item.id);
       assert.equal(new Set(q.choices.map((w) => w.clip)).size, 3, item.id);
       assert.deepEqual(q.choices.filter((w) => fits(w, item.phonics)), [q.target], `${item.id} visit ${visit}`);
       assert.equal(q.target, targets[visit % targets.length], 'the right picture takes turns');
@@ -57,16 +58,26 @@ test('a shared first sound never makes a second right answer', () => {
 });
 
 test('a picture that fits by another common name is never a wrong choice', () => {
-  // 🎩 is also "top hat" (T), 🐰 "bunny" (B), 🐶 "puppy" and 📦 "package" (P), ⚽ "soccer ball"
-  // (S), 🍁 "maple leaf" (M).
-  const never = { 'letter.t': ['🎩'], 'letter.b': ['🐰'], 'letter.p': ['🐶', '📦'], 'letter.s': ['⚽'], 'letter.m': ['🍁'] };
-  for (const [id, emoji] of Object.entries(never)) {
+  // 🎩 is also "top hat" (T), 🐰 "bunny" and 🐞 "bug" (B), 🐶 "puppy", 📦 "package" and 🫅 "princess"
+  // (P), ⚽ "soccer ball" (S), 🍁 "maple leaf" (M), 🦎 "lizard" (L), 🫅 "king" (K), the quilt "blanket" (B),
+  // the igloo "house" (H).
+  const never = {
+    'letter.t': ['🎩'], 'letter.b': ['🐰', '🐞', 'art:quilt'], 'letter.p': ['🐶', '📦', '🫅'], 'letter.s': ['⚽'],
+    'letter.m': ['🍁'], 'letter.l': ['🦎'], 'letter.k': ['🫅'], 'letter.h': ['art:igloo'],
+  };
+  for (const [id, pictures] of Object.entries(never)) {
     for (let v = 0; v < 40; v++) {
       const q = question(byId[id], catalog, v);
-      assert.ok(!q.choices.some((w) => emoji.includes(w.emoji) && w !== q.target), `${id} visit ${v}`);
+      assert.ok(!q.choices.some((w) => pictures.includes(pictureKey(w)) && w !== q.target), `${id} visit ${v}`);
     }
   }
   assert.ok(fits(byId['letter.h'].words.find((w) => w.word === 'hat'), byId['letter.t'].phonics));
+  // Each other name keeps its picture out of that letter's questions, whatever the visits sample.
+  const word = (letter, name) => byId[letter].words.find((w) => w.word === name);
+  for (const [letter, name, other] of [
+    ['letter.i', 'iguana', 'letter.l'], ['letter.l', 'ladybug', 'letter.b'], ['letter.i', 'igloo', 'letter.h'],
+    ['letter.q', 'queen', 'letter.k'], ['letter.q', 'queen', 'letter.p'], ['letter.q', 'quilt', 'letter.b'],
+  ]) assert.ok(fits(word(letter, name), byId[other].phonics), `${name} in ${other}`);
 });
 
 test('only playable clips: silent prompts or pictures are never offered', () => {
@@ -81,4 +92,11 @@ test('only playable clips: silent prompts or pictures are never offered', () => 
   assert.equal(question(b, catalog, 0, (id) => recorded.has(id) && id !== 'word.dog.en'), null,
     'fewer than two other pictures: no question');
   assert.deepEqual(quizLetters(catalog, (id) => recorded.has(id)).map((i) => i.id), ['letter.b']);
+});
+
+test('every letter has a question: I with a short i, Q with three pictures', () => {
+  assert.equal(quizLetters(catalog).length, 26);
+  const right = (id, n) => [...Array(n).keys()].map((v) => question(byId[id], catalog, v).target.word);
+  assert.deepEqual(right('letter.i', 2), ['iguana', 'igloo']);             // ice cream, ice, island are long
+  assert.deepEqual(right('letter.q', 3), ['question mark', 'queen', 'quilt']);
 });

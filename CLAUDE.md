@@ -44,7 +44,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - `items`: `{id, kind: shape|number|letter|hanzi, glyph: "latin:<name>"|"hanzi:<char>", label?,
     emoji?, word?, count_emoji? and count_clips? (numbers 1–10: {en, zh}, said after the last
     object), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
-    ("latin:a"–"latin:z"), `words` ({word, emoji, clip, ipa, first, last, quiz, also?}; the first is
+    ("latin:a"–"latin:z"), `words` ({word, emoji or art, clip, ipa, first, last, quiz, also?}; `art` names a drawing in
+    `app/js/art.js`, for a word with no emoji: igloo, quilt; the first is
     the item's own `word`; `also` lists other names a child gives the picture) and `phonics` ({ipa, at, first, last, sound, prompt}: the quiz's sound and
     clips). Every item opens a card; tracing starts from the card.
   - `content/glyphs/latin.json` holds SVG path strokes in a 100-unit box, in stroke order, each
@@ -88,10 +89,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 81 items and 262 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
-  English reuses the letter I's "ice cream"), 0–10, A–Z with a–z and 104 picture words, and 31
+- 81 items and 265 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+  English reuses the letter I's "ice cream"), 0–10, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
-  questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`). Every item is
+  questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
+  quilt, iguana and ladybug, less insect, three more (2026-11-28). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -137,9 +139,16 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     rules out 🎩 "top hat", Q's /kw/ rules out cat and kite). 🐰 rabbit isn't a quiz answer
     for R ("bunny"). X asks
     "Which one ends with /ks/?" (box, fox, socks, six), since toddler words don't start with it.
-  - Short vowels for A E I O U. I has no picture a child names with a short i (ice cream and ice
-    are long; 🐞 reads as "bug"), so I has no quiz yet. Q's only quiz picture is ❓ "question
-    mark": 🦆 "quack" stays on the card but reads as "duck". A picture is used once, and a 中文
+  - Short vowels for A E I O U. I and Q had too few pictures; on 2026-11-28 the owner asked for
+    more rather than no quiz. I's quiz answers are 🦎 iguana (also "lizard") and a drawn igloo, the
+    one common short-i picture (no emoji has one); ice cream, ice and island are long. 🐞 was
+    "insect" until the owner said their child knows it as "ladybug": it moved to L (also "bug"). A
+    drawn inchworm was passed over: it would read as W's 🪱 worm.
+    Q's are ❓ question mark, 🫅 queen (also "king", "princess", "prince") and a drawn quilt (also
+    "blanket"); the igloo is also "house". 🦆 "quack" and 🤫 "quiet" stay on the card ("duck",
+    "shh"). Answers a child may name another way are accepted for these two letters only: the card
+    shows the same pictures, and tapping one says its name (nothing plays it unasked, so a child
+    who opens the quiz straight away may not have heard it). A picture is used once, and a 中文
     card's emoji only with the same meaning (🐘 and 🐜 mean 大 and 小 there).
   - Calm rules: the question is said only after a tap (the ear button, the ‹ › arrows or the
     speaker), never on a direct load, reload or history visit. Any picture says its word; the

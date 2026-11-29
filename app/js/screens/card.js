@@ -1,4 +1,5 @@
 import { icons } from '../icons.js';
+import { showPicture } from '../art.js';
 import { hasClip, playSequence, silence } from '../audio.js';
 import { clipsToSay, countClips, countDoneClips } from '../settings.js';
 import { pickerHashFor } from '../areas.js';
@@ -73,7 +74,7 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
     for (const w of item.words) {
       const pic = document.createElement('button');
       pic.className = 'card-emoji word-pic';
-      pic.textContent = w.emoji;
+      showPicture(pic, w);
       pic.setAttribute('aria-label', w.word);
       pic.addEventListener('click', () => speak(pic, [w.clip]));
       picture.append(pic);

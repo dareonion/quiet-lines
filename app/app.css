@@ -249,6 +249,8 @@ button {
   place-items: center;
   transition: background-color 250ms ease-out, box-shadow 250ms ease-out;
 }
+/* A drawn picture (app/js/art.js) sits where an emoji would, at about an emoji's size. */
+.card-emoji svg.art, .quiz-pic svg.art { width: 1.2em; height: 1.2em; display: block; }
 .quiz-pic.speaking { background: var(--paper-deep); }
 .quiz-pic.found { background: #dfe8dc; box-shadow: inset 0 0 0 4px var(--done), var(--shadow); }
 @media (orientation: portrait) {

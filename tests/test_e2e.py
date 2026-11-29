@@ -624,6 +624,15 @@ def _letter(name: str) -> dict:
     return next(i for i in catalog["items"] if i["id"] == f"letter.{name}")
 
 
+def _drawn(page, selector):
+    """A drawn picture (app/js/art.js) is about emoji-sized and actually has shapes in it."""
+    svg = page.locator(f"{selector} svg.art")
+    box = svg.bounding_box()
+    assert box and box["width"] > 60 and abs(box["width"] - box["height"]) < 1
+    inner = svg.evaluate("s => { const b = s.getBBox(); return [b.width, b.height, s.querySelectorAll('path, rect').length]; }")
+    assert inner[0] > 60 and inner[1] > 40 and inner[2] >= 3, inner
+
+
 @static_host
 def test_letter_card_shows_both_cases_words_and_traces_lowercase(server, page):
     _home(page, server)
@@ -632,6 +641,7 @@ def test_letter_card_shows_both_cases_words_and_traces_lowercase(server, page):
     assert page.locator(".card-glyph svg").count() == 2                  # I and i in one tile
     words = _letter("i")["words"]
     expect(page.locator(".card-words .word-pic")).to_have_count(len(words))
+    _drawn(page, '.card-words .word-pic[aria-label="igloo"]')            # drawn: no emoji for it
     page.evaluate("window.__plays = []")
     page.locator(".card-words .word-pic").nth(2).click()
     assert page.evaluate("window.__plays") == [[f"en-jenny/{words[2]['clip']}"]]
@@ -692,10 +702,24 @@ def test_quiz_asks_only_after_a_tap_and_marks_only_the_right_picture(server, pag
     page.wait_for_function("location.hash === '#/quiz/letter.b'")
     page.wait_for_timeout(300)
     assert page.evaluate("window.__plays.length") == count
-    page.goto(server["base"] + "/#/quiz/letter.i")                          # I has no question yet:
-    page.wait_for_function("location.hash === '#/card/letter.i'")           # its card, silently
-    assert page.locator('[data-act="quiz"]').count() == 0
-    assert page.evaluate("window.__plays.length") == count
+    page.goto(server["base"] + "/#/card/letter.i")                          # I asks with a short i:
+    rights = []
+    for _ in range(2):                                                      # the iguana, then the igloo
+        page.wait_for_selector(".card-letter")
+        page.locator('[data-act="quiz"]').click()
+        page.wait_for_selector(".quiz-pic")
+        assert page.evaluate("window.__plays.at(-1)") == ["en-jenny/quiz.i.en"]
+        right = page.locator(".quiz-pic[data-right]")
+        rights.append(right.get_attribute("aria-label"))
+        if rights[-1] == "igloo":
+            _drawn(page, ".quiz-pic[data-right]")
+        else:
+            assert right.locator("svg.art").count() == 0
+        page.locator('[data-act="back"]').click()
+    assert sorted(rights) == ["igloo", "iguana"]
+    page.goto(server["base"] + "/#/card/letter.q")                          # the quilt, drawn too
+    page.wait_for_selector(".card-letter")
+    _drawn(page, '.card-words .word-pic[aria-label="quilt"]')
 
 
 @pytest.mark.parametrize("server", ["fastapi"], indirect=True)

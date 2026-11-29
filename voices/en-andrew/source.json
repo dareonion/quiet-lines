@@ -469,6 +469,292 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "quiz.a.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.239,
+  "generated_at": "2026-11-29T00:04:02+00:00",
+  "ipa": "æ",
+  "sha256": "1217cd8ae830be66bc88421137708269a8c9ebcdf07eb5d81621b09b9cee6471",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='æ'>a</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with a?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.b.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.1,
+  "generated_at": "2026-11-29T00:04:05+00:00",
+  "ipa": "b",
+  "sha256": "1807125962e00d7e0c787483057c7d09fea6027eaf0676ac319965cf9bd36d21",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='b'>b</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with b?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.c.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.225,
+  "generated_at": "2026-11-29T00:04:08+00:00",
+  "ipa": "k",
+  "sha256": "85f5aab8b3d7cf8d22b282163dfd5cd3977cecab61e508cb71fd2f5d2d5d9acc",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='k'>c</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with c?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.d.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.203,
+  "generated_at": "2026-11-29T00:04:11+00:00",
+  "ipa": "d",
+  "sha256": "1754941aa40a3fa15c4e6cb21c6e9f90d0a452fe9f7f3905c18dc1d9fb0ac379",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='d'>d</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with d?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.e.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.246,
+  "generated_at": "2026-11-29T00:04:14+00:00",
+  "ipa": "ɛ",
+  "sha256": "b0a8a653099abecf4e6fe3611c7246b204d17991b9c66abdf047b0a0dae2c292",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='ɛ'>e</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with e?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.f.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.179,
+  "generated_at": "2026-11-29T00:04:17+00:00",
+  "ipa": "f",
+  "sha256": "950d9e630094c2e2e9b52757ebb19309b289365749c708f436199386f0e0f3cc",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='f'>f</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with f?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.g.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.16,
+  "generated_at": "2026-11-29T00:04:20+00:00",
+  "ipa": "ɡ",
+  "sha256": "aa3c06f361570005bd23650eac00e6022097634cb2285ee87aafc56db59ef567",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='ɡ'>g</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with g?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.h.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.163,
+  "generated_at": "2026-11-29T00:04:23+00:00",
+  "ipa": "h",
+  "sha256": "289d5ccde9bd22ff90baf0b2b96381791221f81836dde290f6d1bb92bfffd6ae",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='h'>h</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with h?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.i.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.188,
+  "generated_at": "2026-11-29T00:04:27+00:00",
+  "ipa": "ɪ",
+  "sha256": "1aca5f5f0fd5e1b2311d666b8953572258b3689a6fac626920a4d62bde8e1992",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='ɪ'>i</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with i?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.j.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.274,
+  "generated_at": "2026-11-29T00:04:30+00:00",
+  "ipa": "dʒ",
+  "sha256": "02e3e20f2ae3cbbab1377e6354133e510310ab3f54bdb1c14c5e67480b35db9b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='dʒ'>j</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with j?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.k.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.206,
+  "generated_at": "2026-11-29T00:04:33+00:00",
+  "ipa": "k",
+  "sha256": "d78606b66d275ce9e4d3b7cd4eba1fe934e64bbd2a4542e2ef4ed62c111f1884",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='k'>k</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with k?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.l.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.176,
+  "generated_at": "2026-11-29T00:04:36+00:00",
+  "ipa": "l",
+  "sha256": "75738bb432c7617f0a4866bea9ecc61651782310d050f45f816364971c2090a7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='l'>l</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with l?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.m.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.107,
+  "generated_at": "2026-11-29T00:04:39+00:00",
+  "ipa": "m",
+  "sha256": "eb47bced7c3eed5c38f16ea152b43197ab7574d602fb969f9e887f3ffd679b46",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='m'>m</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with m?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.n.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.171,
+  "generated_at": "2026-11-29T00:04:42+00:00",
+  "ipa": "n",
+  "sha256": "a3195b8b2587cde5eddcba1ae4ca4094e450c1ae80e1782beb7302a0286bc4e7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='n'>n</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with n?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.o.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.223,
+  "generated_at": "2026-11-29T00:04:45+00:00",
+  "ipa": "ɑ",
+  "sha256": "53fac07514a7925b3b18105a6f39d3716bc62115bddb4dafecefcb7c2af8cf0d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='ɑ'>o</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with o?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.p.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.198,
+  "generated_at": "2026-11-29T00:04:48+00:00",
+  "ipa": "p",
+  "sha256": "0ccfcf29d803d3ea200be05fda8df93683ac6937736b1dd85a01eee17e97fb3b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='p'>p</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with p?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.q.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.235,
+  "generated_at": "2026-11-29T00:04:52+00:00",
+  "ipa": "kw",
+  "sha256": "e19c8563fb145d233009283d994eaf9cb326ad68e75d446e3e2711485a6186b7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='kw'>q</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with q?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.r.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.199,
+  "generated_at": "2026-11-29T00:04:54+00:00",
+  "ipa": "ɹ",
+  "sha256": "f475c86f7d757a3eb7da3a99c65330f76fa63eb7bcb7efa27c1b3cdf11fe2baf",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='ɹ'>r</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with r?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.s.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.281,
+  "generated_at": "2026-11-29T00:04:58+00:00",
+  "ipa": "s",
+  "sha256": "10d5b39f3c01992e38b8d117966c50cb0e3263c0978ff5b9f89227d2971df7de",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='s'>s</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with s?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.t.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.228,
+  "generated_at": "2026-11-29T00:05:01+00:00",
+  "ipa": "t",
+  "sha256": "f9b2bfd66794aff7a2d1c3e44eb0ac207f1955970110cb58529a24623ca9e966",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='t'>t</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with t?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.u.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.26,
+  "generated_at": "2026-11-29T00:05:04+00:00",
+  "ipa": "ʌ",
+  "sha256": "29652b02b00ec55cff221ab1161862f2a881f45939de3638f1d1290ff6c7581e",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='ʌ'>u</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with u?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.v.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.203,
+  "generated_at": "2026-11-29T00:05:07+00:00",
+  "ipa": "v",
+  "sha256": "49d7ff5ff1898af4715a5d4163313480a66ba2e2fd018deb7a70d7bd3f265cd5",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='v'>v</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with v?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.w.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.209,
+  "generated_at": "2026-11-29T00:05:10+00:00",
+  "ipa": "w",
+  "sha256": "6fb4895e122b2de59b688b398e233ab54cd534025280d1cf8e348cc5570515b2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='w'>w</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with w?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.x.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.319,
+  "generated_at": "2026-11-29T00:05:13+00:00",
+  "ipa": "ks",
+  "sha256": "3acdc9a2885d2ef1a9a0dfde8e6e6f8e373526b357a41e463a37d7f15ac3445e",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one ends with <phoneme alphabet='ipa' ph='ks'>x</phoneme>?</prosody></voice></speak>",
+  "text": "Which one ends with x?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.y.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.162,
+  "generated_at": "2026-11-29T00:05:16+00:00",
+  "ipa": "j",
+  "sha256": "4f8404522fd98b13edc0eb3fba429caf465243605b8207f3c397ee7e2ad2f461",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='j'>y</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with y?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "quiz.z.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 1.284,
+  "generated_at": "2026-11-29T00:05:19+00:00",
+  "ipa": "z",
+  "sha256": "1d92a39987d512b653eebc4caf9883cfffab8d80665f587492ba54e4c564a2c4",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>Which one starts with <phoneme alphabet='ipa' ph='z'>z</phoneme>?</prosody></voice></speak>",
+  "text": "Which one starts with z?",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "shape.balloon.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.635,
@@ -569,6 +855,322 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "sound.a.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.459,
+  "generated_at": "2026-11-29T00:05:22+00:00",
+  "ipa": "æ",
+  "sha256": "c978855de79a18abf049c586ae1576a111e1b1e12f882ce2a524143d46d4a3ea",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='æ'>a</phoneme></prosody></voice></speak>",
+  "text": "a",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.b.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.287,
+  "generated_at": "2026-11-29T00:05:25+00:00",
+  "ipa": "b",
+  "sha256": "8b29220d4eab765d9f8b37aae775a76a777094c0de33675d898168332c583e60",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='b'>b</phoneme></prosody></voice></speak>",
+  "text": "b",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.c.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.291,
+  "generated_at": "2026-11-29T00:05:28+00:00",
+  "ipa": "k",
+  "sha256": "1e00bd4051df5c9048d98fcec09d5456a8eb029d5a67ed06a5a24958fbad1ef1",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='k'>c</phoneme></prosody></voice></speak>",
+  "text": "c",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.d.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.255,
+  "generated_at": "2026-11-29T00:05:31+00:00",
+  "ipa": "d",
+  "sha256": "e1584d1149f13d88556e403ee3685a67a7ba8fdba4f2d8b8a472b5043b0e59e6",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='d'>d</phoneme></prosody></voice></speak>",
+  "text": "d",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.e.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.438,
+  "generated_at": "2026-11-29T00:05:35+00:00",
+  "ipa": "ɛ",
+  "sha256": "885227e07a7ee47a56df36c74a4667b735cf5d2ac34209e0ef3b640d0fac7da5",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='ɛ'>e</phoneme></prosody></voice></speak>",
+  "text": "e",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.f.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.36,
+  "generated_at": "2026-11-29T00:05:38+00:00",
+  "ipa": "f",
+  "sha256": "ad2c13ac4b6b431835ea44629c03c052edea12629d532dd8ad0e4bd3c10b29ad",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='f'>f</phoneme></prosody></voice></speak>",
+  "text": "f",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.g.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.279,
+  "generated_at": "2026-11-29T00:05:41+00:00",
+  "ipa": "ɡ",
+  "sha256": "11e8bbbf982395df2999d08469032bdb0764a434c9bc2fbd0c2f51860e39ceef",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='ɡ'>g</phoneme></prosody></voice></speak>",
+  "text": "g",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.h.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.317,
+  "generated_at": "2026-11-29T00:05:44+00:00",
+  "ipa": "h",
+  "sha256": "b5571967e10e3d82f9d3315ce3e7617dae23b04e0391e54b08c25faeb9e7b8b6",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='h'>h</phoneme></prosody></voice></speak>",
+  "text": "h",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.i.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.42,
+  "generated_at": "2026-11-29T00:05:47+00:00",
+  "ipa": "ɪ",
+  "sha256": "06aea1a46fcd6ea4a74a3d37719eeb4ea581670aad2a92cc58d6374b08bf0a96",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='ɪ'>i</phoneme></prosody></voice></speak>",
+  "text": "i",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.j.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.421,
+  "generated_at": "2026-11-29T00:05:50+00:00",
+  "ipa": "dʒ",
+  "sha256": "d019cdde592670f7381ac76f548e0bb2a525bb30e80283e9338b4b5bd3a53fdd",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='dʒ'>j</phoneme></prosody></voice></speak>",
+  "text": "j",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.k.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.291,
+  "generated_at": "2026-11-29T00:05:53+00:00",
+  "ipa": "k",
+  "sha256": "045872a48dd106e794ecd574d8532fa0009820663b3d7ade468c132d4ed37bdf",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='k'>k</phoneme></prosody></voice></speak>",
+  "text": "k",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.l.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.381,
+  "generated_at": "2026-11-29T00:05:56+00:00",
+  "ipa": "l",
+  "sha256": "36cf2b77a16d6fafc97db1a667407b7b5e45c1282b14cfb3a13c9a055bd7cb3a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='l'>l</phoneme></prosody></voice></speak>",
+  "text": "l",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.m.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.408,
+  "generated_at": "2026-11-29T00:05:59+00:00",
+  "ipa": "m",
+  "sha256": "a0941deadf61c54b82c8e0c0ef8b9248294311f8ed91039d395e169a91758c14",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='m'>m</phoneme></prosody></voice></speak>",
+  "text": "m",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.n.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.371,
+  "generated_at": "2026-11-29T00:06:02+00:00",
+  "ipa": "n",
+  "sha256": "fc2ea7236710b34271c3d3b65cc5fa7b17194c19e0c648e2073633e1a5ae8c3c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='n'>n</phoneme></prosody></voice></speak>",
+  "text": "n",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.o.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.447,
+  "generated_at": "2026-11-29T00:06:06+00:00",
+  "ipa": "ɑ",
+  "sha256": "5ab53fd983a7d1c22ffb726d3c1b5119137ecd640ef0c60236acb94f97d26289",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='ɑ'>o</phoneme></prosody></voice></speak>",
+  "text": "o",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.p.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.274,
+  "generated_at": "2026-11-29T00:06:09+00:00",
+  "ipa": "p",
+  "sha256": "33a6fa8c38b1699117d056a7dd168fa81b055a22ee7a41de3e8c11b1ac079d6e",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='p'>p</phoneme></prosody></voice></speak>",
+  "text": "p",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.q.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.402,
+  "generated_at": "2026-11-29T00:06:12+00:00",
+  "ipa": "kw",
+  "sha256": "46e7b97d5a66d43053de9af8e91fbdd516ae02befb3ca9ba32613bfa07fda5b9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='kw'>q</phoneme></prosody></voice></speak>",
+  "text": "q",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.r.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.421,
+  "generated_at": "2026-11-29T00:06:15+00:00",
+  "ipa": "ɹ",
+  "sha256": "dde0d0ff431690e11fd227548f0f89e49c229fa06652f4ef6965e1c877c80d5d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='ɹ'>r</phoneme></prosody></voice></speak>",
+  "text": "r",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.s.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.42,
+  "generated_at": "2026-11-29T00:06:18+00:00",
+  "ipa": "s",
+  "sha256": "a2a4b36aafb54102a1ced63d18ca42ba444284710bd17b458b4101f71753666f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='s'>s</phoneme></prosody></voice></speak>",
+  "text": "s",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.t.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.263,
+  "generated_at": "2026-11-29T00:06:21+00:00",
+  "ipa": "t",
+  "sha256": "69f9bb5e38843d72354db1bed05e53628bb85a42a3af50508966093740a665b7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='t'>t</phoneme></prosody></voice></speak>",
+  "text": "t",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.u.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.419,
+  "generated_at": "2026-11-29T00:06:24+00:00",
+  "ipa": "ʌ",
+  "sha256": "7b384f964d9bc270c5341b32679abda622379cbbd859ea1d0d213ed8015f968d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='ʌ'>u</phoneme></prosody></voice></speak>",
+  "text": "u",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.v.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.3,
+  "generated_at": "2026-11-29T00:06:27+00:00",
+  "ipa": "v",
+  "sha256": "a9e260015208118be79b5b9873e2380c4c2dcec7777c646ea10fb01bed9f52b0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='v'>v</phoneme></prosody></voice></speak>",
+  "text": "v",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.w.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.396,
+  "generated_at": "2026-11-29T00:06:30+00:00",
+  "ipa": "w",
+  "sha256": "dedc6cb8fd1995d12da6dda2db28b990b172388586e02472d4a85ac451fd584f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='w'>w</phoneme></prosody></voice></speak>",
+  "text": "w",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.x.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.44,
+  "generated_at": "2026-11-29T00:06:33+00:00",
+  "ipa": "ks",
+  "sha256": "392715296dda50da2a32ce39a6ce299fee54cb24291a65f0c3ffc5d62e90716a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='ks'>x</phoneme></prosody></voice></speak>",
+  "text": "x",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.y.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.419,
+  "generated_at": "2026-11-29T00:06:37+00:00",
+  "ipa": "j",
+  "sha256": "bb57bcecae1c078ea7dd35b45667d6d2c82f69ea0bb93f9579f1d3fe5aa85009",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='j'>y</phoneme></prosody></voice></speak>",
+  "text": "y",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "sound.z.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.453,
+  "generated_at": "2026-11-29T00:06:40+00:00",
+  "ipa": "z",
+  "sha256": "5c3ea506197e57b6407bb752c3e38449f057c19fbe61a240bfe2f5dc89d8042c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='z'>z</phoneme></prosody></voice></speak>",
+  "text": "z",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.alligator.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.784,
+  "generated_at": "2026-11-29T00:06:43+00:00",
+  "sha256": "15cc3452ff278e6555b12f1b34ef6a0dbf19beba7ee3ab59bf8da0fa1896d6ce",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>alligator</prosody></voice></speak>",
+  "text": "alligator",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.ambulance.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.807,
+  "generated_at": "2026-11-29T00:06:46+00:00",
+  "sha256": "aa236382194ffd940b526f723d28b4cefae5b21a164337f023d696130f7d5042",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>ambulance</prosody></voice></speak>",
+  "text": "ambulance",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.anchor.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.583,
+  "generated_at": "2026-11-29T00:06:49+00:00",
+  "sha256": "3defdb90faa022070fde66ec2adf7bf1cef93ab0fa4c2a1e690570c1b2fa10e2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>anchor</prosody></voice></speak>",
+  "text": "anchor",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.apple.en": {
   "approval": "carried from the heard file 460a167ecd5a (length diff 0.0 ms, corr 0.9990)",
   "duration": 0.568,
@@ -576,6 +1178,16 @@
   "sha256": "50ebb51841620afa7dcd28cf8b8943cbdf62861c2942fb367251ef110a6c05d8",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>apple</prosody></voice></speak>",
   "text": "apple",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.baby.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.538,
+  "generated_at": "2026-11-29T00:06:52+00:00",
+  "sha256": "6e03cc6cd0ef3b99f0c64774204fb0f8e872deb63dd186ef29736f3c366563b1",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>baby</prosody></voice></speak>",
+  "text": "baby",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -589,6 +1201,16 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.banana.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.624,
+  "generated_at": "2026-11-29T00:06:55+00:00",
+  "sha256": "5457bcade8d82684d49e382bb39c028ede6765d722a567dbfc123f56a07378f9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>banana</prosody></voice></speak>",
+  "text": "banana",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.box.en": {
   "approval": "carried from the heard file 399071bef645 (length diff 0.0 ms, corr 0.9993)",
   "duration": 0.625,
@@ -596,6 +1218,36 @@
   "sha256": "7bf56d7765f322f6b53e16d0b8395764a1bf16b8084023576eea5273a4c1cc04",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>box</prosody></voice></speak>",
   "text": "box",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.bus.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.569,
+  "generated_at": "2026-11-29T00:06:58+00:00",
+  "sha256": "f926aaa80548af5874ab01fe9d921a07d357e72792858d5557a9e78bdecc29b9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>bus</prosody></voice></speak>",
+  "text": "bus",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.cake.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.504,
+  "generated_at": "2026-11-29T00:07:01+00:00",
+  "sha256": "6845729bccb1ce4f118abf6ce306aa6738dc6b298c71ec5ee6c1be1534ee8741",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>cake</prosody></voice></speak>",
+  "text": "cake",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.car.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.528,
+  "generated_at": "2026-11-29T00:07:05+00:00",
+  "sha256": "e2eee4cda3528318e7652f54a5d18ab610e63b9ca248688b083b544383e03291",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>car</prosody></voice></speak>",
+  "text": "car",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -609,6 +1261,26 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.cookie.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.532,
+  "generated_at": "2026-11-29T00:07:08+00:00",
+  "sha256": "9382127aad9671044a7aab8f402d189d3722155052984c5031aa93e01c818cbf",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>cookie</prosody></voice></speak>",
+  "text": "cookie",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.dinosaur.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.793,
+  "generated_at": "2026-11-29T00:07:11+00:00",
+  "sha256": "a8aa5307d86f288310bbe8697e0f490c0c028bc4ce26a984ff814e6053c632db",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>dinosaur</prosody></voice></speak>",
+  "text": "dinosaur",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.dog.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.538,
@@ -616,6 +1288,36 @@
   "sha256": "8a3548615867a8e544c957d7bd06c48164d4136dfe020c695f7906d679a22174",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>dog</prosody></voice></speak>",
   "text": "dog",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.donut.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.556,
+  "generated_at": "2026-11-29T00:07:14+00:00",
+  "sha256": "d176aadae7ec66baf09862d7cbf014d4903afc4431aab9017060f3e279abaf6b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>donut</prosody></voice></speak>",
+  "text": "donut",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.drum.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.567,
+  "generated_at": "2026-11-29T00:07:17+00:00",
+  "sha256": "d74e1266d09d4cfb37965302809d663b65d971d05a6e392eb804c2c1dcbaff8b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>drum</prosody></voice></speak>",
+  "text": "drum",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.ear.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.498,
+  "generated_at": "2026-11-29T00:07:20+00:00",
+  "sha256": "5e2d39755dcdf905a7d80acd0f5e91ef1f2279726ccbf7c77dc321712cd9b366",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>ear</prosody></voice></speak>",
+  "text": "ear",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -629,6 +1331,36 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.eggplant.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.716,
+  "generated_at": "2026-11-29T00:07:23+00:00",
+  "sha256": "4cc55f2921c563d25dd35e9efc9ba1cd150fda3df898085339cfea0d0241bc97",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>eggplant</prosody></voice></speak>",
+  "text": "eggplant",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.elf.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.511,
+  "generated_at": "2026-11-29T00:07:26+00:00",
+  "sha256": "6fb06dd23f1d87cce81cc5da4ab286f83acda27c4d39eeae2083698ec3b64c82",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>elf</prosody></voice></speak>",
+  "text": "elf",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.fire.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.602,
+  "generated_at": "2026-11-29T00:07:30+00:00",
+  "sha256": "318d75100ff7c35091a8dcf58c3a5121d3290eb64186d697392d7b9f334588b2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>fire</prosody></voice></speak>",
+  "text": "fire",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.fish.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.576,
@@ -636,6 +1368,36 @@
   "sha256": "ccbbb8a41aa9d4ea91c8021cc814d099b882a7de467d7b66584a38f0ae4e2d01",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>fish</prosody></voice></speak>",
   "text": "fish",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.foot.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.414,
+  "generated_at": "2026-11-29T00:07:32+00:00",
+  "sha256": "0cd2345f5a4c0e74b294d035cd7837feb6c5717a7b30213347163f0e858420b9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>foot</prosody></voice></speak>",
+  "text": "foot",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.fox.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.647,
+  "generated_at": "2026-11-29T00:07:36+00:00",
+  "sha256": "f32581a4bda2935af8bd9504d258d7516024e43152632f91428e216898789945",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>fox</prosody></voice></speak>",
+  "text": "fox",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.frog.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.605,
+  "generated_at": "2026-11-29T00:07:39+00:00",
+  "sha256": "4309d014d5299b0c0bf75af9bce03034b2bc41693b419283d0cb5bb87d4aca5d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>frog</prosody></voice></speak>",
+  "text": "frog",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -649,6 +1411,46 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.goose.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.581,
+  "generated_at": "2026-11-29T00:07:42+00:00",
+  "sha256": "d62dc5122898f647419c08bdd5666760e26c36904856738ba86ae7239c53dd5e",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>goose</prosody></voice></speak>",
+  "text": "goose",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.gorilla.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.629,
+  "generated_at": "2026-11-29T00:07:45+00:00",
+  "sha256": "8829d570e298eb55fb18ec1aa770eba895136617593ee915dea63099b91215c8",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>gorilla</prosody></voice></speak>",
+  "text": "gorilla",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.grapes.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.649,
+  "generated_at": "2026-11-29T00:07:48+00:00",
+  "sha256": "028365dbe0994b36b1cac9153f8ed4f50e934e3f466c545a62e9df8c10da0d42",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>grapes</prosody></voice></speak>",
+  "text": "grapes",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.hammer.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.531,
+  "generated_at": "2026-11-29T00:07:51+00:00",
+  "sha256": "a417aaa4e92420613f4ec854c9aa9ffa9ab88f83d772c7c5994a98a4be8a84e9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>hammer</prosody></voice></speak>",
+  "text": "hammer",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.hat.en": {
   "approval": "carried from the heard file 357f61104dde (length diff 0.0 ms, corr 0.9994)",
   "duration": 0.506,
@@ -656,6 +1458,26 @@
   "sha256": "74bb2bad6e5ccd7ee78d2c627c94c5565a6ff396a908087c7a943a3c4bd3b24b",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>hat</prosody></voice></speak>",
   "text": "hat",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.horse.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.597,
+  "generated_at": "2026-11-29T00:07:54+00:00",
+  "sha256": "1f3df42cfc102da3de865b8c5aa4d34acebeb3079d4b19aacf65333ac88a9791",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>horse</prosody></voice></speak>",
+  "text": "horse",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.house.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.631,
+  "generated_at": "2026-11-29T00:07:57+00:00",
+  "sha256": "de058bc7d20f914abdc49709a6b2f30fe8833917a7e39918381511d04e7f31d9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>house</prosody></voice></speak>",
+  "text": "house",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -669,6 +1491,76 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.ice.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.551,
+  "generated_at": "2026-11-29T00:08:01+00:00",
+  "sha256": "a1e3aa1323e4f71a0de4fb7e8b23d4e2d68116cdb2caed1b584a5658253a7dd2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>ice</prosody></voice></speak>",
+  "text": "ice",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.igloo.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.565,
+  "generated_at": "2026-11-29T00:10:52+00:00",
+  "sha256": "08c4b1944398e1293ff90193d1fb84319fb0a5c0ac1569ffb1a98ca14530c14b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>igloo</prosody></voice></speak>",
+  "text": "igloo",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.iguana.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.71,
+  "generated_at": "2026-11-29T00:42:05+00:00",
+  "sha256": "2976a76da4b4a88afdac13f406645d8501d2300689145f061676f23a41c8e43f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>iguana</prosody></voice></speak>",
+  "text": "iguana",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.island.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.602,
+  "generated_at": "2026-11-29T00:08:07+00:00",
+  "sha256": "8a25a3ab618ae0e649659adb0fedc36ea0bd2478918217befd5293e8a70dfad6",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>island</prosody></voice></speak>",
+  "text": "island",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.jar.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.561,
+  "generated_at": "2026-11-29T00:08:10+00:00",
+  "sha256": "0417c32838eb8a9b89e3ae4336940cdbd1e06aad7d1fc2ae9c467994d56ca090",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>jar</prosody></voice></speak>",
+  "text": "jar",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.jeans.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.697,
+  "generated_at": "2026-11-29T00:08:13+00:00",
+  "sha256": "58173e5559562c5dc5722b6ce7a07cdd9111d9a2633e85e2c6751ab9d4a89919",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>jeans</prosody></voice></speak>",
+  "text": "jeans",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.jellyfish.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.85,
+  "generated_at": "2026-11-29T00:08:16+00:00",
+  "sha256": "01148a71c853c68011d8548771aa1d9dc18f436ae09a524e2e1473073be04919",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>jellyfish</prosody></voice></speak>",
+  "text": "jellyfish",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.juice.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.628,
@@ -676,6 +1568,26 @@
   "sha256": "e532f532219ed1a4d9ba5cccfd33cf0e96996c7e4051e0bb273b85373b788ee0",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>juice</prosody></voice></speak>",
   "text": "juice",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.kangaroo.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.74,
+  "generated_at": "2026-11-29T00:08:19+00:00",
+  "sha256": "60f61026bebea08e1f71c3d70ae0da8686284b573b651fdc2a21648f0a933923",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>kangaroo</prosody></voice></speak>",
+  "text": "kangaroo",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.key.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.458,
+  "generated_at": "2026-11-29T00:08:22+00:00",
+  "sha256": "d74243c454b8d42d691a4a11d5088df649cc98a20ee639d0c1fb9c9f1382605b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>key</prosody></voice></speak>",
+  "text": "key",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -689,6 +1601,26 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.koala.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.648,
+  "generated_at": "2026-11-29T00:08:25+00:00",
+  "sha256": "b2a06341c4f128e55469d73ba86c3028361661077f2d9f9520133a920949cde1",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>koala</prosody></voice></speak>",
+  "text": "koala",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.ladybug.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.754,
+  "generated_at": "2026-11-29T00:42:08+00:00",
+  "sha256": "cb8e81228dfa14790c052bfa3ec13397c6cf10f372e9fc778e27962bc37d8e78",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>ladybug</prosody></voice></speak>",
+  "text": "ladybug",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.leaf.en": {
   "approval": "carried from the heard file 575017483146 (length diff 0.0 ms, corr 0.9996)",
   "duration": 0.567,
@@ -699,6 +1631,66 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.leg.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.519,
+  "generated_at": "2026-11-29T00:08:28+00:00",
+  "sha256": "1d135e2e3ee95e198d0113d51a3143060362b3bf751b1c5f5e795643d941e050",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>leg</prosody></voice></speak>",
+  "text": "leg",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.lemon.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.533,
+  "generated_at": "2026-11-29T00:08:31+00:00",
+  "sha256": "f53f0ac41dc6a67061289304d9f1e1aef877079d0a83260cedd73ed2e809491a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>lemon</prosody></voice></speak>",
+  "text": "lemon",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.lion.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.592,
+  "generated_at": "2026-11-29T00:08:34+00:00",
+  "sha256": "bce6b5d78ac0abe4324e05f63766728bacbd0e390bfffbb8f695bb7a65a243c7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>lion</prosody></voice></speak>",
+  "text": "lion",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.milk.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.506,
+  "generated_at": "2026-11-29T00:08:38+00:00",
+  "sha256": "5aedd890525a8ad612ff2bf2f36965a085f22fc6df34af7db235c48012408d30",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>milk</prosody></voice></speak>",
+  "text": "milk",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.monkey.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.567,
+  "generated_at": "2026-11-29T00:08:41+00:00",
+  "sha256": "ed36ab1ebac29b59e2390d95267851448f83d2f6bbd7084d5a8ee1c7b5781a46",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>monkey</prosody></voice></speak>",
+  "text": "monkey",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.moon.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.547,
+  "generated_at": "2026-11-29T00:08:44+00:00",
+  "sha256": "35a6401e67ce43caa3d1c914132b812744c42063389199f12282b443b7fcd256",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>moon</prosody></voice></speak>",
+  "text": "moon",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.mouse.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.683,
@@ -706,6 +1698,36 @@
   "sha256": "3c3622592af5e1b3850673ec99aa7cef4ff8a8f2fb54ca52fa4c569a92baa395",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>mouse</prosody></voice></speak>",
   "text": "mouse",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.nest.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.643,
+  "generated_at": "2026-11-29T00:08:47+00:00",
+  "sha256": "c27e4aaa3aeed5b00af0c8cee4eaf2b51ef760ad9f3378b9f394f9a311edfdbe",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>nest</prosody></voice></speak>",
+  "text": "nest",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.newspaper.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.828,
+  "generated_at": "2026-11-29T00:08:50+00:00",
+  "sha256": "0a87cffd9c46b44d4022848ea1399525c19c61b73d6f76c53612cf77d0c57164",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>newspaper</prosody></voice></speak>",
+  "text": "newspaper",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.noodles.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.7,
+  "generated_at": "2026-11-29T00:08:53+00:00",
+  "sha256": "ebd030140d0badc9d3542955d8c6d4efa26869defd857aa12dc14788f3496d4b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>noodles</prosody></voice></speak>",
+  "text": "noodles",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -729,6 +1751,56 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.olive.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.601,
+  "generated_at": "2026-11-29T00:08:56+00:00",
+  "sha256": "dea9f03697535d245a0cfb36f0905f100d5d38aea9046aeda97e0701bce4a9be",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>olive</prosody></voice></speak>",
+  "text": "olive",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.otter.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.534,
+  "generated_at": "2026-11-29T00:08:59+00:00",
+  "sha256": "98ce4a7db357ef4545db31f979deacdade031d3bbf8d53bed5aa194fb06b1aa8",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>otter</prosody></voice></speak>",
+  "text": "otter",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.owl.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.509,
+  "generated_at": "2026-11-29T00:09:02+00:00",
+  "sha256": "62b41c9d19db3cfe67401dfd0919497aa46cbc511b4361a8cfaefc2cd1f9b5aa",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>owl</prosody></voice></speak>",
+  "text": "owl",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.panda.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.582,
+  "generated_at": "2026-11-29T00:09:05+00:00",
+  "sha256": "f9bf09116d0b71e01c889c1f6ea046aed57f9c876a0c06229b0b2ef2ae731466",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>panda</prosody></voice></speak>",
+  "text": "panda",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.pear.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.516,
+  "generated_at": "2026-11-29T00:09:08+00:00",
+  "sha256": "8cec9956a3227fbbd09d4420b28bc680fa9c82c7b6d9c5f1399c1207ab75cee4",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>pear</prosody></voice></speak>",
+  "text": "pear",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.pig.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.49,
@@ -736,6 +1808,16 @@
   "sha256": "5601ef7a57dbfb384d8dc8b98daaac1cf9d5054eb8de3a7a54e1fc7eda4a098d",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>pig</prosody></voice></speak>",
   "text": "pig",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.pizza.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.609,
+  "generated_at": "2026-11-29T00:09:12+00:00",
+  "sha256": "72465b665c1c0515e45b2e22b887afb20e84fa65df61a552d385fa4ecce1e576",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>pizza</prosody></voice></speak>",
+  "text": "pizza",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -749,6 +1831,46 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.queen.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.563,
+  "generated_at": "2026-11-29T00:09:15+00:00",
+  "sha256": "775028aedeb815fb9d52a424f71eccf578513d008b1486e17306b45add8c0bdd",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>queen</prosody></voice></speak>",
+  "text": "queen",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.question-mark.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.905,
+  "generated_at": "2026-11-29T00:09:18+00:00",
+  "sha256": "9aff137941452745b5ff9b32ed44717bee9cbbf73ba82c127c0c7b720276ac9a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>question mark</prosody></voice></speak>",
+  "text": "question mark",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.quiet.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.593,
+  "generated_at": "2026-11-29T00:09:21+00:00",
+  "sha256": "f7e12aae85f7bbf097b8f1eceaa55ff6fc461667aa27f16077bce8090f52b31c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>quiet</prosody></voice></speak>",
+  "text": "quiet",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.quilt.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.545,
+  "generated_at": "2026-11-29T00:10:55+00:00",
+  "sha256": "af2992281bfdad0e9ba36219a5204b10fc5476a995583ef4b653e87fa4834076",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>quilt</prosody></voice></speak>",
+  "text": "quilt",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.rabbit.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.579,
@@ -759,6 +1881,66 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.rainbow.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.615,
+  "generated_at": "2026-11-29T00:09:24+00:00",
+  "sha256": "c2ab90fe31b44170189375e782613cefa431e8df7cbf3da42f6851c96c3bee5a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>rainbow</prosody></voice></speak>",
+  "text": "rainbow",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.ring.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.484,
+  "generated_at": "2026-11-29T00:09:27+00:00",
+  "sha256": "35de122daae3f00388d51162ae704d11bcd7905422c176db9b7e8dfce0cd4ad1",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>ring</prosody></voice></speak>",
+  "text": "ring",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.robot.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.643,
+  "generated_at": "2026-11-29T00:09:30+00:00",
+  "sha256": "a3b95b02d8fb876c750ae97d3bd3c40e127795dcdfe6a3736459f5347f087b84",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>robot</prosody></voice></speak>",
+  "text": "robot",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.snake.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.61,
+  "generated_at": "2026-11-29T00:09:33+00:00",
+  "sha256": "a1f5c14471634858cc10b36e06e4c101581c04b4085a3ce2e2a394f8ca36f358",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>snake</prosody></voice></speak>",
+  "text": "snake",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.socks.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.675,
+  "generated_at": "2026-11-29T00:09:37+00:00",
+  "sha256": "9d1d0df63396bcc44a432a168899188fb03999b4b2ed9eba51c1a765509c4a1b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>socks</prosody></voice></speak>",
+  "text": "socks",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.spoon.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.627,
+  "generated_at": "2026-11-29T00:09:40+00:00",
+  "sha256": "20e644ba0fc220cf9c257e2ee2ece49c87a61b71ef7857dcdba314de4b895ace",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>spoon</prosody></voice></speak>",
+  "text": "spoon",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.sun.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.547,
@@ -766,6 +1948,36 @@
   "sha256": "4d56bdd7ac9d48b9a997001d4294d51ad2aad6a43ff0bd2ff672bf8f15dfc88b",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>sun</prosody></voice></speak>",
   "text": "sun",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.taco.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.582,
+  "generated_at": "2026-11-29T00:09:43+00:00",
+  "sha256": "6c453084e11bb22e3c30e22f4c51566db3435d83a8f568d5515219eeb6f5adfa",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>taco</prosody></voice></speak>",
+  "text": "taco",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.tiger.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.598,
+  "generated_at": "2026-11-29T00:09:46+00:00",
+  "sha256": "af1f5d44331f13eaeaa20bd1f8cb6cd55988e67867991f737243c24e08eb27bf",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>tiger</prosody></voice></speak>",
+  "text": "tiger",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.tomato.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.637,
+  "generated_at": "2026-11-29T00:09:49+00:00",
+  "sha256": "cdaab51813d53891981ed41884bf016ca8bac43df4a690e54cf1c1a9c66d5e28",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>tomato</prosody></voice></speak>",
+  "text": "tomato",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -789,6 +2001,36 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.underwear.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.694,
+  "generated_at": "2026-11-29T00:09:52+00:00",
+  "sha256": "563bd28a11da840e5eeafd0dd4337adea5b4385a797c1bcef858605bfde1e180",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>underwear</prosody></voice></speak>",
+  "text": "underwear",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.unicorn.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.685,
+  "generated_at": "2026-11-29T00:09:55+00:00",
+  "sha256": "abf97b15f7316ed7bb7aa57ff00132875b23369ca9ec5c252bb2e63567e8d359",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>unicorn</prosody></voice></speak>",
+  "text": "unicorn",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.up.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.425,
+  "generated_at": "2026-11-29T00:09:58+00:00",
+  "sha256": "85945488cc72bd8b2da1089d012fbf2f0f7d11ad25a9569980356c46a3cafd47",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>up</prosody></voice></speak>",
+  "text": "up",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.van.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.543,
@@ -796,6 +2038,46 @@
   "sha256": "87471d88b43e3acdb6174074dd1a95cf47a05138bef96710983e94acc88837b0",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>van</prosody></voice></speak>",
   "text": "van",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.vest.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.647,
+  "generated_at": "2026-11-29T00:10:01+00:00",
+  "sha256": "fdc2434d01c13c438eb3d44cce8a21cbe58b3ae2699ed2f39958ed5ac7cd6306",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>vest</prosody></voice></speak>",
+  "text": "vest",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.violin.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.715,
+  "generated_at": "2026-11-29T00:10:04+00:00",
+  "sha256": "0859244f2ccef826b75ed5183dc902464ba94bd86c6d19c4b58e6741a54f82fb",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>violin</prosody></voice></speak>",
+  "text": "violin",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.volcano.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.712,
+  "generated_at": "2026-11-29T00:10:07+00:00",
+  "sha256": "8407f66b2b1955764d73e1fe7cfb43a984a9bfdd89159a057d938e790464fb68",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>volcano</prosody></voice></speak>",
+  "text": "volcano",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.watermelon.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.792,
+  "generated_at": "2026-11-29T00:10:11+00:00",
+  "sha256": "91d0a5b073984a6af83ca3058937390775e26f46d2d98db839689fb4c5f1b159",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>watermelon</prosody></voice></speak>",
+  "text": "watermelon",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
@@ -809,6 +2091,26 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.wheel.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.489,
+  "generated_at": "2026-11-29T00:10:14+00:00",
+  "sha256": "bb4330f2ae10c670f2c1db71e21558ee6af18bca8426bd851bcf241d20d8a694",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>wheel</prosody></voice></speak>",
+  "text": "wheel",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.worm.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.486,
+  "generated_at": "2026-11-29T00:10:17+00:00",
+  "sha256": "b00848223a001c5d39dabcf648b1437cfe21025aa40c5474f5cd595aa244ba53",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>worm</prosody></voice></speak>",
+  "text": "worm",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.yarn.en": {
   "approval": "carried from the heard file 9ea7b20c1100 (length diff 0.0 ms, corr 0.9998)",
   "duration": 0.523,
@@ -819,6 +2121,36 @@
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  },
+ "word.yawn.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.546,
+  "generated_at": "2026-11-29T00:10:20+00:00",
+  "sha256": "fdaf3c78428efb5d65ff312a1f4a0686143ee5f9aebbc574dec0a82496d178c0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>yawn</prosody></voice></speak>",
+  "text": "yawn",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.yellow.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.51,
+  "generated_at": "2026-11-29T00:10:23+00:00",
+  "sha256": "9cb6c791c36ebd296c8c662a78e1813ee0a0b52117a0b459ffe84ac833576a7b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>yellow</prosody></voice></speak>",
+  "text": "yellow",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.yo-yo.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.603,
+  "generated_at": "2026-11-29T00:10:26+00:00",
+  "sha256": "e94cd1d169c1fd3d0d1d4d715b774c68258287cb036a8f9cb62d1732f222084a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>yo-yo</prosody></voice></speak>",
+  "text": "yo-yo",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
  "word.zebra.en": {
   "approval": "carried from the heard file 95877c0cb73b (length diff 0.0 ms, corr 0.9998)",
   "duration": 0.655,
@@ -826,6 +2158,16 @@
   "sha256": "d50d7cf53c675baf27af683db1f2fdb2ec90e1f9aa2f8072af1dd2a92cc3b0fe",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>zebra</prosody></voice></speak>",
   "text": "zebra",
+  "tier": "S0",
+  "voice": "en-US-AndrewNeural"
+ },
+ "word.zipper.en": {
+  "approval": "direct listening 2026-11-28",
+  "duration": 0.61,
+  "generated_at": "2026-11-29T00:10:29+00:00",
+  "sha256": "303e95f89b3cab9f58e561eff6d96c96959bab28bf2bfb1169d7898fed1b305d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-AndrewNeural'><prosody rate='-10%'>zipper</prosody></voice></speak>",
+  "text": "zipper",
   "tier": "S0",
   "voice": "en-US-AndrewNeural"
  }

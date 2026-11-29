@@ -16,8 +16,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   with the letter (X's end with it: box, fox).
 - **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
-  in and says the sound. There is no score and no wrong sound. I has no question yet: toddler
-  pictures for a short i are hard to find.
+  in and says the sound. There is no score and no wrong sound. Two pictures with no emoji, an
+  igloo and a quilt, are drawn.
 - **Counting:** number cards have a ten-frame that counts out loud as the child taps. The last one
   says what was counted: "five turtles", or 五隻烏龜.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with

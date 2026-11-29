@@ -12,6 +12,7 @@
  *   if the prompt, the sound or every right picture is silent, and silent pictures are never offered.
  */
 
+import { pictureKey } from './art.js';
 import { seeded } from './random.js';
 
 export function fits(word, phonics) {
@@ -25,13 +26,13 @@ export function question(item, catalog, visit = 0, playable = () => true) {
   const targets = (item.words || []).filter((w) => w.quiz && playable(w.clip));
   if (!targets.length) return null;
   const target = targets[visit % targets.length];
-  const seen = new Set([target.emoji, target.clip]);
+  const seen = new Set([pictureKey(target), target.clip]);
   const pool = [];
   for (const other of catalog.items) {
     if (other.kind !== 'letter' || other.id === item.id) continue;
     for (const w of other.words || []) {
-      if (!w.quiz || fits(w, ph) || !playable(w.clip) || seen.has(w.emoji) || seen.has(w.clip)) continue;
-      seen.add(w.emoji);
+      if (!w.quiz || fits(w, ph) || !playable(w.clip) || seen.has(pictureKey(w)) || seen.has(w.clip)) continue;
+      seen.add(pictureKey(w));
       seen.add(w.clip);
       pool.push(w);
     }

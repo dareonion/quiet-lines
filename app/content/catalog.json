@@ -905,10 +905,10 @@
       "at": "start",
       "prompt": "Ask: “Which one starts with /h/?” (say H's sound, as in “hat”, not its name)"
     },
-    "word.insect.en": {
+    "word.iguana.en": {
       "lang": "en",
-      "text": "insect",
-      "prompt": "Say: insect"
+      "text": "iguana",
+      "prompt": "Say: iguana"
     },
     "word.ice.en": {
       "lang": "en",
@@ -919,6 +919,11 @@
       "lang": "en",
       "text": "island",
       "prompt": "Say: island"
+    },
+    "word.igloo.en": {
+      "lang": "en",
+      "text": "igloo",
+      "prompt": "Say: igloo"
     },
     "sound.i.en": {
       "lang": "en",
@@ -1003,6 +1008,11 @@
       "lang": "en",
       "text": "leg",
       "prompt": "Say: leg"
+    },
+    "word.ladybug.en": {
+      "lang": "en",
+      "text": "ladybug",
+      "prompt": "Say: ladybug"
     },
     "sound.l.en": {
       "lang": "en",
@@ -1143,6 +1153,11 @@
       "lang": "en",
       "text": "quiet",
       "prompt": "Say: quiet"
+    },
+    "word.quilt.en": {
+      "lang": "en",
+      "text": "quilt",
+      "prompt": "Say: quilt"
     },
     "sound.q.en": {
       "lang": "en",
@@ -2327,13 +2342,21 @@
           "quiz": false
         },
         {
-          "word": "insect",
-          "emoji": "🐞",
-          "clip": "word.insect.en",
-          "ipa": "ˈɪnsɛkt",
+          "word": "iguana",
+          "emoji": "🦎",
+          "clip": "word.iguana.en",
+          "ipa": "ɪˈɡwɑnə",
           "first": "ɪ",
-          "last": "t",
-          "quiz": false
+          "last": "ə",
+          "quiz": true,
+          "also": [
+            {
+              "word": "lizard",
+              "ipa": "ˈlɪzɚd",
+              "first": "l",
+              "last": "d"
+            }
+          ]
         },
         {
           "word": "ice",
@@ -2352,6 +2375,23 @@
           "first": "aɪ",
           "last": "d",
           "quiz": false
+        },
+        {
+          "word": "igloo",
+          "art": "igloo",
+          "clip": "word.igloo.en",
+          "ipa": "ˈɪɡlu",
+          "first": "ɪ",
+          "last": "u",
+          "quiz": true,
+          "also": [
+            {
+              "word": "house",
+              "ipa": "haʊs",
+              "first": "h",
+              "last": "s"
+            }
+          ]
         }
       ],
       "phonics": {
@@ -2548,6 +2588,23 @@
           "first": "l",
           "last": "ɡ",
           "quiz": true
+        },
+        {
+          "word": "ladybug",
+          "emoji": "🐞",
+          "clip": "word.ladybug.en",
+          "ipa": "ˈleɪdiˌbʌɡ",
+          "first": "l",
+          "last": "ɡ",
+          "quiz": true,
+          "also": [
+            {
+              "word": "bug",
+              "ipa": "bʌɡ",
+              "first": "b",
+              "last": "ɡ"
+            }
+          ]
         }
       ],
       "phonics": {
@@ -2863,7 +2920,27 @@
           "ipa": "kwin",
           "first": "k",
           "last": "n",
-          "quiz": false
+          "quiz": true,
+          "also": [
+            {
+              "word": "king",
+              "ipa": "kɪŋ",
+              "first": "k",
+              "last": "ŋ"
+            },
+            {
+              "word": "princess",
+              "ipa": "ˈpɹɪnsɛs",
+              "first": "p",
+              "last": "s"
+            },
+            {
+              "word": "prince",
+              "ipa": "pɹɪns",
+              "first": "p",
+              "last": "s"
+            }
+          ]
         },
         {
           "word": "quiet",
@@ -2873,6 +2950,23 @@
           "first": "k",
           "last": "t",
           "quiz": false
+        },
+        {
+          "word": "quilt",
+          "art": "quilt",
+          "clip": "word.quilt.en",
+          "ipa": "kwɪlt",
+          "first": "k",
+          "last": "t",
+          "quiz": true,
+          "also": [
+            {
+              "word": "blanket",
+              "ipa": "ˈblæŋkət",
+              "first": "b",
+              "last": "t"
+            }
+          ]
         }
       ],
       "phonics": {

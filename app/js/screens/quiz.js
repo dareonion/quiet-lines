@@ -1,4 +1,5 @@
 import { icons } from '../icons.js';
+import { showPicture } from '../art.js';
 import { hasClip, playSequence, silence } from '../audio.js';
 import { question, quizLetters } from '../quiz.js';
 
@@ -25,7 +26,7 @@ export function renderQuiz(root, { item, catalog, go }) {
   const visit = visits.get(item.id) ?? 0;
   visits.set(item.id, visit + 1);
   const q = question(item, catalog, visit, hasClip);
-  // No question to hear (I has no quiz words; a self-hosted copy without its recordings): the
+  // No question to hear (a self-hosted copy without its recordings): the
   // letter's card instead, silently, rather than an empty screen.
   if (!q) { location.replace(`#/card/${item.id}`); return () => {}; }
   const letters = quizLetters(catalog, hasClip);
@@ -60,7 +61,7 @@ export function renderQuiz(root, { item, catalog, go }) {
   for (const w of q.choices) {
     const pic = document.createElement('button');
     pic.className = 'quiz-pic';
-    pic.textContent = w.emoji;
+    showPicture(pic, w);
     pic.setAttribute('aria-label', w.word);
     if (w === q.target) pic.dataset.right = '';
     pic.addEventListener('click', () => {
