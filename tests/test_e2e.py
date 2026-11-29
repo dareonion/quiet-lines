@@ -568,18 +568,16 @@ def test_update_waits_for_home_then_serves_new_clip(server, page, code_change):
     assert page.evaluate("caches.has('release-legacy')") == ("out" in server)
 
 
-def test_representative_glyphs_trace_in_the_browser(server, page):
+# One test per glyph, so parallel workers share them out.
+@pytest.mark.parametrize("item", ["shape.star", "shape.heart", "num.10", "letter.b", "letter.d", "char.kou3", "char.shui3"])
+def test_representative_glyphs_trace_in_the_browser(server, page, item):
     """The surface + glyph layout in a real page (every glyph's data is covered fast by
     app/js/trace/glyphs.test.js): one of each kind, plus the shared-end and sharp-corner cases."""
     _home(page, server)
-    failed = []
-    for item in [{"id": i} for i in ("shape.star", "shape.heart", "num.10", "letter.b", "letter.d", "char.kou3", "char.shui3")]:
-        page.evaluate(f"location.hash = '#/trace/{item['id']}'")
-        page.wait_for_function(f"window.__trace && document.querySelector('#app').dataset.screen === 'trace'")
-        _trace(page)
-        if not page.evaluate("window.__trace.tracer.complete"):
-            failed.append(item["id"])
-    assert not failed, f"could not complete: {failed}"
+    page.evaluate(f"location.hash = '#/trace/{item}'")
+    page.wait_for_function("window.__trace && document.querySelector('#app').dataset.screen === 'trace'")
+    _trace(page)
+    assert page.evaluate("window.__trace.tracer.complete"), f"could not complete: {item}"
 
 
 @pytest.mark.parametrize("ease", ["easy", "normal"])
@@ -913,7 +911,7 @@ def test_puzzle_photos_are_added_and_removed_in_the_parent_area(server, page):
 
 
 def test_a_puzzle_is_played_by_touch_to_the_end(server, page):
-    page.add_init_script("window.__plays = []")
+    page.add_init_script("window.__plays = []; window.__clicks = []")
     _home(page, server)
     photo = _add_photo(page)
     page.evaluate(f"location.hash = '#/puzzle/{photo}'")
@@ -948,12 +946,50 @@ def test_a_puzzle_is_played_by_touch_to_the_end(server, page):
     }}""")
     assert alpha == 255 and not (r > 230 and g > 225 and b > 215), (r, g, b)
 
+    # A tap, with no drag, moves nothing and clicks nothing, even on a piece right beside its place
+    # (put there by a drag the system cancelled, which doesn't snap).
+    e = start[4]
+    beside = _home_centre(e, 10, 6)
+    hand.fingers("touchStart", [_centre_of(e)])
+    hand.fingers("touchMove", [beside])
+    page.wait_for_function(f"Math.abs(window.__puzzle.pieces()[4].x - {e['home']['x'] + 10}) < 1")
+    hand.cdp.send("Input.dispatchTouchEvent", {"type": "touchCancel", "touchPoints": []})
+    page.wait_for_timeout(100)
+    near = _pieces(page)[4]
+    assert not near["placed"] and near["x"] == pytest.approx(e["home"]["x"] + 10, abs=1)
+    hand.fingers("touchStart", [beside])
+    hand.fingers("touchMove", [(beside[0] + 3, beside[1] - 3)])   # a wobble, under the 8 px slop
+    hand.fingers("touchEnd", [])
+    page.wait_for_timeout(300)
+    after = _pieces(page)[4]
+    assert not after["placed"] and (after["x"], after["y"]) == (near["x"], near["y"])
+    assert page.evaluate("window.__clicks") == []
+
+    # Dragged up into the buttons, a piece stops whole at the tray's edge while still held, then
+    # follows the finger back down.
+    d = start[3]
+    tray = page.locator(".puzzle-stage").bounding_box()
+    d_box = lambda: page.locator(f'.piece[data-piece="{d["id"]}"]').bounding_box()   # noqa: E731
+    x0, y0 = _centre_of(d)
+    hand.fingers("touchStart", [(x0, y0)])
+    for y in (y0 - 100, tray["y"] + 20, tray["y"] - 40, 5):
+        hand.fingers("touchMove", [(x0, y)])
+    # Touch moves arrive with animation frames: wait for the last one to be handled.
+    page.wait_for_function(f"Math.abs(document.querySelector('.piece[data-piece=\"{d['id']}\"]').getBoundingClientRect().y - {tray['y']}) < 1")
+    held = d_box()
+    assert tray["x"] - 1 <= held["x"] and held["x"] + held["width"] <= tray["x"] + tray["width"] + 1
+    hand.fingers("touchMove", [(x0, y0 - 10)])                 # back: under the finger as it was picked up
+    page.wait_for_function(f"Math.abs(window.__puzzle.pieces()[3].y - {d['y'] - 10}) < 1")
+    assert _pieces(page)[3]["x"] == pytest.approx(d["x"], abs=1)
+    hand.fingers("touchEnd", [])
+
     # Two fingers, two pieces at once, each dropped a little off its place: both go in.
     b, c = start[1], start[2]
     hand.drag([(_centre_of(b), _home_centre(b, 12, -9)), (_centre_of(c), _home_centre(c, -10, 8))])
     page.wait_for_timeout(300)
     now = _pieces(page)
     assert now[1]["placed"] and now[2]["placed"]
+    assert len(page.evaluate("window.__clicks")) == 2         # one light click for each, none for the misses
     assert now[1]["x"] == pytest.approx(b["home"]["x"], abs=0.5) and now[2]["y"] == pytest.approx(c["home"]["y"], abs=0.5)
     expect(restart).to_be_visible()                           # once a piece is in
 
@@ -1027,6 +1063,98 @@ def test_a_stalled_removal_lets_go_of_done(server, page):
     expect(done).to_be_disabled()
     expect(done).to_be_enabled(timeout=20000)                 # each try is abandoned after 4 s
     expect(page.locator('[data-role="photo-status"]')).to_contain_text("couldn't be removed")
+
+def test_free_puzzle_pieces_join_each_other_and_move_together(server, page):
+    page.add_init_script("window.__plays = []; window.__clicks = []")
+    _home(page, server)
+    photo = _add_photo(page)
+    _open_parent(page)
+    page.locator('.seg[data-setting="join"] button[data-value="free"]').click()
+    page.locator('[data-act="done"]').click()
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    assert page.evaluate("window.__puzzle.free")
+    assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board')).visibility") == "hidden"
+    restart = page.locator('[data-act="restart"]')
+    expect(restart).to_be_hidden()
+    hand = _Hand(page)
+    # r0c0 to the middle first (it stays wherever it's put: no frame), so its neighbour has room.
+    first = next(p for p in _pieces(page) if p["id"] == "r0c0")
+    hand.drag([(_centre_of(first), _home_centre(first, 20, 30))])
+    page.wait_for_function(f"Math.abs(window.__puzzle.pieces()[0].x - {first['home']['x'] + 20}) < 1", timeout=3000)
+    assert page.evaluate("window.__clicks") == []             # nothing to join yet: no click
+    pieces = {p["id"]: p for p in _pieces(page)}
+    a, b = pieces["r0c0"], pieces["r0c1"]                    # neighbours: b belongs right of a
+    # Dropped a little off where it belongs next to a (wherever a is): it glides over and joins.
+    target = (a["x"] + (b["home"]["x"] - a["home"]["x"]) + b["w"] / 2 + 14,
+              a["y"] + (b["home"]["y"] - a["home"]["y"]) + b["h"] / 2 - 10)
+    hand.drag([(_centre_of(b), target)])
+    page.wait_for_timeout(300)
+    now = {p["id"]: p for p in _pieces(page)}
+    assert now["r0c0"]["group"] == now["r0c1"]["group"]
+    assert now["r0c1"]["x"] - now["r0c0"]["x"] == pytest.approx(b["home"]["x"] - a["home"]["x"], abs=0.5)
+    assert now["r0c1"]["y"] - now["r0c0"]["y"] == pytest.approx(b["home"]["y"] - a["home"]["y"], abs=0.5)
+    assert now["r0c0"]["x"] == pytest.approx(a["x"], abs=0.5)  # a stayed; b came to it
+    assert len(page.evaluate("window.__clicks")) == 1
+    expect(restart).to_be_visible()
+    # Dragging either one moves both, on screen, while the finger is still down.
+    a2 = now["r0c0"]
+    box = lambda pid: page.locator(f'.piece[data-piece="{pid}"]').bounding_box()   # noqa: E731
+    was = {pid: box(pid) for pid in ("r0c0", "r0c1")}
+    x0, y0 = _centre_of(a2)
+    hand.fingers("touchStart", [(x0, y0)])
+    for k in range(1, 6):
+        hand.fingers("touchMove", [(x0 + 6 * k, y0 + 4 * k)])
+    page.wait_for_function(f"Math.abs(document.querySelector('.piece[data-piece=\"r0c1\"]').getBoundingClientRect().x - {was['r0c1']['x'] + 30}) < 1")
+    for pid in ("r0c0", "r0c1"):
+        assert box(pid)["x"] - was[pid]["x"] == pytest.approx(30, abs=1)
+        assert box(pid)["y"] - was[pid]["y"] == pytest.approx(20, abs=1)
+    hand.fingers("touchEnd", [])
+    clicks = len(page.evaluate("window.__clicks"))
+    # Everything to where it belongs, off the frame's spot: each joins what's there; the photo is whole.
+    for p in _pieces(page):
+        cur = next(q for q in _pieces(page) if q["id"] == p["id"])
+        hand.drag([(_centre_of(cur), _home_centre(cur, 25, 15))])
+        page.wait_for_timeout(250)
+    page.wait_for_function("window.__puzzle.done()")
+    assert len({p["group"] for p in _pieces(page)}) == 1
+    assert len(page.evaluate("window.__clicks")) > clicks
+    assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board')).visibility") == "visible"
+    page.wait_for_timeout(350)
+    assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board canvas')).opacity") == "1"
+
+    def photo_under_pieces():
+        # Corner pieces have flat outer edges: the photo starts at r0c0's box and ends at r2c2's.
+        frame, first, last = page.locator(".puzzle-board").bounding_box(), box("r0c0"), box("r2c2")
+        assert frame["x"] == pytest.approx(first["x"], abs=1) and frame["y"] == pytest.approx(first["y"], abs=1)
+        assert frame["x"] + frame["width"] == pytest.approx(last["x"] + last["width"], abs=1)
+        assert frame["y"] + frame["height"] == pytest.approx(last["y"] + last["height"], abs=1)
+        return frame["width"]
+    wide = photo_under_pieces()
+    vp = page.viewport_size
+    page.set_viewport_size({"width": vp["height"], "height": vp["width"]})   # rotated after it's done
+    page.wait_for_function(f"document.querySelector('.puzzle-stage').getBoundingClientRect().width < {vp['width'] - 100}")
+    page.wait_for_timeout(100)
+    assert photo_under_pieces() != pytest.approx(wide, abs=2)              # a new size, still lined up
+    assert page.evaluate("window.__plays") == []               # clicks only: no voice
+    first = _pieces(page)[0]
+    hand.drag([(_centre_of(first), (_centre_of(first)[0] + 80, _centre_of(first)[1]))])
+    assert _pieces(page)[0]["x"] == pytest.approx(first["x"], abs=0.5)   # finished: it stays
+
+
+def test_an_empty_frame_when_the_picture_and_the_shapes_are_off(server, page):
+    _home(page, server)
+    photo = _add_photo(page)
+    _open_parent(page)
+    page.locator('.seg[data-setting="under"] button[data-value="off"]').click()
+    page.locator('.seg[data-setting="lines"] button[data-value="hide"]').click()
+    page.locator('[data-act="done"]').click()
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    look = "[...document.querySelectorAll('.puzzle-board canvas, .puzzle-board svg')].map(e => getComputedStyle(e))"
+    assert page.evaluate(f"{look}.map(s => [s.opacity, s.visibility])") == [["0", "visible"], ["1", "hidden"]]
+    assert page.locator(".puzzle-board").bounding_box()["width"] > 300   # the frame itself still shows
+
 
 @static_host
 def test_a_puzzle_opens_offline(server, page):

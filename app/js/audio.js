@@ -157,6 +157,32 @@ export async function playSequence(ids) {
   }
 }
 
+/**
+ * A light click: a puzzle piece going into place, or joining another (asked for on 2026-11-28). Made
+ * here, not a file: a 30 ms burst of noise through a band-pass filter, quiet. It follows the child's
+ * lift, so audio is already running; if it isn't, there's no click. It neither stops nor counts as a
+ * clip (puzzles have none).
+ */
+let clickNoise = null;
+export function click() {
+  if (!running()) return;
+  const t = ctx.currentTime, n = Math.round(ctx.sampleRate * 0.03);
+  if (clickNoise?.sampleRate !== ctx.sampleRate) {
+    clickNoise = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = clickNoise.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n / 6));
+  }
+  const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), gain = ctx.createGain();
+  src.buffer = clickNoise;
+  band.type = 'bandpass';
+  band.frequency.value = 2200;
+  band.Q.value = 0.9;
+  gain.gain.value = 0.35;
+  src.connect(band).connect(gain).connect(ctx.destination);
+  src.start(t);
+  window.__clicks?.push(Date.now());   // test hook: a click that actually started
+}
+
 /** Cancel any sequence, held clip and the clip that's playing. */
 export function silence() {
   token++;

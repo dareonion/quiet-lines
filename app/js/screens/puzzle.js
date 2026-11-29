@@ -1,11 +1,12 @@
 import { icons } from '../icons.js';
+import { click } from '../audio.js';
 import { pageOf } from '../areas.js';
 import { palm } from '../pen.js';
 import { getSettings } from '../settings.js';
 import { photoImage, photoList } from '../photos.js';
 import { cut, grid } from '../jigsaw/cut.js';
 import {
-  cancel, createPuzzle, drop, homeOf, isDone, layout, moveTo, pickAt, putBack, relayout, restart,
+  cancel, createPuzzle, drop, groupOf, homeOf, isDone, layout, moveTo, pickAt, putBack, relayout, restart,
 } from '../jigsaw/board.js';
 
 /**
@@ -31,8 +32,10 @@ export function renderPuzzle(root, { go, id }) {
   if (at < 0) { location.replace(list.length ? '#/photos/0' : '#/'); return () => {}; }
   const photo = list[at];
   const settings = getSettings();
+  // "To each other": no frame; pieces join their neighbours and then move together (board.js).
+  const free = settings.join === 'free';
   const el = document.createElement('section');
-  el.className = 'screen puzzle';
+  el.className = `screen puzzle${free ? ' free' : ''}`;
   el.innerHTML = `
     <div class="bar">
       <div class="bar-group">
@@ -42,7 +45,7 @@ export function renderPuzzle(root, { go, id }) {
       <button class="round" data-act="restart" aria-label="Start over" hidden>${icons.restart}</button>
     </div>
     <div class="puzzle-stage">
-      <div class="puzzle-board${settings.under === 'off' ? ' bare' : ''}"><canvas></canvas><svg aria-hidden="true"></svg></div>
+      <div class="puzzle-board${settings.under === 'off' ? ' bare' : ''}${settings.lines === 'hide' ? ' no-lines' : ''}"><canvas></canvas><svg aria-hidden="true"></svg></div>
     </div>`;
   const stage = el.querySelector('.puzzle-stage');
   const boardEl = el.querySelector('.puzzle-board');
@@ -121,18 +124,27 @@ export function renderPuzzle(root, { go, id }) {
     wrap.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     wrap.style.zIndex = String(pos.placed ? 1 : 10 + pos.z);
     wrap.classList.toggle('placed', pos.placed);
-    wrap.classList.toggle('held', [...state.held.values()].some((h) => h.index === i));
+    wrap.classList.toggle('held', [...state.held.values()].some((h) => groupOf(state, h.index).includes(i)));
   }
+
+  const joined = () => state.pieces.some((p, i) => p.group !== i);   // free: some piece joined another
 
   function paintAll() {
     for (let i = 0; i < els.length; i++) place(i);
-    restartBtn.hidden = !state.pieces.some((p) => p.placed);
-    el.classList.toggle('done', isDone(state));
+    const done = isDone(state);
+    restartBtn.hidden = free ? !joined() : !state.pieces.some((p) => p.placed);
+    if (free && done) {
+      // The finished photo, whole, goes under the joined pieces (where the frame would be), so no seams show.
+      const p = state.pieces[0], home = puzzle.pieces[0].home;
+      Object.assign(boardEl.style, { left: `${p.x - home.x * lay.scale}px`, top: `${p.y - home.y * lay.scale}px` });
+    }
+    el.classList.toggle('done', done);
   }
+  const placeGroup = (i) => { for (const j of groupOf(state, i)) place(j); };
 
   function build() {
     lay = layout(stageSize(), puzzle);
-    state = createPuzzle(puzzle, lay, seedFor(), lastStart.get(`${photo.id}:${cols}x${rows}`) ?? null);
+    state = createPuzzle(puzzle, lay, seedFor(), lastStart.get(`${photo.id}:${cols}x${rows}`) ?? null, { free });
     lastStart.set(`${photo.id}:${cols}x${rows}`, state.start);
     for (let i = 0; i < puzzle.pieces.length; i++) {
       const wrap = document.createElement('div');
@@ -155,41 +167,99 @@ export function renderPuzzle(root, { go, id }) {
   const heldIndex = (pointerId) => state?.held.get(pointerId)?.index ?? -1;
 
   let resetting = false;      // Start over is under way: no new drags until both fades are done
+  // Where each finger came down, and whether it has really moved since: a tap without a drag never
+  // places, joins or clicks (calm rule 3: sound after the child's own drop, never on a tap).
+  const TAP_SLOP = 8;
+  const touches = new Map();  // pointerId -> {x, y, moved}
+  // Glides end on a timer per piece (a newer glide replaces an older one's), and a pending click is
+  // dropped by Start over or by the app going into the background.
+  const glideTimers = new Map();
+  const clickTimers = new Set();
+  const glide = (j) => {
+    clearTimeout(glideTimers.get(j));
+    els[j].wrap.classList.add('gliding');
+    glideTimers.set(j, setTimeout(() => { glideTimers.delete(j); els[j].wrap.classList.remove('gliding'); }, GLIDE_MS + 50));
+  };
+  const unglide = (j) => {
+    clearTimeout(glideTimers.get(j));
+    glideTimers.delete(j);
+    els[j].wrap.classList.remove('gliding');
+  };
+  const clickSoon = () => {
+    const t = setTimeout(() => { clickTimers.delete(t); click(); }, GLIDE_MS);   // as it lands
+    clickTimers.add(t);
+  };
+  const hush = () => { for (const t of clickTimers) clearTimeout(t); clickTimers.clear(); };
+  const onHidden = () => { if (document.visibilityState === 'hidden') hush(); };
+  document.addEventListener('visibilitychange', onHidden);
+
   stage.addEventListener('pointerdown', (e) => {
     if (!state || resetting || palm.isPalm(e.pointerId)) return;
-    const i = pickAt(state, ...local(e), e.pointerId);
+    if (free && isDone(state)) return;            // finished: it stays as it is, like a filled frame
+    const [x, y] = local(e);
+    // A piece still gliding (200 ms) is grabbed where it's drawn, not where it's going: the model
+    // briefly takes the drawn places for the hit test, then keeps its own (aligned) ones, and the
+    // grip stays where the finger landed on the piece.
+    const drawn = new Map();
+    if (glideTimers.size) {
+      const sr = stage.getBoundingClientRect(), s = lay.scale;
+      for (const j of glideTimers.keys()) {
+        const r = els[j].wrap.getBoundingClientRect(), { bbox, home } = puzzle.pieces[j];
+        drawn.set(j, { x: state.pieces[j].x, y: state.pieces[j].y });
+        state.pieces[j].x = r.left - sr.left - (bbox.x - home.x) * s;
+        state.pieces[j].y = r.top - sr.top - (bbox.y - home.y) * s;
+      }
+    }
+    const i = pickAt(state, x, y, e.pointerId);
+    for (const [j, at] of drawn) Object.assign(state.pieces[j], at);
+    const hold = state.held.get(e.pointerId);
+    for (const o of hold?.origins ?? []) if (drawn.has(o.i)) Object.assign(o, drawn.get(o.i));
     if (i < 0) return;
     e.preventDefault();
     stage.setPointerCapture?.(e.pointerId);
-    els[i].wrap.classList.remove('gliding');
-    for (let j = 0; j < els.length; j++) place(j);   // it goes on top
+    touches.set(e.pointerId, { x, y, moved: false });
+    for (const j of groupOf(state, i)) unglide(j);
+    for (let j = 0; j < els.length; j++) place(j);   // it goes on top (with its group)
   });
   stage.addEventListener('pointermove', (e) => {
     const i = heldIndex(e.pointerId);
     if (i < 0) return;
     e.preventDefault();
-    moveTo(state, e.pointerId, ...local(e));
-    place(i);
+    const [x, y] = local(e), t = touches.get(e.pointerId);
+    if (t && Math.hypot(x - t.x, y - t.y) > TAP_SLOP) t.moved = true;
+    if (t && !t.moved) return;                    // a wobble isn't a drag: the piece doesn't budge
+    moveTo(state, e.pointerId, x, y);
+    placeGroup(i);
   });
   stage.addEventListener('pointerup', (e) => {
-    if (heldIndex(e.pointerId) < 0) return;
-    moveTo(state, e.pointerId, ...local(e));
+    const i = heldIndex(e.pointerId);
+    if (i < 0) return;
+    const [x, y] = local(e), t = touches.get(e.pointerId);
+    touches.delete(e.pointerId);
+    if (t && Math.hypot(x - t.x, y - t.y) > TAP_SLOP) t.moved = true;
+    if (!t?.moved) {                               // only a tap: it stays put, nothing snaps
+      cancel(state, e.pointerId);
+      placeGroup(i);
+      return;
+    }
+    moveTo(state, e.pointerId, x, y);
     const r = drop(state, e.pointerId);
     if (!r) return;
-    if (r.placed) {
-      const { wrap } = els[r.index];
-      wrap.classList.add('gliding');
-      later(() => wrap.classList.remove('gliding'), GLIDE_MS + 50);
+    if (r.placed || r.joined) {
+      // Into place, or onto its neighbours: it glides the last bit (200 ms), then one light click.
+      for (const j of free ? r.moved : [r.index]) glide(j);
+      if (settings.click !== 'off') clickSoon();
     }
     paintAll();   // the finishing fade, if this was the last piece, starts with the glide
   });
   // A cancelled touch (a system gesture), or capture lost without a lift: the piece stays where it is,
   // kept on the stage, and doesn't snap.
   const onCancel = (e) => {
+    touches.delete(e.pointerId);
     const i = heldIndex(e.pointerId);
     if (i < 0) return;
     cancel(state, e.pointerId);
-    place(i);
+    placeGroup(i);
   };
   stage.addEventListener('pointercancel', onCancel);
   stage.addEventListener('lostpointercapture', onCancel);
@@ -198,8 +268,9 @@ export function renderPuzzle(root, { go, id }) {
     for (const pid of ids) {
       const i = heldIndex(pid);
       if (i < 0) continue;
+      touches.delete(pid);
       putBack(state, pid);
-      place(i);
+      for (let j = 0; j < els.length; j++) place(j);   // its old layer too
     }
   });
 
@@ -209,12 +280,14 @@ export function renderPuzzle(root, { go, id }) {
     if (!state || resetting) return;
     resetting = true;
     state.held.clear();
+    touches.clear();
+    hush();                                      // a landing that hasn't clicked yet won't, now
     stage.classList.add('clearing');
     later(() => {
       restart(state, seedFor());
       lastStart.set(`${photo.id}:${cols}x${rows}`, state.start);
       el.classList.add('resetting');
-      for (const x of els) x.wrap.classList.remove('gliding');
+      for (let j = 0; j < els.length; j++) unglide(j);
       paintAll();
       void el.offsetWidth;             // apply the new state before transitions come back
       el.classList.remove('resetting');
@@ -230,7 +303,8 @@ export function renderPuzzle(root, { go, id }) {
     if (!size.w || !size.h) return;
     lay = layout(size, puzzle);
     relayout(state, lay);
-    for (const x of els) x.wrap.classList.remove('gliding');
+    touches.clear();
+    for (let j = 0; j < els.length; j++) unglide(j);
     drawBoard();
     for (let i = 0; i < els.length; i++) drawPiece(i);
     paintAll();
@@ -261,7 +335,7 @@ export function renderPuzzle(root, { go, id }) {
       return state.pieces.map((p, i) => {
         const h = homeOf(state, i);
         return {
-          id: puzzle.pieces[i].id, placed: p.placed,
+          id: puzzle.pieces[i].id, placed: p.placed, group: p.group,
           x: r.left + p.x, y: r.top + p.y, w: h.w, h: h.h, home: { x: r.left + h.x, y: r.top + h.y },
         };
       });
@@ -272,12 +346,16 @@ export function renderPuzzle(root, { go, id }) {
       return { ...lay.board, x: r.left + lay.board.x, y: r.top + lay.board.y };
     },
     grid: { cols, rows },
+    free,
     done: () => !!state && isDone(state),
   };
 
   return () => {
     alive = false;
     for (const t of timers) clearTimeout(t);
+    for (const t of glideTimers.values()) clearTimeout(t);
+    hush();
+    document.removeEventListener('visibilitychange', onHidden);
     window.removeEventListener('resize', onResize);
     unPalm();
     for (const { canvas } of els) { canvas.width = 0; canvas.height = 0; }   // Safari's canvas memory cap

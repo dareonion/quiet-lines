@@ -2,8 +2,10 @@
 // cleared site data), so every access is guarded and defaults always work.
 
 const KEY = 'toddler.settings.v1';
-// pieces: about how many pieces a puzzle has (4, 6, 9, 12); under: the faint photo under the pieces.
-const DEFAULTS = { lang: 'both', ease: 'easy', voices: {}, pieces: 9, under: 'faint' };
+// pieces: about how many pieces a puzzle has (4, 6, 9, 12); join: into the frame or free (pieces join
+// each other); under: the faint photo in the frame; lines: the pieces' shapes drawn in the frame;
+// click: a light click when a piece goes in or joins another.
+const DEFAULTS = { lang: 'both', ease: 'easy', voices: {}, pieces: 9, join: 'frame', under: 'faint', lines: 'show', click: 'on' };
 
 export function getSettings() {
   try {

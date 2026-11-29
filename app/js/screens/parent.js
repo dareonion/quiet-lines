@@ -24,10 +24,24 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       <div class="seg" data-setting="pieces" data-number>
         <button data-value="4">4</button><button data-value="6">6</button><button data-value="9">9</button><button data-value="12">12</button>
       </div>
-      <h2>Picture under the pieces</h2>
+      <h2>How pieces fit</h2>
+      <div class="seg" data-setting="join">
+        <button data-value="frame">Into the frame</button><button data-value="free">To each other</button>
+      </div>
+      <h2>Picture in the frame</h2>
       <div class="seg" data-setting="under">
         <button data-value="faint">Faint</button><button data-value="off">Off</button>
       </div>
+      <h2>Piece shapes in the frame</h2>
+      <div class="seg" data-setting="lines">
+        <button data-value="show">Show</button><button data-value="hide">Hide</button>
+      </div>
+      <h2>Click when a piece fits</h2>
+      <div class="seg" data-setting="click">
+        <button data-value="on">On</button><button data-value="off">Off</button>
+      </div>
+      <p class="voice-note">With both off the frame is empty. "To each other" has no frame: pieces join
+        when one is put next to where it belongs, and then move together.</p>
       <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.
         Add them in the Home Screen app: a Safari tab keeps a separate copy. Deleting the app deletes
         them; the originals stay in Photos.</p>

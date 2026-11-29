@@ -14,6 +14,12 @@ from fastapi.testclient import TestClient
 from toddler_ipad.server import create_app
 
 
+def pytest_xdist_auto_num_workers(config):
+    """`-n auto` (the default, pyproject.toml): a worker per core, at most 8. Each browser test runs
+    its own Chromium, and memory is shared with everything else on the machine."""
+    return min(8, os.cpu_count() or 1)
+
+
 @pytest.fixture
 def app_dir(tmp_path):
     app = tmp_path / "app"

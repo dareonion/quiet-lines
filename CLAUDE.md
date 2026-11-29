@@ -62,7 +62,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   `thumbs` and `images` for JPEG bytes). They're never uploaded and never in a release, and the
   service worker never sees them. `jigsaw/cut.js` cuts a photo into pieces (a closed outline plus a
   home rectangle in board units; any later cutter, such as fun shapes or people's outlines, returns the
-  same format), and `jigsaw/board.js` lays out the board and slots and moves pieces. Both are pure
+  same format), and `jigsaw/board.js` lays out the board and slots and moves pieces (into the frame, or
+  in free mode joined into groups that move as one). Both are pure
   and tested with `node --test`.
 - `app/debug/glyphs.html` is the contact sheet: every glyph with numbered starts and direction arrows.
   It isn't part of the offline release.
@@ -119,11 +120,22 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     12-choice rules on the iPad mini, so it needs another layout.
   - **Play:** the pieces start in slots around the board, never on it, and never within snapping
     distance of their place. A piece dropped within half its shorter side (at least 56 pt) of its
-    place glides in (200 ms) and stays; anywhere else it stays where dropped.
-  - **The end:** when the last piece is in, the seams fade (300 ms) and the photo is whole. No sound,
-    since a photo has no clip.
-  - **Start over** appears once a piece is placed, so a fresh puzzle shows at most 12 pieces plus Home
-    and Back.
+    place glides in (200 ms) and stays; anywhere else it stays where dropped. The play area is a faint
+    tray, and a dragged piece stops whole at its edge (it used to slide out of sight under the buttons).
+  - **The frame** can show a faint copy of the photo, the pieces' shapes, both or neither (an empty
+    frame), as the parent chooses.
+  - **"To each other"** (a parent setting, added the same day): no frame. A piece or group dropped
+    within that distance of where it belongs next to a neighbour glides to it and joins; anything
+    else that then fits joins too. A group moves, and stops at the tray's edge, as one. When all are
+    one group the photo is whole and stays put. A group can come to rest over a loose piece (after a
+    rotation, say); the child moves it to find the piece.
+  - **The end:** when the last piece is in, the seams fade (300 ms) and the photo is whole.
+  - **Sound:** a light click as a piece lands in place or joins another (asked for on 2026-11-28; a
+    parent setting turns it off). It is calm rule 3's one soft tone, after the child's own drop, never
+    on a tap. It is made in the browser (`click()` in `app/js/audio.js`), not a file. No voice: a photo
+    has no clip.
+  - **Start over** appears once a piece is placed (or joined), so a fresh puzzle shows at most 12 pieces
+    plus Home and Back.
 - Shapes have no handwriting order (asked for on 2026-11-23: the diagonal and heart either way, the cross
   either line first, the star from any corner). In both tracing modes a shape's strokes go in any
   order and from either end, and a closed one starts wherever it's picked up (`free` in
@@ -228,7 +240,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ```sh
 uv run toddler-ipad            # serves on $PORT (8019, from .envrc); set TODDLER_APP_DIR=app for dev
-uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): ~2 min
+uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): about
+    # 1.5 min, in parallel (pytest-xdist, a worker per core up to 8); `-n 0` runs serially (about 9 min)
 node --test 'app/js/**/*.test.js'   # engine and path unit tests, plus every traceable glyph traced 3 ways
 scripts/deploy.sh              # tests, then snapshot and switch the self-hosted server (scripts/rollback.sh undoes)
 uv run toddler-ipad-build site --voices voices [--preview]   # the static site for GitHub Pages

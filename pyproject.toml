@@ -22,6 +22,7 @@ dev = [
     "httpx>=0.28.1",
     "playwright==1.63.0",
     "pytest>=9.2.0",
+    "pytest-xdist>=3.8.0",
 ]
 voices = [
     "numpy>=2.5.5",
@@ -31,3 +32,5 @@ voices = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# In parallel (pytest-xdist): one worker per core, at most 8 (tests/conftest.py). `-n 0` runs serially.
+addopts = "-n auto"

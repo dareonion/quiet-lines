@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { grid, cut, inside } from './cut.js';
 import { MIN_BODY, GAP, MARGIN, snapDistance, layout, createPuzzle, pickAt, moveTo,
-  drop, cancel, putBack, relayout, restart, isDone, homeOf } from './board.js';
+  drop, cancel, putBack, relayout, restart, isDone, homeOf, groupOf } from './board.js';
 
 const eps = 1e-8;
 const near = (a, b) => assert.ok(Math.abs(a - b) < eps, `${a} should equal ${b}`);
@@ -203,6 +203,22 @@ test('release snaps close to home, leaves a miss alone and keeps the whole piece
   assert.equal(pickAt(state, p.x + home.w / 2, p.y + home.h / 2, 2), -1);
 });
 
+test('a dragged piece stops whole at the stage edge and follows the finger back from there', () => {
+  const state = example(), p = state.pieces[0], piece = state.puzzle.pieces[0], s = state.lay.scale;
+  const left = (piece.bbox.x - piece.home.x) * s, top = (piece.bbox.y - piece.home.y) * s;
+  const right = 820 - left - piece.bbox.w * s, bottom = 1072 - top - piece.bbox.h * s;
+  grab(state, 0, 1);
+  const { dx, dy } = state.held.get(1);
+  for (const [x, y, ex, ey] of [[-500, -200, -left, -top], [5000, 400, right, 400 - dy], [300, 9000, 300 - dx, bottom]]) {
+    moveTo(state, 1, x, y);                     // past an edge (up into the bar, say): held at the edge
+    near(p.x, ex);
+    near(p.y, ey);
+  }
+  moveTo(state, 1, 400, 500);                   // back inside: under the finger as it was picked up
+  near(p.x, 400 - dx);
+  near(p.y, 500 - dy);
+});
+
 test('cancel leaves a piece even at home, while palm rejection restores its pickup position', () => {
   const state = example(), p = state.pieces[0], home = homeOf(state, 0);
   grab(state, 0, 1);
@@ -282,4 +298,240 @@ test('start over never repeats the arrangement just used', () => {
     const back = createPuzzle(puzzle, lay, `0000000022:2x2:${v + 1}`, left.start);
     assert.notEqual(back.start, left.start, `visit ${v + 1} after leaving`);
   }
+});
+
+// A 2-by-2 with room between all four pieces. Equal offsets from home fit together anywhere.
+function freeExample() {
+  const puzzle = puzzleOf(4, 1), lay = layout({ w: 1000, h: 800 }, puzzle);
+  const state = createPuzzle(puzzle, lay, 'first', null, { free: true });
+  for (const [i, { row, col }] of puzzle.pieces.entries()) {
+    setOffset(state, i, col ? 160 : -160, row ? 145 : -145);
+  }
+  return state;
+}
+
+function setOffset(state, i, dx, dy) {
+  const home = homeOf(state, i);
+  Object.assign(state.pieces[i], { x: home.x + dx, y: home.y + dy });
+}
+
+function dragOffset(state, i, dx, dy) {
+  grab(state, i, 1);
+  const home = homeOf(state, i);
+  moveBody(state, i, 1, home.x + dx, home.y + dy);
+}
+
+function aligned(state, i, j) {
+  const a = state.puzzle.pieces[i].home, b = state.puzzle.pieces[j].home;
+  near(state.pieces[j].x - state.pieces[i].x, (b.x - a.x) * state.lay.scale);
+  near(state.pieces[j].y - state.pieces[i].y, (b.y - a.y) * state.lay.scale);
+}
+
+function outline(state, members) {
+  const xs = [], ys = [];
+  for (const i of members) {
+    const { home, poly } = state.puzzle.pieces[i];
+    for (const [x, y] of poly) {
+      xs.push(state.pieces[i].x + (x - home.x) * state.lay.scale);
+      ys.push(state.pieces[i].y + (y - home.y) * state.lay.scale);
+    }
+  }
+  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+}
+
+function joinTop(state) {
+  setOffset(state, 1, 50, -20);
+  dragOffset(state, 0, 18, -7);
+  assert.deepEqual(drop(state, 1), { index: 0, placed: false, joined: true, moved: [0] });
+  assert.deepEqual(groupOf(state, 1), [0, 1]);
+  aligned(state, 0, 1);
+}
+
+test('free drops join only grid neighbours within reach, anywhere on the stage', () => {
+  const state = freeExample();
+  const snap = snapDistance(state.puzzle.pieces[0], state.lay.scale);
+  for (const [dx, dy] of [[0, 0], [157, 143], [160 - 0.8 * (snap + 1), -145 + 0.6 * (snap + 1)]]) {
+    // At its frame home, beside the diagonal piece, then just beyond the right neighbour's reach.
+    dragOffset(state, 0, dx, dy);
+    const before = { ...state.pieces[0] };
+    assert.deepEqual(drop(state, 1), { index: 0, placed: false, joined: false, moved: [] });
+    assert.deepEqual(state.pieces[0], before);
+    assert.deepEqual(groupOf(state, 0), [0]);
+  }
+  joinTop(state);
+  assert.ok(state.pieces.every((p) => !p.placed));
+});
+
+test('a picked group rises in order, follows either member, and belongs to one pointer', () => {
+  const state = freeExample();
+  joinTop(state);
+  const [a, b, c, d] = state.pieces;
+  assert.ok(a.z > b.z);
+  const origins = state.pieces.map(({ x, y }) => ({ x, y }));
+  grab(state, 1, 2);
+  assert.ok(a.z > b.z && b.z > Math.max(c.z, d.z));
+  moveBody(state, 1, 2, b.x - 60, b.y + 20);
+  aligned(state, 0, 1);
+  const { w, h } = homeOf(state, 0);
+  assert.equal(pickAt(state, a.x + w / 2, a.y + h / 2, 1), -1);
+  dragOffset(state, 2, -10, 0); // under the held group, in exactly the right place to join it
+  assert.equal(drop(state, 1).joined, false);
+  putBack(state, 2);
+  for (const i of [0, 1]) {
+    assert.deepEqual({ x: state.pieces[i].x, y: state.pieces[i].y }, origins[i]);
+  }
+  assert.deepEqual(groupOf(state, 0), [0, 1]);
+  assert.equal(drop(state, 2), null);
+});
+
+test('the entire group stops at each edge, knobs included, and follows the finger back', () => {
+  const state = freeExample(), members = [0, 1];
+  joinTop(state);
+  const { w, h } = state.lay.stage;
+  grab(state, 1, 1);
+  for (const [x, y, edge, expected] of [[-900, 400, 'left', 0], [1800, 400, 'right', w],
+    [550, -900, 'top', 0], [550, 1800, 'bottom', h]]) {
+    moveTo(state, 1, x, y);
+    near(outline(state, members)[edge], expected);
+    aligned(state, 0, 1);
+    moveBody(state, 1, 1, 530, 290);
+    aligned(state, 0, 1);
+  }
+});
+
+test('closing an L joins the closest first and draws the other neighbour to it on the same drop', () => {
+  const state = freeExample();
+  setOffset(state, 1, 40, 5);
+  setOffset(state, 2, 10, 5);
+  const anchor = { ...state.pieces[2] };
+  dragOffset(state, 0, 24, 5);
+  assert.deepEqual(drop(state, 1), { index: 0, placed: false, joined: true, moved: [0, 1] });
+  assert.deepEqual(groupOf(state, 0), [0, 1, 2]);
+  assert.deepEqual([state.pieces[2].x, state.pieces[2].y], [anchor.x, anchor.y]);   // it stayed; only its layer rose
+  aligned(state, 2, 0);
+  aligned(state, 2, 1);
+  assert.equal(isDone(state), false);
+  dragOffset(state, 3, 25, 12);
+  assert.deepEqual(drop(state, 1), { index: 3, placed: false, joined: true, moved: [3] });
+  assert.ok(isDone(state));
+  assert.ok(state.pieces.every((p) => !p.placed));
+  grab(state, 3, 1);
+  moveBody(state, 3, 1, 500, 430);
+  for (const i of [0, 1, 2]) aligned(state, 3, i);
+});
+
+test('cancel clamps the group without joining even when a neighbour fits at the edge', () => {
+  const state = freeExample();
+  joinTop(state);
+  grab(state, 1, 1);
+  moveTo(state, 1, -900, 400);
+  const [a, b] = state.pieces, home = homeOf(state, 0);
+  setOffset(state, 2, a.x - home.x, a.y - home.y);
+  a.x -= 12;
+  b.x -= 12;
+  cancel(state, 1);
+  near(outline(state, [0, 1]).left, 0);
+  aligned(state, 0, 1);
+  aligned(state, 0, 2);
+  assert.deepEqual(groupOf(state, 0), [0, 1]);
+  assert.equal(drop(state, 1), null);
+});
+
+test('a newly joined neighbour can bring in an entire group on the same drop', () => {
+  const puzzle = cut({ cols: 3, rows: 2, aspect: 4 / 3, seed: 'garden' });
+  const state = createPuzzle(puzzle, layout({ w: 1200, h: 850 }, puzzle), 'first', null, { free: true });
+  setOffset(state, 0, -130, -120);
+  setOffset(state, 1, 40, -120);
+  setOffset(state, 2, 200, -120);
+  setOffset(state, 3, -200, 100);
+  setOffset(state, 4, 0, 100);
+  setOffset(state, 5, 30, 50);
+  dragOffset(state, 4, 45, 60);
+  assert.deepEqual(drop(state, 1), { index: 4, placed: false, joined: true, moved: [4] });
+  // Neither 4 nor 5 borders 0. Only after 0 joins 1 can the 1-to-4 edge bring both along.
+  setOffset(state, 1, 40, 60);
+  dragOffset(state, 0, 45, 70);
+  assert.deepEqual(drop(state, 1), { index: 0, placed: false, joined: true, moved: [0, 4, 5] });
+  assert.deepEqual(groupOf(state, 5), [0, 1, 4, 5]);
+  assert.equal(isDone(state), false);
+  for (const i of [0, 4, 5]) aligned(state, i, 1);
+});
+
+test('free joins at the edge clamp the merged outline and report every shifted piece', () => {
+  const state = freeExample(), [a, b] = state.pieces;
+  const { w } = homeOf(state, 0);
+  b.x = w - 10;
+  b.y = 300;
+  grab(state, 0, 1);
+  moveBody(state, 0, 1, 5, b.y);
+  assert.deepEqual(drop(state, 1), { index: 0, placed: false, joined: true, moved: [0, 1] });
+  near(a.x, 0);
+  aligned(state, 0, 1);
+  near(outline(state, [0, 1]).left, 0);
+});
+
+test('free rotation scales group offsets, preserves the relative centre, and clamps at the edges', () => {
+  const state = freeExample(), members = [0, 1];
+  joinTop(state);
+  const box = outline(state, members), old = state.lay;
+  const lay = layout({ w: 740, h: 960 }, state.puzzle);
+  assert.notEqual(old.scale, lay.scale);
+  grab(state, 0, 1);
+  relayout(state, lay);
+  const turned = outline(state, members);
+  near((turned.left + turned.right) / lay.stage.w, (box.left + box.right) / old.stage.w);
+  near((turned.top + turned.bottom) / lay.stage.h, (box.top + box.bottom) / old.stage.h);
+  assert.deepEqual(groupOf(state, 1), members);
+  aligned(state, 0, 1);
+  assert.equal(state.held.size, 0);
+
+  grab(state, 1, 1);
+  moveTo(state, 1, 2000, 2000);
+  relayout(state, old);
+  const edge = outline(state, members);
+  assert.ok(edge.left >= -eps && edge.right <= old.stage.w + eps);
+  near(edge.bottom, old.stage.h);
+  aligned(state, 0, 1);
+  assert.equal(drop(state, 1), null);
+});
+
+test('free restart releases holds, breaks up groups, and uses a fresh seeded slot arrangement', () => {
+  const state = freeExample(), first = state.start;
+  const frame = createPuzzle(state.puzzle, state.lay, 'first');
+  assert.equal(state.free, true);
+  assert.equal(frame.free, false);
+  assert.equal(first, frame.start);
+  joinTop(state);
+  grab(state, 1, 8);
+  restart(state, 'first');
+  assert.equal(state.held.size, 0);
+  assert.notEqual(state.start, first);
+  assert.equal(isDone(state), false);
+  for (const i of state.pieces.keys()) assert.deepEqual(groupOf(state, i), [i]);
+  checkLooseSlots(state);
+  const next = createPuzzle(state.puzzle, state.lay, 'first', first, { free: true });
+  assert.equal(next.start, state.start);
+});
+
+test('free mode: a joined group shares one layer, and a palm put-back restores the old layers', () => {
+  const puzzle = puzzleOf(9, 1), lay = layout({ w: 820, h: 1072 }, puzzle);
+  const state = createPuzzle(puzzle, lay, 'layers', null, { free: true });
+  const at = (id) => puzzle.pieces.findIndex((p) => p.id === id);
+  const a = at('r0c0'), b = at('r0c1'), c = at('r2c2');
+  const before = state.pieces.map((p) => p.z);
+  // c is picked up and put back by palm rejection: every layer as it was.
+  grab(state, c, 1);
+  moveTo(state, 1, 10, 10);
+  putBack(state, 1);
+  assert.deepEqual(state.pieces.map((p) => p.z), before);
+  // b dropped where it belongs next to a: one group, its members on top and adjacent in z.
+  const s = lay.scale, ha = puzzle.pieces[a].home, hb = puzzle.pieces[b].home;
+  grab(state, b, 2);
+  const { dx, dy } = state.held.get(2);
+  moveTo(state, 2, state.pieces[a].x + (hb.x - ha.x) * s + dx + 5, state.pieces[a].y + (hb.y - ha.y) * s + dy - 5);
+  assert.equal(drop(state, 2).joined, true);
+  const zs = [state.pieces[a].z, state.pieces[b].z].sort((m, n) => m - n);
+  const others = state.pieces.filter((_, i) => i !== a && i !== b).map((p) => p.z);
+  assert.equal(zs[1] - zs[0], 1);
+  assert.ok(zs[0] > Math.max(...others));
 });

@@ -29,10 +29,11 @@ Home screen's corner shows ✓, it works with no connection at all.
   heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
 - **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure.
 - **Puzzles:** jigsaws of your own photos, with 4, 6, 9 (the default) or 12 pieces. A parent adds
-  photos from the iPad's Photos in the parent area. The pieces start around the board, which shows a
-  faint copy of the photo (it can be turned off). A piece dropped near its place glides in and stays;
-  anywhere else, it stays where it was dropped. When the last piece is in, the photo is whole, and the
-  app waits. There's no sound and no score.
+  photos from the iPad's Photos in the parent area. The pieces start around the frame, which can show
+  a faint copy of the photo, the pieces' shapes, both or neither. A piece dropped near its place glides
+  in with a light click (which can be turned off) and stays; anywhere else, it stays where it was
+  dropped. Or, with no frame, pieces join their neighbours when put next to them and then move together.
+  When the last piece is in, the photo is whole, and the app waits. There's no score.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws
   nothing, doesn't count toward a trace, and doesn't press buttons.
 - **Calm by design:** sound plays only when the child taps. Nothing autoplays, and motion follows
@@ -41,7 +42,7 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
   both), how strict tracing is, which voice speaks each language (tap one to hear it), and the
-  puzzle photos and pieces. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  puzzle photos, pieces and how puzzles play. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 
 ## Voices
