@@ -9,8 +9,8 @@ Home screen's corner shows ✓, it works with no connection at all.
 
 ## What it is like
 
-- **Six areas:** Draw, Shapes, 123, ABC, 中文 and Puzzles (once a parent adds a photo). Each screen
-  offers at most twelve big choices.
+- **Seven areas:** Draw, Shapes, 123, Number play, ABC, 中文 and Puzzles (once a parent adds a
+  photo). Each screen offers at most twelve big choices.
 - **Item cards:** every item has a card. Tapping the glyph says its name, and tapping the picture
   says its word. Letter cards show both cases ("Aa") and up to five pictures of words that start
   with the letter (X's end with its sound: box, socks).
@@ -18,8 +18,13 @@ Home screen's corner shows ✓, it works with no connection at all.
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Two pictures with no emoji, an
   igloo and a quilt, are drawn.
-- **Counting:** number cards have a ten-frame that counts out loud as the child taps. The last one
-  says what was counted: "five turtles", or 五隻烏龜.
+- **Counting:** number cards from 0 to 20 have a ten-frame (two for 11–20) that counts out loud as
+  the child taps. The last one says what was counted: "five turtles", or 五隻烏龜. From 11, the
+  first ten are counted first, and the end says "ten and four more… fourteen cookies".
+- **Number play:** small games for the next steps after counting, chosen from early-math research.
+  Dot cards for seeing 1–5 at a glance; Bear's bowl ("Can you give Bear three strawberries?"), for
+  making a set of a given size; and a pond where one duck comes in or goes out ("One more… four
+  ducks"). Each says what happened. Nothing is scored.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
   a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
   stays when the finger lifts. Digits, letters and
@@ -28,8 +33,9 @@ Home screen's corner shows ✓, it works with no connection at all.
   any order and either way. A loop (circle, square, triangle, star) can start anywhere on it; the
   heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
 - **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure.
-- **Puzzles:** jigsaws of your own photos, with 4, 6, 9 (the default) or 12 pieces. A parent adds
-  photos from the iPad's Photos in the parent area. The pieces start around the frame, which can show
+- **Puzzles:** jigsaws of your own photos, with 4 to 24 pieces (9 is the default), classic or wavy.
+  Above 12, up to 12 pieces are out at a time, and more come as pieces go in. A parent adds photos
+  from the iPad's Photos in the parent area. The pieces start around the frame, which can show
   a faint copy of the photo, the pieces' shapes, both or neither. A piece dropped near its place glides
   in with a light click (which can be turned off) and stays; anywhere else, it stays where it was
   dropped. Or, with no frame, pieces join their neighbours when put next to them and then move together.
@@ -41,15 +47,15 @@ Home screen's corner shows ✓, it works with no connection at all.
   rules are in [CLAUDE.md](CLAUDE.md).
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
-  both), how strict tracing is, which voice speaks each language (tap one to hear it), and the
-  puzzle photos, pieces and how puzzles play. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest
+  number Bear asks for, and the puzzle photos, pieces and how puzzles play. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 
 ## Voices
 
 The hosted app's voices are **computer-generated** with Microsoft Azure Speech. Before release, a
-person listened to and approved every clip: either the shipped file itself, or an earlier take that
-the shipped file matches almost exactly.
+person listened to and approved every clip but the newest (below): either the shipped file itself,
+or an earlier take that the shipped file matches almost exactly.
 
 - **English:** Jenny (the default), Guy or Andrew.
 - **Taiwan Mandarin:** HsiaoChen (the default), Yunfan or YunJhe. YunJhe can't say three of the words
@@ -57,6 +63,10 @@ the shipped file matches almost exactly.
   Yunfan is an HD voice, which says a clip differently each time it is made. For one-syllable clips
   (the numbers, the characters and 線), the kept take passed a pitch check of its tone, then a
   listen; longer words and phrases had the listen only.
+- The clips added for the numbers 11–20 and Number play are in the two default voices only, for
+  now: with another voice chosen, those clips play in Jenny's or HsiaoChen's voice (the parent
+  screen says so). These 130 clips, added on 29 November 2026, were released without anyone
+  listening to them first, by the owner's choice; their approval notes say so.
 
 See [voices/CREDITS.md](voices/CREDITS.md). These audio files are not under the code's MIT licence.
 

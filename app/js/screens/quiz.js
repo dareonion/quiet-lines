@@ -1,6 +1,7 @@
 import { icons } from '../icons.js';
 import { showPicture } from '../art.js';
 import { hasClip, playSequence, silence } from '../audio.js';
+import { armPrompt } from '../prompt.js';
 import { question, quizLetters } from '../quiz.js';
 
 /**
@@ -13,16 +14,9 @@ import { question, quizLetters } from '../quiz.js';
  *   A picture that doesn't fit gets no mark and no other sound: there is no wrong.
  * - Nothing advances by itself. ‹ › go to the previous and next letters that have a question.
  */
-let armed = false;
 const visits = new Map();   // this session's visits per letter: the right picture takes turns
 
-/** Call just before navigating to a quiz from a tap, so the question is said on arrival. */
-export function armPrompt() { armed = true; }
-export function disarmPrompt() { armed = false; }
-
-export function renderQuiz(root, { item, catalog, go }) {
-  const sayNow = armed;
-  armed = false;
+export function renderQuiz(root, { item, catalog, go, sayNow }) {
   const visit = visits.get(item.id) ?? 0;
   visits.set(item.id, visit + 1);
   const q = question(item, catalog, visit, hasClip);
@@ -75,7 +69,11 @@ export function renderQuiz(root, { item, catalog, go }) {
     box.append(pic);
   }
   el.querySelector('[data-act="ask"]').addEventListener('click', (e) => speak(e.currentTarget, [q.prompt]));
-  const move = (to) => { armPrompt(); go(`#/quiz/${to.id}`); };
+  const move = (to) => {
+    const hash = `#/quiz/${to.id}`;
+    armPrompt(hash);
+    go(hash);
+  };
   el.querySelector('[data-act="home"]').addEventListener('click', () => go('#/'));
   el.querySelector('[data-act="back"]').addEventListener('click', () => go(`#/card/${item.id}`));
   el.querySelector('[data-act="prev"]').addEventListener('click', () => prev && move(prev));

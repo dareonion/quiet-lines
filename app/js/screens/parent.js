@@ -15,6 +15,10 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       <div class="seg" data-setting="lang">
         <button data-value="en">English</button><button data-value="zh">中文</button><button data-value="both">Both</button>
       </div>
+      <h2>Bear asks for up to</h2>
+      <div class="seg" data-setting="bowl" data-number>
+        <button data-value="3">3</button><button data-value="5">5</button><button data-value="10">10</button>
+      </div>
       <h2>Tracing</h2>
       <div class="seg" data-setting="ease">
         <button data-value="easy">Easy (either direction, wide)</button><button data-value="normal">Normal</button>
@@ -22,7 +26,11 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       <div data-role="photos"></div>
       <h2>Puzzle pieces</h2>
       <div class="seg" data-setting="pieces" data-number>
-        <button data-value="4">4</button><button data-value="6">6</button><button data-value="9">9</button><button data-value="12">12</button>
+        <button data-value="4">4</button><button data-value="6">6</button><button data-value="9">9</button><button data-value="12">12</button><button data-value="16">16</button><button data-value="20">20</button><button data-value="24">24</button>
+      </div>
+      <h2>Piece edges</h2>
+      <div class="seg" data-setting="edges">
+        <button data-value="classic">Classic</button><button data-value="wavy">Wavy</button>
       </div>
       <h2>How pieces fit</h2>
       <div class="seg" data-setting="join">
@@ -41,7 +49,8 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
         <button data-value="on">On</button><button data-value="off">Off</button>
       </div>
       <p class="voice-note">With both off the frame is empty. "To each other" has no frame: pieces join
-        when one is put next to where it belongs, and then move together.</p>
+        when one is put next to where it belongs, and then move together. Above 12 pieces, up to 12 are
+        out at a time, and more come as pieces go in.</p>
       <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.
         Add them in the Home Screen app: a Safari tab keeps a separate copy. Deleting the app deletes
         them; the originals stay in Photos.</p>
@@ -75,13 +84,18 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       });
       row.append(button);
     }
-    // A voice without some words (YunJhe) plays those in the default voice: say which.
+    // A voice without some words (YunJhe) plays those in the default voice: say which. The number
+    // work (11–20 and Number play, made in the default voices only) is named as one thing.
     const [defaultId, defaultPack] = packs[0];
+    const numberWork = (clip) => /^(teen|bowl|pond|ducks)\./.test(clip) || /^(num|count)\.(1[1-9]|20)\./.test(clip);
     const gaps = packs.slice(1).map(([id, pack]) => {
       const missing = Object.keys(release.clips).filter((key) => key.startsWith(defaultId + '/'))
         .map((key) => key.slice(defaultId.length + 1)).filter((clip) => !release.clips[`${id}/${clip}`]);
-      const words = missing.map((clip) => catalog?.clips?.[clip]?.text).filter(Boolean);
-      return words.length ? `With ${pack.label.split(' (')[0]}, ${words.join(' ')} play in ${defaultPack.label.split(' (')[0]}'s voice.` : '';
+      const parts = [];
+      const words = missing.filter((clip) => !numberWork(clip)).map((clip) => catalog?.clips?.[clip]?.text).filter(Boolean);
+      if (words.length) parts.push(words.join(' '));
+      if (missing.some(numberWork)) parts.push('the numbers 11–20 and Number play');
+      return parts.length ? `With ${pack.label.split(' (')[0]}, ${parts.join(', ')} are in ${defaultPack.label.split(' (')[0]}'s voice.` : '';
     }).filter(Boolean);
     el.querySelector('.note').before(heading, row);
     if (gaps.length) {
@@ -126,7 +140,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
     seg.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      // A number setting (puzzle pieces) is kept as a number, not the button's string.
+      // A number setting is kept as a number, not the button's string.
       saveSettings({ [key]: seg.hasAttribute('data-number') ? Number(b.dataset.value) : b.dataset.value });
       paint(b.dataset.value);
     });

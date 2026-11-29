@@ -35,6 +35,7 @@ export const AREAS = [
   { id: 'draw', icon: icons.draw, label: 'Draw', hash: '#/draw' },
   { id: 'shapes', kind: 'shape', icon: icons.shapes, label: 'Shapes' },
   { id: 'numbers', kind: 'number', text: '123', label: 'Numbers' },
+  { id: 'play', icon: icons.play, label: 'Number play', hash: '#/play' },
   { id: 'letters', kind: 'letter', text: 'ABC', label: 'Letters' },
   { id: 'hanzi', kind: 'hanzi', text: '中文', label: 'Chinese' },
   { id: 'puzzles', icon: icons.puzzle, label: 'Puzzles', hash: '#/photos/0', photos: true },

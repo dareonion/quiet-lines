@@ -1,4 +1,234 @@
 {
+ "bowl.ask.1.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.779,
+  "generated_at": "2026-11-29T10:28:00+00:00",
+  "sha256": "55585ac53a47072410773b5ff0ad7ba1041d6f88b9c4672896da923bc3d131d7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear one strawberry?</prosody></voice></speak>",
+  "text": "Can you give Bear one strawberry?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.10.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.033,
+  "generated_at": "2026-11-29T10:28:55+00:00",
+  "sha256": "d3f7e1ab414462e0c936cdfe28e82396bfad43f713fe2b5eef2df613428c88a8",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear ten strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear ten strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.2.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.935,
+  "generated_at": "2026-11-29T10:28:06+00:00",
+  "sha256": "9b112401763ca3907463b0a584e5fcf0ba285ee3b82f8d9517ecc28ee5708ce8",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear two strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear two strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.3.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.013,
+  "generated_at": "2026-11-29T10:28:12+00:00",
+  "sha256": "59b5aa44ab5411d1a223995cc5cc80bdacbc7b303de9959bcc92f80130a649a0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear three strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear three strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.4.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.045,
+  "generated_at": "2026-11-29T10:28:19+00:00",
+  "sha256": "d8c999e64eb63f3fd957b0e92cc858bb59f6b45f99ad96ee022a743ddcceac28",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear four strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear four strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.5.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.071,
+  "generated_at": "2026-11-29T10:28:25+00:00",
+  "sha256": "73a5e6165910d70c48127cbc7b36e33d886d129731a1f7e3ea50e4b9b76c3624",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear five strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear five strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.6.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.017,
+  "generated_at": "2026-11-29T10:28:31+00:00",
+  "sha256": "77fb145585606ebdb603588c1ffd5ca123a01aeb0c22a3254f04657cfc340b43",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear six strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear six strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.7.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.167,
+  "generated_at": "2026-11-29T10:28:37+00:00",
+  "sha256": "3fe1beebf2a2c0c4d10e0c716e4815a6dc983c36d1c27cc365ac0f0d47c5e882",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear seven strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear seven strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.8.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.99,
+  "generated_at": "2026-11-29T10:28:43+00:00",
+  "sha256": "a7de6af28cebb3b96fdd2bf5348528bc0aaa87a5c03b501b8a3ce1ca8e18eda7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear eight strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear eight strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.ask.9.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.001,
+  "generated_at": "2026-11-29T10:28:49+00:00",
+  "sha256": "869a913b21ba4b42dc8034054e7729fc5fd2ea82be389a139874ce7446a6f4b4",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Can you give Bear nine strawberries?</prosody></voice></speak>",
+  "text": "Can you give Bear nine strawberries?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.0.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.67,
+  "generated_at": "2026-11-29T10:27:57+00:00",
+  "sha256": "3d220987825f9bd48f214ff4ba765129ab1d4b57ed4cfce1d2fd87e20faa85f2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has no strawberries.</prosody></voice></speak>",
+  "text": "Bear has no strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.1.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.524,
+  "generated_at": "2026-11-29T10:28:03+00:00",
+  "sha256": "4c62c8afa38e9fa5555c3ffd2412977d99f19fa7ea47dc50bca17fea44ba877a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has one strawberry.</prosody></voice></speak>",
+  "text": "Bear has one strawberry.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.10.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.745,
+  "generated_at": "2026-11-29T10:28:59+00:00",
+  "sha256": "d3dd34adfb58541bdb7562ef3e0e8cd2993d6def2ca0e045f7bbeef9e458311a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has ten strawberries.</prosody></voice></speak>",
+  "text": "Bear has ten strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.11.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.893,
+  "generated_at": "2026-11-29T10:29:02+00:00",
+  "sha256": "f3d0968fadcc12472a5eaf50e7e0013e8194c5ced4a9b587bd8ee0e1fbcdeb42",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has eleven strawberries.</prosody></voice></speak>",
+  "text": "Bear has eleven strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.12.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.77,
+  "generated_at": "2026-11-29T10:29:05+00:00",
+  "sha256": "52e4541ef8f98a26212e69ebed461b974fbb0c55a9c417f274c655d792b8f8f6",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has twelve strawberries.</prosody></voice></speak>",
+  "text": "Bear has twelve strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.2.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.662,
+  "generated_at": "2026-11-29T10:28:09+00:00",
+  "sha256": "ed8205304d8ecb5e3c2c0714fca7c30540d5c024082af7dede7cf5b998447dea",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has two strawberries.</prosody></voice></speak>",
+  "text": "Bear has two strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.3.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.711,
+  "generated_at": "2026-11-29T10:28:15+00:00",
+  "sha256": "f1e768366863d9d84bb56e7296fc4489d699239101528ca2df71ba330ceb3146",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has three strawberries.</prosody></voice></speak>",
+  "text": "Bear has three strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.4.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.742,
+  "generated_at": "2026-11-29T10:28:21+00:00",
+  "sha256": "07997414265291384243d28b598298530f566cd5562be7ea3a068e16627f550d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has four strawberries.</prosody></voice></speak>",
+  "text": "Bear has four strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.5.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.762,
+  "generated_at": "2026-11-29T10:28:28+00:00",
+  "sha256": "9c15961d0a0ff2f196fbccefdf141ad063d14593d21113b57e2cf6fdf169cc1a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has five strawberries.</prosody></voice></speak>",
+  "text": "Bear has five strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.6.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.732,
+  "generated_at": "2026-11-29T10:28:34+00:00",
+  "sha256": "87b465ee05f99cea83e3213526c60c67786fffd23becf0cd783f3128e962ce22",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has six strawberries.</prosody></voice></speak>",
+  "text": "Bear has six strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.7.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.802,
+  "generated_at": "2026-11-29T10:28:40+00:00",
+  "sha256": "b70c559d67438842301a502790633d788e5dca72674197778143cd62286c3356",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has seven strawberries.</prosody></voice></speak>",
+  "text": "Bear has seven strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.8.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.723,
+  "generated_at": "2026-11-29T10:28:47+00:00",
+  "sha256": "936af78f6a616bd1b24254a00f951fbd801062b5acfab69d697a996fb4c63fd2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has eight strawberries.</prosody></voice></speak>",
+  "text": "Bear has eight strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bowl.has.9.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.77,
+  "generated_at": "2026-11-29T10:28:52+00:00",
+  "sha256": "5c66809f618e8beb6732fdea10c9ddbe7179fdae26886aa701d4ea2a1a473d32",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bear has nine strawberries.</prosody></voice></speak>",
+  "text": "Bear has nine strawberries.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "count.1.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.9,
@@ -19,6 +249,96 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "count.11.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.475,
+  "generated_at": "2026-11-29T10:26:27+00:00",
+  "sha256": "5e2c3989094a447814caabf6b045a43bd363c940d18f6c22c803b425b2c65737",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>eleven ladybugs</prosody></voice></speak>",
+  "text": "eleven ladybugs",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.12.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.305,
+  "generated_at": "2026-11-29T10:26:36+00:00",
+  "sha256": "011c45f3e68ac4f4c8e21331f613fea309f03e60fc095bd139fa1f0a34f554b6",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twelve flowers</prosody></voice></speak>",
+  "text": "twelve flowers",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.13.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.356,
+  "generated_at": "2026-11-29T10:26:45+00:00",
+  "sha256": "983d75d805bf1d0b5af3c388dcfbaf2d45cc9a8cf18b56d60ba9e9e353ea66a7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirteen frogs</prosody></voice></speak>",
+  "text": "thirteen frogs",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.14.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.469,
+  "generated_at": "2026-11-29T10:26:55+00:00",
+  "sha256": "a8876fa16575fca81ce01ee7a7bf3d512d7011b7f17115e7fa4bead1c274a6a2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>fourteen cookies</prosody></voice></speak>",
+  "text": "fourteen cookies",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.15.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.273,
+  "generated_at": "2026-11-29T10:27:04+00:00",
+  "sha256": "0b88feafdaceffb638d4ce20563bacd71575e663407519ca2f3f595b86025569",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>fifteen bees</prosody></voice></speak>",
+  "text": "fifteen bees",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.16.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.356,
+  "generated_at": "2026-11-29T10:27:13+00:00",
+  "sha256": "239b51a7b29f0f6501a6dde86ca29f673f14b1606efb5163c7c25298ae52271c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>sixteen eggs</prosody></voice></speak>",
+  "text": "sixteen eggs",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.17.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.601,
+  "generated_at": "2026-11-29T10:27:22+00:00",
+  "sha256": "7612bc5069e1d952138ddc66ac282b7e30599d6bdbe7a82188ae0779baa80536",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>seventeen penguins</prosody></voice></speak>",
+  "text": "seventeen penguins",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.18.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.331,
+  "generated_at": "2026-11-29T10:27:32+00:00",
+  "sha256": "42a62a6adbb72b885656b602ee758fcd99b981c75d38bf3dfdd27ee90757dac0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>eighteen stars</prosody></voice></speak>",
+  "text": "eighteen stars",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.19.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.587,
+  "generated_at": "2026-11-29T10:27:41+00:00",
+  "sha256": "f0b9fbf8aa73f538df8e29878d1691fb47a2d159ff7565bf479d3ee6a574de33",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>nineteen butterflies</prosody></voice></speak>",
+  "text": "nineteen butterflies",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "count.2.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.961,
@@ -26,6 +346,16 @@
   "sha256": "1b35749c42529e895f8e124d04e4de238e617af1a604b11acb0ce4da0b161dad",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>two fish</prosody></voice></speak>",
   "text": "two fish",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.20.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.18,
+  "generated_at": "2026-11-29T10:27:50+00:00",
+  "sha256": "b636bd7a0afbf9c0eea57ce238be28541cdd32cf6a2a84ed6980bbb73394fa76",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty chicks</prosody></voice></speak>",
+  "text": "twenty chicks",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
@@ -96,6 +426,106 @@
   "sha256": "658e7d261c30a570aefd50cf4e8b40adec8e5c2ab7ac7099556ff6a49c8ce0cb",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>nine oranges</prosody></voice></speak>",
   "text": "nine oranges",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.0.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.031,
+  "generated_at": "2026-11-29T10:29:14+00:00",
+  "sha256": "e6357d44cd57bd8a38111628aca7347a2fa69dc226f91d607c07c3b9d5eec14c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>no ducks</prosody></voice></speak>",
+  "text": "no ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.1.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.901,
+  "generated_at": "2026-11-29T10:29:17+00:00",
+  "sha256": "c9a79bc0a56248521aed723173e69887d951a90d7361380a08002b745ef7e406",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>one duck</prosody></voice></speak>",
+  "text": "one duck",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.10.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.008,
+  "generated_at": "2026-11-29T10:29:42+00:00",
+  "sha256": "3da936973185545bbe05250a02425ee1a3867a24e68b091e807980db8312cc3e",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten ducks</prosody></voice></speak>",
+  "text": "ten ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.2.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.002,
+  "generated_at": "2026-11-29T10:29:20+00:00",
+  "sha256": "bcacaad3bc6a7edc6109a2f36cdfd57026da2fcccd2a9b04d3b3587b3f50d6d4",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>two ducks</prosody></voice></speak>",
+  "text": "two ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.4.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.072,
+  "generated_at": "2026-11-29T10:29:23+00:00",
+  "sha256": "beac3335063b8b6d02b2a3afa954532a3cf53cfcab272aecbe29b66122e4eea3",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>four ducks</prosody></voice></speak>",
+  "text": "four ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.5.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.102,
+  "generated_at": "2026-11-29T10:29:26+00:00",
+  "sha256": "4e5597851d6375b99e47cf6942b70d3bcc3f1e161ccd8c4f05f36c4b2c7f32d8",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>five ducks</prosody></voice></speak>",
+  "text": "five ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.6.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.165,
+  "generated_at": "2026-11-29T10:29:30+00:00",
+  "sha256": "36494d0332da71748fc312600b49f466dfd7ebbf5ae3b25570b7a0a34cc8c640",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>six ducks</prosody></voice></speak>",
+  "text": "six ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.7.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.183,
+  "generated_at": "2026-11-29T10:29:33+00:00",
+  "sha256": "e96f16b74d7698a92c6b7932e11799dc135d11def48e1f21c1293aeadbbcb4b7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>seven ducks</prosody></voice></speak>",
+  "text": "seven ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.8.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.029,
+  "generated_at": "2026-11-29T10:29:36+00:00",
+  "sha256": "ffcc39a62b75a35935343efd22a60bc820c215eefe4ccc31f884fbdaf060cfe0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>eight ducks</prosody></voice></speak>",
+  "text": "eight ducks",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "ducks.9.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.057,
+  "generated_at": "2026-11-29T10:29:39+00:00",
+  "sha256": "aafc92606bf9f915058d80163da9e6126a17ca1aa5c5101f11c17a7f802e45e8",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>nine ducks</prosody></voice></speak>",
+  "text": "nine ducks",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
@@ -389,6 +819,96 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "num.11.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.846,
+  "generated_at": "2026-11-29T10:26:24+00:00",
+  "sha256": "6916d8378541d972ed3afe7ff7cd46e5a14f81d34a361dba7ba57baefab454ba",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>eleven</prosody></voice></speak>",
+  "text": "eleven",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.12.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.715,
+  "generated_at": "2026-11-29T10:26:33+00:00",
+  "sha256": "c46712df7ff56b72f7c5fdc4c5d7d85cad2ff3442e01c0a51627c0dadd4d9d26",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twelve</prosody></voice></speak>",
+  "text": "twelve",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.13.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.841,
+  "generated_at": "2026-11-29T10:26:42+00:00",
+  "sha256": "a4dc7a0671e2b4cd663f802084569e4785e759dd47ddbd6f8c0484257584c89d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirteen</prosody></voice></speak>",
+  "text": "thirteen",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.14.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.908,
+  "generated_at": "2026-11-29T10:26:51+00:00",
+  "sha256": "ede35e61b610923af7b5158ed8f1110d27f1a35d738884d4488220f7ff39471b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>fourteen</prosody></voice></speak>",
+  "text": "fourteen",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.15.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.872,
+  "generated_at": "2026-11-29T10:27:01+00:00",
+  "sha256": "c2d1f1fc5bae0da84879213919154741c0740df6fdf428b38938b9ddfeb40e05",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>fifteen</prosody></voice></speak>",
+  "text": "fifteen",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.16.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.997,
+  "generated_at": "2026-11-29T10:27:10+00:00",
+  "sha256": "7c14247780682502639736e699de48e1fa45a200df2a3b46c99e0fce1e3cdca5",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>sixteen</prosody></voice></speak>",
+  "text": "sixteen",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.17.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.04,
+  "generated_at": "2026-11-29T10:27:19+00:00",
+  "sha256": "5db9e24cc9ab28947c0f49624019032093c80b3e6bfc123fbcfd4aa77e1322f2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>seventeen</prosody></voice></speak>",
+  "text": "seventeen",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.18.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.775,
+  "generated_at": "2026-11-29T10:27:29+00:00",
+  "sha256": "52c0598ee5f7de714d207818812967e53759c88b1c4d90af60eca2e4b127923f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>eighteen</prosody></voice></speak>",
+  "text": "eighteen",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.19.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.863,
+  "generated_at": "2026-11-29T10:27:38+00:00",
+  "sha256": "c8db677a9ce6ac6bcb45bf2469164c95d80c3068ae4e9d8b54d228a4493b4583",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>nineteen</prosody></voice></speak>",
+  "text": "nineteen",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "num.2.en": {
   "approval": "carried from the heard file c16ee6483331 (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.612,
@@ -396,6 +916,16 @@
   "sha256": "c16ee6483331aa0c22fed117eefbc4ad12dc9070547ba4bc0f83b90075dad04e",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>two</prosody></voice></speak>",
   "text": "two",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.20.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.716,
+  "generated_at": "2026-11-29T10:27:47+00:00",
+  "sha256": "db7500310ce9d36d0fd73ca1f53ea310f9f4e6a66fa0c152c6207135293d6095",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty</prosody></voice></speak>",
+  "text": "twenty",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
@@ -466,6 +996,26 @@
   "sha256": "596681565c30f3254e9bd87930ab0c687dce77fc65580abf9ebc9a2f17e3b3cb",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>nine</prosody></voice></speak>",
   "text": "nine",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "pond.fewer.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.984,
+  "generated_at": "2026-11-29T10:29:11+00:00",
+  "sha256": "198c7a56c91e24fa604e0c1c220384b2a9a3dea7c2fb49516d7cd3d7982e40ad",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>One fewer.</prosody></voice></speak>",
+  "text": "One fewer.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "pond.more.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.9,
+  "generated_at": "2026-11-29T10:29:08+00:00",
+  "sha256": "d5678f587ac0bcbad44cfbc9dc6403307ce4376f0a3de05ea1e56dac172b5c7d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>One more.</prosody></voice></speak>",
+  "text": "One more.",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
@@ -1138,6 +1688,106 @@
   "sha256": "f676baf8a04052829cfff8b1276446ff094618c1e99043e4421eb25bc7e1bbcd",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='z'>z</phoneme></prosody></voice></speak>",
   "text": "z",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.11.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.264,
+  "generated_at": "2026-11-29T10:26:30+00:00",
+  "sha256": "f49ec7c3ee0788ee449499a8e82fd412efd885110bcf9b51b1724bddd9be0a66",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and one more</prosody></voice></speak>",
+  "text": "ten and one more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.12.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.234,
+  "generated_at": "2026-11-29T10:26:39+00:00",
+  "sha256": "5acfdd2674341c26bb5955b8adbf4ce34abceb9249f6d2b195470a2b5bfc06c6",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and two more</prosody></voice></speak>",
+  "text": "ten and two more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.13.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.286,
+  "generated_at": "2026-11-29T10:26:48+00:00",
+  "sha256": "df82b6c71d5a003f3df8ae155dcf8424bd6763c98dd5fa7fd3e0dd4f15f4d153",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and three more</prosody></voice></speak>",
+  "text": "ten and three more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.14.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.321,
+  "generated_at": "2026-11-29T10:26:58+00:00",
+  "sha256": "c27f1ce006a4a02681006107531c0997ce4496808863be7450992ff51a8a5d4f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and four more</prosody></voice></speak>",
+  "text": "ten and four more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.15.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.348,
+  "generated_at": "2026-11-29T10:27:07+00:00",
+  "sha256": "32d536dbc130b8c365f4f9600ac8737db29d4e624992eaf94d4366a266eb0bd5",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and five more</prosody></voice></speak>",
+  "text": "ten and five more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.16.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.383,
+  "generated_at": "2026-11-29T10:27:16+00:00",
+  "sha256": "9ac4ba563456419769e25247d2474e3c60d9eb0fa9ae5d50b4e65a076fb99f34",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and six more</prosody></voice></speak>",
+  "text": "ten and six more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.17.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.427,
+  "generated_at": "2026-11-29T10:27:26+00:00",
+  "sha256": "fbb8fbea09ae7a8c2d8d318844d41a809416a4b35721875e4dd79cdc4cbe0c50",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and seven more</prosody></voice></speak>",
+  "text": "ten and seven more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.18.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.269,
+  "generated_at": "2026-11-29T10:27:35+00:00",
+  "sha256": "4d360639dacd31ed7cac5862798e5cdd8defffc5c2614f44fc47acf16606b7ed",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and eight more</prosody></voice></speak>",
+  "text": "ten and eight more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.19.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.311,
+  "generated_at": "2026-11-29T10:27:44+00:00",
+  "sha256": "6b536774cc06e534551749f751ac474bcc65d3cb963489b9413cd4f2f41d6e89",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and nine more</prosody></voice></speak>",
+  "text": "ten and nine more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.20.en": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.299,
+  "generated_at": "2026-11-29T10:27:53+00:00",
+  "sha256": "0477dcccc10a9341ad97b02b4633e936197e2b8ca810a64d9f6dabedf7f69dc7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and ten more</prosody></voice></speak>",
+  "text": "ten and ten more",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },

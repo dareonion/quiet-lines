@@ -1,13 +1,19 @@
-import { setAvailable, unlock } from './audio.js';
+import { hasClip, setAvailable, unlock } from './audio.js';
 import { renderHome } from './screens/home.js';
 import { renderCard } from './screens/card.js';
 import { renderTrace } from './screens/trace.js';
-import { disarmPrompt, renderQuiz } from './screens/quiz.js';
+import { renderQuiz } from './screens/quiz.js';
 import { renderParent } from './screens/parent.js';
 import { renderPicker } from './screens/picker.js';
 import { renderDraw } from './screens/draw.js';
 import { renderPhotos } from './screens/photos.js';
 import { renderPuzzle } from './screens/puzzle.js';
+import { takePrompt } from './prompt.js';
+import { availableActivities } from './play.js';
+import { renderPlay } from './screens/play.js';
+import { renderDots } from './screens/dots.js';
+import { renderBowl } from './screens/bowl.js';
+import { renderPond } from './screens/pond.js';
 import { loadPhotos } from './photos.js';
 import { loadGlyphs } from './glyph.js';
 import { AREAS } from './areas.js';
@@ -173,15 +179,19 @@ function route() {
   parentUnlocked = false;
   if (reloadOnHome && onHome() && !registration?.waiting) { location.reload(); return; }
   cleanup();
+  cleanup = () => {};
   root.replaceChildren();
-  if (screen !== 'quiz') disarmPrompt();   // a question is said only on arrival from a tap
   const item = id && CATALOG_ROUTES.has(screen) ? ctx.catalog.items.find((i) => i.id === decoded(id)) : null;
-  const args = { ...ctx, item, go };
+  const args = { ...ctx, item, go, sayNow: takePrompt(location.hash) };
   if (screen === 'card' && item) cleanup = renderCard(root, args);
   else if (screen === 'trace' && item?.trace && item?.glyph) cleanup = renderTrace(root, { ...args, lower: page === 'lower' });
   else if (screen === 'quiz' && item?.kind === 'letter') cleanup = renderQuiz(root, args);
   else if (screen === 'area' && AREAS.some((a) => a.id === id && a.kind)) cleanup = renderPicker(root, { ...args, areaId: id, page: Number(page) || 0 });
-  else if (screen === 'draw') cleanup = renderDraw(root, args);
+  else if (screen === 'play' && !id) cleanup = renderPlay(root, args);
+  else if (screen === 'play') {
+    if (!availableActivities(hasClip).includes(id)) { location.replace('#/play'); return; }
+    cleanup = { dots: renderDots, bowl: renderBowl, pond: renderPond }[id](root, args);
+  } else if (screen === 'draw') cleanup = renderDraw(root, args);
   else if (screen === 'photos') cleanup = renderPhotos(root, { go, page: Number(id) || 0 });
   else if (screen === 'puzzle' && id) cleanup = renderPuzzle(root, { go, id: decoded(id) });
   else if (screen === 'parent') cleanup = renderParent(root, { ...args, go: leaveParent, swStatus, onSwStatus, checkForUpdate });

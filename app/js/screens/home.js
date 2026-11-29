@@ -1,12 +1,13 @@
 import { icons } from '../icons.js';
 import { AREAS } from '../areas.js';
+import { hasClip } from '../audio.js';
+import { availableActivities } from '../play.js';
 import { palm } from '../pen.js';
 import { loadPhotos, photoList } from '../photos.js';
 
 const HOLD_MS = 3000;
 
-/** Home: big tiles (Draw, Shapes, 123, ABC, 中文, and Puzzles once there are photos), the parent
- *  corner and a tiny status tag. */
+/** Home offers Number play once an activity can speak, and Puzzles once there are photos. */
 export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
   const el = document.createElement('section');
   el.className = 'screen home';
@@ -20,6 +21,7 @@ export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
   // the next visit to Home, never while Home is showing (calm rule 2).
   if (!photos) loadPhotos();
   for (const area of AREAS) {
+    if (area.id === 'play' && !availableActivities(hasClip).length) continue;
     if (area.photos && !photos?.length) continue;
     const b = document.createElement('button');
     b.className = 'tile';
@@ -29,6 +31,8 @@ export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
     b.addEventListener('click', () => go(area.hash ?? `#/area/${area.id}/0`));
     grid.append(b);
   }
+
+  if (grid.children.length === 7) grid.classList.add('seven-tiles');
 
   // Parents: press and hold the gear for 3 s, without sliding off it. A tap does nothing.
   const gear = el.querySelector('.parent-corner');

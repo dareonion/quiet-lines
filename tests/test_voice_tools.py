@@ -124,6 +124,15 @@ def test_approval_transfer_and_retry(tmp_path, monkeypatch, audio_tools):
     monkeypatch.setattr(sys, "argv", ["carry", str(pack), "--heard", str(heard)])
     carry_approvals.main()
     assert json.loads(release_manifest.read_bytes())["quiet"] == source["quiet"]["sha256"]
+    # One the owner approved without a listen says so, and survives later runs too.
+    monkeypatch.setattr(sys, "argv", ["carry", str(pack), "--heard", str(heard), "--direct", "different", "--unheard"])
+    carry_approvals.main()
+    monkeypatch.setattr(sys, "argv", ["carry", str(pack), "--heard", str(heard)])
+    carry_approvals.main()
+    notes = json.loads((pack / "source.json").read_bytes())
+    assert json.loads(release_manifest.read_bytes())["different"] == source["different"]["sha256"]
+    assert notes["different"]["approval"].startswith("approved unheard")
+    assert notes["quiet"]["approval"].startswith("direct listening")
     before = release_manifest.read_bytes()
     metadata.write_text(json.dumps({"voice": "X:DragonHDLatestNeural"}))
     with pytest.raises(SystemExit) as exc:

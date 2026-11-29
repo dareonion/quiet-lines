@@ -15,10 +15,35 @@ LATIN = CONTENT / "glyphs/latin.json"
 ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 SHAPES = "vline hline diagonal circle cross zigzag wave square triangle heart star balloon ice-cream".split()
 HANZI = "一二三四五六七八九十人口大小山水火日月木手目魚鳥馬牛羊耳雨上下"
-# What each ten-frame picture is called in the counting phrases ("five turtles", 五隻烏龜).
-COUNTED = {"🍎": ("apple", "顆蘋果"), "🐟": ("fish", "條魚"), "🦆": ("ducks", "隻鴨子"), "🍐": ("pears", "顆梨子"),
-           "🐢": ("turtles", "隻烏龜"), "🥕": ("carrots", "根紅蘿蔔"), "🍋": ("lemons", "顆檸檬"),
-           "🐰": ("rabbits", "隻兔子"), "🍊": ("oranges", "顆橘子"), "🍌": ("bananas", "根香蕉")}
+# The counting picture and its nouns, in order from 1 to 20.
+COUNTED = [
+    ("🍎", "apple", "顆蘋果"), ("🐟", "fish", "條魚"), ("🦆", "ducks", "隻鴨子"), ("🍐", "pears", "顆梨子"),
+    ("🐢", "turtles", "隻烏龜"), ("🥕", "carrots", "根紅蘿蔔"), ("🍋", "lemons", "顆檸檬"),
+    ("🐰", "rabbits", "隻兔子"), ("🍊", "oranges", "顆橘子"), ("🍌", "bananas", "根香蕉"),
+    ("🐞", "ladybugs", "隻瓢蟲"), ("🌸", "flowers", "朵花"), ("🐸", "frogs", "隻青蛙"),
+    ("🍪", "cookies", "片餅乾"), ("🐝", "bees", "隻蜜蜂"), ("🥚", "eggs", "顆蛋"),
+    ("🐧", "penguins", "隻企鵝"), ("⭐", "stars", "顆星星"), ("🦋", "butterflies", "隻蝴蝶"), ("🐤", "chicks", "隻小雞"),
+]
+EN = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+      "sixteen seventeen eighteen nineteen twenty").split()
+ZH = list("零一二三四五六七八九十") + ["十" + c for c in "一二三四五六七八九"] + ["二十"]
+
+
+def quantity(n):
+    return "兩" if n == 2 else ZH[n]
+
+
+def activity_phrases():
+    phrases = {"pond.more": ("One more.", "多一隻。"), "pond.fewer": ("One fewer.", "少一隻。")}
+    for n in range(13):
+        fruit = f"{EN[n]} strawberries" if n > 1 else ("one strawberry" if n else "no strawberries")
+        if 1 <= n <= 10:
+            phrases[f"bowl.ask.{n}"] = f"Can you give Bear {fruit}?", f"可以給小熊{quantity(n)}顆草莓嗎？"
+        phrases[f"bowl.has.{n}"] = f"Bear has {fruit}.", f"小熊有{quantity(n)}顆草莓。" if n else "小熊沒有草莓。"
+        if n <= 10 and n != 3:
+            ducks = f"{EN[n]} ducks" if n > 1 else ("one duck" if n else "no ducks")
+            phrases[f"ducks.{n}"] = ducks, f"{quantity(n)}隻鴨子" if n else "沒有鴨子"
+    return phrases
 
 
 @pytest.fixture
@@ -33,8 +58,13 @@ def test_catalog_ids_and_recordings(catalog):
     assert all(ID.fullmatch(item["id"]) for item in items)
     assert len({item["id"] for item in items}) == len(items)
     used = set()
+    for stem, texts in activity_phrases().items():
+        for lang, text in zip(("en", "zh"), texts, strict=True):
+            key = f"{stem}.{lang}"
+            assert clips[key]["text"] == text
+            used.add(key)
     for item in items:
-        roles = [*item["clips"].items(), *item.get("count_clips", {}).items(),
+        roles = [*item["clips"].items(), *item.get("count_clips", {}).items(), *item.get("teen_clips", {}).items(),
                  *(("word", w["clip"]) for w in item.get("words", [])),
                  *(("en", item["phonics"][k]) for k in ("sound", "prompt") if "phonics" in item)]
         for role, key in roles:
@@ -72,7 +102,7 @@ def test_pilot_recording_compatibility(catalog):
 
 def test_v1_sequence_and_glyph_references(catalog):
     expected = [("shape", "latin:" + name) for name in SHAPES]
-    expected += [("number", f"latin:{n}") for n in range(11)]
+    expected += [("number", f"latin:{n}") for n in range(21)]
     expected += [("letter", "latin:" + letter) for letter in string.ascii_uppercase]
     expected += [("hanzi", "hanzi:" + char) for char in HANZI]
     assert [(item["kind"], item["glyph"]) for item in catalog["items"]] == expected
@@ -90,15 +120,25 @@ def test_counting_and_picture_words(catalog):
     for item in catalog["items"]:
         kind, glyph = item["kind"], item["glyph"].split(":")[1]
         if kind == "number":
+            n = int(glyph)
+            assert item["id"] == f"num.{n}"
+            assert [catalog["clips"][f"num.{n}.{lang}"]["text"] for lang in ("en", "zh")] == [EN[n], ZH[n]]
+            if n > 10:
+                measure = COUNTED[n - 1][2][0]
+                assert item["teen_clips"] == {lang: f"teen.{n}.{lang}" for lang in ("en", "zh")}
+                assert catalog["clips"][f"teen.{n}.en"]["text"] == f"ten and {EN[n - 10]} more"
+                assert catalog["clips"][f"teen.{n}.zh"]["text"] == f"十{measure}，再加{quantity(n - 10)}{measure}"
+            else:
+                assert "teen_clips" not in item
             if glyph == "0":
                 assert item.get("count_emoji") is None and "count_clips" not in item
             else:
-                assert item["count_emoji"]
+                emoji, en_noun, zh_noun = COUNTED[n - 1]
+                assert item["count_emoji"] == emoji
                 # After the last object it says what was counted: "five turtles", 五隻烏龜.
                 assert item["count_clips"] == {lang: f"count.{glyph}.{lang}" for lang in ("en", "zh")}
                 en = catalog["clips"][f"count.{glyph}.en"]["text"]
                 zh = catalog["clips"][f"count.{glyph}.zh"]["text"]
-                en_noun, zh_noun = COUNTED[item["count_emoji"]]
                 assert en == catalog["clips"][f"num.{glyph}.en"]["text"] + " " + en_noun
                 assert zh == ("兩" if glyph == "2" else catalog["clips"][f"num.{glyph}.zh"]["text"]) + zh_noun
             assert item["clips"] == {lang: f"num.{glyph}.{lang}" for lang in ("en", "zh")}

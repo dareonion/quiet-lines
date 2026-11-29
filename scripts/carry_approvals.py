@@ -20,6 +20,10 @@ The pack's approved.json is rewritten with the new hashes, and source.json gets 
 --direct records that a person listened to the current (S0) files of those clips and approved them
 (e.g. a re-listened clip, or an HD take). Direct approvals survive later carry-over runs as long as the
 file is unchanged.
+
+    ... carry_approvals.py voices/en-jenny --direct num.11.en --unheard
+
+--unheard records instead that the owner approved those files without anyone listening; the note says so.
 """
 
 import argparse
@@ -60,10 +64,14 @@ def main() -> int:
     parser.add_argument("pack", type=Path)
     parser.add_argument("--heard", type=Path, help="default: voices-heard/<pack name>")
     parser.add_argument("--direct", default="", help="comma-separated clips a person approved as they are now")
+    parser.add_argument("--unheard", action="store_true",
+                        help="the --direct clips were approved without a listen (the owner's choice)")
     args = parser.parse_args()
     heard = args.heard or ROOT / "voices-heard" / args.pack.name
     voice = json.loads((args.pack / "pack.json").read_bytes())["voice"]
     direct = [c for c in args.direct.split(",") if c]
+    if args.unheard and not direct:
+        parser.error("--unheard needs --direct")
     if "DragonHD" in voice and not direct:
         parser.exit(2, "DragonHD release takes require direct listening approval (--direct).\n")
     heard_manifest = heard / "approved.json"
@@ -90,11 +98,12 @@ def main() -> int:
         digest = current_s0(clip)
         if not digest:
             parser.error(f"{clip}: no current S0 file with a matching source record to approve")
-        source[clip]["approval"] = f"direct listening {date.today().isoformat()}"
+        source[clip]["approval"] = (f"approved unheard {date.today().isoformat()} (the owner's choice; nobody listened)"
+                                    if args.unheard else f"direct listening {date.today().isoformat()}")
         kept[clip] = digest
     previous = json.loads(output.read_bytes()) if output.exists() else {}
     for clip, digest in previous.items():
-        if (clip not in kept and str(source.get(clip, {}).get("approval", "")).startswith("direct")
+        if (clip not in kept and str(source.get(clip, {}).get("approval", "")).startswith(("direct", "approved unheard"))
                 and current_s0(clip) == digest):
             kept[clip] = digest
 

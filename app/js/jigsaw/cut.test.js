@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { cut, grid, inside, distance } from './cut.js';
 import { parsePath, samplePath } from '../trace/path.js';
 
@@ -92,6 +93,7 @@ function checkSimple(poly) {
     }
   }
   assert.ok(area2 > 0, 'clockwise in screen coordinates');
+  return area2 / 2;
 }
 
 function checkEdges(p, puzzle, limit) {
@@ -140,4 +142,75 @@ test('at a 400 px board height the SVG curve stays within a quarter pixel of the
     assert.match(d, /^M[0-9 .eCL+-]+Z$/);
     for (const [x, y] of samplePath(d, 1 / 800)) assert.ok(distance(poly, x, y) * 400 < 0.25);
   }
+});
+
+test('default and explicit classic reproduce the complete cuts made before wavy edges', () => {
+  for (const [seed, n, aspect, hash] of [
+    ['family', 4, 1, 'a5db4de87a810fe062bfb6dfa9151e3cef85af9e8669a09b3d2c1cdf488b45ed'],
+    ['garden', 9, 0.75, '8c7a193db37f346cc2bedd74a0a02b2096dfb9696e28d0251452299d8ce7f4c8'],
+    ['waves', 12, 4 / 3, 'd5731a394b648afe859eecd8e12418bdb7b1138ea0ae4f19f3fdf6f09f4ff66f'],
+  ]) {
+    const args = { ...grid(n, aspect), aspect, seed };
+    const original = cut(args);
+    assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'), hash);
+    assert.deepEqual(cut({ ...args, style: 'classic' }), original);
+  }
+});
+
+test('wavy neighbours share their polygons and SVG controls, and tile the board without crossings', () => {
+  const lobeCounts = new Set();
+  for (let seed = 0; seed < 12; seed++) {
+    const aspect = [0.75, 0.9, 1, 1.1, 4 / 3][seed % 5];
+    const args = { ...grid(24, aspect), aspect, seed: String(seed), style: 'wavy' };
+    const { cols, rows, pieces } = cut(args);
+    assert.deepEqual(cut(args).pieces[0], pieces[0]);
+    const side = Math.min(aspect / cols, 1 / rows), pad = 0.22 * side;
+    const polygons = [], paths = [];
+    let area = 0;
+    for (const [i, { d, poly, home, bbox, row, col }] of pieces.entries()) {
+      area += checkSimple(poly);
+      const commands = parsePath(d).slice(0, -1); // ignore the redundant closing Z
+      const controls = commands.flatMap((s) => s.pts).slice(0, -1);
+      paths.push(sides(controls, home));
+      polygons.push(sides(poly, home));
+      for (const edges of [paths, polygons]) {
+        if (col) assert.deepEqual(edges[i][3], edges[i - 1][1].slice().reverse());
+        if (row) assert.deepEqual(edges[i][0], edges[i - cols][2].slice().reverse());
+      }
+      const outer = [row === 0, col === cols - 1, row === rows - 1, col === 0];
+      for (const [k, edge] of paths[i].entries()) {
+        if (outer[k]) {
+          assert.equal(edge.length, 2);
+          continue;
+        }
+        // Each cubic ends at a corner or a lobe tip. Handles at each join agree.
+        const lobes = (edge.length - 1) / 3 - 1;
+        assert.ok(lobes === 1 || lobes === 2);
+        lobeCounts.add(lobes);
+        const normal = 1 - k % 2;
+        let previous = 0;
+        for (let j = 3; j < edge.length - 1; j += 3) {
+          const height = edge[j][normal] - edge[0][normal];
+          assert.ok(Math.abs(height) >= 0.08 * side - eps && Math.abs(height) <= 0.12 * side + eps);
+          assert.ok(previous * height <= 0);
+          previous = height;
+          for (let axis = 0; axis < 2; axis++) {
+            assert.ok(Math.abs(edge[j - 1][axis] + edge[j + 1][axis] - 2 * edge[j][axis]) < eps);
+          }
+        }
+      }
+      assert.ok(bbox.x >= home.x - pad - eps && bbox.y >= home.y - pad - eps);
+      assert.ok(bbox.x + bbox.w <= home.x + home.w + pad + eps);
+      assert.ok(bbox.y + bbox.h <= home.y + home.h + pad + eps);
+      // All four controls bound the entire cubic. Also check dense samples of the drawn path.
+      for (const points of [controls, samplePath(d, side / 100)]) {
+        for (const [x, y] of points) {
+          assert.ok(x >= bbox.x - eps && x <= bbox.x + bbox.w + eps);
+          assert.ok(y >= bbox.y - eps && y <= bbox.y + bbox.h + eps);
+        }
+      }
+    }
+    assert.ok(Math.abs(area - aspect) < eps);
+  }
+  assert.deepEqual(lobeCounts, new Set([1, 2]));
 });

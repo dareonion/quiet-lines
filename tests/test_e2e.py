@@ -278,7 +278,9 @@ def _offline_ready(page):
 @both_hosts
 def test_home_renders_and_line_traces(server, page):
     _home(page, server)
-    assert page.locator(".tile[data-area]").count() == 5
+    # Number play shows only when its clips can play: the hosted voices have them, a fresh
+    # self-hosted copy has nothing recorded.
+    assert page.locator(".tile[data-area]").count() == (6 if "out" in server else 5)
     _open_trace(page)
     _trace(page)
     assert page.evaluate("window.__trace.tracer.complete")
@@ -397,7 +399,7 @@ def test_offline_cold_relaunch(server):
         page = ctx.pages[0]
         page.goto(server["base"] + "/")
         _ready(page)
-        assert page.locator(".tile[data-area]").count() == 5
+        assert page.locator(".tile[data-area]").count() == (6 if "out" in server else 5)
         page.goto(server["base"] + "/#/card/char.shan1")
         _ready(page)
         assert page.locator(".card-glyph svg path").count() == 3   # 山, drawn from cached stroke data
@@ -1142,6 +1144,102 @@ def test_free_puzzle_pieces_join_each_other_and_move_together(server, page):
     assert _pieces(page)[0]["x"] == pytest.approx(first["x"], abs=0.5)   # finished: it stays
 
 
+def _out(pieces: list[dict]) -> list[dict]:
+    return [p for p in pieces if not p["waiting"]]
+
+
+def _check_deal(page, slots: int):
+    """At most `slots` separate things are out; waiting pieces are hidden, the others drawn."""
+    pieces = _pieces(page)
+    loose = {p["group"] for p in _out(pieces) if not p["placed"]}
+    assert len(loose) <= slots, (len(loose), slots)
+    if page.locator('.puzzle [data-act="restart"]').is_visible():
+        assert len(loose) <= 11                               # with Start over: 12 things to touch
+    shown = page.evaluate("[...document.querySelectorAll('.piece')].map(e => getComputedStyle(e).visibility)")
+    assert shown == ["hidden" if p["waiting"] else "visible" for p in pieces]
+
+
+def test_a_big_puzzle_deals_its_pieces_as_they_go_in(server, page):
+    page.add_init_script("window.__clicks = []")
+    _home(page, server)
+    photo = _add_photo(page)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({pieces: 16}))")
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    assert page.evaluate("window.__puzzle.grid") == {"cols": 4, "rows": 4}
+    slots = page.evaluate("window.__puzzle.slots()")
+    assert 6 <= slots <= 12
+    start = _pieces(page)
+    assert len(_out(start)) == slots and len(start) == 16
+    assert all(min(p["w"], p["h"]) >= 88 for p in start)    # still finger-sized at 16
+    _check_deal(page, slots)
+    hand = _Hand(page)
+    rotated = False
+    while not page.evaluate("window.__puzzle.done()"):
+        p = next(q for q in _pieces(page) if not q["waiting"] and not q["placed"])
+        hand.drag([(_centre_of(p), _home_centre(p, 8, -6))])
+        page.wait_for_timeout(260)
+        _check_deal(page, page.evaluate("window.__puzzle.slots()"))
+        if not rotated:
+            rotated = True                                    # rotation with pieces still waiting
+            waiting = [q["id"] for q in _pieces(page) if q["waiting"]]
+            assert waiting
+            page.set_viewport_size(PORTRAIT)
+            page.wait_for_timeout(300)
+            assert [q["id"] for q in _pieces(page) if q["waiting"]] == waiting
+            _check_deal(page, page.evaluate("window.__puzzle.slots()"))
+    assert rotated and all(q["placed"] for q in _pieces(page))
+    assert len(page.evaluate("window.__clicks")) == 16
+    expect(page.locator(".puzzle.done")).to_have_count(1)
+
+
+def test_a_big_wavy_puzzle_joins_to_the_end(server, page):
+    _home(page, server)
+    photo = _add_photo(page)
+    _open_parent(page)
+    for setting, value in (("pieces", "20"), ("join", "free"), ("edges", "wavy")):
+        page.locator(f'.seg[data-setting="{setting}"] button[data-value="{value}"]').click()
+    page.locator('[data-act="done"]').click()
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    grid = page.evaluate("window.__puzzle.grid")
+    assert grid["cols"] * grid["rows"] == 20
+    # What's drawn is the seeded wavy cut of this photo, not the classic one.
+    drawn, wavy, classic = page.evaluate("""async ([photo, cols, rows]) => {
+        const [{ cut }, { photoList }] = await Promise.all([import('./js/jigsaw/cut.js'), import('./js/photos.js')]);
+        const p = photoList().find((x) => x.id === photo), aspect = p.w / p.h, seed = `${photo}:${cols}x${rows}`;
+        const drawn = document.querySelector('.piece[data-piece="r1c1"] svg path').getAttribute('d');
+        const d = (style) => cut({ cols, rows, aspect, seed, style }).pieces.find((x) => x.id === 'r1c1').d;
+        return [drawn, d('wavy'), d('classic')];
+    }""", [photo, grid["cols"], grid["rows"]])
+    assert drawn == wavy and drawn != classic
+    hand = _Hand(page)
+    # Built where a child would, in the middle: one piece near its spot, then each neighbour that's
+    # out joins the growing group. The deal is connected, so one always touches it.
+    anchor = _out(_pieces(page))[0]
+    hand.drag([(_centre_of(anchor), _home_centre(anchor, 12, 8))])
+    page.wait_for_timeout(260)
+    cell = lambda pid: (int(pid[1:pid.index("c")]), int(pid[pid.index("c") + 1:]))   # noqa: E731
+    steps = 0
+    while not page.evaluate("window.__puzzle.done()"):
+        pieces = {p["id"]: p for p in _pieces(page)}
+        group = pieces[anchor["id"]]["group"]
+        members = [p for p in pieces.values() if p["group"] == group]
+        pair = next(((m, q) for m in members for q in _out(pieces.values())
+                     if q["group"] != group and sum(abs(a - b) for a, b in zip(cell(m["id"]), cell(q["id"]))) == 1), None)
+        assert pair, "an out piece always touches the group"
+        m, q = pair
+        target = (m["x"] + (q["home"]["x"] - m["home"]["x"]) + q["w"] / 2 + 10,
+                  m["y"] + (q["home"]["y"] - m["home"]["y"]) + q["h"] / 2 - 8)
+        hand.drag([(_centre_of(q), target)])
+        page.wait_for_timeout(260)
+        assert {p["id"]: p for p in _pieces(page)}[q["id"]]["group"] == group
+        _check_deal(page, page.evaluate("window.__puzzle.slots()"))
+        steps += 1
+    assert steps == 19
+    assert len({p["group"] for p in _pieces(page)}) == 1 and not any(p["waiting"] for p in _pieces(page))
+
+
 def test_an_empty_frame_when_the_picture_and_the_shapes_are_off(server, page):
     _home(page, server)
     photo = _add_photo(page)
@@ -1169,7 +1267,8 @@ def test_a_puzzle_opens_offline(server, page):
 
 VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
-CHILD_TARGETS = ".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic"
+CHILD_TARGETS = (".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic, .berry, "
+                 ".bear-and-sign button, .duck-control, .duck-pond")
 
 
 @static_host   # the hosted voices: the quiz button and pictures appear only when they can be heard
@@ -1178,9 +1277,11 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     page.set_viewport_size(vp)
     _home(page, server)
     photo = _add_photo(page, 1200, 1600)                     # a portrait photo; its puzzle has 9 pieces
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({bowl: 10}))")   # 12 strawberries
     for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
-              "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}"]:
+              "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
+              "#/area/numbers/1", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
         if h.startswith("#/puzzle/"):
@@ -1193,13 +1294,25 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
             """(sel) => [...document.querySelectorAll(sel)]
                  .filter(e => !e.hidden && e.offsetParent !== null)
                  .map(e => { const r = e.getBoundingClientRect();
-                             return {c: e.className, w: r.width, h: r.height, r: r.right, b: r.bottom}; })""",
+                             return {c: e.className, w: r.width, h: r.height, l: r.left, t: r.top,
+                                     r: r.right, b: r.bottom}; })""",
             CHILD_TARGETS,
         )
         if h == "#/quiz/letter.b":
             assert sum("quiz-pic" in b["c"].split() for b in boxes) == 3, boxes   # measured, not hidden
         if h == "#/":
-            assert sum("tile" in b["c"].split() for b in boxes) == 6, boxes       # Puzzles too, now
+            assert sum("tile" in b["c"].split() for b in boxes) == 7, boxes       # Puzzles and Number play too
+        if h.startswith("#/play"):
+            assert page.evaluate("location.hash") == h                         # not sent elsewhere
+        if h == "#/play/bowl":
+            assert sum("berry" in b["c"].split() for b in boxes) == 12, boxes
+        if h == "#/play/pond":
+            assert sum("duck-control" in b["c"].split() for b in boxes) == 2, boxes
+        if h == "#/play/dots":
+            assert sum("dot-card" in b["c"].split() for b in boxes) == 6, boxes
+        offscreen = [b for b in boxes if b["l"] < -0.5 or b["t"] < -0.5 or b["r"] > vp["width"] + 0.5
+                     or b["b"] > vp["height"] + 0.5]
+        assert not offscreen, f"{h}: off screen: {offscreen}"
         small = [b for b in boxes if b["w"] < 87.5 or b["h"] < 87.5]
         assert not small, f"{h}: under 88 pt: {small}"
         off = [b for b in boxes if b["r"] > vp["width"] + 0.5 or b["b"] > vp["height"] + 0.5]
@@ -1568,5 +1681,147 @@ def test_sibling_scopes_survive_update_and_cold_relaunch(server):
             page.goto(f"{origin}/{scope}/index.html")
             _ready(page)
             assert _release_id(page) == expected
-            assert page.locator(".home .tile").count() == 5
+            assert page.locator(".home .tile").count() == 6               # Number play: hosted voices
         ctx.close()
+
+
+def _plays_en(page):
+    return [[c.split("/", 1)[1] for c in seq] for seq in page.evaluate("window.__plays")]
+
+
+@static_host
+def test_teens_count_the_first_ten_then_say_ten_and_some_more(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.goto(server["base"] + "/#/area/numbers/1")
+    _ready(page)
+    expect(page.locator(".item-tile")).to_have_count(10)          # 11–20 on the second page
+    page.goto(server["base"] + "/#/card/num.14")
+    _ready(page)
+    page.evaluate("window.__plays = []")
+    frames = page.locator(".ten-frame")
+    expect(frames).to_have_count(2)
+    first, second = frames.nth(0).locator(".count-obj"), frames.nth(1).locator(".count-obj")
+    assert (first.count(), second.count()) == (10, 4)
+    second.first.click(force=True)                                # the second ten waits: nothing
+    assert page.evaluate("window.__plays") == [] and page.locator(".count-obj.counted").count() == 0
+    for i in range(9):
+        first.nth(i).click()
+    assert all(second.nth(i).is_disabled() for i in range(4))   # still waiting after nine
+    first.nth(9).click()
+    expect(frames.nth(0)).to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    assert not any(second.nth(i).is_disabled() for i in range(4))
+    for i in range(4):
+        second.nth(i).click()
+    plays = _plays_en(page)
+    assert plays[:13] == [[f"num.{k}.en"] for k in range(1, 14)]
+    assert plays[13] == ["teen.14.en", "count.14.en"]             # "ten and four more… fourteen cookies"
+    count = page.evaluate("window.__plays.length")
+    first.nth(3).click()                                          # done: any object says it all again
+    assert page.evaluate("window.__plays.length") == count + 1
+    assert _plays_en(page)[-1] == ["teen.14.en", "count.14.en"]
+
+
+@static_host
+def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en', bowl: 3}))")
+    page.goto(server["base"] + "/#/play/bowl")                    # straight to the address: silent
+    _ready(page)
+    page.wait_for_selector(".berry-supply .berry")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []
+    expect(page.locator(".berry-supply .berry")).to_have_count(5)  # two more than the largest request
+    page.goto(server["base"] + "/#/")
+    _ready(page)
+    page.locator('.tile[data-area="play"]').click()
+    page.locator('.tile[data-activity="bowl"]').click()           # from the tile: Bear asks
+    page.wait_for_selector(".berry-supply .berry")
+    n = int(page.locator('[data-act="sign"]').text_content())
+    assert 1 <= n <= 3
+    assert _plays_en(page)[-1] == [f"bowl.ask.{n}.en"]
+    for k in range(1, n + 1):
+        page.locator(".berry-supply .berry").first.click()
+        assert _plays_en(page)[-1] == [f"num.{k}.en"]              # the running count
+    page.locator('[data-act="bear"]').click()
+    assert _plays_en(page)[-1] == [f"bowl.has.{n}.en"]
+    expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
+    page.locator(".berry-bowl .berry").first.click()              # one back: no longer a match
+    expect(page.locator(".berry-bowl")).not_to_have_class(re.compile(r"\bfound\b"))
+    page.locator('[data-act="bear"]').click()
+    assert _plays_en(page)[-1] == [f"bowl.has.{n - 1}.en"]
+    page.locator(".berry-supply .berry").first.click()
+    page.locator(".berry-supply .berry").first.click()            # one too many: just the count
+    page.locator('[data-act="bear"]').click()
+    assert _plays_en(page)[-1] == [f"bowl.has.{n + 1}.en"]
+    assert page.locator(".berry-bowl.found").count() == 0
+    page.locator('[data-act="sign"]').click()                     # the sign repeats the request
+    assert _plays_en(page)[-1] == [f"bowl.ask.{n}.en"]
+    page.locator('[data-act="next"]').click()                     # a new round: an empty bowl
+    m = int(page.locator('[data-act="sign"]').text_content())
+    assert m != n and page.locator(".berry-bowl .berry").count() == 0
+    assert _plays_en(page)[-1] == [f"bowl.ask.{m}.en"]
+
+
+@static_host
+def test_the_pond_says_one_more_and_one_fewer_down_to_zero(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.goto(server["base"] + "/#/play/pond")
+    _ready(page)
+    page.wait_for_selector(".duck-pond")
+    assert page.evaluate("window.__plays") == []
+    start = page.locator(".duck-pond .present").count()
+    assert 1 <= start <= 5
+    amount = lambda k: "count.3.en" if k == 3 else f"ducks.{k}.en"   # noqa: E731  (three ducks: the 3 card's clip)
+    page.locator('[data-act="more"]').click()
+    assert _plays_en(page)[-1] == ["pond.more.en", amount(start + 1)]
+    for k in range(start, -1, -1):
+        page.locator('[data-act="fewer"]').click()
+        assert _plays_en(page)[-1] == ["pond.fewer.en", amount(k)]
+    expect(page.locator('[data-act="fewer"]')).to_be_disabled()   # none left to take out
+    count = page.evaluate("window.__plays.length")
+    page.locator(".duck-pond").click()
+    assert _plays_en(page)[-1] == [amount(0)] and page.evaluate("window.__plays.length") == count + 1
+    for k in range(1, 11):
+        page.locator('[data-act="more"]').click()
+    assert page.locator(".duck-pond .present").count() == 10
+    expect(page.locator('[data-act="more"]')).to_be_disabled()
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'both'}))")
+    page.reload()
+    _ready(page)
+    page.wait_for_selector(".duck-pond")
+    k = page.locator(".duck-pond .present").count()
+    page.locator('[data-act="fewer"]').click()                    # each language whole in turn
+    assert _plays_en(page)[-1] == ["pond.fewer.en", amount(k - 1), "pond.fewer.zh", amount(k - 1)[:-3] + ".zh"]
+
+
+@static_host
+def test_dot_cards_say_their_number(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.goto(server["base"] + "/#/play/dots")
+    _ready(page)
+    cards = page.locator(".dot-card")
+    expect(cards).to_have_count(6)
+    counts = sorted(c.locator("circle").count() for c in cards.all())
+    assert sorted(set(counts)) == [1, 2, 3, 4, 5] and len(counts) == 6
+    for c in cards.all():
+        c.click()
+        assert _plays_en(page)[-1] == [f"num.{c.locator('circle').count()}.en"]
+    before = [c.inner_html() for c in cards.all()]
+    page.locator('[data-act="next"]').click()
+    assert [c.inner_html() for c in cards.all()] != before
+
+
+@pytest.mark.parametrize("server", ["fastapi"], indirect=True)
+def test_number_play_waits_for_its_recordings(server, page):
+    """A self-hosted copy with nothing recorded has no Number play tile, and its addresses go Home."""
+    _home(page, server)
+    assert page.locator('.tile[data-area="play"]').count() == 0
+    page.goto(server["base"] + "/#/play")
+    page.wait_for_function("location.hash === '#/' || location.hash === ''")

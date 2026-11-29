@@ -1,4 +1,234 @@
 {
+ "bowl.ask.1.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.244,
+  "generated_at": "2026-11-29T10:31:20+00:00",
+  "sha256": "88979d701ced81c86182f0e1179c0610946a2c00842236bf4f88243904abe931",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊一顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊一顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.10.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.285,
+  "generated_at": "2026-11-29T10:32:15+00:00",
+  "sha256": "4afdcc0434497bc5851f50ef416623da4a53d9742921320d6bc91da59623fa06",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊十顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊十顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.2.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.307,
+  "generated_at": "2026-11-29T10:31:26+00:00",
+  "sha256": "9ea76fa1c1f692351df85adea0f909fed07553f83d980c4cea20f3476a80961f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊兩顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊兩顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.3.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.321,
+  "generated_at": "2026-11-29T10:31:32+00:00",
+  "sha256": "d81a8f3aa5198e263f9b17e3413b9b4ce1da02bb207f209ed9fb9206390b592b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊三顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊三顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.4.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.343,
+  "generated_at": "2026-11-29T10:31:38+00:00",
+  "sha256": "8f888e7c95b6c94704388b25c1a9cc0cfd14b86ea30b75a4e945e09ecfb84112",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊四顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊四顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.5.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.258,
+  "generated_at": "2026-11-29T10:31:44+00:00",
+  "sha256": "4d2c3ba80e712005c49a7498ffaf755e70363cbb19c2c4a5a5c198498defc16c",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊五顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊五顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.6.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.294,
+  "generated_at": "2026-11-29T10:31:51+00:00",
+  "sha256": "890da071935c84538fa3c7337a3908758ddc29090850f55ec1026c0f77fabbd6",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊六顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊六顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.7.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.307,
+  "generated_at": "2026-11-29T10:31:57+00:00",
+  "sha256": "3e032c70d6d8b73053bcc767e92fcdbfda0173e711deab426a8354eea808a256",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊七顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊七顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.8.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.274,
+  "generated_at": "2026-11-29T10:32:03+00:00",
+  "sha256": "4297ca6dc239fc3309cec01f06c6739403313a1273fbd7d62c42ebb3d84ddeea",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊八顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊八顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.ask.9.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.313,
+  "generated_at": "2026-11-29T10:32:09+00:00",
+  "sha256": "b18682f323759f10ddeb1ba8ce822fd5423170a83badc16143e94859e9d4bcc4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>可以給小熊九顆草莓嗎？</prosody></voice></speak>",
+  "text": "可以給小熊九顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.0.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.581,
+  "generated_at": "2026-11-29T10:31:16+00:00",
+  "sha256": "c6c816ab55bd92148d12fb0f12ccf9fb841f346dd16f979792e5b5a8dcdcbcf2",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊沒有草莓。</prosody></voice></speak>",
+  "text": "小熊沒有草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.1.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.83,
+  "generated_at": "2026-11-29T10:31:22+00:00",
+  "sha256": "9c78a36763111b74ff50302ee4ccd79ba7c1453d7b3d0f4b952ef0a69eb8c066",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有一顆草莓。</prosody></voice></speak>",
+  "text": "小熊有一顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.10.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.961,
+  "generated_at": "2026-11-29T10:32:18+00:00",
+  "sha256": "d6912d109c0609d9f798f1a97c1f43336630bbb7580b0546abcf0025a13932b9",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有十顆草莓。</prosody></voice></speak>",
+  "text": "小熊有十顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.11.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.067,
+  "generated_at": "2026-11-29T10:32:21+00:00",
+  "sha256": "378a96b506f41cd88bd5cf74f143ef8943c2d3b728aa3fa038384dfd18e81651",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有十一顆草莓。</prosody></voice></speak>",
+  "text": "小熊有十一顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.12.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.127,
+  "generated_at": "2026-11-29T10:32:24+00:00",
+  "sha256": "2a2a3a2610ebe4bbd8b9ac408c46187665d74a63c92abd0b31ee8512d0245088",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有十二顆草莓。</prosody></voice></speak>",
+  "text": "小熊有十二顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.2.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.9,
+  "generated_at": "2026-11-29T10:31:29+00:00",
+  "sha256": "284c93ab07340a3b3f4ab9eeb0472ef869cbebb239476844afaa56e8c91724b1",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有兩顆草莓。</prosody></voice></speak>",
+  "text": "小熊有兩顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.3.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.932,
+  "generated_at": "2026-11-29T10:31:35+00:00",
+  "sha256": "d90189ba9907295d58220c12e05b59c1e15ac1cdf106f4f75f93cd4f46c548c4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有三顆草莓。</prosody></voice></speak>",
+  "text": "小熊有三顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.4.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.936,
+  "generated_at": "2026-11-29T10:31:41+00:00",
+  "sha256": "1da534d6368a2b558f208a1cda245142d983995786405b50ccec90f1be2e2b11",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有四顆草莓。</prosody></voice></speak>",
+  "text": "小熊有四顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.5.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.881,
+  "generated_at": "2026-11-29T10:31:47+00:00",
+  "sha256": "c1e16480d5886aae6ec25a530c8c33e24b11f262a08250988b9cb1d7aa982f58",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有五顆草莓。</prosody></voice></speak>",
+  "text": "小熊有五顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.6.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.899,
+  "generated_at": "2026-11-29T10:31:54+00:00",
+  "sha256": "48f5544a2b1cc001ea4ebed2dd6e0d0078e46623c6b0caf7b64350ce62102c38",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有六顆草莓。</prosody></voice></speak>",
+  "text": "小熊有六顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.7.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.949,
+  "generated_at": "2026-11-29T10:32:00+00:00",
+  "sha256": "27f9f283cdeaaa0f65dd31df1b008409d66fbb9dc335be932b8cea26f63e5f18",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有七顆草莓。</prosody></voice></speak>",
+  "text": "小熊有七顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.8.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.892,
+  "generated_at": "2026-11-29T10:32:06+00:00",
+  "sha256": "0fdc585d4449f4ca5a80978a171f82774828acc95d250ed5c5904f2bb92dc516",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有八顆草莓。</prosody></voice></speak>",
+  "text": "小熊有八顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bowl.has.9.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.912,
+  "generated_at": "2026-11-29T10:32:12+00:00",
+  "sha256": "d5aff979299de66ebb797a257facef33121f85cdd1afdb64bda3f42f703d6dff",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>小熊有九顆草莓。</prosody></voice></speak>",
+  "text": "小熊有九顆草莓。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "char.da4.zh": {
   "approval": "carried from the heard file 1f97aafde21d (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.482,
@@ -229,6 +459,96 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "count.11.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.421,
+  "generated_at": "2026-11-29T10:29:46+00:00",
+  "sha256": "b00f9b67ba662aa1fa31babc4be35094cc0e7f5867796fa64656b65c1d30430e",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十一隻瓢蟲</prosody></voice></speak>",
+  "text": "十一隻瓢蟲",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.12.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.233,
+  "generated_at": "2026-11-29T10:29:56+00:00",
+  "sha256": "b76cf5d6330474c01e4f707dc2e56457368e04cc1e2cf7a336440d749b1ce955",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十二朵花</prosody></voice></speak>",
+  "text": "十二朵花",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.13.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.406,
+  "generated_at": "2026-11-29T10:30:05+00:00",
+  "sha256": "a47f5fcfe964dac1b353f33187ad11eed9214b17befba02c19d992c2c54d41d7",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十三隻青蛙</prosody></voice></speak>",
+  "text": "十三隻青蛙",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.14.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.449,
+  "generated_at": "2026-11-29T10:30:14+00:00",
+  "sha256": "b8c91761247eefbc6a76f95d463ad423893dadb04954d5ee19d6eb66e8a66492",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十四片餅乾</prosody></voice></speak>",
+  "text": "十四片餅乾",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.15.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.377,
+  "generated_at": "2026-11-29T10:30:24+00:00",
+  "sha256": "9a3a93e57dcb62259a097f9736b023af334ab36fe507fbaad3b79cb28590da7c",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十五隻蜜蜂</prosody></voice></speak>",
+  "text": "十五隻蜜蜂",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.16.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.223,
+  "generated_at": "2026-11-29T10:30:33+00:00",
+  "sha256": "9cbd5948db9ed9ab68d4fc176ef70e64e5116049c31115b460642865d3c8e857",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十六顆蛋</prosody></voice></speak>",
+  "text": "十六顆蛋",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.17.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.452,
+  "generated_at": "2026-11-29T10:30:42+00:00",
+  "sha256": "eb56b5a7db3e5b1ce868bc3970f08260882213ae8db35158bf14bae9735b949f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十七隻企鵝</prosody></voice></speak>",
+  "text": "十七隻企鵝",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.18.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.426,
+  "generated_at": "2026-11-29T10:30:51+00:00",
+  "sha256": "730c0641d274653c058bbf7febfed3680254ca2697cea11158f1b7b436a1b59f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十八顆星星</prosody></voice></speak>",
+  "text": "十八顆星星",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.19.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.513,
+  "generated_at": "2026-11-29T10:31:01+00:00",
+  "sha256": "77dd78baa484bb805577b9206eb0c1bfc45f20a94bba665b9dc48723503b6585",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十九隻蝴蝶</prosody></voice></speak>",
+  "text": "十九隻蝴蝶",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "count.2.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.933,
@@ -236,6 +556,16 @@
   "sha256": "c56ec1f855ae48fb0a9be15758601076c4d1864184d05ae66239c40265b3c920",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>兩條魚</prosody></voice></speak>",
   "text": "兩條魚",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.20.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.326,
+  "generated_at": "2026-11-29T10:31:10+00:00",
+  "sha256": "c0c774f76dd1e106aa034d0c93fc6048c04bcc94ad3f6e54a47c507d2d5d35c5",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十隻小雞</prosody></voice></speak>",
+  "text": "二十隻小雞",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -309,6 +639,106 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "ducks.0.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.08,
+  "generated_at": "2026-11-29T10:32:34+00:00",
+  "sha256": "6446094262c364ddab90e2387a2e60713e8f946d2be501cb1275247e9c28ff53",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>沒有鴨子</prosody></voice></speak>",
+  "text": "沒有鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.1.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.093,
+  "generated_at": "2026-11-29T10:32:37+00:00",
+  "sha256": "900585f30fb814ef615384c45cc40abb0dac24497b624e8b8673bb7537c58756",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>一隻鴨子</prosody></voice></speak>",
+  "text": "一隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.10.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.213,
+  "generated_at": "2026-11-29T10:33:02+00:00",
+  "sha256": "ff7e6e82f70e47a5c33fc59737d27ab9a31303318cd90d9f7fb16e0b6079f038",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻鴨子</prosody></voice></speak>",
+  "text": "十隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.2.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.164,
+  "generated_at": "2026-11-29T10:32:40+00:00",
+  "sha256": "6007f4451bbfbc3de2c1a971cab4ac49e38e0cea5c7351f7a7d2dfaca7fd6893",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>兩隻鴨子</prosody></voice></speak>",
+  "text": "兩隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.4.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.224,
+  "generated_at": "2026-11-29T10:32:43+00:00",
+  "sha256": "d08deb5abd78440f0d5c3e509bed90ac2a60aa562eb0c9fa5d5336d7df9adc13",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>四隻鴨子</prosody></voice></speak>",
+  "text": "四隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.5.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.141,
+  "generated_at": "2026-11-29T10:32:46+00:00",
+  "sha256": "2d513f322aabef4e84a57479633326610fe6bc15d9d9d05f63069c96c26bdbcb",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>五隻鴨子</prosody></voice></speak>",
+  "text": "五隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.6.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.14,
+  "generated_at": "2026-11-29T10:32:49+00:00",
+  "sha256": "87d61794723f6bdb3d2678aae461d235085272bd3a6552bcb4b916e8195b440c",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六隻鴨子</prosody></voice></speak>",
+  "text": "六隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.7.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.174,
+  "generated_at": "2026-11-29T10:32:52+00:00",
+  "sha256": "e37bb1fb969b15e95c8850af8bcfb761e48be64da02029442db9bfa8b35c479e",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>七隻鴨子</prosody></voice></speak>",
+  "text": "七隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.8.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.087,
+  "generated_at": "2026-11-29T10:32:55+00:00",
+  "sha256": "0d8f850f2ad2be361f3e4e0f58df8affbb2dffd0cc3a7e330bc333f9167f364a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>八隻鴨子</prosody></voice></speak>",
+  "text": "八隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "ducks.9.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.181,
+  "generated_at": "2026-11-29T10:32:59+00:00",
+  "sha256": "d627fc88ca4282b25b794c5a38a8c8107bb7157c998200ca34ed65605ee1979f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>九隻鴨子</prosody></voice></speak>",
+  "text": "九隻鴨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "num.0.zh": {
   "approval": "carried from the heard file a6097e22ac41 (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.479,
@@ -339,6 +769,96 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "num.11.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.747,
+  "generated_at": "2026-11-29T10:29:43+00:00",
+  "sha256": "d83810fd64d024e09079852985db8ac2fb47f2040c87f6e141476b7e81eae5c5",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十一</prosody></voice></speak>",
+  "text": "十一",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.12.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.797,
+  "generated_at": "2026-11-29T10:29:52+00:00",
+  "sha256": "750c76493b030a9da4e7757f92375a0f7cd002aa5feb8cdc9caff586ee5fb4f4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十二</prosody></voice></speak>",
+  "text": "十二",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.13.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.85,
+  "generated_at": "2026-11-29T10:30:02+00:00",
+  "sha256": "08f9f67cd775e43412072209fc504c33c47d6d09780d29208f080e25c80a52c4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十三</prosody></voice></speak>",
+  "text": "十三",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.14.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.823,
+  "generated_at": "2026-11-29T10:30:11+00:00",
+  "sha256": "aba93629b2b8257833a22856e1b72ebe72c4cb5ef82f51fb488b844b39634bfb",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十四</prosody></voice></speak>",
+  "text": "十四",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.15.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.728,
+  "generated_at": "2026-11-29T10:30:20+00:00",
+  "sha256": "0637f75b200b6ee3512538ff03c485e197b1c419c1ff0232ea11464eda4a1214",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十五</prosody></voice></speak>",
+  "text": "十五",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.16.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.822,
+  "generated_at": "2026-11-29T10:30:30+00:00",
+  "sha256": "cb32d67a07ff8e97555408ef00b4b623ced80f76b2085fbfac56b51a26185542",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十六</prosody></voice></speak>",
+  "text": "十六",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.17.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.787,
+  "generated_at": "2026-11-29T10:30:39+00:00",
+  "sha256": "2360654cf6604be9bc4c1bafcfa6fccb2b83128b68e99adc25a671886bb54de1",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十七</prosody></voice></speak>",
+  "text": "十七",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.18.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.778,
+  "generated_at": "2026-11-29T10:30:48+00:00",
+  "sha256": "48a6b2659cd6401334cd710d71436c5adb8cbd4b66349a442fe44256b24040c6",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十八</prosody></voice></speak>",
+  "text": "十八",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.19.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.816,
+  "generated_at": "2026-11-29T10:30:58+00:00",
+  "sha256": "14c5e5967aa5f61867c6db4516f6f2ba51e018066cff6f1250f82f209653991f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十九</prosody></voice></speak>",
+  "text": "十九",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "num.2.zh": {
   "approval": "carried from the heard file 4fab6bc8797c (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.444,
@@ -346,6 +866,16 @@
   "sha256": "4fab6bc8797c75495ea80a79c1d2c3f7b3bdd061cd90754ba70ab65a4b3b4a00",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二</prosody></voice></speak>",
   "text": "二",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.20.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.752,
+  "generated_at": "2026-11-29T10:31:07+00:00",
+  "sha256": "136957eb700d403c5c15b46a46b841ae0c22499a7d66fbd2d369a894de3ffa64",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十</prosody></voice></speak>",
+  "text": "二十",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -416,6 +946,26 @@
   "sha256": "057f0c898a9f72a39438b6b489c756dea39679daafe056e38d36f0d84c2682a5",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>九</prosody></voice></speak>",
   "text": "九",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "pond.fewer.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.961,
+  "generated_at": "2026-11-29T10:32:31+00:00",
+  "sha256": "00970cd539f7a3f7197e5ea2cb1ce5d58d8dafe9072f06f6e88c4518fb8c9f67",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>少一隻。</prosody></voice></speak>",
+  "text": "少一隻。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "pond.more.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 0.86,
+  "generated_at": "2026-11-29T10:32:28+00:00",
+  "sha256": "c3503eddd10a6c91858710ba7149b0146a9ccd6aff959f15368bbcc023df8698",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>多一隻。</prosody></voice></speak>",
+  "text": "多一隻。",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -526,6 +1076,106 @@
   "sha256": "d853bb5e348263fd690ddf01e5ad4184db48829003e7552921a218ac01aa50dc",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>鋸齒線</prosody></voice></speak>",
   "text": "鋸齒線",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.11.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.979,
+  "generated_at": "2026-11-29T10:29:49+00:00",
+  "sha256": "3349c7d0e321d39c7cfbcc422f485bc411f74766ae69403b512f407ad78019d2",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻，再加一隻</prosody></voice></speak>",
+  "text": "十隻，再加一隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.12.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 1.962,
+  "generated_at": "2026-11-29T10:29:59+00:00",
+  "sha256": "e7fa3e461af36f7d80f68f6a99cc4a527ea3df6e7e97911a233a2383d567bd3b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十朵，再加兩朵</prosody></voice></speak>",
+  "text": "十朵，再加兩朵",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.13.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.021,
+  "generated_at": "2026-11-29T10:30:08+00:00",
+  "sha256": "e3558ea7d2318051814f5729c9d798e44bda77a301edf538fe1c6b1c21640bd7",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻，再加三隻</prosody></voice></speak>",
+  "text": "十隻，再加三隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.14.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.132,
+  "generated_at": "2026-11-29T10:30:17+00:00",
+  "sha256": "0b1bef13d3281236b0bf74ade222ce0ba1da99e0d67915789f2dd94de6af910f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十片，再加四片</prosody></voice></speak>",
+  "text": "十片，再加四片",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.15.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.056,
+  "generated_at": "2026-11-29T10:30:27+00:00",
+  "sha256": "d3a542a1d9be40328c37b2dcafb6361c194b51e3e40f0cd039ee97b028d450ac",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻，再加五隻</prosody></voice></speak>",
+  "text": "十隻，再加五隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.16.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.064,
+  "generated_at": "2026-11-29T10:30:36+00:00",
+  "sha256": "44d54c7e190799be773a3789c5b01842d59dedf803eaa72c00d274767f4fc6b6",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十顆，再加六顆</prosody></voice></speak>",
+  "text": "十顆，再加六顆",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.17.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.028,
+  "generated_at": "2026-11-29T10:30:45+00:00",
+  "sha256": "8743e6784abf31d6c763990160a956a870cc10b60eef0aac7b419293c74188ec",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻，再加七隻</prosody></voice></speak>",
+  "text": "十隻，再加七隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.18.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.035,
+  "generated_at": "2026-11-29T10:30:55+00:00",
+  "sha256": "bc3228b320b4eb29d6f4d224692c38086a0e4023b5a0e9613f41d673d790237d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十顆，再加八顆</prosody></voice></speak>",
+  "text": "十顆，再加八顆",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.19.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.044,
+  "generated_at": "2026-11-29T10:31:04+00:00",
+  "sha256": "d4a3e412d1cbfeb8105130e939e8e74545e1e71b2fa597502af918b32341a4d1",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻，再加九隻</prosody></voice></speak>",
+  "text": "十隻，再加九隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.20.zh": {
+  "approval": "approved unheard 2026-11-29 (the owner's choice; nobody listened)",
+  "duration": 2.069,
+  "generated_at": "2026-11-29T10:31:13+00:00",
+  "sha256": "3507454a7a16b292ae08a098b199a3613ea2c00387f643c2239db2efde807aa2",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻，再加十隻</prosody></voice></speak>",
+  "text": "十隻，再加十隻",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  }

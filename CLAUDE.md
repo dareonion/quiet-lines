@@ -4,7 +4,8 @@
 too: it holds the owner's deployment, family details and status, which stay out of the public repo.
 
 Quiet Lines is an offline home-screen web app (PWA) for an iPad. It covers numbers, English letters
-and Traditional Chinese characters, forgiving finger tracing, and free drawing. It's aimed at
+and Traditional Chinese characters, forgiving finger tracing, free drawing, early number games, and
+jigsaws of a family's own photos. It's aimed at
 children of about 2 to 4. It runs two ways from one codebase:
 - **Hosted:** a static site (GitHub Pages) with a built-in, computer-generated voice pack.
 - **Self-hosted:** the FastAPI server, with a family's own voices recorded on the `/record` page.
@@ -42,8 +43,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     A letter's sound (`sound.b.en`) and quiz question (`quiz.b.en`) also carry `ipa`, and the
     question `at: start|end`; the voice generator says the sound with SSML `<phoneme>`.
   - `items`: `{id, kind: shape|number|letter|hanzi, glyph: "latin:<name>"|"hanzi:<char>", label?,
-    emoji?, word?, count_emoji? and count_clips? (numbers 1–10: {en, zh}, said after the last
-    object), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
+    emoji?, word?, count_emoji? and count_clips? (numbers 1–20: {en, zh}, said after the last
+    object), teen_clips? (11–20: {en, zh}, "ten and four more", said before it), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
     ("latin:a"–"latin:z"), `words` ({word, emoji or art, clip, ipa, first, last, quiz, also?}; `art` names a drawing in
     `app/js/art.js`, for a word with no emoji: igloo, quilt; the first is
     the item's own `word`; `also` lists other names a child gives the picture) and `phonics` ({ipa, at, first, last, sound, prompt}: the quiz's sound and
@@ -62,9 +63,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   `thumbs` and `images` for JPEG bytes). They're never uploaded and never in a release, and the
   service worker never sees them. `jigsaw/cut.js` cuts a photo into pieces (a closed outline plus a
   home rectangle in board units; any later cutter, such as fun shapes or people's outlines, returns the
-  same format), and `jigsaw/board.js` lays out the board and slots and moves pieces (into the frame, or
-  in free mode joined into groups that move as one). Both are pure
+  same format; `style: 'wavy'` is the first), and `jigsaw/board.js` lays out the board and slots, chooses
+  a big puzzle's grid for the iPad (`chooseGrid`), deals a big puzzle's pieces a few at a time, and
+  moves pieces (into the frame, or in free mode joined into groups that move as one). Both are pure
   and tested with `node --test`.
+- Number play (`app/js/play.js`, pure and tested; `app/js/screens/play.js`, `dots.js`, `bowl.js`,
+  `pond.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
+  spoken question on the next screen (the letters quiz and Bear's bowl), so a direct load, reload or
+  history visit says nothing.
 - `app/debug/glyphs.html` is the contact sheet: every glyph with numbered starts and direction arrows.
   It isn't part of the offline release.
 - `src/toddler_ipad/`: FastAPI. Serves `app/` at `/`, the release-stamped `/sw.js`, `/release.json`,
@@ -73,8 +79,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   takes' metadata and which take is active. Back up both together. Audio goes through ffmpeg.
 - `voices/`: the hosted build's computer-generated voices.
   - **Packs:** one pack per voice per language: `voices/<pack-id>/` with `pack.json` (lang, label, Azure
-    voice, default), `approved.json` (clip id → SHA-256 of the approved file: one a person heard, or
-    an S0 regeneration that matched a heard one, see Voices),
+    voice, default), `approved.json` (clip id → SHA-256 of the approved file: one a person heard,
+    an S0 regeneration that matched a heard one, or one the owner approved unheard; see Voices),
     `source.json` (how each clip was made), optional `recipes.json` (per-word fixes, see
     `scripts/generate_voices.py`), and the `.m4a` files. `voices/voices.json` and `voices/CREDITS.md`
     are the shared disclosure and terms.
@@ -90,11 +96,12 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 81 items and 265 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
-  English reuses the letter I's "ice cream"), 0–10, A–Z with a–z and 107 picture words, and 31
+- 91 items and 395 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+  English reuses the letter I's "ice cream"), 0–20, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
   questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
-  quilt, iguana and ladybug, less insect, three more (2026-11-28). Every item is
+  quilt, iguana and ladybug, less insect, three more (2026-11-28). The 2026-11-29 number work
+  added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -109,15 +116,29 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   五隻烏龜 (2026-11-23; the measure words are 顆 for round fruit, 條 for fish, 隻 for
   animals, 根 for carrots and bananas, and 2 is 兩). Unless every chosen language's phrase can play
   (a self-hosted copy without them recorded), it says the number again, as before. "Count again"
-  resets the frame.
+  resets the frame. Once the count is done, any object says the total again.
+- 11–20 (asked for on 2026-11-29: the owner's child counts sets of up to 19, touching each): teens
+  are "ten and some more" (Common Core K.NBT; Mandarin says it aloud, 十四 is ten-four). They count
+  on two ten-frames. The second frame waits, faded, until the first ten are counted; then the first
+  frame is outlined as a group of ten. The last object says "ten and four more… fourteen cookies" /
+  十片，再加四片…十四片餅乾 (20: "ten and ten more"). The 123 picker has two pages, 0–10 and 11–20.
+  Ten objects in a frame are one activity, not ten choices (calm rule 5); 20 is two.
 - Every item opens a card (shapes too, so a child can hear a shape's name without tracing it).
 - Puzzles (asked for on 2026-11-28):
   - **Where:** a Home tile, shown once a photo has been added (a Home tile rather than a separate app,
     so Guided Access doesn't lock the child out of either).
   - **Photos:** a parent adds them from the iPad's Photos. Each is centre-cropped to between 3:4 and
     4:3, shrunk to 2048 px and re-encoded as JPEG, which also drops its EXIF and location. Up to 24.
-  - **Pieces:** 4, 6, 9 (default) or 12 classic jigsaw pieces. More would break the 88-pt and
-    12-choice rules on the iPad mini, so it needs another layout.
+  - **Pieces:** 4, 6, 9 (default), 12, 16, 20 or 24 (16–24 asked for on 2026-11-29), classic or wavy
+    (a parent setting: wavy edges are gentle waves with no knob). Above 12, `chooseGrid` measures this
+    iPad both ways up and takes the exact count's squarest grid whose pieces reach 88 pt, else the
+    nearest count that does (every offered count is exact on the six iPad sizes tested).
+  - **Big puzzles** keep at most 12 pieces out (fewer, not under 6, where 12 slots and 88-pt pieces
+    don't both fit). The rest wait, unseen. The deal is a connected patch of the grid that grows from
+    its edge, so in "To each other" a join is always possible. Each placement or join brings one piece
+    for each thing it took out of play (a fade of 200 ms, as part of the drop), never more, and the
+    loose pieces stay at 11 or fewer once Start over shows: 12 things to touch. A new piece goes in an
+    empty slot out of snapping and joining reach if there is one, else the least covered, on top.
   - **Play:** the pieces start in slots around the board, never on it, and never within snapping
     distance of their place (tested at iPad sizes; a window far too small for 88-pt pieces can
     leave one near). A piece dropped within half its shorter side (at least 56 pt) of its
@@ -138,6 +159,26 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     has no clip.
   - **Start over** appears once a piece is placed (or joined), so a fresh puzzle shows at most 12 pieces
     plus Home and Back.
+- Number play (asked for on 2026-11-29, after research into early-math progressions: Clements &
+  Sarama's learning trajectories, the cardinal principle and Give-N, Head Start's ELOF, Ramani &
+  Siegler; the owner's child counts to 19 and answers "how many?" with the last number). Counting a
+  row doesn't show the next skills, so the first three activities practise them:
+  - **Dots:** six cards of 1–5 dots (a die face, a line, a loose scatter, a five-frame), seeing a
+    small amount at a glance. A tap says the number; › deals new cards. Dots stay visible: nothing
+    flashes or times out.
+  - **Bear's bowl:** making a set of N on request ("Can you give Bear three strawberries?" /
+    可以給小熊三顆草莓嗎？). The question is said only after a tap (the tile, ›, the ear button or
+    Bear's sign, which shows the numeral). A strawberry tapped goes into the bowl, or back, and the
+    running count is said (support; stopping at the number is the child's). Tapping Bear says how many
+    Bear has; when it matches, the bowl fills in softly, like the quiz's right answer, and nothing
+    marks a mismatch. A parent setting caps the request at 3, 5 (default) or 10; the supply is two
+    more than the cap (up to 12 strawberries: like a frame's counters, one activity, not 12 choices).
+  - **More and fewer:** a pond of 0–10 ducks in two rows of five. One control brings a duck in, one
+    takes one out ("One more… four ducks"; at zero "no ducks"); the one that can't act is faded.
+  - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)
+    (a self-hosted copy offers them once they're recorded, as the quiz does).
+  - Later strands (comparing two sets, patterns, length, five as two parts, a number path) wait
+    until the child has tried these on the iPad.
 - Shapes have no handwriting order (asked for on 2026-11-23: the diagonal and heart either way, the cross
   either line first, the star from any corner). In both tracing modes a shape's strokes go in any
   order and from either end, and a closed one starts wherever it's picked up (`free` in
@@ -184,8 +225,12 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   differ from the F0 files heard the day before: same length, correlation 0.83 to 0.999, level within
   4 dB. Guy's "nose" was 21 ms longer. Clips that don't carry need listening (`--direct`).
 - **New clips go straight to S0:** generate them on S0 (`--only`), listen to those exact files, and
-  approve them with `--direct`. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
-  cream, in all six packs) were approved this way, one take each. `check_tones.py` judges single
+  approve them with `--direct`. The 2026-11-29 number clips were made for the default voices only
+  (Jenny and HsiaoChen, the owner's choice): the other four packs list them as `skip` in
+  `recipes.json`, so they play in the default voice. They were released unheard, also the owner's
+  choice that day (`--direct … --unheard`: each note says "approved unheard", and README and
+  CREDITS say so). The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
+  cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
   and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said
   the check "passed" because it skipped them; corrected 2026-11-27).
@@ -253,7 +298,8 @@ uv run --group voices python scripts/generate_voices.py voices/en-guy --env-file
     # AZURE_SPEECH_KEY, AZURE_SPEECH_REGION and AZURE_SPEECH_TIER (S0 for files that ship, F0 for samples)
 uv run --group voices python scripts/check_tones.py voices/zh-yunjhe --male   # Mandarin tones by pitch
 uv run --group voices python scripts/carry_approvals.py voices/en-guy        # after an S0 regeneration
-    # reads the immutable heard approvals in voices-heard/<pack>/approved.json; refuses HD voices
+    # reads the immutable heard approvals in voices-heard/<pack>/approved.json; refuses HD voices.
+    # --direct <ids> approves the current files after a listen; --unheard marks them approved without one
 scripts/privacy_check.sh [HEAD [site]]   # before any push: private patterns, data files, credentials,
     # and picture files other than the three app icons (common photo, raw and image formats, by name or
     # first bytes), so no family photo goes out

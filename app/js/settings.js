@@ -2,10 +2,11 @@
 // cleared site data), so every access is guarded and defaults always work.
 
 const KEY = 'toddler.settings.v1';
-// pieces: about how many pieces a puzzle has (4, 6, 9, 12); join: into the frame or free (pieces join
-// each other); under: the faint photo in the frame; lines: the pieces' shapes drawn in the frame;
-// click: a light click when a piece goes in or joins another.
-const DEFAULTS = { lang: 'both', ease: 'easy', voices: {}, pieces: 9, join: 'frame', under: 'faint', lines: 'show', click: 'on' };
+// pieces: about how many pieces a puzzle has (4–24; above 12, at most 12 are out at a time); edges:
+// classic knobs or wavy; join: into the frame or free (pieces join each other); under: the faint photo
+// in the frame; lines: the pieces' shapes drawn in the frame; click: a light click when a piece goes in
+// or joins another. bowl: the largest number Bear asks for in Number play (3, 5 or 10).
+const DEFAULTS = { lang: 'both', ease: 'easy', voices: {}, bowl: 5, pieces: 9, edges: 'classic', join: 'frame', under: 'faint', lines: 'show', click: 'on' };
 
 export function getSettings() {
   try {
@@ -49,7 +50,9 @@ export function countClips(n, settings = getSettings()) {
  */
 export function countDoneClips(item, n, has, settings = getSettings()) {
   const langs = langsFor('number', settings);
-  const phrases = langs.map((l) => item.count_clips?.[l]).filter((id) => id && has(id));
-  if (phrases.length === langs.length) return phrases;
+  const phrases = langs.flatMap((l) => n > 10
+    ? [item.teen_clips?.[l], item.count_clips?.[l]]
+    : [item.count_clips?.[l]]);
+  if (phrases.every((id) => id && has(id))) return phrases;
   return [...countClips(n, settings), ...clipsToSay(item, settings)];
 }

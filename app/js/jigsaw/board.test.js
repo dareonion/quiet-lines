@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { grid, cut, inside } from './cut.js';
-import { MIN_BODY, GAP, MARGIN, snapDistance, layout, createPuzzle, pickAt, moveTo,
+import { MIN_BODY, GAP, MARGIN, snapDistance, layout, chooseGrid, createPuzzle, pickAt, moveTo,
   drop, cancel, putBack, relayout, restart, isDone, homeOf, groupOf } from './board.js';
 
 const eps = 1e-8;
@@ -18,7 +18,7 @@ function example() {
   return createPuzzle(puzzle, layout({ w: 820, h: 1072 }, puzzle), 'first visit');
 }
 
-function checkLayout(lay, stage, puzzle, minSize) {
+function checkLayout(lay, stage, puzzle, minSize, minSlots = puzzle.pieces.length) {
   const { board, slot, slots, scale } = lay;
   near(board.w, puzzle.aspect * scale);
   near(board.h, scale);
@@ -27,7 +27,7 @@ function checkLayout(lay, stage, puzzle, minSize) {
   assert.ok(side >= minSize - eps);
   near(slot.w, w + 2 * 0.22 * side);
   near(slot.h, h + 2 * 0.22 * side);
-  assert.ok(slots.length >= puzzle.pieces.length);
+  assert.ok(slots.length >= minSlots);
 
   const rects = [board, ...slots.map((p) => ({ ...p, ...slot }))];
   for (const [i, a] of rects.entries()) {
@@ -534,4 +534,330 @@ test('free mode: a joined group shares one layer, and a palm put-back restores t
   const others = state.pieces.filter((_, i) => i !== a && i !== b).map((p) => p.z);
   assert.equal(zs[1] - zs[0], 1);
   assert.ok(zs[0] > Math.max(...others));
+});
+
+const stages = [[820, 1180], [768, 1024], [744, 1133], [1180, 820], [1024, 768], [1133, 744]]
+  .map(([w, h]) => ({ w, h: h - 108 }));
+const visible = (state) => state.pieces.flatMap((p, i) => p.waiting ? [] : [i]);
+const adjacent = (puzzle, i, j) => Math.abs(puzzle.pieces[i].col - puzzle.pieces[j].col)
+  + Math.abs(puzzle.pieces[i].row - puzzle.pieces[j].row) === 1;
+
+function slotOf(state, i) {
+  const { slots, slot } = state.lay, body = homeOf(state, i), p = state.pieces[i];
+  const found = slots.find((s) => Math.abs(p.x + body.w / 2 - s.x - slot.w / 2) < eps
+    && Math.abs(p.y + body.h / 2 - s.y - slot.h / 2) < eps);
+  assert.ok(found, 'piece is centred in a slot');
+  return found;
+}
+
+function checkPatch(puzzle, members) {
+  const connected = new Set([members[0]]);
+  for (const i of connected) {
+    for (const j of members) if (adjacent(puzzle, i, j)) connected.add(j);
+  }
+  assert.equal(connected.size, members.length);
+}
+
+// Loose things (unplaced groups) among `out` pieces.
+const looseOf = (state, out) => new Set(out.filter((i) => !state.pieces[i].placed).map((i) => state.pieces[i].group)).size;
+
+// `prior`: the loose things before the drop. A drop deals one piece for each thing it took out of
+// play, and keeps the loose things to at most 11 (Start over is showing: 12 choices in all).
+function checkDeal(state, before, dealt, prior) {
+  const out = new Set(before);
+  const groups = looseOf(state, before);
+  const capacity = Math.min(state.lay.slots.length, 11);
+  assert.equal(dealt.length, Math.min(state.pieces.length - before.length, prior - groups, Math.max(0, capacity - groups)));
+  assert.ok(groups + dealt.length <= 11);
+  for (const i of dealt) {
+    assert.ok(!out.has(i) && !state.pieces[i].waiting);
+    assert.ok([...out].some((j) => adjacent(state.puzzle, i, j)), 'deal comes from frontier');
+    assert.ok([...out].every((j) => state.pieces[j].z < state.pieces[i].z));
+    slotOf(state, i);
+    out.add(i);
+  }
+  assert.deepEqual(new Set(visible(state)), out);
+}
+
+function playFrame(state) {
+  let step = 0;
+  while (!isDone(state)) {
+    const out = visible(state), loose = out.filter((i) => !state.pieces[i].placed);
+    assert.ok(loose.length > 0 && loose.length <= state.lay.slots.length);
+    const i = loose[step++ % loose.length];
+    const prior = looseOf(state, out);
+    dragOffset(state, i, 0, 0);
+    const result = drop(state, 1);
+    assert.ok(result.placed);
+    checkDeal(state, out, result.dealt, prior);
+    for (const j of result.dealt) {
+      const home = homeOf(state, j), p = state.pieces[j];
+      assert.ok(Math.hypot(p.x - home.x, p.y - home.y) > snapDistance(state.puzzle.pieces[j], state.lay.scale));
+    }
+  }
+  assert.equal(step, state.pieces.length);
+  assert.ok(state.pieces.every((p) => p.placed && !p.waiting));
+}
+
+function playFree(state) {
+  const anchor = visible(state)[0];
+  dragOffset(state, anchor, 0, 0);
+  cancel(state, 1);
+  while (!isDone(state)) {
+    const out = visible(state), group = groupOf(state, anchor);
+    const groups = new Set(out.map((i) => state.pieces[i].group));
+    assert.ok(groups.size >= 2 && groups.size <= state.lay.slots.length);
+    const i = out.find((j) => !group.includes(j) && group.some((k) => adjacent(state.puzzle, j, k)));
+    assert.ok(i !== undefined, 'another out piece can join the assembled group');
+    const prior = looseOf(state, out);
+    dragOffset(state, i, 0, 0);
+    const result = drop(state, 1);
+    assert.ok(result.joined);
+    checkDeal(state, out, result.dealt, prior);
+  }
+  assert.equal(groupOf(state, anchor).length, state.pieces.length);
+  assert.equal(visible(state).length, state.pieces.length);
+}
+
+test('large puzzles fit the iPad both ways up, deal connected pieces and finish in both play modes', () => {
+  const capacities = new Set();
+  let inexact = 0;
+  for (const n of [16, 20, 24]) {
+    for (const aspect of [3 / 4, 0.9, 1, 1.05, 1.1, 4 / 3]) {
+      for (let k = 0; k < 3; k++) {
+        const pair = [stages[k], stages[k + 3]];             // the same iPad, upright and turned
+        const { cols, rows } = chooseGrid(n, aspect, pair);
+        if (cols * rows !== n) inexact++;
+        assert.ok(Math.abs(cols * rows - n) <= 2);
+        const puzzle = cut({ cols, rows, aspect, seed: 'garden' });
+        for (const stage of pair) {
+          const lay = layout(stage, puzzle);
+          checkLayout(lay, stage, puzzle, MIN_BODY, 6);
+          assert.ok(lay.slots.length <= 12);
+          capacities.add(lay.slots.length);
+          for (const free of [false, true]) {
+            const state = createPuzzle(puzzle, lay, 'first deal', null, { free });
+            const out = visible(state);
+            assert.equal(out.length, lay.slots.length);
+            assert.equal(new Set(out.map((i) => slotOf(state, i))).size, out.length);
+            checkPatch(puzzle, out);
+            if (free) playFree(state);
+            else playFrame(state);
+          }
+        }
+      }
+    }
+  }
+  assert.ok(capacities.has(12) && Math.min(...capacities) < 12);
+  assert.equal(inexact, 0, 'every offered count is exact on every iPad');
+});
+
+test('chooseGrid keeps the exact count, squarest first, and steps away only when it must', () => {
+  // Plenty of room: the squarest exact grid, landscape on a square photo.
+  assert.deepEqual(chooseGrid(24, 1, [{ w: 3000, h: 3000 }]), { cols: 6, rows: 4 });
+  assert.deepEqual(chooseGrid(24, 3 / 4, [{ w: 3000, h: 3000 }]), { cols: 4, rows: 6 });
+  // Tall pieces that miss 88 pt here give way to the other orientation.
+  const tight = [stages[1], stages[4]];
+  const g = chooseGrid(24, 1, tight);
+  assert.equal(g.cols * g.rows, 24);
+  for (const stage of tight) {
+    const lay = layout(stage, { ...g, aspect: 1 });
+    assert.ok(Math.min(1 / g.cols, 1 / g.rows) * lay.scale >= MIN_BODY);
+  }
+  // A window too small for any: the squarest exact grid anyway.
+  assert.equal(Object.values(chooseGrid(24, 1, [{ w: 300, h: 300 }])).reduce((a, b) => a * b), 24);
+});
+
+test('many seeds give connected initial deals, and replaying a seed reproduces its deal', () => {
+  const puzzle = puzzleOf(24, 1.1), lay = layout(stages[4], puzzle);
+  const state = createPuzzle(puzzle, lay, 'first', null, { free: true }), patches = new Set();
+  for (let seed = 0; seed < 120; seed++) {
+    restart(state, String(seed));
+    const out = visible(state);
+    patches.add(out.join(' '));
+    checkPatch(puzzle, out);
+    assert.equal(state.start, createPuzzle(puzzle, lay, String(seed), null, { free: true }).start);
+  }
+  assert.ok(patches.size > 100);
+});
+
+test('a miss straddling two slots: the replacement skips the covered slot and goes on top', () => {
+  const puzzle = puzzleOf(16, 1), lay = layout(stages[0], puzzle);
+  const state = createPuzzle(puzzle, lay, 'straddle');
+  const out = visible(state);
+  const a = out.find((i) => out.some((j) => Math.abs(slotOf(state, i).y - slotOf(state, j).y) < eps
+    && Math.abs(slotOf(state, j).x - slotOf(state, i).x - lay.slot.w - GAP) < eps));
+  assert.ok(a !== undefined);
+  const left = slotOf(state, a);
+  const b = out.find((i) => Math.abs(slotOf(state, i).x - left.x - lay.slot.w - GAP) < eps
+    && Math.abs(slotOf(state, i).y - left.y) < eps);
+  const right = slotOf(state, b);
+  // Only a slim strip of a's bbox will remain over b's slot after b goes home.
+  const { bbox, home } = puzzle.pieces[a];
+  const target = right.x + 3 - (bbox.x + bbox.w - home.x) * lay.scale;
+  grab(state, a, 1);
+  moveBody(state, a, 1, target, state.pieces[a].y);
+  assert.deepEqual(drop(state, 1), { index: a, placed: false, dealt: [] });
+  // A first placement only makes room for Start over (11 loose); the second brings a piece.
+  const first = out.find((i) => i !== a && i !== b);
+  const firstSlot = slotOf(state, first);
+  dragOffset(state, first, 0, 0);
+  assert.deepEqual(drop(state, 1).dealt, []);
+  const prior = looseOf(state, out);
+  dragOffset(state, b, 0, 0);
+  const { placed, dealt } = drop(state, 1);
+  assert.ok(placed);
+  checkDeal(state, out, dealt, prior);
+  assert.equal(dealt.length, 1);
+  // Not b's slot, which a's strip still covers: the one the first placement left empty.
+  assert.notEqual(slotOf(state, dealt[0]), right);
+  assert.equal(slotOf(state, dealt[0]), firstSlot);
+  grab(state, dealt[0], 2);
+});
+
+test('one free drop absorbs a patch and deals several frontier pieces, each clear of join reach', () => {
+  const puzzle = puzzleOf(24, 0.9), lay = layout(stages[4], puzzle);
+  const state = createPuzzle(puzzle, lay, 'patch', null, { free: true });
+  const out = visible(state);
+  for (const i of out) {
+    dragOffset(state, i, 0, 0);
+    cancel(state, 1);
+  }
+  const prior = looseOf(state, out);
+  grab(state, out[0], 1);
+  const result = drop(state, 1);
+  assert.ok(result.joined);
+  assert.equal(result.dealt.length, Math.min(out.length - 1, 10));   // one group plus at most 10
+  checkDeal(state, out, result.dealt, prior);
+  assert.deepEqual(groupOf(state, out[0]), out);
+  for (const i of result.dealt) {
+    const p = state.pieces[i], a = homeOf(state, i);
+    const gap = (s, j) => {
+      const b = homeOf(state, j), q = state.pieces[j];
+      return Math.hypot(s.x + (lay.slot.w - a.w) / 2 - a.x - q.x + b.x,
+        s.y + (lay.slot.h - a.h) / 2 - a.y - q.y + b.y);
+    };
+    const others = visible(state).filter((j) => state.pieces[j].z < p.z && adjacent(puzzle, i, j));
+    const safe = (s) => others.every((j) => gap(s, j) > snapDistance(puzzle.pieces[i], lay.scale));
+    assert.ok(!lay.slots.some(safe) || safe(slotOf(state, i)));
+  }
+});
+
+test('rotation keeps waiting pieces, positions and groups, and dealing waits for the smaller tray', () => {
+  const puzzle = puzzleOf(24, 0.9), first = layout(stages[0], puzzle), turned = layout(stages[4], puzzle);
+  assert.ok(first.slots.length > turned.slots.length);
+  for (const free of [false, true]) {
+    const state = createPuzzle(puzzle, first, 'rotate', null, { free });
+    const original = visible(state), anchor = original[0];
+    // Put a piece centrally, or make a central group, so rotation can preserve its centre unclamped.
+    dragOffset(state, anchor, 0, 0);
+    if (free) {
+      cancel(state, 1);
+      const neighbour = original.find((i) => adjacent(puzzle, anchor, i));
+      dragOffset(state, neighbour, 0, 0);
+      assert.ok(drop(state, 1).joined);
+    } else {
+      assert.ok(drop(state, 1).placed);
+    }
+    const out = visible(state), waiting = state.pieces.map((p) => p.waiting ? { ...p } : null);
+    const group = groupOf(state, anchor), oldBox = outline(state, group);
+    const loose = out.filter((i) => !state.pieces[i].placed && !group.includes(i));
+    const tracked = loose[0], p = state.pieces[tracked], home = homeOf(state, tracked);
+    grab(state, tracked, 2);
+    moveBody(state, tracked, 2, first.stage.w / 2, first.stage.h / 2);
+    const cx = (p.x + home.w / 2) / first.stage.w, cy = (p.y + home.h / 2) / first.stage.h;
+    relayout(state, turned);
+    assert.equal(state.held.size, 0);
+    assert.deepEqual(visible(state), out);
+    for (const [i, old] of waiting.entries()) if (old) assert.deepEqual(state.pieces[i], old);
+    assert.deepEqual(groupOf(state, anchor), group);
+    if (free) {
+      const box = outline(state, group);
+      near((oldBox.left + oldBox.right) / first.stage.w, (box.left + box.right) / turned.stage.w);
+      near((oldBox.top + oldBox.bottom) / first.stage.h, (box.top + box.bottom) / turned.stage.h);
+    } else {
+      near(state.pieces[anchor].x, homeOf(state, anchor).x);
+      near(state.pieces[anchor].y, homeOf(state, anchor).y);
+      near((p.x + homeOf(state, tracked).w / 2) / turned.stage.w, cx);
+      near((p.y + homeOf(state, tracked).h / 2) / turned.stage.h, cy);
+      // There are initially more loose pieces than slots. Each landing only refills below capacity.
+      let dealt = [];
+      while (!dealt.length) {
+        const before = visible(state), top = before.filter((i) => !state.pieces[i].placed)
+          .sort((a, b) => state.pieces[b].z - state.pieces[a].z)[0];
+        const prior = looseOf(state, before);
+        dragOffset(state, top, 0, 0);
+        ({ dealt } = drop(state, 1));
+        checkDeal(state, before, dealt, prior);
+      }
+    }
+    const beforeRestart = state.start;
+    restart(state, 'rotate');
+    assert.notEqual(state.start, beforeRestart);
+    const fresh = visible(state);
+    assert.equal(fresh.length, turned.slots.length);
+    assert.equal(new Set(fresh.map((i) => slotOf(state, i))).size, fresh.length);
+    checkPatch(puzzle, fresh);
+    assert.ok(state.pieces.every((piece, i) => !piece.placed && piece.group === i));
+    assert.ok(!isDone(state));
+    const previous = state.start;
+    restart(state, 'rotate');
+    assert.notEqual(state.start, previous, 'same seed on the same layout avoids repeating the start');
+  }
+});
+
+test('waiting pieces cannot be picked or joined, even with a perfect fit', () => {
+  const puzzle = puzzleOf(24, 1), state = createPuzzle(puzzle, layout(stages[0], puzzle), 'hidden', null, { free: true });
+  const out = visible(state);
+  const i = state.pieces.findIndex((p, k) => p.waiting && out.some((j) => adjacent(puzzle, k, j)));
+  const j = out.find((k) => adjacent(puzzle, i, k));
+  setOffset(state, i, 0, 0);
+  const old = { ...state.pieces[i] }, home = homeOf(state, i);
+  assert.deepEqual(groupOf(state, i), []);
+  assert.equal(pickAt(state, old.x + home.w / 2, old.y + home.h / 2, 1), -1);
+  dragOffset(state, j, 0, 0);
+  assert.deepEqual(drop(state, 1), { index: j, placed: false, joined: false, moved: [], dealt: [] });
+  assert.deepEqual(state.pieces[i], old);
+});
+
+test('small-puzzle drops expose an empty deal and retain their original enumerable fields', () => {
+  const state = example();
+  dragOffset(state, 1, 0, 0);
+  const result = drop(state, 1);
+  assert.deepEqual(result.dealt, []);
+  assert.deepEqual(result, { index: 1, placed: true });
+});
+
+test('a big puzzle never starts with a piece in snapping or joining reach, across many seeds', () => {
+  let checked = 0;
+  for (const n of [16, 20, 24]) {
+    for (const aspect of [3 / 4, 1, 1.1, 4 / 3]) {
+      const puzzle = puzzleOf(n, aspect);
+      for (const stage of [...stages, { w: 1156, h: 700 }]) {
+        const lay = layout(stage, puzzle);
+        for (const free of [false, true]) {
+          for (let seed = 0; seed < 25; seed++) {
+            const state = createPuzzle(puzzle, lay, String(seed), null, { free });
+            for (const i of visible(state)) {
+              const p = state.pieces[i], a = puzzle.pieces[i], reach = snapDistance(a, lay.scale);
+              if (!free) {
+                const home = homeOf(state, i);
+                assert.ok(Math.hypot(p.x - home.x, p.y - home.y) > reach);
+                continue;
+              }
+              for (const j of visible(state)) {
+                if (!adjacent(puzzle, i, j)) continue;
+                const q = state.pieces[j], b = puzzle.pieces[j];
+                const gap = Math.hypot(q.x - (p.x + (b.home.x - a.home.x) * lay.scale),
+                  q.y - (p.y + (b.home.y - a.home.y) * lay.scale));
+                assert.ok(gap > reach, `${n} ${aspect} ${stage.w}x${stage.h} seed ${seed}: ${a.id}–${b.id} ${gap.toFixed(1)}`);
+              }
+            }
+            checked++;
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked > 1000);
 });

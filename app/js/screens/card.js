@@ -5,7 +5,7 @@ import { clipsToSay, countClips, countDoneClips } from '../settings.js';
 import { pickerHashFor } from '../areas.js';
 import { glyphSVG } from '../glyph.js';
 import { question } from '../quiz.js';
-import { armPrompt } from './quiz.js';
+import { armPrompt } from '../prompt.js';
 
 /**
  * Item card. Nothing plays until he taps:
@@ -61,11 +61,10 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
 
   const picture = el.querySelector('.card-picture');
   if (item.kind === 'number') {
-    let frame = renderCounting(picture, item);
+    renderCounting(picture, item);
     el.querySelector('[data-act="recount"]')?.addEventListener('click', () => {
       silence();
-      frame.remove();
-      frame = renderCounting(picture, item);
+      renderCounting(picture, item);
     });
   } else if (letter && item.words?.length) {
     picture.classList.add('card-words');
@@ -95,43 +94,57 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
   el.querySelector('[data-act="back"]').addEventListener('click', () => go(pickerHashFor(catalog, item)));
   el.querySelector('[data-act="trace"]')?.addEventListener('click', () => go(`#/trace/${item.id}`));
   el.querySelector('[data-act="trace-lower"]')?.addEventListener('click', () => go(`#/trace/${item.id}/lower`));
-  el.querySelector('[data-act="quiz"]')?.addEventListener('click', () => { armPrompt(); go(`#/quiz/${item.id}`); });
+  el.querySelector('[data-act="quiz"]')?.addEventListener('click', () => {
+    const hash = `#/quiz/${item.id}`;
+    armPrompt(hash);
+    go(hash);
+  });
   root.append(el);
   return () => silence();
 }
 
 /**
- * Ten-frame counting: N identical objects in rows of five. Each object counts once, on its first
- * tap, and stays filled in. The spoken number is the running count (in the chosen language(s)),
- * whichever object he taps. A tap while a number is being said stops it and says the new one.
- * The last object says what was counted instead: "five turtles" / 五隻烏龜 (settings.js
- * countDoneClips). Zero is an empty frame. "Count again" and every new visit start afresh.
+ * Count each object once. For 11–20, finish the first ten before touching the second frame.
+ * The last object says the whole set, and any object repeats it until the child starts again.
  */
 const countOf = (item) => Number(item.glyph.split(':')[1]);
 
 function renderCounting(box, item) {
   const n = countOf(item);
-  const frame = document.createElement('div');
-  frame.className = 'ten-frame';
+  box.replaceChildren();
+  const frames = [];
   let counted = 0;
-  for (let i = 0; i < 10; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'cell';
-    if (i < n) {
+  for (let start = 0; start < Math.max(1, n); start += 10) {
+    const frame = document.createElement('div');
+    frame.className = 'ten-frame';
+    for (let i = start; i < start + 10; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      frame.append(cell);
+      if (i >= n) continue;
       const obj = document.createElement('button');
       obj.className = 'count-obj';
       obj.textContent = item.count_emoji;
+      obj.disabled = start > 0;
       obj.setAttribute('aria-label', 'count');
       obj.addEventListener('click', () => {
-        if (obj.classList.contains('counted')) return;   // each object counts once
+        if (counted === n) {
+          playSequence(countDoneClips(item, n, hasClip));
+          return;
+        }
+        if (obj.classList.contains('counted')) return;
         obj.classList.add('counted');
-        counted += 1;
+        counted++;
+        if (counted === 10 && frames.length === 2) {
+          frames[0].classList.add('group-of-ten');
+          for (const next of frames[1].querySelectorAll('button')) next.disabled = false;
+        }
         playSequence(counted === n ? countDoneClips(item, n, hasClip) : countClips(counted));
       });
       cell.append(obj);
     }
-    frame.append(cell);
+    frames.push(frame);
   }
-  box.append(frame);
-  return frame;
+  box.classList.toggle('two-frames', frames.length === 2);
+  box.append(...frames);
 }

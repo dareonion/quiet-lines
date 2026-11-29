@@ -6,7 +6,7 @@ import { getSettings } from '../settings.js';
 import { photoImage, photoList } from '../photos.js';
 import { cut, grid } from '../jigsaw/cut.js';
 import {
-  cancel, createPuzzle, drop, groupOf, homeOf, isDone, layout, moveTo, pickAt, putBack, relayout, restart,
+  cancel, chooseGrid, createPuzzle, drop, groupOf, homeOf, isDone, layout, moveTo, pickAt, putBack, relayout, restart,
 } from '../jigsaw/board.js';
 
 /**
@@ -56,9 +56,21 @@ export function renderPuzzle(root, { go, id }) {
   el.querySelector('[data-act="back"]').addEventListener('click', () => go(`#/photos/${pageOf(list.length, at)}`));
   root.append(el);
 
+  const stageSize = () => {
+    const r = stage.getBoundingClientRect();
+    return { w: r.width, h: r.height };
+  };
+  // The play area now, and after a rotation: the bar and margins stay, the window turns.
+  function bothWays() {
+    const now = stageSize(), dw = window.innerWidth - now.w, dh = window.innerHeight - now.h;
+    return [now, { w: window.innerHeight - dw, h: window.innerWidth - dh }];
+  }
   const aspect = photo.w / photo.h;
-  const { cols, rows } = grid(Number(settings.pieces) || 9, aspect);
-  const puzzle = cut({ cols, rows, aspect, seed: `${photo.id}:${cols}x${rows}` });
+  const wanted = Number(settings.pieces) || 9;
+  // Above 12, the grid is measured against this iPad's play area, both ways up (board.js).
+  const { cols, rows } = wanted > 12 ? chooseGrid(wanted, aspect, bothWays()) : grid(wanted, aspect);
+  const style = settings.edges === 'wavy' ? 'wavy' : 'classic';
+  const puzzle = cut({ cols, rows, aspect, seed: `${photo.id}:${cols}x${rows}`, style });
   const seedFor = () => {
     const visit = visits.get(photo.id) ?? 0;
     visits.set(photo.id, visit + 1);
@@ -73,10 +85,7 @@ export function renderPuzzle(root, { go, id }) {
   const timers = new Set();
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
 
-  const stageSize = () => {
-    const r = stage.getBoundingClientRect();
-    return { w: r.width, h: r.height };
-  };
+
 
   // ---------- drawing ----------
   function drawBoard() {
@@ -124,6 +133,7 @@ export function renderPuzzle(root, { go, id }) {
     wrap.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     wrap.style.zIndex = String(pos.placed ? 1 : 10 + pos.z);
     wrap.classList.toggle('placed', pos.placed);
+    wrap.classList.toggle('waiting', !!pos.waiting);   // a big puzzle's pieces not yet out
     wrap.classList.toggle('held', [...state.held.values()].some((h) => groupOf(state, h.index).includes(i)));
   }
 
@@ -190,6 +200,13 @@ export function renderPuzzle(root, { go, id }) {
     clickTimers.add(t);
   };
   const hush = () => { for (const t of clickTimers) clearTimeout(t); clickTimers.clear(); };
+  const arrive = (j) => {
+    const { wrap } = els[j];
+    wrap.classList.remove('arriving');
+    void wrap.offsetWidth;            // restart the fade if it was still running
+    wrap.classList.add('arriving');
+    later(() => wrap.classList.remove('arriving'), GLIDE_MS + 50);
+  };
   const onHidden = () => { if (document.visibilityState === 'hidden') hush(); };
   document.addEventListener('visibilitychange', onHidden);
 
@@ -250,6 +267,8 @@ export function renderPuzzle(root, { go, id }) {
       for (const j of free ? r.moved : [r.index]) glide(j);
       if (settings.click !== 'off') clickSoon();
     }
+    // A big puzzle: the next piece fades into a slot (200 ms), as part of this drop.
+    for (const j of r.dealt ?? []) arrive(j);
     paintAll();   // the finishing fade, if this was the last piece, starts with the glide
   });
   // A cancelled touch (a system gesture), or capture lost without a lift: the piece stays where it is,
@@ -335,7 +354,7 @@ export function renderPuzzle(root, { go, id }) {
       return state.pieces.map((p, i) => {
         const h = homeOf(state, i);
         return {
-          id: puzzle.pieces[i].id, placed: p.placed, group: p.group,
+          id: puzzle.pieces[i].id, placed: p.placed, group: p.group, waiting: !!p.waiting,
           x: r.left + p.x, y: r.top + p.y, w: h.w, h: h.h, home: { x: r.left + h.x, y: r.top + h.y },
         };
       });
@@ -346,6 +365,8 @@ export function renderPuzzle(root, { go, id }) {
       return { ...lay.board, x: r.left + lay.board.x, y: r.top + lay.board.y };
     },
     grid: { cols, rows },
+    slots: () => lay?.slots.length ?? 0,
+    style,
     free,
     done: () => !!state && isDone(state),
   };

@@ -1403,6 +1403,656 @@
       "ipa": "z",
       "at": "start",
       "prompt": "Ask: “Which one starts with /z/?” (say Z's sound, as in “zebra”, not its name)"
+    },
+    "num.11.en": {
+      "lang": "en",
+      "text": "eleven",
+      "prompt": "Say: eleven"
+    },
+    "num.11.zh": {
+      "lang": "zh",
+      "text": "十一",
+      "prompt": "請說：十一（shí yī）"
+    },
+    "count.11.en": {
+      "lang": "en",
+      "text": "eleven ladybugs",
+      "prompt": "Say: eleven ladybugs"
+    },
+    "count.11.zh": {
+      "lang": "zh",
+      "text": "十一隻瓢蟲",
+      "prompt": "請說：十一隻瓢蟲（shí yī zhī piáochóng）"
+    },
+    "teen.11.en": {
+      "lang": "en",
+      "text": "ten and one more",
+      "prompt": "Say: ten and one more"
+    },
+    "teen.11.zh": {
+      "lang": "zh",
+      "text": "十隻，再加一隻",
+      "prompt": "請說：十隻，再加一隻（shí zhī, zài jiā yì zhī）"
+    },
+    "num.12.en": {
+      "lang": "en",
+      "text": "twelve",
+      "prompt": "Say: twelve"
+    },
+    "num.12.zh": {
+      "lang": "zh",
+      "text": "十二",
+      "prompt": "請說：十二（shí èr）"
+    },
+    "count.12.en": {
+      "lang": "en",
+      "text": "twelve flowers",
+      "prompt": "Say: twelve flowers"
+    },
+    "count.12.zh": {
+      "lang": "zh",
+      "text": "十二朵花",
+      "prompt": "請說：十二朵花（shí èr duǒ huā）"
+    },
+    "teen.12.en": {
+      "lang": "en",
+      "text": "ten and two more",
+      "prompt": "Say: ten and two more"
+    },
+    "teen.12.zh": {
+      "lang": "zh",
+      "text": "十朵，再加兩朵",
+      "prompt": "請說：十朵，再加兩朵（shí duǒ, zài jiā liǎng duǒ）"
+    },
+    "num.13.en": {
+      "lang": "en",
+      "text": "thirteen",
+      "prompt": "Say: thirteen"
+    },
+    "num.13.zh": {
+      "lang": "zh",
+      "text": "十三",
+      "prompt": "請說：十三（shí sān）"
+    },
+    "count.13.en": {
+      "lang": "en",
+      "text": "thirteen frogs",
+      "prompt": "Say: thirteen frogs"
+    },
+    "count.13.zh": {
+      "lang": "zh",
+      "text": "十三隻青蛙",
+      "prompt": "請說：十三隻青蛙（shí sān zhī qīngwā）"
+    },
+    "teen.13.en": {
+      "lang": "en",
+      "text": "ten and three more",
+      "prompt": "Say: ten and three more"
+    },
+    "teen.13.zh": {
+      "lang": "zh",
+      "text": "十隻，再加三隻",
+      "prompt": "請說：十隻，再加三隻（shí zhī, zài jiā sān zhī）"
+    },
+    "num.14.en": {
+      "lang": "en",
+      "text": "fourteen",
+      "prompt": "Say: fourteen"
+    },
+    "num.14.zh": {
+      "lang": "zh",
+      "text": "十四",
+      "prompt": "請說：十四（shí sì）"
+    },
+    "count.14.en": {
+      "lang": "en",
+      "text": "fourteen cookies",
+      "prompt": "Say: fourteen cookies"
+    },
+    "count.14.zh": {
+      "lang": "zh",
+      "text": "十四片餅乾",
+      "prompt": "請說：十四片餅乾（shí sì piàn bǐnggān）"
+    },
+    "teen.14.en": {
+      "lang": "en",
+      "text": "ten and four more",
+      "prompt": "Say: ten and four more"
+    },
+    "teen.14.zh": {
+      "lang": "zh",
+      "text": "十片，再加四片",
+      "prompt": "請說：十片，再加四片（shí piàn, zài jiā sì piàn）"
+    },
+    "num.15.en": {
+      "lang": "en",
+      "text": "fifteen",
+      "prompt": "Say: fifteen"
+    },
+    "num.15.zh": {
+      "lang": "zh",
+      "text": "十五",
+      "prompt": "請說：十五（shí wǔ）"
+    },
+    "count.15.en": {
+      "lang": "en",
+      "text": "fifteen bees",
+      "prompt": "Say: fifteen bees"
+    },
+    "count.15.zh": {
+      "lang": "zh",
+      "text": "十五隻蜜蜂",
+      "prompt": "請說：十五隻蜜蜂（shí wǔ zhī mìfēng）"
+    },
+    "teen.15.en": {
+      "lang": "en",
+      "text": "ten and five more",
+      "prompt": "Say: ten and five more"
+    },
+    "teen.15.zh": {
+      "lang": "zh",
+      "text": "十隻，再加五隻",
+      "prompt": "請說：十隻，再加五隻（shí zhī, zài jiā wǔ zhī）"
+    },
+    "num.16.en": {
+      "lang": "en",
+      "text": "sixteen",
+      "prompt": "Say: sixteen"
+    },
+    "num.16.zh": {
+      "lang": "zh",
+      "text": "十六",
+      "prompt": "請說：十六（shí liù）"
+    },
+    "count.16.en": {
+      "lang": "en",
+      "text": "sixteen eggs",
+      "prompt": "Say: sixteen eggs"
+    },
+    "count.16.zh": {
+      "lang": "zh",
+      "text": "十六顆蛋",
+      "prompt": "請說：十六顆蛋（shí liù kē dàn）"
+    },
+    "teen.16.en": {
+      "lang": "en",
+      "text": "ten and six more",
+      "prompt": "Say: ten and six more"
+    },
+    "teen.16.zh": {
+      "lang": "zh",
+      "text": "十顆，再加六顆",
+      "prompt": "請說：十顆，再加六顆（shí kē, zài jiā liù kē）"
+    },
+    "num.17.en": {
+      "lang": "en",
+      "text": "seventeen",
+      "prompt": "Say: seventeen"
+    },
+    "num.17.zh": {
+      "lang": "zh",
+      "text": "十七",
+      "prompt": "請說：十七（shí qī）"
+    },
+    "count.17.en": {
+      "lang": "en",
+      "text": "seventeen penguins",
+      "prompt": "Say: seventeen penguins"
+    },
+    "count.17.zh": {
+      "lang": "zh",
+      "text": "十七隻企鵝",
+      "prompt": "請說：十七隻企鵝（shí qī zhī qì'é）"
+    },
+    "teen.17.en": {
+      "lang": "en",
+      "text": "ten and seven more",
+      "prompt": "Say: ten and seven more"
+    },
+    "teen.17.zh": {
+      "lang": "zh",
+      "text": "十隻，再加七隻",
+      "prompt": "請說：十隻，再加七隻（shí zhī, zài jiā qī zhī）"
+    },
+    "num.18.en": {
+      "lang": "en",
+      "text": "eighteen",
+      "prompt": "Say: eighteen"
+    },
+    "num.18.zh": {
+      "lang": "zh",
+      "text": "十八",
+      "prompt": "請說：十八（shí bā）"
+    },
+    "count.18.en": {
+      "lang": "en",
+      "text": "eighteen stars",
+      "prompt": "Say: eighteen stars"
+    },
+    "count.18.zh": {
+      "lang": "zh",
+      "text": "十八顆星星",
+      "prompt": "請說：十八顆星星（shí bā kē xīngxing）"
+    },
+    "teen.18.en": {
+      "lang": "en",
+      "text": "ten and eight more",
+      "prompt": "Say: ten and eight more"
+    },
+    "teen.18.zh": {
+      "lang": "zh",
+      "text": "十顆，再加八顆",
+      "prompt": "請說：十顆，再加八顆（shí kē, zài jiā bā kē）"
+    },
+    "num.19.en": {
+      "lang": "en",
+      "text": "nineteen",
+      "prompt": "Say: nineteen"
+    },
+    "num.19.zh": {
+      "lang": "zh",
+      "text": "十九",
+      "prompt": "請說：十九（shí jiǔ）"
+    },
+    "count.19.en": {
+      "lang": "en",
+      "text": "nineteen butterflies",
+      "prompt": "Say: nineteen butterflies"
+    },
+    "count.19.zh": {
+      "lang": "zh",
+      "text": "十九隻蝴蝶",
+      "prompt": "請說：十九隻蝴蝶（shí jiǔ zhī húdié）"
+    },
+    "teen.19.en": {
+      "lang": "en",
+      "text": "ten and nine more",
+      "prompt": "Say: ten and nine more"
+    },
+    "teen.19.zh": {
+      "lang": "zh",
+      "text": "十隻，再加九隻",
+      "prompt": "請說：十隻，再加九隻（shí zhī, zài jiā jiǔ zhī）"
+    },
+    "num.20.en": {
+      "lang": "en",
+      "text": "twenty",
+      "prompt": "Say: twenty"
+    },
+    "num.20.zh": {
+      "lang": "zh",
+      "text": "二十",
+      "prompt": "請說：二十（èr shí）"
+    },
+    "count.20.en": {
+      "lang": "en",
+      "text": "twenty chicks",
+      "prompt": "Say: twenty chicks"
+    },
+    "count.20.zh": {
+      "lang": "zh",
+      "text": "二十隻小雞",
+      "prompt": "請說：二十隻小雞（èr shí zhī xiǎojī）"
+    },
+    "teen.20.en": {
+      "lang": "en",
+      "text": "ten and ten more",
+      "prompt": "Say: ten and ten more"
+    },
+    "teen.20.zh": {
+      "lang": "zh",
+      "text": "十隻，再加十隻",
+      "prompt": "請說：十隻，再加十隻（shí zhī, zài jiā shí zhī）"
+    },
+    "bowl.has.0.en": {
+      "lang": "en",
+      "text": "Bear has no strawberries.",
+      "prompt": "Say: Bear has no strawberries."
+    },
+    "bowl.has.0.zh": {
+      "lang": "zh",
+      "text": "小熊沒有草莓。",
+      "prompt": "請說：小熊沒有草莓。（xiǎoxióng méiyǒu cǎoméi）"
+    },
+    "bowl.ask.1.en": {
+      "lang": "en",
+      "text": "Can you give Bear one strawberry?",
+      "prompt": "Say: Can you give Bear one strawberry?"
+    },
+    "bowl.ask.1.zh": {
+      "lang": "zh",
+      "text": "可以給小熊一顆草莓嗎？",
+      "prompt": "請說：可以給小熊一顆草莓嗎？（kěyǐ gěi xiǎoxióng yì kē cǎoméi ma）"
+    },
+    "bowl.has.1.en": {
+      "lang": "en",
+      "text": "Bear has one strawberry.",
+      "prompt": "Say: Bear has one strawberry."
+    },
+    "bowl.has.1.zh": {
+      "lang": "zh",
+      "text": "小熊有一顆草莓。",
+      "prompt": "請說：小熊有一顆草莓。（xiǎoxióng yǒu yì kē cǎoméi）"
+    },
+    "bowl.ask.2.en": {
+      "lang": "en",
+      "text": "Can you give Bear two strawberries?",
+      "prompt": "Say: Can you give Bear two strawberries?"
+    },
+    "bowl.ask.2.zh": {
+      "lang": "zh",
+      "text": "可以給小熊兩顆草莓嗎？",
+      "prompt": "請說：可以給小熊兩顆草莓嗎？（kěyǐ gěi xiǎoxióng liǎng kē cǎoméi ma）"
+    },
+    "bowl.has.2.en": {
+      "lang": "en",
+      "text": "Bear has two strawberries.",
+      "prompt": "Say: Bear has two strawberries."
+    },
+    "bowl.has.2.zh": {
+      "lang": "zh",
+      "text": "小熊有兩顆草莓。",
+      "prompt": "請說：小熊有兩顆草莓。（xiǎoxióng yǒu liǎng kē cǎoméi）"
+    },
+    "bowl.ask.3.en": {
+      "lang": "en",
+      "text": "Can you give Bear three strawberries?",
+      "prompt": "Say: Can you give Bear three strawberries?"
+    },
+    "bowl.ask.3.zh": {
+      "lang": "zh",
+      "text": "可以給小熊三顆草莓嗎？",
+      "prompt": "請說：可以給小熊三顆草莓嗎？（kěyǐ gěi xiǎoxióng sān kē cǎoméi ma）"
+    },
+    "bowl.has.3.en": {
+      "lang": "en",
+      "text": "Bear has three strawberries.",
+      "prompt": "Say: Bear has three strawberries."
+    },
+    "bowl.has.3.zh": {
+      "lang": "zh",
+      "text": "小熊有三顆草莓。",
+      "prompt": "請說：小熊有三顆草莓。（xiǎoxióng yǒu sān kē cǎoméi）"
+    },
+    "bowl.ask.4.en": {
+      "lang": "en",
+      "text": "Can you give Bear four strawberries?",
+      "prompt": "Say: Can you give Bear four strawberries?"
+    },
+    "bowl.ask.4.zh": {
+      "lang": "zh",
+      "text": "可以給小熊四顆草莓嗎？",
+      "prompt": "請說：可以給小熊四顆草莓嗎？（kěyǐ gěi xiǎoxióng sì kē cǎoméi ma）"
+    },
+    "bowl.has.4.en": {
+      "lang": "en",
+      "text": "Bear has four strawberries.",
+      "prompt": "Say: Bear has four strawberries."
+    },
+    "bowl.has.4.zh": {
+      "lang": "zh",
+      "text": "小熊有四顆草莓。",
+      "prompt": "請說：小熊有四顆草莓。（xiǎoxióng yǒu sì kē cǎoméi）"
+    },
+    "bowl.ask.5.en": {
+      "lang": "en",
+      "text": "Can you give Bear five strawberries?",
+      "prompt": "Say: Can you give Bear five strawberries?"
+    },
+    "bowl.ask.5.zh": {
+      "lang": "zh",
+      "text": "可以給小熊五顆草莓嗎？",
+      "prompt": "請說：可以給小熊五顆草莓嗎？（kěyǐ gěi xiǎoxióng wǔ kē cǎoméi ma）"
+    },
+    "bowl.has.5.en": {
+      "lang": "en",
+      "text": "Bear has five strawberries.",
+      "prompt": "Say: Bear has five strawberries."
+    },
+    "bowl.has.5.zh": {
+      "lang": "zh",
+      "text": "小熊有五顆草莓。",
+      "prompt": "請說：小熊有五顆草莓。（xiǎoxióng yǒu wǔ kē cǎoméi）"
+    },
+    "bowl.ask.6.en": {
+      "lang": "en",
+      "text": "Can you give Bear six strawberries?",
+      "prompt": "Say: Can you give Bear six strawberries?"
+    },
+    "bowl.ask.6.zh": {
+      "lang": "zh",
+      "text": "可以給小熊六顆草莓嗎？",
+      "prompt": "請說：可以給小熊六顆草莓嗎？（kěyǐ gěi xiǎoxióng liù kē cǎoméi ma）"
+    },
+    "bowl.has.6.en": {
+      "lang": "en",
+      "text": "Bear has six strawberries.",
+      "prompt": "Say: Bear has six strawberries."
+    },
+    "bowl.has.6.zh": {
+      "lang": "zh",
+      "text": "小熊有六顆草莓。",
+      "prompt": "請說：小熊有六顆草莓。（xiǎoxióng yǒu liù kē cǎoméi）"
+    },
+    "bowl.ask.7.en": {
+      "lang": "en",
+      "text": "Can you give Bear seven strawberries?",
+      "prompt": "Say: Can you give Bear seven strawberries?"
+    },
+    "bowl.ask.7.zh": {
+      "lang": "zh",
+      "text": "可以給小熊七顆草莓嗎？",
+      "prompt": "請說：可以給小熊七顆草莓嗎？（kěyǐ gěi xiǎoxióng qī kē cǎoméi ma）"
+    },
+    "bowl.has.7.en": {
+      "lang": "en",
+      "text": "Bear has seven strawberries.",
+      "prompt": "Say: Bear has seven strawberries."
+    },
+    "bowl.has.7.zh": {
+      "lang": "zh",
+      "text": "小熊有七顆草莓。",
+      "prompt": "請說：小熊有七顆草莓。（xiǎoxióng yǒu qī kē cǎoméi）"
+    },
+    "bowl.ask.8.en": {
+      "lang": "en",
+      "text": "Can you give Bear eight strawberries?",
+      "prompt": "Say: Can you give Bear eight strawberries?"
+    },
+    "bowl.ask.8.zh": {
+      "lang": "zh",
+      "text": "可以給小熊八顆草莓嗎？",
+      "prompt": "請說：可以給小熊八顆草莓嗎？（kěyǐ gěi xiǎoxióng bā kē cǎoméi ma）"
+    },
+    "bowl.has.8.en": {
+      "lang": "en",
+      "text": "Bear has eight strawberries.",
+      "prompt": "Say: Bear has eight strawberries."
+    },
+    "bowl.has.8.zh": {
+      "lang": "zh",
+      "text": "小熊有八顆草莓。",
+      "prompt": "請說：小熊有八顆草莓。（xiǎoxióng yǒu bā kē cǎoméi）"
+    },
+    "bowl.ask.9.en": {
+      "lang": "en",
+      "text": "Can you give Bear nine strawberries?",
+      "prompt": "Say: Can you give Bear nine strawberries?"
+    },
+    "bowl.ask.9.zh": {
+      "lang": "zh",
+      "text": "可以給小熊九顆草莓嗎？",
+      "prompt": "請說：可以給小熊九顆草莓嗎？（kěyǐ gěi xiǎoxióng jiǔ kē cǎoméi ma）"
+    },
+    "bowl.has.9.en": {
+      "lang": "en",
+      "text": "Bear has nine strawberries.",
+      "prompt": "Say: Bear has nine strawberries."
+    },
+    "bowl.has.9.zh": {
+      "lang": "zh",
+      "text": "小熊有九顆草莓。",
+      "prompt": "請說：小熊有九顆草莓。（xiǎoxióng yǒu jiǔ kē cǎoméi）"
+    },
+    "bowl.ask.10.en": {
+      "lang": "en",
+      "text": "Can you give Bear ten strawberries?",
+      "prompt": "Say: Can you give Bear ten strawberries?"
+    },
+    "bowl.ask.10.zh": {
+      "lang": "zh",
+      "text": "可以給小熊十顆草莓嗎？",
+      "prompt": "請說：可以給小熊十顆草莓嗎？（kěyǐ gěi xiǎoxióng shí kē cǎoméi ma）"
+    },
+    "bowl.has.10.en": {
+      "lang": "en",
+      "text": "Bear has ten strawberries.",
+      "prompt": "Say: Bear has ten strawberries."
+    },
+    "bowl.has.10.zh": {
+      "lang": "zh",
+      "text": "小熊有十顆草莓。",
+      "prompt": "請說：小熊有十顆草莓。（xiǎoxióng yǒu shí kē cǎoméi）"
+    },
+    "bowl.has.11.en": {
+      "lang": "en",
+      "text": "Bear has eleven strawberries.",
+      "prompt": "Say: Bear has eleven strawberries."
+    },
+    "bowl.has.11.zh": {
+      "lang": "zh",
+      "text": "小熊有十一顆草莓。",
+      "prompt": "請說：小熊有十一顆草莓。（xiǎoxióng yǒu shí yī kē cǎoméi）"
+    },
+    "bowl.has.12.en": {
+      "lang": "en",
+      "text": "Bear has twelve strawberries.",
+      "prompt": "Say: Bear has twelve strawberries."
+    },
+    "bowl.has.12.zh": {
+      "lang": "zh",
+      "text": "小熊有十二顆草莓。",
+      "prompt": "請說：小熊有十二顆草莓。（xiǎoxióng yǒu shí èr kē cǎoméi）"
+    },
+    "pond.more.en": {
+      "lang": "en",
+      "text": "One more.",
+      "prompt": "Say: One more."
+    },
+    "pond.more.zh": {
+      "lang": "zh",
+      "text": "多一隻。",
+      "prompt": "請說：多一隻。（duō yì zhī）"
+    },
+    "pond.fewer.en": {
+      "lang": "en",
+      "text": "One fewer.",
+      "prompt": "Say: One fewer."
+    },
+    "pond.fewer.zh": {
+      "lang": "zh",
+      "text": "少一隻。",
+      "prompt": "請說：少一隻。（shǎo yì zhī）"
+    },
+    "ducks.0.en": {
+      "lang": "en",
+      "text": "no ducks",
+      "prompt": "Say: no ducks"
+    },
+    "ducks.0.zh": {
+      "lang": "zh",
+      "text": "沒有鴨子",
+      "prompt": "請說：沒有鴨子（méiyǒu yāzi）"
+    },
+    "ducks.1.en": {
+      "lang": "en",
+      "text": "one duck",
+      "prompt": "Say: one duck"
+    },
+    "ducks.1.zh": {
+      "lang": "zh",
+      "text": "一隻鴨子",
+      "prompt": "請說：一隻鴨子（yì zhī yāzi）"
+    },
+    "ducks.2.en": {
+      "lang": "en",
+      "text": "two ducks",
+      "prompt": "Say: two ducks"
+    },
+    "ducks.2.zh": {
+      "lang": "zh",
+      "text": "兩隻鴨子",
+      "prompt": "請說：兩隻鴨子（liǎng zhī yāzi）"
+    },
+    "ducks.4.en": {
+      "lang": "en",
+      "text": "four ducks",
+      "prompt": "Say: four ducks"
+    },
+    "ducks.4.zh": {
+      "lang": "zh",
+      "text": "四隻鴨子",
+      "prompt": "請說：四隻鴨子（sì zhī yāzi）"
+    },
+    "ducks.5.en": {
+      "lang": "en",
+      "text": "five ducks",
+      "prompt": "Say: five ducks"
+    },
+    "ducks.5.zh": {
+      "lang": "zh",
+      "text": "五隻鴨子",
+      "prompt": "請說：五隻鴨子（wǔ zhī yāzi）"
+    },
+    "ducks.6.en": {
+      "lang": "en",
+      "text": "six ducks",
+      "prompt": "Say: six ducks"
+    },
+    "ducks.6.zh": {
+      "lang": "zh",
+      "text": "六隻鴨子",
+      "prompt": "請說：六隻鴨子（liù zhī yāzi）"
+    },
+    "ducks.7.en": {
+      "lang": "en",
+      "text": "seven ducks",
+      "prompt": "Say: seven ducks"
+    },
+    "ducks.7.zh": {
+      "lang": "zh",
+      "text": "七隻鴨子",
+      "prompt": "請說：七隻鴨子（qī zhī yāzi）"
+    },
+    "ducks.8.en": {
+      "lang": "en",
+      "text": "eight ducks",
+      "prompt": "Say: eight ducks"
+    },
+    "ducks.8.zh": {
+      "lang": "zh",
+      "text": "八隻鴨子",
+      "prompt": "請說：八隻鴨子（bā zhī yāzi）"
+    },
+    "ducks.9.en": {
+      "lang": "en",
+      "text": "nine ducks",
+      "prompt": "Say: nine ducks"
+    },
+    "ducks.9.zh": {
+      "lang": "zh",
+      "text": "九隻鴨子",
+      "prompt": "請說：九隻鴨子（jiǔ zhī yāzi）"
+    },
+    "ducks.10.en": {
+      "lang": "en",
+      "text": "ten ducks",
+      "prompt": "Say: ten ducks"
+    },
+    "ducks.10.zh": {
+      "lang": "zh",
+      "text": "十隻鴨子",
+      "prompt": "請說：十隻鴨子（shí zhī yāzi）"
     }
   },
   "items": [
@@ -1758,6 +2408,206 @@
       "count_clips": {
         "en": "count.10.en",
         "zh": "count.10.zh"
+      }
+    },
+    {
+      "id": "num.11",
+      "kind": "number",
+      "text": "11",
+      "glyph": "latin:11",
+      "clips": {
+        "en": "num.11.en",
+        "zh": "num.11.zh"
+      },
+      "count_emoji": "🐞",
+      "trace": true,
+      "count_clips": {
+        "en": "count.11.en",
+        "zh": "count.11.zh"
+      },
+      "teen_clips": {
+        "en": "teen.11.en",
+        "zh": "teen.11.zh"
+      }
+    },
+    {
+      "id": "num.12",
+      "kind": "number",
+      "text": "12",
+      "glyph": "latin:12",
+      "clips": {
+        "en": "num.12.en",
+        "zh": "num.12.zh"
+      },
+      "count_emoji": "🌸",
+      "trace": true,
+      "count_clips": {
+        "en": "count.12.en",
+        "zh": "count.12.zh"
+      },
+      "teen_clips": {
+        "en": "teen.12.en",
+        "zh": "teen.12.zh"
+      }
+    },
+    {
+      "id": "num.13",
+      "kind": "number",
+      "text": "13",
+      "glyph": "latin:13",
+      "clips": {
+        "en": "num.13.en",
+        "zh": "num.13.zh"
+      },
+      "count_emoji": "🐸",
+      "trace": true,
+      "count_clips": {
+        "en": "count.13.en",
+        "zh": "count.13.zh"
+      },
+      "teen_clips": {
+        "en": "teen.13.en",
+        "zh": "teen.13.zh"
+      }
+    },
+    {
+      "id": "num.14",
+      "kind": "number",
+      "text": "14",
+      "glyph": "latin:14",
+      "clips": {
+        "en": "num.14.en",
+        "zh": "num.14.zh"
+      },
+      "count_emoji": "🍪",
+      "trace": true,
+      "count_clips": {
+        "en": "count.14.en",
+        "zh": "count.14.zh"
+      },
+      "teen_clips": {
+        "en": "teen.14.en",
+        "zh": "teen.14.zh"
+      }
+    },
+    {
+      "id": "num.15",
+      "kind": "number",
+      "text": "15",
+      "glyph": "latin:15",
+      "clips": {
+        "en": "num.15.en",
+        "zh": "num.15.zh"
+      },
+      "count_emoji": "🐝",
+      "trace": true,
+      "count_clips": {
+        "en": "count.15.en",
+        "zh": "count.15.zh"
+      },
+      "teen_clips": {
+        "en": "teen.15.en",
+        "zh": "teen.15.zh"
+      }
+    },
+    {
+      "id": "num.16",
+      "kind": "number",
+      "text": "16",
+      "glyph": "latin:16",
+      "clips": {
+        "en": "num.16.en",
+        "zh": "num.16.zh"
+      },
+      "count_emoji": "🥚",
+      "trace": true,
+      "count_clips": {
+        "en": "count.16.en",
+        "zh": "count.16.zh"
+      },
+      "teen_clips": {
+        "en": "teen.16.en",
+        "zh": "teen.16.zh"
+      }
+    },
+    {
+      "id": "num.17",
+      "kind": "number",
+      "text": "17",
+      "glyph": "latin:17",
+      "clips": {
+        "en": "num.17.en",
+        "zh": "num.17.zh"
+      },
+      "count_emoji": "🐧",
+      "trace": true,
+      "count_clips": {
+        "en": "count.17.en",
+        "zh": "count.17.zh"
+      },
+      "teen_clips": {
+        "en": "teen.17.en",
+        "zh": "teen.17.zh"
+      }
+    },
+    {
+      "id": "num.18",
+      "kind": "number",
+      "text": "18",
+      "glyph": "latin:18",
+      "clips": {
+        "en": "num.18.en",
+        "zh": "num.18.zh"
+      },
+      "count_emoji": "⭐",
+      "trace": true,
+      "count_clips": {
+        "en": "count.18.en",
+        "zh": "count.18.zh"
+      },
+      "teen_clips": {
+        "en": "teen.18.en",
+        "zh": "teen.18.zh"
+      }
+    },
+    {
+      "id": "num.19",
+      "kind": "number",
+      "text": "19",
+      "glyph": "latin:19",
+      "clips": {
+        "en": "num.19.en",
+        "zh": "num.19.zh"
+      },
+      "count_emoji": "🦋",
+      "trace": true,
+      "count_clips": {
+        "en": "count.19.en",
+        "zh": "count.19.zh"
+      },
+      "teen_clips": {
+        "en": "teen.19.en",
+        "zh": "teen.19.zh"
+      }
+    },
+    {
+      "id": "num.20",
+      "kind": "number",
+      "text": "20",
+      "glyph": "latin:20",
+      "clips": {
+        "en": "num.20.en",
+        "zh": "num.20.zh"
+      },
+      "count_emoji": "🐤",
+      "trace": true,
+      "count_clips": {
+        "en": "count.20.en",
+        "zh": "count.20.zh"
+      },
+      "teen_clips": {
+        "en": "teen.20.en",
+        "zh": "teen.20.zh"
       }
     },
     {
