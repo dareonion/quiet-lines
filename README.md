@@ -1,9 +1,10 @@
-# Quiet Lines
+# Quiet Table
 
 A calm, offline iPad app for young children (about 2 to 4): numbers, English letters, Traditional
 Chinese characters (Taiwan Mandarin), forgiving finger tracing, and free drawing.
 
-**Use it:** open **https://dareonion.github.io/quiet-lines/** in Safari on the iPad, tap
+**Use it:** open **https://dareonion.github.io/quiet-lines/** (the address keeps the app's first
+name, Quiet Lines) in Safari on the iPad, tap
 Share → **Add to Home Screen**, and open the new icon once while online. When the small tag in the
 Home screen's corner shows ✓, it works with no connection at all.
 
@@ -35,7 +36,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
 - **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure.
 - **Puzzles:** jigsaws of your own photos, with a choice of about 4 to 24 pieces (9 is the default), classic or wavy.
-  Above 12, up to 12 pieces are out at a time, and more come as pieces go in. A parent adds photos
+  Every piece is out from the start; with many pieces they overlap a little around the frame, like
+  a tipped-out box. A parent adds photos
   from the iPad's Photos in the parent area. The pieces start around the frame, which can show
   a faint copy of the photo, the pieces' shapes, both or neither. A piece dropped near its place glides
   in with a light click (which can be turned off) and stays; anywhere else, it stays where it was
@@ -44,7 +46,7 @@ Home screen's corner shows ✓, it works with no connection at all.
   or a joined group a quarter turn clockwise.
   Pieces go into the frame upright. In free play, neighbours turned the same way click together
   when their edges line up. If the whole photo is sideways or upside down, tap it until it's upright
-  to finish. Fewer pieces may be out at a time, since turned pieces need more room.
+  to finish. Turned pieces need more room, so they overlap sooner.
   Once the puzzle is finished, the seams fade, the photo grows to fill the play area, and the app
   waits. There's no score.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws

@@ -1,9 +1,12 @@
-# Quiet Lines: a calm learning app for young children
+# Quiet Table: a calm learning app for young children
 
 `AGENTS.md` is a symlink to this file; edit here. If `PRIVATE.md` exists (it's gitignored), read it
 too: it holds the owner's deployment, family details and status, which stay out of the public repo.
 
-Quiet Lines is an offline home-screen web app (PWA) for an iPad. It covers numbers, English letters
+Quiet Table (named Quiet Lines until 2026-11-30, when it had grown past tracing) is an offline
+home-screen web app (PWA) for an iPad. The repo, the public address (`/quiet-lines/`) and the photo
+database keep the first name: GitHub doesn't redirect a renamed Pages site, and the photos are
+stored under a name built from the address. It covers numbers, English letters
 and Traditional Chinese characters, forgiving finger tracing, free drawing, early number games, and
 jigsaws of a family's own photos. It's aimed at
 children of about 2 to 4. It runs two ways from one codebase:
@@ -21,7 +24,10 @@ children of about 2 to 4. It runs two ways from one codebase:
    finished, the glyph fills in softly and the voice says its name once. Then the app waits.
 5. Nothing autoplays or auto-advances. A screen offers at most 12 content choices (6 until
    2026-11-27, when more per screen was asked for); a Home button and, where needed, big prev/next
-   arrows don't count toward that. Targets are at least 88 pt with wide spacing. The child never has to read text to get around, and can always leave or start
+   arrows don't count toward that. A puzzle's pieces are one activity, like a ten-frame's counters
+   (the owner's choice on 2026-11-30, when every piece was asked to be out at once). Targets are at
+   least 88 pt with wide spacing; for a puzzle piece that means its body, since overlapping pieces
+   can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
    over without an adult.
 6. No fail states. Ink always appears, and ink off the path fades out. There is no "wrong" sound,
    and the child can make marks freely whether or not a trace completes.
@@ -65,8 +71,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   service worker never sees them. `jigsaw/cut.js` cuts a photo into pieces (a closed outline plus a
   home rectangle in board units; any later cutter, such as fun shapes or people's outlines, returns the
   same format; `style: 'wavy'` is the first), and `jigsaw/board.js` lays out the board and slots, chooses
-  a big puzzle's grid for the iPad (`chooseGrid`), deals pieces a few at a time when tray space is limited, and
-  moves pieces (into the frame, or in free mode joined into groups that move as one). Both are pure
+  a big puzzle's grid for the iPad (`chooseGrid`), fans the pieces out overlapping when they don't fit side
+  by side, and moves pieces (into the frame, or in free mode joined into groups that move as one). Both are pure
   and tested with `node --test`.
 - Number play (`app/js/play.js`, pure and tested; `app/js/screens/play.js`, `dots.js`, `bowl.js`,
   `pond.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
@@ -133,23 +139,38 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - **Pieces:** 4, 6, 9 (default), 12, 16, 20 or 24 (16–24 asked for on 2026-11-29), classic or wavy
     (a parent setting: wavy edges are gentle waves with no knob). Above 12, `chooseGrid` measures this
     iPad both ways up and takes the exact count's squarest grid whose pieces reach 88 pt, else the
-    nearest count that does (with turning off, every offered count is exact on the six iPad sizes tested).
+    nearest count that does (see Turned pieces for where 24 becomes 25).
   - **Turned pieces** (asked for on 2026-11-29; that evening the owner asked that pieces turned the same way join too) is off by default. When a parent switches it on, a
     short tap silently turns a piece or group a quarter turn clockwise. A single piece turns about its
     body centre in 200 ms (instantly near an edge). A group turns instantly about its outline centre.
     Pieces fit the frame upright. In free play, neighbours turned the same way join at the matching
     edge in any of the four orientations. Turn the assembled photo upright to finish. Each
     opening deal has a turned piece and an upright piece (two upright neighbours in free play).
-    Square slots keep turned outlines off the board. If the pieces would be smaller than 88 pt, even
-    a small puzzle can use fewer slots, down to six, and deal the rest during play. Across the six
-    tested iPad viewports, the only count change with turning on is 24 to 25 on the 768 × 1024 iPad
-    in either orientation, for photo width/height ratios between about 0.88848 and 1.03861.
-  - **Big puzzles** keep at most 12 pieces out (fewer, not under 6, where 12 slots and 88-pt pieces
-    don't both fit). The rest wait, unseen. The deal is a connected patch of the grid that grows from
-    its edge, so in "To each other" a neighbouring piece is always available. Each placement or join brings one piece
-    for each thing it took out of play (a fade of 200 ms, as part of the drop), never more, and the
-    loose pieces stay at 11 or fewer once Start over shows: 12 things to touch. A new piece goes in an
-    empty slot out of snapping and joining reach if there is one, else the least covered, on top.
+    Square slots keep turned outlines off the board. Where square slots for every piece don't fit side
+    by side at 88 pt, even a small puzzle's pieces fan out (Big puzzles). Across the six
+    tested iPad viewports, the only count change is 24 to 25, for near-square photos: on the 768 × 1024
+    iPad for photo width/height ratios of about 1.00 to 1.04 with turning off and 0.89 to 1.16 with it
+    on, and on the 744 × 1133 iPad for about 0.96 to 1.03 with turning on (measured 2026-11-30 at
+    steps of 0.0025; before the fans, only the 768 × 1024 iPad with turning on, 0.89 to 1.04).
+  - **Big puzzles** put every piece out at once (asked for on 2026-11-30: "can you make all the
+    pieces visible?"; the owner chose pieces at their usual size, partly overlapping, over smaller
+    pieces side by side). Until then at most 12 were out and the rest came one per placement.
+    - When the side-by-side slots (up to 12, 88 pt or more) can't hold every piece, the pieces lie
+      around the board in overlapping rows, like fanned cards. Each is covered only by later pieces
+      in its row and the rows below, so at least half of every piece's body shows at the start.
+    - The board keeps its size where that fits and otherwise shrinks only as far as it must.
+      Measured on 2026-11-30 at the six tested iPad viewports and the photo shapes sampled in
+      `board.test.js` (old sizes in `tests/puzzle-tray-sizes.csv`): pieces kept at least 95% of their
+      old size except in seven sampled 24-piece settings (89–93%), each listed in the test. Unsampled
+      shapes can fall short too (a 1.0875 photo on the 744 × 1133 iPad, turning on: 89%). Bodies stay
+      88 pt or more, and in the sampled deals the most covered piece still showed 58% of its picture.
+      The fan is measured for the stricter of the two edge styles, so a classic puzzle can get 25
+      pieces where its own edges would allow 24.
+    - A touch on a loose piece's visible part takes that piece; the 16-pt allowance applies only where
+      no loose piece is under the finger (a held or placed piece isn't a candidate). An exposed part
+      can be narrower than 88 pt (one sampled piece's was 80 pt wide).
+    - Turning the iPad keeps an untouched deal fanned (free play) or re-deals the loose pieces into
+      the new fan (frame). Once play starts, pieces pile and spread as the child moves them.
   - **Play:** the pieces start in slots around the board, never on it, and never within snapping
     distance of their place (tested at iPad sizes; a window far too small for 88-pt pieces can
     leave one near). A piece dropped within half its shorter side (at least 56 pt) of its
@@ -172,8 +193,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     parent setting turns it off). It is calm rule 3's one soft tone, after the child's own drop, never
     on a tap. It is made in the browser (`click()` in `app/js/audio.js`), not a file. No voice: a photo
     has no clip.
-  - **Start over** appears once a piece is placed (or joined), so a fresh puzzle shows at most 12 pieces
-    plus Home and Back.
+  - **Start over** appears once a piece is placed (or joined), so a fresh puzzle shows only its pieces,
+    Home and Back.
 - Number play (asked for on 2026-11-29, after research into early-math progressions: Clements &
   Sarama's learning trajectories, the cardinal principle and Give-N, Head Start's ELOF, Ramani &
   Siegler; the owner's child counts to 19 and answers "how many?" with the last number). Counting a

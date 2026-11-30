@@ -16,8 +16,8 @@ import {
  *   where it was dropped. No bounce, no sound, no mark: there is no wrong place.
  * - When the last piece goes in, the outlines fade while it glides and the whole photo grows to fill
  *   the tray (all within 300 ms of the lift). Then the app waits.
- * - Start over appears once a piece is placed, so the screen never offers more than 12 things to
- *   touch besides Home and Back.
+ * - Every piece is out from the start (a puzzle's pieces are one activity, calm rule 5). Start over
+ *   appears once a piece is placed or joined.
  * - A hand resting while the Pencil is used moves nothing; a drag the Pencil shows was a palm goes
  *   back to where it started.
  */
@@ -157,7 +157,6 @@ export function renderPuzzle(root, { go, id }) {
     wrap.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${els[i].angle}deg)`;
     wrap.style.zIndex = String(pos.placed ? 1 : 10 + pos.z);
     wrap.classList.toggle('placed', pos.placed);
-    wrap.classList.toggle('waiting', !!pos.waiting);   // a big puzzle's pieces not yet out
     wrap.classList.toggle('held', [...state.held.values()].some((h) => groupOf(state, h.index).includes(i)));
   }
 
@@ -235,13 +234,6 @@ export function renderPuzzle(root, { go, id }) {
     clickTimers.add(t);
   };
   const hush = () => { for (const t of clickTimers) clearTimeout(t); clickTimers.clear(); };
-  const arrive = (j) => {
-    const { wrap } = els[j];
-    wrap.classList.remove('arriving');
-    void wrap.offsetWidth;            // restart the fade if it was still running
-    wrap.classList.add('arriving');
-    later(() => wrap.classList.remove('arriving'), GLIDE_MS + 50);
-  };
   const onHidden = () => { if (document.visibilityState === 'hidden') hush(); };
   document.addEventListener('visibilitychange', onHidden);
 
@@ -326,11 +318,6 @@ export function renderPuzzle(root, { go, id }) {
       for (const j of free ? r.moved : [r.index]) animate(j, 'gliding');
       if (settings.click !== 'off') clickSoon();
     }
-    // A big puzzle: the next piece fades into a slot (200 ms), as part of this drop.
-    for (const j of r.dealt) {
-      els[j].angle = state.pieces[j].turn * 90;
-      arrive(j);
-    }
     paintAll();   // the finishing fade, if this was the last piece, starts with the glide
   });
   // A cancelled touch (a system gesture), or capture lost without a lift: the piece stays where it is,
@@ -380,7 +367,9 @@ export function renderPuzzle(root, { go, id }) {
     }, FADE_MS);
   });
 
-  // Rotation: holds end where they are, placed pieces stay placed, loose ones go to free slots.
+  // Rotation: holds end, placed pieces stay placed. Loose pieces are re-fanned into the new slots in
+  // frame mode and in an untouched free deal; free play under way keeps each group where it was, in
+  // proportion (board.js relayout).
   const onResize = () => {
     if (!state) return;
     const size = stageSize();
@@ -388,10 +377,7 @@ export function renderPuzzle(root, { go, id }) {
     lay = layout(size, puzzle, { turn });
     relayout(state, lay);
     touches.clear();
-    for (let j = 0; j < els.length; j++) {
-      settle(j);
-      els[j].wrap.classList.remove('arriving');
-    }
+    for (let j = 0; j < els.length; j++) settle(j);
     drawBoard();
     for (let i = 0; i < els.length; i++) drawPiece(i);
     layer.style.transition = 'none';   // a finished photo refits at once, like everything else here
@@ -425,7 +411,7 @@ export function renderPuzzle(root, { go, id }) {
       return state.pieces.map((p, i) => {
         const h = homeOf(state, i);
         return {
-          id: puzzle.pieces[i].id, turn: p.turn, angle: els[i].angle, placed: p.placed, group: p.group, waiting: !!p.waiting,
+          id: puzzle.pieces[i].id, turn: p.turn, angle: els[i].angle, placed: p.placed, group: p.group,
           x: r.left + p.x, y: r.top + p.y, w: h.w, h: h.h, home: { x: r.left + h.x, y: r.top + h.y },
         };
       });
@@ -436,7 +422,6 @@ export function renderPuzzle(root, { go, id }) {
       return { ...lay.board, x: r.left + lay.board.x, y: r.top + lay.board.y };
     },
     grid: { cols, rows },
-    slots: () => lay?.slots.length ?? 0,
     style,
     free,
     done: () => !!state && isDone(state),

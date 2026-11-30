@@ -1357,7 +1357,7 @@ def test_turned_puzzle_quick_second_tap_and_a_drag_by_a_moving_knob(server, page
     assert _pieces(page)[i]["angle"] == current["angle"]
 
 
-def test_turned_puzzle_rotation_settles_motion_and_preserves_the_partial_deal(server, page):
+def test_turned_puzzle_rotation_settles_motion_and_preserves_all_turns(server, page):
     page.set_viewport_size({"width": 1024, "height": 768})
     page.clock.install(time="2026-01-01T00:00:00Z")
     _home(page, server)
@@ -1366,14 +1366,16 @@ def test_turned_puzzle_rotation_settles_motion_and_preserves_the_partial_deal(se
     page.evaluate(f"location.hash = '#/puzzle/{photo}'")
     page.wait_for_function("window.__puzzle?.ready()")
     pieces = _pieces(page)
-    assert len(_out(pieces)) < 12
-    i = next(i for i, p in enumerate(pieces) if p["turn"] and not p["waiting"])
+    assert len(pieces) == 12
+    i = next(i for i, p in enumerate(pieces) if p["turn"])
     p = pieces[i]
-    _Hand(page).drag([(_centre_of(p), _home_centre(p))])
+    board = page.evaluate("__puzzle.board()")
+    cx, cy = board["x"] + board["w"] / 2, board["y"] + board["h"] / 2
+    _drag_exposed(page, _Hand(page), p, cx - p["w"] / 2, cy - p["h"] / 2)
     page.clock.pause_at("2026-01-01T00:10:00Z")
     selector = f'.piece[data-piece="{p["id"]}"]'
     _freeze_puzzle_motion(page, selector)
-    page.mouse.click(*_home_centre(p))
+    page.mouse.click(cx, cy)
     assert page.locator(selector + ".turning").count() == 1
     before = _pieces(page)
     page.set_viewport_size({"width": 768, "height": 1024})
@@ -1381,9 +1383,9 @@ def test_turned_puzzle_rotation_settles_motion_and_preserves_the_partial_deal(se
     expect(page.locator(".piece.turning, .piece.gliding, .piece.held")).to_have_count(0)
     after = _pieces(page)
     assert before[i]["w"] != after[i]["w"]
-    assert [(p["turn"], p["angle"], p["waiting"]) for p in before] == [
-        (p["turn"], p["angle"], p["waiting"]) for p in after]
-    assert min(after[i]["w"], after[i]["h"]) >= 88
+    assert [(p["turn"], p["angle"]) for p in before] == [
+        (p["turn"], p["angle"]) for p in after]
+    assert all(min(p["w"], p["h"]) >= 88 for p in after)
 
 
 def test_free_puzzle_rejects_mixed_turns_and_a_gliding_group_can_be_grabbed(server, page):
@@ -1493,24 +1495,53 @@ def test_sideways_neighbours_click_together_and_group_taps_finish_the_photo(serv
     assert len(page.evaluate("window.__clicks")) == 3
 
 
-def _out(pieces: list[dict]) -> list[dict]:
-    return [p for p in pieces if not p["waiting"]]
-
-
-def _check_deal(page, slots: int):
-    """At most `slots` separate things are out; waiting pieces are hidden, the others drawn."""
+def _check_all_out(page, count):
     pieces = _pieces(page)
-    loose = {p["group"] for p in _out(pieces) if not p["placed"]}
-    assert len(loose) <= slots, (len(loose), slots)
-    if page.locator('.puzzle [data-act="restart"]').is_visible():
-        assert len(loose) <= 11                               # with Start over: 12 things to touch
-    if page.evaluate("window.__puzzle.done()"):
-        return                                                # finished: the pieces give way to the photo
-    shown = page.evaluate("[...document.querySelectorAll('.piece')].map(e => getComputedStyle(e).visibility)")
-    assert shown == ["hidden" if p["waiting"] else "visible" for p in pieces]
+    assert len(pieces) == count
+    assert all(min(p["w"], p["h"]) >= 88 for p in pieces)
+    assert page.locator(".piece").evaluate_all(
+        "els => els.map(e => getComputedStyle(e).visibility)") == ["visible"] * count
+    return pieces
 
 
-def test_a_big_puzzle_deals_its_pieces_as_they_go_in(server, page):
+def _drag_exposed(page, hand, piece, x, y):
+    """Pick ink visible in the real SVG outlines and carry that point with the body."""
+    start = page.evaluate("""p => {
+        const paths = [...document.querySelectorAll('.piece:not(.placed)')].map(el => ({
+            path: el.querySelector('path'), id: el.dataset.piece, z: Number(el.style.zIndex),
+            inverse: el.querySelector('path').getScreenCTM().inverse(),
+        })).sort((a, b) => b.z - a.z);
+        const own = paths.find(q => q.id === p.id).path.getBoundingClientRect();
+        const context = document.createElement('canvas').getContext('2d');
+        for (const q of paths) q.fill = new Path2D(q.path.getAttribute('d'));
+        function top(x, y) {
+            return paths.find(q => {
+                const point = new DOMPoint(x, y).matrixTransform(q.inverse);
+                return context.isPointInPath(q.fill, point.x, point.y);
+            })?.id;
+        }
+        for (let row = 0; row < 16; row++) for (let col = 0; col < 16; col++) {
+            const v = new DOMPoint(own.left + own.width * (col + 0.5) / 16,
+                                   own.top + own.height * (row + 0.5) / 16);
+            if ([[0,0], [2,0], [-2,0], [0,2], [0,-2]].every(([dx,dy]) => top(v.x+dx, v.y+dy) === p.id))
+                return [v.x, v.y];
+        }
+        throw Error('no exposed point on ' + p.id);
+    }""", piece)
+    sx, sy = start
+    hand.touch("touchStart", sx, sy)
+    expect(page.locator(f'.piece.held[data-piece="{piece["id"]}"]')).to_have_count(1)
+    hand.touch("touchMove", sx + x - piece["x"], sy + y - piece["y"])
+    page.wait_for_function("""([id,x,y]) => {
+        const p = __puzzle.pieces().find(p => p.id === id);
+        return Math.abs(p.x-x) < 1 && Math.abs(p.y-y) < 1;
+    }""", arg=[piece["id"], x, y])
+    moved = next(p for p in _pieces(page) if p["id"] == piece["id"])
+    assert (moved["x"], moved["y"]) == pytest.approx((x, y), abs=1)
+    hand.touch("touchEnd")
+
+
+def test_a_big_puzzle_shows_every_piece_and_solves_in_the_frame(server, page):
     page.add_init_script("window.__clicks = []")
     _home(page, server)
     photo = _add_photo(page)
@@ -1518,30 +1549,18 @@ def test_a_big_puzzle_deals_its_pieces_as_they_go_in(server, page):
     page.evaluate(f"location.hash = '#/puzzle/{photo}'")
     page.wait_for_function("window.__puzzle?.ready()")
     assert page.evaluate("window.__puzzle.grid") == {"cols": 4, "rows": 4}
-    slots = page.evaluate("window.__puzzle.slots()")
-    assert 6 <= slots <= 12
-    start = _pieces(page)
-    assert len(_out(start)) == slots and len(start) == 16
-    assert all(min(p["w"], p["h"]) >= 88 for p in start)    # still finger-sized at 16
-    _check_deal(page, slots)
     hand = _Hand(page)
-    rotated = False
-    while not page.evaluate("window.__puzzle.done()"):
-        p = next(q for q in _pieces(page) if not q["waiting"] and not q["placed"])
-        hand.drag([(_centre_of(p), _home_centre(p, 8, -6))])
-        page.wait_for_timeout(260)
-        _check_deal(page, page.evaluate("window.__puzzle.slots()"))
-        if not rotated:
-            rotated = True                                    # rotation with pieces still waiting
-            waiting = [q["id"] for q in _pieces(page) if q["waiting"]]
-            assert waiting
+    for i, initial in enumerate(_check_all_out(page, 16)):
+        p = _pieces(page)[i]
+        _drag_exposed(page, hand, p, p["home"]["x"], p["home"]["y"])
+        assert _pieces(page)[i]["placed"] and p["id"] == initial["id"]
+        if i == 0:
             page.set_viewport_size(PORTRAIT)
-            page.wait_for_timeout(300)
-            assert [q["id"] for q in _pieces(page) if q["waiting"]] == waiting
-            _check_deal(page, page.evaluate("window.__puzzle.slots()"))
-    assert rotated and all(q["placed"] for q in _pieces(page))
-    assert len(page.evaluate("window.__clicks")) == 16
-    expect(page.locator(".puzzle.done")).to_have_count(1)
+            page.wait_for_function("w => __puzzle.pieces()[0].w !== w", arg=p["w"])
+            assert _pieces(page)[0]["placed"]
+    assert page.evaluate("window.__puzzle.done()")
+    page.wait_for_function("window.__clicks.length === 16")
+    _photo_fills_tray(page)
 
 
 def test_a_big_wavy_puzzle_joins_to_the_end(server, page):
@@ -1565,30 +1584,14 @@ def test_a_big_wavy_puzzle_joins_to_the_end(server, page):
     }""", [photo, grid["cols"], grid["rows"]])
     assert drawn == wavy and drawn != classic
     hand = _Hand(page)
-    # Built where a child would, in the middle: one piece near its spot, then each neighbour that's
-    # out joins the growing group. The deal is connected, so one always touches it.
-    anchor = _out(_pieces(page))[0]
-    hand.drag([(_centre_of(anchor), _home_centre(anchor, 12, 8))])
-    page.wait_for_timeout(260)
-    cell = lambda pid: (int(pid[1:pid.index("c")]), int(pid[pid.index("c") + 1:]))   # noqa: E731
-    steps = 0
-    while not page.evaluate("window.__puzzle.done()"):
-        pieces = {p["id"]: p for p in _pieces(page)}
-        group = pieces[anchor["id"]]["group"]
-        members = [p for p in pieces.values() if p["group"] == group]
-        pair = next(((m, q) for m in members for q in _out(pieces.values())
-                     if q["group"] != group and sum(abs(a - b) for a, b in zip(cell(m["id"]), cell(q["id"]))) == 1), None)
-        assert pair, "an out piece always touches the group"
-        m, q = pair
-        target = (m["x"] + (q["home"]["x"] - m["home"]["x"]) + q["w"] / 2 + 10,
-                  m["y"] + (q["home"]["y"] - m["home"]["y"]) + q["h"] / 2 - 8)
-        hand.drag([(_centre_of(q), target)])
-        page.wait_for_timeout(260)
-        assert {p["id"]: p for p in _pieces(page)}[q["id"]]["group"] == group
-        _check_deal(page, page.evaluate("window.__puzzle.slots()"))
-        steps += 1
-    assert steps == 19
-    assert len({p["group"] for p in _pieces(page)}) == 1 and not any(p["waiting"] for p in _pieces(page))
+    # Build in grid order in the empty frame area. Each new piece has a neighbour there.
+    for i, p in enumerate(_check_all_out(page, 20)):
+        _drag_exposed(page, hand, p, p["home"]["x"], p["home"]["y"])
+        now = _pieces(page)
+        assert now[i]["group"] == now[0]["group"]
+    assert page.evaluate("window.__puzzle.done()")
+    assert len({p["group"] for p in _pieces(page)}) == 1
+    _photo_fills_tray(page)
 
 
 def test_an_empty_frame_when_the_picture_and_the_shapes_are_off(server, page):
@@ -1672,11 +1675,11 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     page.evaluate("import('./js/settings.js').then(m => m.saveSettings({turn: 'on', pieces: 12}))")
     page.evaluate(f"location.hash = '#/puzzle/{photo}'")
     page.wait_for_function("window.__puzzle?.ready()")
-    out = _out(_pieces(page))
+    out = _check_all_out(page, 12)
     assert any(p["turn"] for p in out)
     assert all(min(p["w"], p["h"]) >= 88 for p in out)
     tray = page.locator(".puzzle-stage").bounding_box()
-    for box in page.locator(".piece:not(.waiting)").evaluate_all(
+    for box in page.locator(".piece").evaluate_all(
             "els => els.map(e => e.getBoundingClientRect().toJSON())"):
         assert box["left"] >= tray["x"] and box["top"] >= tray["y"]
         assert box["right"] <= tray["x"] + tray["width"] and box["bottom"] <= tray["y"] + tray["height"]

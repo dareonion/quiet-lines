@@ -119,6 +119,7 @@ export async function photoThumbs(ids) {
 
 // ---------- IndexedDB ----------
 
+// Named for the app's first name, Quiet Lines: renaming it would strand every saved photo.
 function dbName() {
   return `quiet-lines:${new URL('./', location.href).pathname}`;
 }

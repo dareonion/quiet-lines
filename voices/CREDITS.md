@@ -1,6 +1,6 @@
 # Built-in voices
 
-The voices are computer-generated with Microsoft Azure Speech. Quiet Lines uses clips from the
+The voices are computer-generated with Microsoft Azure Speech. Quiet Table uses clips from the
 packs approved for each release.
 
 - English packs use `en-US-JennyNeural`, `en-US-GuyNeural` and `en-US-AndrewNeural`.

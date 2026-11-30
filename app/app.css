@@ -375,9 +375,6 @@ button {
 .piece.held svg path { stroke: rgba(74, 64, 54, 0.75); stroke-width: 2.5; }
 .piece.placed svg path { stroke: rgba(74, 64, 54, 0.18); }
 .piece.gliding, .piece.turning { transition: transform 200ms ease-out; }
-.piece.waiting { visibility: hidden; }          /* a big puzzle's pieces not yet out */
-.piece.arriving { animation: arrive 200ms ease-out; }
-@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 /* The last piece is in: the seams fade while it glides, and the photo is whole. */
 .puzzle-board svg, .piece svg { transition: opacity 300ms ease-out; }
 .puzzle.done .puzzle-board svg, .puzzle.done .piece svg { opacity: 0; }

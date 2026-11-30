@@ -59,7 +59,7 @@ function ring(w, h, bw, bh, sw, sh, count) {
   return null;
 }
 
-export function layout(stage, puzzle, opts = {}) {
+function trayLayout(stage, puzzle, opts = {}) {
   const turn = opts.turn === true || opts.turn === 'on';
   const w = stage.w - 2 * MARGIN, h = stage.h - 2 * MARGIN;
   const { cols, rows, aspect } = puzzle, count = cols * rows;
@@ -97,6 +97,150 @@ export function layout(stage, puzzle, opts = {}) {
     else high = mid;
   }
   return at(low);
+}
+
+// Later boxes in this row start on the right. Later rows start below. The
+// padded-box bound protects an upper-left rectangle, with each clear length
+// clipped to the body's width or height. We can also use a body's edge as
+// the boundary if we deduct the area of any seam protruding past that edge.
+function fanPitch(dx, sw, sh, cw, ch, turn, share) {
+  const side = Math.min(cw, ch), pad = 0.22 * side;
+  const wide = sw - 2 * pad, tall = sh - 2 * pad;
+  function pitch(width, height, wavy) {
+    // A classic knob's cubic area is 0.8995 * width * depth, both <= 0.22
+    // sides. A wave rising from zero fills half its bounding rectangle
+    // (symmetric handles); a two-peak edge also has a negative lobe.
+    const knob = 0.044 * side * side;
+    const edge = (wavy ? 0.12 : 0.22) * side;
+    const horizontal = wavy ? edge * width / 2 : knob, vertical = wavy ? edge * height / 2 : knob;
+    // Even if all the inward seams are in the clear part, leave the requested
+    // fraction of the ink within the body visible.
+    let best = Infinity;
+    for (const padX of [edge, 0]) {
+      const clear = Math.max(0, Math.min(width, dx - (wide - width) / 2 - padX));
+      if (!clear) continue;
+      const indents = horizontal + vertical + (clear > width - edge ? vertical : 0);
+      const target = share * width * height + (1 - share) * indents;
+      // Only the next piece on the right can reach inside this rectangle.
+      const right = !padX && dx < (wide + width) / 2 + edge ? (wavy ? edge * tall / 2 : knob) : 0;
+      for (const padY of [edge, 0]) {
+        // clear <= dx. Over at most one period, the row below can add at most
+        // one classic knob envelope (0.44 sides wide plus its 0.08 shift).
+        const below = padY ? 0 : (wavy ? edge * clear : 0.52 * side * edge);
+        let needed = (target + right + below) / clear;
+        if (needed > height - edge) needed += (1 - share) * horizontal / clear;
+        if (needed <= height) best = Math.min(best, (tall - height) / 2 + padY + needed);
+      }
+    }
+    return best;
+  }
+  const bothCuts = (w, h) => Math.max(pitch(w, h, false), pitch(w, h, true));
+  return turn ? Math.max(bothCuts(cw, ch), bothCuts(ch, cw)) : bothCuts(cw, ch);
+}
+
+// Least depth of a regular fan for each count. At a given column count the
+// widest horizontal pitch leaves the smallest required vertical pitch.
+function fanDepths(span, sw, sh, cw, ch, turn, count, share) {
+  const best = [{ depth: 0, count: 0 }];
+  for (let cols = 1; cols <= count && span >= sw; cols++) {
+    const dx = cols === 1 ? sw + GAP : Math.min(sw + GAP, (span - sw) / (cols - 1));
+    const dy = fanPitch(dx, sw, sh, cw, ch, turn, share);
+    if (!Number.isFinite(dy)) break;
+    for (let n = cols; n <= count; n++) {
+      const rows = Math.ceil(n / cols), depth = sh + (rows - 1) * dy;
+      if (!best[n] || depth < best[n].depth) best[n] = { depth, count: n, cols, dx, dy };
+    }
+  }
+  return best;
+}
+
+// Two full-width fans above and below the board, and two in the remaining
+// height beside it. Transposing this search also tries full-height side fans.
+function fanStrips(w, h, bw, bh, sw, sh, cw, ch, turn, count, share) {
+  if (w < bw || h < bh) return null;
+  const ends = fanDepths(w, sw, sh, cw, ch, turn, count, share);
+  const gap = (fan) => fan.count ? GAP : 0;
+  let best = null;
+  for (let n = 0; n <= count; n++) {
+    // The shallowest feasible pair leaves the greatest span for the other two fans.
+    let top, bottom, middle = -1;
+    for (let i = 0; i <= n / 2; i++) {
+      const a = ends[i], b = ends[n - i];
+      if (!a || !b) continue;
+      const span = h - a.depth - b.depth;
+      if (span < bh + gap(a) + gap(b)) continue;
+      if (span > middle || (span === middle && i > top.count)) {
+        top = a; bottom = b; middle = span;
+      }
+    }
+    if (!top) continue;
+    const remaining = count - n;
+    const sides = fanDepths(middle, sh, sw, ch, cw, turn, remaining, share);
+    for (let i = 0; i <= remaining / 2; i++) {
+      const left = sides[i], right = sides[remaining - i];
+      if (!left || !right) continue;
+      const minX = left.depth + gap(left), maxX = w - bw - right.depth - gap(right);
+      if (minX > maxX) continue;
+      const x = clampAxis((w - bw) / 2, minX, maxX);
+      const y = clampAxis((h - bh) / 2, top.depth + gap(top), h - bh - bottom.depth - gap(bottom));
+      const offset = Math.hypot(x - (w - bw) / 2, y - (h - bh) / 2);
+      if (!best || offset < best.offset) best = { x, y, offset, top, bottom, left, right, middle };
+    }
+  }
+  if (!best) return null;
+  const slots = [];
+  function fill(fan, x, y, span, sideways) {
+    const along = sideways ? sh : sw;
+    if (!fan.count) return;
+    const inset = (span - along - (fan.cols - 1) * fan.dx) / 2;
+    for (let i = 0; i < fan.count; i++) {
+      const u = inset + (i % fan.cols) * fan.dx, v = Math.floor(i / fan.cols) * fan.dy;
+      slots.push({ x: x + (sideways ? v : u), y: y + (sideways ? u : v) });
+    }
+  }
+  fill(best.top, 0, 0, w, false);
+  fill(best.bottom, 0, h - best.bottom.depth, w, false);
+  fill(best.left, 0, best.top.depth, best.middle, true);
+  fill(best.right, w - best.right.depth, best.top.depth, best.middle, true);
+  return { x: best.x, y: best.y, slots, offset: best.offset };
+}
+
+export function layout(stage, puzzle, opts = {}) {
+  const base = trayLayout(stage, puzzle, opts);
+  const { cols, rows, aspect } = puzzle, count = cols * rows;
+  if (!base || base.slots.length >= count) return base;
+  const w = stage.w - 2 * MARGIN, h = stage.h - 2 * MARGIN;
+  function at(scale, share) {
+    const bw = scale * aspect, bh = scale, cw = bw / cols, ch = bh / rows;
+    const pad = 0.44 * Math.min(cw, ch);
+    const sw = (base.turn ? Math.max(cw, ch) : cw) + pad;
+    const sh = (base.turn ? Math.max(cw, ch) : ch) + pad;
+    let result = fanStrips(w, h, bw, bh, sw, sh, cw, ch, base.turn, count, share);
+    const other = fanStrips(h, w, bh, bw, sh, sw, ch, cw, base.turn, count, share);
+    if (other && (!result || other.offset < result.offset)) {
+      result = { x: other.y, y: other.x, slots: other.slots.map(({ x, y }) => ({ x: y, y: x })) };
+    }
+    if (!result) return null;
+    return { ...base, scale, board: { x: MARGIN + result.x, y: MARGIN + result.y, w: bw, h: bh },
+      slot: { w: sw, h: sh }, slots: result.slots.map(({ x, y }) => ({ x: x + MARGIN, y: y + MARGIN })) };
+  }
+
+  let best = at(base.scale, 0.5);
+  if (!best) {
+    let lo = 0, hi = base.scale;
+    for (let i = 0; i < 42; i++) {
+      const mid = (lo + hi) / 2, fit = at(mid, 0.5);
+      if (fit) { lo = mid; best = fit; } else hi = mid;
+    }
+  }
+  if (!best) return null;
+  // At the chosen size spread the fans as far as the available room allows.
+  let lo = 0.5, hi = 1;
+  for (let i = 0; i < 12; i++) {
+    const mid = (lo + hi) / 2, fit = at(best.scale, mid);
+    if (fit) { lo = mid; best = fit; } else hi = mid;
+  }
+  return best;
 }
 
 /**
@@ -163,41 +307,29 @@ function arrange(state, seed) {
     const j = Math.floor(rand() * (i + 1));
     [slots[i], slots[j]] = [slots[j], slots[i]];
   }
-  state.turnRandom = seeded(`${seed}|turn`);
-  state.dealOrder = null;
-  for (const [i, p] of state.pieces.entries()) {
-    Object.assign(p, { x: 0, y: 0, z: -1, placed: false, waiting: true, group: i, turn: 0 });
-  }
+  state.untouched = true;
+  for (const [i, p] of state.pieces.entries()) Object.assign(p, { placed: false, group: i, turn: 0 });
+  const pieces = [...state.pieces.keys()];
+  const matches = assignSlots(state, slots, pieces);
+  if (state.turn) dealStartingTurns(state, [...matches.values()], seeded(`${seed}|turn`));
+  positionInSlots(state, matches);
+  return state.pieces.map((p) => p.z).join(' ');
+}
+
+function positionInSlots(state, matches) {
   const slotOf = new Map();
-  let out = [...state.pieces.keys()];
-  if (slots.length < out.length) {
-    state.dealOrder = connectedOrder(state.puzzle, rand);
-    out = state.dealOrder.splice(0, slots.length);
-  }
-  if (state.dealOrder && state.free) {
-    if (state.turn) dealStartingTurns(state, out);
-    for (const i of out) {
-      const slot = dealOne(state, i, slots);
-      slotOf.set(i, slot);
-      slots.splice(slots.indexOf(slot), 1);
-    }
-  } else {
-    for (const [slot, i] of assignSlots(state, slots, out)) {
-      Object.assign(state.pieces[i], inSlot(state, i, slot), { z: out.indexOf(i), waiting: false });
-      slotOf.set(i, slot);
-    }
-    if (state.turn) dealStartingTurns(state, [...slotOf.keys()]);
+  for (const [slot, i] of matches) {
+    Object.assign(state.pieces[i], inSlot(state, i, slot));
+    slotOf.set(i, slot);
   }
   if (state.free) separateNeighbours(state, slotOf);
-  const where = Array(state.pieces.length).fill('-');
-  for (const [i, slot] of slotOf) where[i] = state.lay.slots.indexOf(slot);
-  return where.join(' ');
+  for (const [i, slot] of slotOf) state.pieces[i].z = state.lay.slots.indexOf(slot);
 }
 
 // Orientation has its own stream. Repair only the missing opening actions.
-function dealStartingTurns(state, out) {
+function dealStartingTurns(state, out, random) {
   const upright = (i) => state.pieces[i].turn === 0;
-  for (const i of out) state.pieces[i].turn = Math.floor(state.turnRandom() * 4);
+  for (const i of out) state.pieces[i].turn = Math.floor(random() * 4);
   if (!out.some(upright)) state.pieces[out[0]].turn = 0;
   if (state.free) {
     const beside = (i, j) => neighbours(state.puzzle.pieces[i], state.puzzle.pieces[j]);
@@ -206,32 +338,39 @@ function dealStartingTurns(state, out) {
       state.pieces[out.find((j) => beside(i, j))].turn = 0;
     }
   }
-  // The opening patch is connected. Keep an adjacent pair upright even on an all-zero draw.
+  // Keep an adjacent pair upright even on an all-zero draw.
   if (out.every(upright)) {
     const neighbour = out.find((j) => neighbours(state.puzzle.pieces[out[0]], state.puzzle.pieces[j]));
     state.pieces[out.find((i) => i !== out[0] && i !== neighbour)].turn = 1;
   }
 }
 
-function assignSlots(state, slots, out) {
+function assignSlots(state, slots, out, preferred) {
   // Only a small window can put a slot within snapping distance. If a piece has
   // no safe free slot, try moving an earlier piece to make room for it.
-  const safe = state.pieces.map((_, i) => {
+  const safe = new Map();
+  for (const i of out) {
     const home = homeOf(state, i), snap = snapDistance(state.puzzle.pieces[i], state.lay.scale);
-    return slots.filter((slot) => {
+    const options = slots.filter((slot) => {
       const dx = slot.x + state.lay.slot.w / 2 - (home.x + home.w / 2);
       const dy = slot.y + state.lay.slot.h / 2 - (home.y + home.h / 2);
       return Math.hypot(dx, dy) > snap;
     });
-  });
+    if (preferred) {
+      const target = preferred.get(i);
+      const distance = (s) => Math.hypot(s.x - target.x, s.y - target.y);
+      options.sort((a, b) => distance(a) - distance(b));
+    }
+    safe.set(i, options);
+  }
   const owner = new Map(), sparePieces = [];
   function assign(i, tried) {
-    const free = safe[i].find((s) => !owner.has(s));
+    const free = safe.get(i).find((s) => !owner.has(s));
     if (free) {
       owner.set(free, i);
       return true;
     }
-    for (const slot of safe[i]) {
+    for (const slot of safe.get(i)) {
       if (tried.has(slot)) continue;
       tried.add(slot);
       if (assign(owner.get(slot), tried)) {
@@ -265,86 +404,6 @@ function homeOffset(state, from, to) {
   return [(x - dw) * scale, (y - dh) * scale];
 }
 
-// Every prefix of this order is connected, regardless of how play groups or places its members.
-function connectedOrder({ pieces }, rand) {
-  const remaining = new Set(pieces.keys());
-  const frontier = new Set([Math.floor(rand() * pieces.length)]);
-  const order = [];
-  while (frontier.size) {
-    const i = [...frontier][Math.floor(rand() * frontier.size)];
-    order.push(i);
-    frontier.delete(i);
-    remaining.delete(i);
-    for (const j of remaining) {
-      if (neighbours(pieces[i], pieces[j])) frontier.add(j);
-    }
-  }
-  return order;
-}
-
-// Exact covered area: overlapping pieces can cover the same part of a slot.
-function coveredArea(rects) {
-  if (!rects.length) return 0;
-  const xs = [...new Set(rects.flatMap((r) => [r.left, r.right]))].sort((a, b) => a - b);
-  rects.sort((a, b) => a.top - b.top);
-  let area = 0;
-  for (let k = 1; k < xs.length; k++) {
-    let bottom = -Infinity;
-    for (const r of rects) {
-      if (r.left >= xs[k] || r.right <= xs[k - 1]) continue;
-      area += (xs[k] - xs[k - 1]) * Math.max(0, r.bottom - Math.max(bottom, r.top));
-      bottom = Math.max(bottom, r.bottom);
-    }
-  }
-  return area;
-}
-
-function dealOne(state, index, slots) {
-  const { scale, slot: size } = state.lay, piece = state.puzzle.pieces[index];
-  const reach = snapDistance(piece, scale);
-  const targets = state.free ? [] : [homeOf(state, index)];
-  const boxes = [];
-  for (const [j, p] of state.pieces.entries()) {
-    if (p.waiting) continue;
-    const other = state.puzzle.pieces[j], { home } = other, bbox = outlineBox(other, p.turn);
-    const left = p.x + (bbox.x - home.x) * scale, top = p.y + (bbox.y - home.y) * scale;
-    boxes.push({ left, top, right: left + bbox.w * scale, bottom: top + bbox.h * scale });
-    if (state.free && p.turn === state.pieces[index].turn && neighbours(piece, other)) {
-      const [dx, dy] = homeOffset(state, j, index);
-      targets.push({ x: p.x + dx, y: p.y + dy });
-    }
-  }
-  let best;
-  for (const slot of slots) {
-    const position = inSlot(state, index, slot);
-    const room = Math.min(...targets.map((t) => Math.hypot(position.x - t.x, position.y - t.y)));
-    const safe = room > reach;
-    const overlaps = boxes.map((b) => ({
-      left: Math.max(slot.x, b.left), right: Math.min(slot.x + size.w, b.right),
-      top: Math.max(slot.y, b.top), bottom: Math.min(slot.y + size.h, b.bottom),
-    })).filter((r) => r.left < r.right && r.top < r.bottom);
-    if (safe && !overlaps.length) {
-      best = { slot, position };
-      break;
-    }
-    // Keep snapping clearance when possible. Among equally safe slots, take the least
-    // covered, breaking ties by distance from the nearest snap or join.
-    const area = coveredArea(overlaps);
-    if (!best || safe > best.safe || (safe === best.safe &&
-        (area < best.area || (area === best.area && room > best.room)))) {
-      best = { slot, position, safe, area, room };
-    }
-  }
-  const z = Math.max(...state.pieces.map((p) => p.z)) + 1;
-  Object.assign(state.pieces[index], best.position, { waiting: false, z });
-  return best.slot;
-}
-
-// Separate things out and loose: frame mode, unplaced pieces; free mode, groups (a lone piece is one).
-function looseCount(state) {
-  return new Set(state.pieces.filter((p) => !p.waiting && !p.placed).map((p) => p.group)).size;
-}
-
 // Swap neighbours already within reach. Within each turn, each swap strictly increases
 // the sum of squared distances from the rotated homes, so the swaps terminate.
 function separateNeighbours(state, slotOf) {
@@ -372,26 +431,8 @@ function separateNeighbours(state, slotOf) {
   } while (swapped);
 }
 
-// After a drop that placed a piece or joined groups: deal one piece for each thing the drop took out
-// of play, never more (a rotation that made room doesn't bring several at once), and keep the loose
-// things to at most 11, since Start over is showing by then (12 choices in all, calm rule 5).
-function refill(state, freed) {
-  const cap = Math.min(state.lay.slots.length, 11);
-  let loose = looseCount(state);
-  const dealt = [];
-  while (state.dealOrder.length && dealt.length < freed && loose < cap) {
-    const i = state.dealOrder.shift();
-    if (state.turn) state.pieces[i].turn = Math.floor(state.turnRandom() * 4);
-    dealOne(state, i, state.lay.slots);
-    dealt.push(i);
-    loose++;
-  }
-  return dealt;
-}
-
 /** Member indices in piece order. Each group is named by the index of one of its members. */
 export function groupOf(state, index) {
-  if (state.pieces[index].waiting) return [];
   const group = state.pieces[index].group;
   return state.pieces.flatMap((p, i) => p.group === group ? [i] : []);
 }
@@ -423,29 +464,31 @@ export function pickAt(state, x, y, pointerId, drawn) {
   if (state.held.has(pointerId)) return -1;
   const busy = heldGroups(state);
   const scale = state.lay.scale, slop = 16 / scale;
-  let index = -1, dx, dy;
-  for (const [i, p] of state.pieces.entries()) {
-    if (p.waiting || p.placed || busy.has(p.group) || (index >= 0 && p.z <= state.pieces[index].z)) continue;
+  const order = [...state.pieces.keys()].sort((a, b) => state.pieces[b].z - state.pieces[a].z);
+  let grab;
+  for (const i of order) {
+    const p = state.pieces[i];
+    if (p.placed || busy.has(p.group)) continue;
     const piece = state.puzzle.pieces[i], { home, poly } = piece;
     const pose = drawn?.get(i) ?? p, box = outlineBox(piece, pose.turn);
     const px = home.x + (x - pose.x) / scale, py = home.y + (y - pose.y) / scale;
     if (px < box.x - slop || px > box.x + box.w + slop || py < box.y - slop || py > box.y + box.h + slop) continue;
     const cx = home.x + home.w / 2, cy = home.y + home.h / 2;
     const [u, v] = rotate(px - cx, py - cy, -pose.turn);
-    if (!inside(poly, cx + u, cy + v) && distance(poly, cx + u, cy + v) > slop) continue;
-    index = i;
+    const hit = inside(poly, cx + u, cy + v);
+    if (!hit && (grab || distance(poly, cx + u, cy + v) > slop)) continue;
     // Keep this point of the picture under the finger as its turn finishes.
     const [gx, gy] = rotate(u, v, p.turn);
-    dx = (home.w / 2 + gx) * scale;
-    dy = (home.h / 2 + gy) * scale;
+    grab = { index: i, dx: (home.w / 2 + gx) * scale, dy: (home.h / 2 + gy) * scale };
+    if (hit) break;
   }
-  if (index >= 0) {
-    const members = groupOf(state, index).sort((a, b) => state.pieces[a].z - state.pieces[b].z);
-    const origins = members.map((i) => ({ i, x: state.pieces[i].x, y: state.pieces[i].y, z: state.pieces[i].z }));
-    state.held.set(pointerId, { index, origins, dx, dy });
-    let z = Math.max(...state.pieces.map((piece) => piece.z));
-    for (const i of members) state.pieces[i].z = ++z;
-  }
+  if (!grab) return -1;
+  const { index } = grab;
+  const members = groupOf(state, index).sort((a, b) => state.pieces[a].z - state.pieces[b].z);
+  const origins = members.map((i) => ({ i, x: state.pieces[i].x, y: state.pieces[i].y, z: state.pieces[i].z }));
+  state.held.set(pointerId, { ...grab, origins });
+  let z = Math.max(...state.pieces.map((piece) => piece.z));
+  for (const i of members) state.pieces[i].z = ++z;
   return index;
 }
 
@@ -493,7 +536,8 @@ function clamp(state, index, { x, y } = state.pieces[index]) {
 /** Singles turn about their body centre. Groups turn instantly about their outline centre. */
 export function turnPiece(state, i) {
   const p = state.pieces[i];
-  if (!state.turn || p.waiting || p.placed || heldGroups(state).has(p.group) || isDone(state)) return null;
+  if (!state.turn || p.placed || heldGroups(state).has(p.group) || isDone(state)) return null;
+  state.untouched = false;
   const { home, poly } = state.puzzle.pieces[i], { stage, scale } = state.lay;
   const members = groupOf(state, i), turn = (p.turn + 1) % 4;
   if (members.length > 1) {
@@ -519,7 +563,8 @@ export function turnPiece(state, i) {
 export function moveTo(state, pointerId, x, y) {
   const hold = state.held.get(pointerId);
   if (!hold) return;
-  clamp(state, hold.index, { x: x - hold.dx, y: y - hold.dy });
+  // A move counts as play only once it's kept: a palm's drag that the Pencil puts back doesn't.
+  if (clamp(state, hold.index, { x: x - hold.dx, y: y - hold.dy })) hold.moved = true;
 }
 
 function closestNeighbour(state, index, busy) {
@@ -529,7 +574,7 @@ function closestNeighbour(state, index, busy) {
     const p = state.pieces[i], a = state.puzzle.pieces[i];
     const reach = snapDistance(a, scale);
     for (const [j, q] of state.pieces.entries()) {
-      if (q.turn !== p.turn || q.waiting || p.group === q.group || busy.has(q.group)) continue;
+      if (q.turn !== p.turn || p.group === q.group || busy.has(q.group)) continue;
       const b = state.puzzle.pieces[j];
       if (!neighbours(a, b)) continue;
       const [dx, dy] = homeOffset(state, i, j);
@@ -581,15 +626,8 @@ export function drop(state, pointerId) {
   const hold = state.held.get(pointerId);
   if (!hold) return null;
   state.held.delete(pointerId);
-  const before = state.dealOrder ? looseCount(state) : 0;
   const result = state.free ? dropFree(state, hold.index) : dropFrame(state, hold.index);
-  if (state.dealOrder) {
-    result.dealt = result.placed || result.joined ? refill(state, before - looseCount(state)) : [];
-  }
-  else {
-    // Small puzzles have callers that compare the complete, enumerable result.
-    Object.defineProperty(result, 'dealt', { value: [] });
-  }
+  if (hold.moved || result.joined || result.placed) state.untouched = false;
   return result;
 }
 
@@ -597,6 +635,7 @@ export function drop(state, pointerId) {
 export function cancel(state, pointerId) {
   const hold = state.held.get(pointerId);
   if (hold) clamp(state, hold.index);
+  if (hold?.moved) state.untouched = false;
   state.held.delete(pointerId);
 }
 
@@ -608,14 +647,16 @@ export function putBack(state, pointerId) {
   state.held.delete(pointerId);
 }
 
-/** Preserve group centres proportionally on rotation. Small frame puzzles use the nearest remaining slots. */
+/** Re-fan loose frame pieces and untouched free puzzles. Keep play in progress where the child put it. */
 export function relayout(state, lay) {
   const old = state.lay, before = old.stage, after = lay.stage;
+  // A drag under way when the iPad turns ends where it is, which is play.
+  if ([...state.held.values()].some((hold) => hold.moved)) state.untouched = false;
   state.held.clear();
   state.lay = lay;
-  if (state.free) {
+  if (state.free && !state.untouched) {
     for (const [i, p] of state.pieces.entries()) {
-      if (p.waiting || p.group !== i) continue;
+      if (p.group !== i) continue;
       const members = groupOf(state, i), box = bounds(state, members, i);
       const home = state.puzzle.pieces[i].home;
       const cx = box.x + box.w / 2 - home.x, cy = box.y + box.h / 2 - home.y;
@@ -626,30 +667,23 @@ export function relayout(state, lay) {
     }
     return;
   }
-  const slots = lay.slots.slice();
+  const preferred = new Map();
   for (const [i, p] of state.pieces.entries()) {
-    if (p.waiting) continue;
     if (p.placed) {
       const { x, y } = homeOf(state, i);
       Object.assign(p, { x, y });
-      continue;
+    } else {
+      const body = state.puzzle.pieces[i].home;
+      preferred.set(i, {
+        x: (p.x + body.w * old.scale / 2) / before.w * after.w - lay.slot.w / 2,
+        y: (p.y + body.h * old.scale / 2) / before.h * after.h - lay.slot.h / 2,
+      });
     }
-    const body = state.puzzle.pieces[i].home;
-    const targetX = (p.x + body.w * old.scale / 2) / before.w * after.w;
-    const targetY = (p.y + body.h * old.scale / 2) / before.h * after.h;
-    if (state.dealOrder || lay.slots.length < state.pieces.length) {
-      clamp(state, i, { x: targetX - body.w * lay.scale / 2, y: targetY - body.h * lay.scale / 2 });
-      continue;
-    }
-    const dist = (s) => Math.hypot(s.x + lay.slot.w / 2 - targetX, s.y + lay.slot.h / 2 - targetY);
-    const best = slots.reduce((a, b) => dist(a) <= dist(b) ? a : b);
-    Object.assign(p, inSlot(state, i, best));
-    slots.splice(slots.indexOf(best), 1);
   }
+  positionInSlots(state, assignSlots(state, lay.slots, [...preferred.keys()], preferred));
 }
 
 export function isDone(state) {
-  if (state.pieces.some((p) => p.waiting)) return false;
   if (state.free) return state.pieces[0].turn === 0 && state.pieces.every((p) => p.group === state.pieces[0].group);
   return state.pieces.every((piece) => piece.placed);
 }

@@ -1,7 +1,7 @@
 [project]
 name = "toddler-ipad"
 version = "0.1.0"
-description = "Quiet Lines: a calm offline iPad web app for young children (numbers, letters, Chinese characters, tracing, drawing)"
+description = "Quiet Table: a calm offline iPad web app for young children (numbers, letters, Chinese characters, tracing, drawing)"
 requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.165.0",

@@ -2,7 +2,7 @@
 // cleared site data), so every access is guarded and defaults always work.
 
 const KEY = 'toddler.settings.v1';
-// pieces: about how many pieces a puzzle has (4–24; above 12, at most 12 are out at a time); edges:
+// pieces: about how many pieces a puzzle has (4–24, all out from the start); edges:
 // classic knobs or wavy; turn: off or on (tap to rotate a loose piece); join: into the frame or free (pieces join each other); under: the faint photo
 // in the frame; lines: the pieces' shapes drawn in the frame; click: a light click when a piece goes in
 // or joins another. bowl: the largest number Bear asks for in Number play (3, 5 or 10).

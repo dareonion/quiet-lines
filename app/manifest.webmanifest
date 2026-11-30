@@ -1,6 +1,6 @@
 {
-  "name": "Quiet Lines",
-  "short_name": "Quiet Lines",
+  "name": "Quiet Table",
+  "short_name": "Quiet Table",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

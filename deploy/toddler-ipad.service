@@ -1,5 +1,5 @@
 [Unit]
-Description=Quiet Lines (offline iPad web app + parents' recorder)
+Description=Quiet Table (offline iPad web app + parents' recorder)
 After=network-online.target
 Wants=network-online.target
 

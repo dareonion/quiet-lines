@@ -56,8 +56,8 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
         <button data-value="on">On</button><button data-value="off">Off</button>
       </div>
       <p class="voice-note">With both off the frame is empty. "To each other" has no frame: pieces join
-        when one is put next to where it belongs, and then move together. Above 12 pieces, up to 12 are
-        out at a time, and more come as pieces go in. With Turned pieces on, tap a piece or group to
+        when one is put next to where it belongs, and then move together. Every piece is out from the
+        start; with many pieces they overlap a little around the frame. With Turned pieces on, tap a piece or group to
         turn it a quarter turn. Pieces fit the frame upright. In “To each other”, matching edges join
         when the pieces face the same way. Turn the whole photo upright to finish.</p>
       <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.
