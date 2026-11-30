@@ -842,6 +842,36 @@ def _pieces(page) -> list[dict]:
     return page.evaluate("window.__puzzle.pieces()")
 
 
+def _photo_fills_tray(page) -> dict:
+    """Finished: the whole photo has grown (300 ms) to fill the tray, 12 pt in from its nearer edges, centred,
+    sharp at that size, and the pieces have given way to it. Returns the photo's box."""
+    layer = "document.querySelector('.puzzle-layer')"
+    look = page.evaluate(f"(s => [s.transitionProperty, s.transitionDuration, s.transitionTimingFunction])(getComputedStyle({layer}))")
+    assert look == ["transform", "0.3s", "ease-out"]          # it grows, smoothly, in 300 ms
+    page.wait_for_function(f"""{layer}.getAnimations().length === 0
+        && [...document.querySelectorAll('.piece')].every(e => getComputedStyle(e).visibility === 'hidden')""")
+    tray = page.locator(".puzzle-stage").bounding_box()
+    photo = page.locator(".puzzle-board").bounding_box()
+    board = page.evaluate("window.__puzzle.board()")
+    assert photo["width"] / photo["height"] == pytest.approx(board["w"] / board["h"], rel=1e-3)   # its shape kept
+    gap_x, gap_y = tray["width"] - photo["width"], tray["height"] - photo["height"]
+    assert min(gap_x, gap_y) == pytest.approx(24, abs=1) and gap_x > 23 and gap_y > 23
+    assert photo["x"] - tray["x"] == pytest.approx(gap_x / 2, abs=1)
+    assert photo["y"] - tray["y"] == pytest.approx(gap_y / 2, abs=1)
+    pixels = page.evaluate("document.querySelector('.puzzle-board canvas').width / devicePixelRatio")
+    assert pixels == pytest.approx(photo["width"], abs=2)
+    assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board canvas')).opacity") == "1"
+    # The pieces grew with it, lined up: the corner pieces (flat outer edges) span the photo exactly.
+    grid = page.evaluate("window.__puzzle.grid")
+    first, last = page.evaluate(f"""['r0c0', 'r{grid["rows"] - 1}c{grid["cols"] - 1}'].map(id => {{
+        const r = document.querySelector(`.piece[data-piece="${{id}}"]`).getBoundingClientRect();
+        return {{x: r.x, y: r.y, right: r.right, bottom: r.bottom}};
+    }})""")
+    assert (first["x"], first["y"]) == pytest.approx((photo["x"], photo["y"]), abs=1)
+    assert (last["right"], last["bottom"]) == pytest.approx((photo["x"] + photo["width"], photo["y"] + photo["height"]), abs=1)
+    return photo
+
+
 def _centre_of(p: dict) -> tuple[float, float]:
     return p["x"] + p["w"] / 2, p["y"] + p["h"] / 2
 
@@ -988,7 +1018,8 @@ def test_a_puzzle_is_played_by_touch_to_the_end(server, page):
     # Two fingers, two pieces at once, each dropped a little off its place: both go in.
     b, c = start[1], start[2]
     hand.drag([(_centre_of(b), _home_centre(b, 12, -9)), (_centre_of(c), _home_centre(c, -10, 8))])
-    page.wait_for_timeout(300)
+    page.wait_for_function("window.__clicks.length >= 2")    # each click lands 200 ms after its drop
+    page.wait_for_timeout(100)
     now = _pieces(page)
     assert now[1]["placed"] and now[2]["placed"]
     assert len(page.evaluate("window.__clicks")) == 2         # one light click for each, none for the misses
@@ -996,8 +1027,10 @@ def test_a_puzzle_is_played_by_touch_to_the_end(server, page):
     expect(restart).to_be_visible()                           # once a piece is in
 
     # Rotation mid-puzzle: placed pieces stay placed; loose ones go around the board, not on it.
+    wide = page.evaluate("window.__puzzle.board()")
     page.set_viewport_size(PORTRAIT)
-    page.wait_for_timeout(300)
+    page.wait_for_function(f"(b => b.x !== {wide['x']} || b.y !== {wide['y']} || b.w !== {wide['w']})(window.__puzzle.board())")
+    # (laid out again: under load that can take longer than a fixed wait)
     board = page.evaluate("window.__puzzle.board()")
     for p in _pieces(page):
         if p["placed"]:
@@ -1008,23 +1041,32 @@ def test_a_puzzle_is_played_by_touch_to_the_end(server, page):
             assert off, p
     assert sum(p["placed"] for p in _pieces(page)) == 2
 
-    for p in _pieces(page):
-        if not p["placed"]:
-            hand.drag([(_centre_of(p), _home_centre(p, 6, 5))])
-    page.wait_for_timeout(400)
+    page.evaluate("""
+        document.querySelector('.puzzle-layer').addEventListener('transitionrun', (e) => { window.__grew = e.propertyName; })""")
+    for pid in [p["id"] for p in _pieces(page) if not p["placed"]]:
+        p = next(q for q in _pieces(page) if q["id"] == pid)     # where it is now
+        hand.drag([(_centre_of(p), _home_centre(p, 6, 5))])
     assert page.evaluate("window.__puzzle.done()")
     assert page.locator(".puzzle.done").count() == 1
-    # The finished photo is whole: the board under the pieces shows it fully, seams gone.
-    assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board canvas')).opacity") == "1"
-    assert page.evaluate("getComputedStyle(document.querySelector('.piece svg')).opacity") == "0"
+    # The finished photo is whole: the board under the pieces shows it fully, seams gone (300 ms fades).
+    page.wait_for_function("""getComputedStyle(document.querySelector('.puzzle-board canvas')).opacity === '1'
+        && getComputedStyle(document.querySelector('.piece svg')).opacity === '0'""")
+    assert page.evaluate("window.__grew") == "transform"     # it grew: a transition, not a jump
     assert page.evaluate("window.__plays") == []              # no sound anywhere in a puzzle
+    _photo_fills_tray(page)
+    expect(page.locator('.puzzle [data-act="home"]')).to_be_visible()
+    expect(restart).to_be_visible()
 
     # Start over: everything back around the board, in a new arrangement.
     restart.click()
-    page.wait_for_timeout(450)
+    page.wait_for_function("!document.querySelector('.puzzle.done') && !window.__puzzle.pieces().some(p => p.placed)")
+    page.wait_for_timeout(200)                                # the fade back in
     again = _pieces(page)
     assert not any(p["placed"] for p in again) and page.locator(".puzzle.done").count() == 0
     expect(restart).to_be_hidden()
+    frame, board = page.locator(".puzzle-board").bounding_box(), page.evaluate("window.__puzzle.board()")
+    assert (frame["x"], frame["y"], frame["width"]) == pytest.approx((board["x"], board["y"], board["w"]), abs=0.5)
+    assert set(page.evaluate("[...document.querySelectorAll('.piece')].map(e => getComputedStyle(e).visibility)")) == {"visible"}
     page.set_viewport_size(LANDSCAPE)
     page.wait_for_timeout(300)
     page.evaluate(f"location.hash = '#/photos/0'")
@@ -1122,22 +1164,14 @@ def test_free_puzzle_pieces_join_each_other_and_move_together(server, page):
     assert len({p["group"] for p in _pieces(page)}) == 1
     assert len(page.evaluate("window.__clicks")) > clicks
     assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board')).visibility") == "visible"
-    page.wait_for_timeout(350)
-    assert page.evaluate("getComputedStyle(document.querySelector('.puzzle-board canvas')).opacity") == "1"
+    page.wait_for_function("getComputedStyle(document.querySelector('.puzzle-board canvas')).opacity === '1'")
 
-    def photo_under_pieces():
-        # Corner pieces have flat outer edges: the photo starts at r0c0's box and ends at r2c2's.
-        frame, first, last = page.locator(".puzzle-board").bounding_box(), box("r0c0"), box("r2c2")
-        assert frame["x"] == pytest.approx(first["x"], abs=1) and frame["y"] == pytest.approx(first["y"], abs=1)
-        assert frame["x"] + frame["width"] == pytest.approx(last["x"] + last["width"], abs=1)
-        assert frame["y"] + frame["height"] == pytest.approx(last["y"] + last["height"], abs=1)
-        return frame["width"]
-    wide = photo_under_pieces()
+    wide = _photo_fills_tray(page)["width"]
     vp = page.viewport_size
+    was = page.evaluate("window.__puzzle.board()")
     page.set_viewport_size({"width": vp["height"], "height": vp["width"]})   # rotated after it's done
-    page.wait_for_function(f"document.querySelector('.puzzle-stage').getBoundingClientRect().width < {vp['width'] - 100}")
-    page.wait_for_timeout(100)
-    assert photo_under_pieces() != pytest.approx(wide, abs=2)              # a new size, still lined up
+    page.wait_for_function(f"window.__puzzle.board().w !== {was['w']}")     # laid out again
+    assert _photo_fills_tray(page)["width"] != pytest.approx(wide, abs=2)   # a new size, still filling the tray
     assert page.evaluate("window.__plays") == []               # clicks only: no voice
     first = _pieces(page)[0]
     hand.drag([(_centre_of(first), (_centre_of(first)[0] + 80, _centre_of(first)[1]))])
@@ -1453,8 +1487,7 @@ def test_sideways_neighbours_click_together_and_group_taps_finish_the_photo(serv
     expect(frame).to_be_visible()
     expect(frame.locator("canvas")).to_have_css("opacity", "1")
     expect(page.locator(".piece svg").first).to_have_css("opacity", "0")
-    box = frame.bounding_box()
-    assert (box["x"], box["y"]) == pytest.approx((after[0]["x"], after[0]["y"]), abs=1)
+    _photo_fills_tray(page)                                     # upright, then grown to fill the tray
     hand.tap(*_centre_of(after[0]))
     assert _pieces(page) == after
     assert len(page.evaluate("window.__clicks")) == 3
@@ -1471,6 +1504,8 @@ def _check_deal(page, slots: int):
     assert len(loose) <= slots, (len(loose), slots)
     if page.locator('.puzzle [data-act="restart"]').is_visible():
         assert len(loose) <= 11                               # with Start over: 12 things to touch
+    if page.evaluate("window.__puzzle.done()"):
+        return                                                # finished: the pieces give way to the photo
     shown = page.evaluate("[...document.querySelectorAll('.piece')].map(e => getComputedStyle(e).visibility)")
     assert shown == ["hidden" if p["waiting"] else "visible" for p in pieces]
 

@@ -161,10 +161,13 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     within that distance of where it belongs next to a neighbour glides to it and joins; anything
     else that then fits joins too. A piece or group another finger is holding is left out until it
     is dropped. A group moves, and stops at the tray's edge, as one. A group wider or taller than
-    the tray stays centred along that dimension. When all are one upright group the photo stays put.
+    the tray stays centred along that dimension. When all are one upright group the photo can't be moved.
     A group can come to rest over a loose piece (after a rotation, say); the child moves it to find
     the piece.
-  - **The end:** once the photo is whole and upright, the seams fade (300 ms).
+  - **The end:** once the photo is whole and upright, the seams fade and the photo grows to fill the
+    tray, 12 pt in from its nearer edges (both 300 ms from the drop or tap that finished it; asked for on
+    2026-11-29). Home, Back and Start over stay. The pieces then give way to the photo under them, drawn
+    at the grown size, so it is sharp and seamless.
   - **Sound:** a light click as a piece lands in place or joins another (asked for on 2026-11-28; a
     parent setting turns it off). It is calm rule 3's one soft tone, after the child's own drop, never
     on a tap. It is made in the browser (`click()` in `app/js/audio.js`), not a file. No voice: a photo

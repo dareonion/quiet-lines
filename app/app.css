@@ -381,7 +381,13 @@ button {
 /* The last piece is in: the seams fade while it glides, and the photo is whole. */
 .puzzle-board svg, .piece svg { transition: opacity 300ms ease-out; }
 .puzzle.done .puzzle-board svg, .puzzle.done .piece svg { opacity: 0; }
-.puzzle.resetting .puzzle-board canvas, .puzzle.resetting svg, .puzzle.resetting .piece { transition: none; }
+/* ...and it grows to fill the tray (puzzle.js sets the transform), within the same 300 ms. Then the
+   pieces give way to the photo under them, drawn at the grown size, so it is sharp and seamless. */
+.puzzle-layer { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 300ms ease-out; }
+.puzzle.done .piece { visibility: hidden; transition: visibility 0s linear 300ms; }
+.puzzle.done .piece.gliding, .puzzle.done .piece.turning { transition: transform 200ms ease-out, visibility 0s linear 300ms; }
+.puzzle.resetting .puzzle-board canvas, .puzzle.resetting svg, .puzzle.resetting .piece,
+.puzzle.resetting .puzzle-layer { transition: none; }
 
 /* ---------- parent area (for adults: ordinary text is fine here) ---------- */
 .parent { overflow-y: auto; -webkit-user-select: text; user-select: text; }

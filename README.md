@@ -45,7 +45,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   Pieces go into the frame upright. In free play, neighbours turned the same way click together
   when their edges line up. If the whole photo is sideways or upside down, tap it until it's upright
   to finish. Fewer pieces may be out at a time, since turned pieces need more room.
-  Once the puzzle is finished, the seams fade and the app waits. There's no score.
+  Once the puzzle is finished, the seams fade, the photo grows to fill the play area, and the app
+  waits. There's no score.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws
   nothing, doesn't count toward a trace, and doesn't press buttons.
 - **Calm by design:** sound plays only in answer to the child's touch. Nothing autoplays, and

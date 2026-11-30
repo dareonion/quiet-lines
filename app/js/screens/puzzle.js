@@ -14,8 +14,8 @@ import {
  * - The pieces start around the board, never on it. A piece follows the finger from where it was
  *   grabbed. Dropped near its own place it glides in (200 ms) and stays; anywhere else it stays exactly
  *   where it was dropped. No bounce, no sound, no mark: there is no wrong place.
- * - When the last piece goes in, the outlines fade while it glides (both within 300 ms of the lift)
- *   and the photo is whole. Then the app waits.
+ * - When the last piece goes in, the outlines fade while it glides and the whole photo grows to fill
+ *   the tray (all within 300 ms of the lift). Then the app waits.
  * - Start over appears once a piece is placed, so the screen never offers more than 12 things to
  *   touch besides Home and Back.
  * - A hand resting while the Pencil is used moves nothing; a drag the Pencil shows was a palm goes
@@ -24,6 +24,7 @@ import {
 const GLIDE_MS = 200;
 const TAP_MS = 500;
 const FADE_MS = 150;          // Start over: out, then in (300 ms in all)
+const FINISH_MARGIN = 12;     // the finished photo, grown: this far in from the tray's nearer edges
 const visits = new Map();     // this session's visits per photo: Start over and returning reshuffle
 const lastStart = new Map();  // each photo's last starting arrangement, so the next visit differs
 
@@ -47,9 +48,13 @@ export function renderPuzzle(root, { go, id }) {
       <button class="round" data-act="restart" aria-label="Start over" hidden>${icons.restart}</button>
     </div>
     <div class="puzzle-stage">
-      <div class="puzzle-board${settings.under === 'off' ? ' bare' : ''}${settings.lines === 'hide' ? ' no-lines' : ''}"><canvas></canvas><svg aria-hidden="true"></svg></div>
+      <div class="puzzle-layer">
+        <div class="puzzle-board${settings.under === 'off' ? ' bare' : ''}${settings.lines === 'hide' ? ' no-lines' : ''}"><canvas></canvas><svg aria-hidden="true"></svg></div>
+      </div>
     </div>`;
   const stage = el.querySelector('.puzzle-stage');
+  // The board and the pieces, together: once the photo is whole this layer grows it to fill the tray.
+  const layer = el.querySelector('.puzzle-layer');
   const boardEl = el.querySelector('.puzzle-board');
   const boardCanvas = boardEl.querySelector('canvas');
   const boardSvg = boardEl.querySelector('svg');
@@ -90,12 +95,26 @@ export function renderPuzzle(root, { go, id }) {
 
 
   // ---------- drawing ----------
+  // How much the finished photo grows: as large as the tray allows, keeping its shape.
+  function finishScale() {
+    const { w, h } = stageSize(), { board } = lay;
+    return Math.min((w - 2 * FINISH_MARGIN) / board.w, (h - 2 * FINISH_MARGIN) / board.h);
+  }
+  // The layer's transform that takes the board, at `at` in the tray, to the middle of the tray, grown.
+  function grown(at) {
+    const { w, h } = stageSize(), k = finishScale();
+    const x = (w - at.w * k) / 2 - at.x * k, y = (h - at.h * k) / 2 - at.y * k;
+    return `translate(${x}px, ${y}px) scale(${k})`;
+  }
+
   function drawBoard() {
     const { board } = lay;
     Object.assign(boardEl.style, { left: `${board.x}px`, top: `${board.y}px`, width: `${board.w}px`, height: `${board.h}px` });
     const dpr = window.devicePixelRatio || 1;
-    boardCanvas.width = Math.round(board.w * dpr);
-    boardCanvas.height = Math.round(board.h * dpr);
+    // At the finished photo's size, so it is sharp once grown (during play it's shown smaller).
+    const k = Math.max(1, finishScale());
+    boardCanvas.width = Math.round(board.w * k * dpr);
+    boardCanvas.height = Math.round(board.h * k * dpr);
     // Drawn even when the picture under the pieces is off: it shows when the puzzle is done (app.css).
     boardCanvas.getContext('2d').drawImage(bitmap, 0, 0, boardCanvas.width, boardCanvas.height);
     boardSvg.setAttribute('viewBox', `0 0 ${aspect} 1`);
@@ -148,11 +167,16 @@ export function renderPuzzle(root, { go, id }) {
     for (let i = 0; i < els.length; i++) place(i);
     const done = isDone(state);
     restartBtn.hidden = free ? !joined() : !state.pieces.some((p) => p.placed);
+    let at = lay.board;
     if (free && done) {
       // The finished photo, whole, goes under the joined pieces (where the frame would be), so no seams show.
       const p = state.pieces[0], home = puzzle.pieces[0].home;
-      Object.assign(boardEl.style, { left: `${p.x - home.x * lay.scale}px`, top: `${p.y - home.y * lay.scale}px` });
+      at = { ...lay.board, x: p.x - home.x * lay.scale, y: p.y - home.y * lay.scale };
+      Object.assign(boardEl.style, { left: `${at.x}px`, top: `${at.y}px` });
     }
+    // Finished: the board and pieces grow together to fill the tray (300 ms, app.css); then the
+    // pieces give way to the whole photo, drawn at that size.
+    layer.style.transform = done ? grown(at) : '';
     el.classList.toggle('done', done);
   }
   const placeGroup = (i) => { for (const j of groupOf(state, i)) place(j); };
@@ -167,7 +191,7 @@ export function renderPuzzle(root, { go, id }) {
       wrap.dataset.piece = puzzle.pieces[i].id;
       wrap.innerHTML = '<canvas></canvas><svg aria-hidden="true"></svg>';
       els.push({ wrap, angle: state.pieces[i].turn * 90, canvas: wrap.querySelector('canvas'), svg: wrap.querySelector('svg') });
-      stage.append(wrap);
+      layer.append(wrap);
     }
     drawBoard();
     for (let i = 0; i < els.length; i++) drawPiece(i);
@@ -370,7 +394,10 @@ export function renderPuzzle(root, { go, id }) {
     }
     drawBoard();
     for (let i = 0; i < els.length; i++) drawPiece(i);
+    layer.style.transition = 'none';   // a finished photo refits at once, like everything else here
     paintAll();
+    void layer.offsetWidth;
+    layer.style.transition = '';
   };
   window.addEventListener('resize', onResize);
 
