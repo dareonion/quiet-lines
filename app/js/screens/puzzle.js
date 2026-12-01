@@ -2,6 +2,7 @@ import { icons } from '../icons.js';
 import { click } from '../audio.js';
 import { pageOf } from '../areas.js';
 import { palm } from '../pen.js';
+import { whenResized } from '../resized.js';
 import { getSettings } from '../settings.js';
 import { photoImage, photoList } from '../photos.js';
 import { cut, grid } from '../jigsaw/cut.js';
@@ -385,7 +386,7 @@ export function renderPuzzle(root, { go, id }) {
     void layer.offsetWidth;
     layer.style.transition = '';
   };
-  window.addEventListener('resize', onResize);
+  let unWatch = () => {};
 
   // ---------- the photo ----------
   photoImage(photo.id)
@@ -397,6 +398,9 @@ export function renderPuzzle(root, { go, id }) {
       if (!alive) { bmp.close?.(); return; }
       bitmap = bmp;
       build();
+      // The play area itself (resized.js), watched from the size build() measured: a size that was
+      // passing when the photo loaded is caught as it settles.
+      unWatch = whenResized(stage, onResize);
     })
     .catch(() => {
       // Unreadable now (storage cleared, or the connection lost twice): the photos, quietly.
@@ -433,7 +437,7 @@ export function renderPuzzle(root, { go, id }) {
     for (const t of motionTimers.values()) clearTimeout(t);
     hush();
     document.removeEventListener('visibilitychange', onHidden);
-    window.removeEventListener('resize', onResize);
+    unWatch();
     unPalm();
     for (const { canvas } of els) { canvas.width = 0; canvas.height = 0; }   // Safari's canvas memory cap
     boardCanvas.width = 0;

@@ -306,6 +306,60 @@ def test_rotation_keeps_progress(server, page):
     assert page.evaluate("window.__trace.tracer.complete")
 
 
+# Turning the iPad can fire the window's resize event before the page has its new size, with no event once
+# it settles (2026-11-30: a 20-piece puzzle turned back to landscape was dealt for the portrait height, its
+# bottom row cut off and the row under it out of sight). These replay that order: an in-between size with
+# the event, then the settled size without one.
+_MID_TURN = """([sel, h]) => {
+    document.querySelector(sel).style.flex = h ? `0 0 ${h}px` : '';
+    if (h) window.dispatchEvent(new Event('resize'));
+}"""
+
+
+@pytest.mark.parametrize("screen", ["trace", "draw"])
+def test_a_canvas_refits_when_its_size_settles_after_the_resize_event(server, page, screen):
+    _home(page, server)
+    if screen == "trace":
+        _open_trace(page)
+        sel, fits = ".trace-stage", "(() => { const r = __trace.canvas.getBoundingClientRect(); "\
+            "return __trace.w === r.width && __trace.h === r.height; })()"
+    else:
+        page.evaluate("location.hash = '#/draw'")
+        page.wait_for_selector(".draw-stage canvas")
+        sel, fits = ".draw-stage", "(() => { const c = document.querySelector('.draw-stage canvas'), "\
+            "r = c.getBoundingClientRect(); return c.height === Math.round(r.height * devicePixelRatio); })()"
+    page.evaluate(_MID_TURN, [sel, LANDSCAPE["width"]])
+    page.wait_for_function(fits)                       # fitted to the in-between size
+    page.evaluate(_MID_TURN, [sel, 0])                 # settled, no event
+    page.wait_for_function(fits, timeout=3000)
+
+
+def test_a_puzzle_redeals_when_its_play_area_settles_after_the_resize_event(server, page):
+    _home(page, server)
+    photo = _add_photo(page)
+    page.evaluate("s => localStorage.setItem('toddler.settings.v1', JSON.stringify(s))",
+                  {"turn": "on", "pieces": 20, "join": "free"})
+    page.evaluate(f"location.hash = '#/puzzle/{photo}'")
+    page.wait_for_function("window.__puzzle?.ready()")
+    dealt = sorted((round(p["x"]), round(p["y"])) for p in _pieces(page))
+    inside = """() => {
+        const s = document.querySelector('.puzzle-stage').getBoundingClientRect();
+        return __puzzle.pieces().every(p => {
+            const w = p.turn % 2 ? p.h : p.w, h = p.turn % 2 ? p.w : p.h;
+            const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+            return cx - w / 2 >= s.left - 0.5 && cx + w / 2 <= s.right + 0.5
+                && cy - h / 2 >= s.top - 0.5 && cy + h / 2 <= s.bottom + 0.5;
+        });
+    }"""
+    assert page.evaluate(inside)
+    bottom = page.evaluate("document.querySelector('.puzzle-stage').getBoundingClientRect().bottom")
+    page.evaluate(_MID_TURN, [".puzzle-stage", LANDSCAPE["width"] - 120])    # as tall as in portrait
+    page.wait_for_function("b => __puzzle.pieces().some(p => p.y + Math.max(p.w, p.h) > b)", arg=bottom)
+    page.evaluate(_MID_TURN, [".puzzle-stage", 0])
+    page.wait_for_function(inside, timeout=3000)
+    assert sorted((round(p["x"]), round(p["y"])) for p in _pieces(page)) == dealt   # the same deal's places
+
+
 @both_hosts
 def test_parent_gate_needs_the_full_hold(server, page):
     _home(page, server)

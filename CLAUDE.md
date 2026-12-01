@@ -78,6 +78,10 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   `pond.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
   spoken question on the next screen (the letters quiz and Bear's bowl), so a direct load, reload or
   history visit says nothing.
+- Fitting the screen: the puzzle, tracing and drawing re-fit when their own element changes size
+  (`app/js/resized.js`), not on the window's resize event. Turning the iPad can fire that event before the
+  page has its new size, with none once it settles (2026-11-30: a puzzle turned back to landscape was dealt
+  for the portrait height, some pieces out of sight).
 - `app/debug/glyphs.html` is the contact sheet: every glyph with numbered starts and direction arrows.
   It isn't part of the offline release.
 - `src/toddler_ipad/`: FastAPI. Serves `app/` at `/`, the release-stamped `/sw.js`, `/release.json`,

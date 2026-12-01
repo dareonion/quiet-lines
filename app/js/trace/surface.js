@@ -5,6 +5,7 @@
 import { createTracer } from './engine.js';
 import { layoutGlyph } from '../glyph.js';
 import { palm } from '../pen.js';
+import { whenResized } from '../resized.js';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const INK_FADE_MS = 300;   // calm rule 2: motion <= 300 ms
@@ -102,8 +103,7 @@ export class TraceSurface {
       for (const id of ids) if (this.ink.has(id)) this._drop(id);
       this._kick();
     });
-    this._onResize = () => this.resize();
-    window.addEventListener('resize', this._onResize);
+    this._unWatch = whenResized(c, () => this.resize());   // the canvas itself: see resized.js
   }
 
   destroy() {
@@ -113,7 +113,7 @@ export class TraceSurface {
     c.removeEventListener('pointerup', this._up);
     c.removeEventListener('pointercancel', this._cancel);
     c.removeEventListener('lostpointercapture', this._cancel);
-    window.removeEventListener('resize', this._onResize);
+    this._unWatch();
     this._unPalm();
     if (this.raf) cancelAnimationFrame(this.raf);
   }

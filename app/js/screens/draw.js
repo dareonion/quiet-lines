@@ -1,5 +1,6 @@
 import { icons } from '../icons.js';
 import { palm } from '../pen.js';
+import { whenResized } from '../resized.js';
 
 // Free drawing: a blank page, five muted crayons and "new page" (6 choices, calm rule 5). Every
 // finger draws, blobs and all, except a hand resting while the Apple Pencil is in use (pen.js).
@@ -169,9 +170,9 @@ export function renderDraw(root, { go }) {
     setTimeout(() => { redraw(); canvas.classList.remove('clearing'); }, CLEAR_MS);
   });
   el.querySelector('[data-act="home"]').addEventListener('click', () => go('#/'));
-  window.addEventListener('resize', resize);
+  const unWatch = whenResized(canvas, resize);   // the canvas itself: see resized.js
   const unPalm = palm.onPalms(dropPalms);
   resize();
   window.__draw = { strokes };     // for the Playwright tests
-  return () => { window.removeEventListener('resize', resize); unPalm(); window.__draw = null; };
+  return () => { unWatch(); unPalm(); window.__draw = null; };
 }
