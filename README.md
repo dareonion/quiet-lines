@@ -59,6 +59,10 @@ Home screen's corner shows ✓, it works with no connection at all.
   both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest
   number Bear asks for, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
+- **Last one:** a button in the parent area for ending a session at a natural stop. After it, the
+  child picks one more thing on Home, and the Home button becomes a moon. A finished puzzle or trace
+  leaves only the moon, and the moon shows a quiet goodnight screen that stays until a parent opens
+  the parent area again.
 
 ## Voices
 

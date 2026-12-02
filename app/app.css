@@ -401,6 +401,15 @@ button {
 }
 .parent .seg button[aria-pressed="true"] { border-color: var(--trace); background: #e9eef3; }
 .parent .pbtn.done { margin-top: 24px; background: var(--done); color: white; border-color: var(--done); }
+.parent .pbtn.lastone { margin: 8px 0 0; }
+.parent .lastone + .voice-note { margin-bottom: 20px; }
+
+/* ---------- Last one (lastone.js) ---------- */
+/* A finished puzzle or trace: only the moon is left. Hidden in place, so the moon doesn't move. */
+.last-done .bar button:not([data-act="home"]) { visibility: hidden; pointer-events: none; }
+.round.moon svg { stroke: #957a3c; }   /* a muted gold, 3.9:1 on the button */
+.goodnight { align-items: center; justify-content: center; }
+.goodnight-art svg { width: min(56vw, 56vh); height: auto; display: block; }
 
 /* ---------- a first load that failed ---------- */
 .boot-body { margin: auto; text-align: center; color: var(--ink-soft); font-size: 15px; }

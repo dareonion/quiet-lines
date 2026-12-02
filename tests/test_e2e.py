@@ -1158,9 +1158,147 @@ def test_a_stalled_removal_lets_go_of_done(server, page):
     remove.click()
     remove.click()
     done = page.locator('[data-act="done"]')
+    last_one = page.locator('[data-act="lastone"]')             # the other way out waits too
     expect(done).to_be_disabled()
+    expect(last_one).to_be_disabled()
     expect(done).to_be_enabled(timeout=20000)                 # each try is abandoned after 4 s
+    expect(last_one).to_be_enabled()
     expect(page.locator('[data-role="photo-status"]')).to_contain_text("couldn't be removed")
+
+
+def _screen_is(page, name):
+    page.wait_for_function("n => document.querySelector('#app').dataset.screen === n", arg=name)
+
+
+def _set_last_one(page):
+    """From Home: the parent hold, then Last one, which goes straight back to Home."""
+    _open_parent(page)
+    page.locator('[data-act="lastone"]').click()
+    _screen_is(page, "home")
+    expect(page.locator(".release-tag")).to_contain_text("last one")
+
+
+def test_last_one_ends_on_a_moon_and_a_goodnight_screen(server, page):
+    _home(page, server)
+    _set_last_one(page)
+    page.reload()                                             # an update takes over on Home by reloading
+    _ready(page)
+    _screen_is(page, "home")
+    expect(page.locator(".release-tag")).to_contain_text("last one")
+    assert page.locator(".tile[data-area]").count() >= 5      # Home as usual: he picks his last one
+    _open_trace(page)                                         # Shapes (his pick), a card, its trace
+    moon = page.locator('[data-act="home"]')
+    expect(moon).to_have_attribute("aria-label", "Goodnight")
+    expect(moon).to_have_class(re.compile(r"\bmoon\b"))
+    expect(page.locator('[data-act="back"]')).to_be_visible()     # until it's finished, nothing else changes
+    expect(page.locator('[data-act="restart"]')).to_be_visible()
+    _trace(page)
+    assert page.evaluate("window.__trace.tracer.complete")
+    expect(page.locator(".trace.last-done")).to_have_count(1)
+    expect(page.locator('[data-act="back"]')).not_to_be_visible()  # finished: only the moon is left
+    expect(page.locator('[data-act="restart"]')).not_to_be_visible()
+    expect(moon).to_be_visible()
+    moon.click()
+    _screen_is(page, "goodnight")
+    assert page.evaluate("location.hash") == "#/"
+    assert page.locator(CHILD_TARGETS).count() == 0          # nothing for him to tap
+    expect(page.locator(".goodnight .parent-corner")).to_have_count(1)
+    # Nothing he can reach leaves it: a reload, another address, the parent address without the hold,
+    # a tap on the gear.
+    page.reload()
+    _ready(page)
+    _screen_is(page, "goodnight")
+    for h in ["#/draw", "#/area/letters/0", "#/parent"]:
+        page.evaluate(f"location.hash = '{h}'")
+        page.wait_for_function("location.hash === '#/' && document.querySelector('#app').dataset.screen === 'goodnight'")
+    page.locator(".parent-corner").click()
+    page.wait_for_timeout(300)
+    _screen_is(page, "goodnight")
+    # The parent hold ends it; Home and its buttons are as before.
+    _open_parent(page)
+    assert page.evaluate("sessionStorage.getItem('toddler.lastone.v1')") is None
+    page.locator('[data-act="done"]').click()
+    _screen_is(page, "home")
+    expect(page.locator(".release-tag")).not_to_contain_text("last one")
+    _open_trace(page)
+    expect(page.locator('[data-act="home"]')).to_have_attribute("aria-label", "Home")
+    _trace(page)
+    expect(page.locator(".trace.last-done")).to_have_count(0)
+    expect(page.locator('[data-act="restart"]')).to_be_visible()
+
+
+def test_last_one_starts_only_at_a_home_tile_and_ends_only_at_the_moon(server, page):
+    _home(page, server)
+    _set_last_one(page)
+    # An address that isn't a Home tile (history, a saved link) doesn't start it...
+    page.evaluate("location.hash = '#/draw'")
+    _screen_is(page, "draw")
+    expect(page.locator('[data-act="home"]')).to_have_attribute("aria-label", "Home")
+    page.locator('[data-act="home"]').click()
+    _screen_is(page, "home")
+    page.locator('.tile[data-area="draw"]').click()            # ...his tap on a tile does
+    _screen_is(page, "draw")
+    expect(page.locator('[data-act="home"]')).to_have_attribute("aria-label", "Goodnight")
+    # Reaching Home some other way doesn't end it: only the moon does.
+    page.evaluate("location.hash = '#/'")
+    _screen_is(page, "home")
+    page.locator('.tile[data-area="letters"]').click()
+    _screen_is(page, "area")
+    page.locator('[data-act="home"]').click()
+    _screen_is(page, "goodnight")
+
+
+def test_a_resting_hand_neither_starts_nor_ends_last_one(server, page):
+    _home(page, server)
+    _set_last_one(page)
+    hand = _Hand(page)
+    state = "sessionStorage.getItem('toddler.lastone.v1')"
+    tile = _centre(page, '.tile[data-area="draw"]')
+    hand.hover(tile[0] + 300, tile[1])                         # the Pencil hovering nearby (on screen)
+    hand.tap(*tile)                                            # a hand on the tile: nothing
+    page.wait_for_timeout(300)
+    assert page.evaluate(state) == "armed"
+    _screen_is(page, "home")
+    page.wait_for_timeout(1600)                                # the Pencil was put down: a finger works
+    hand.tap(*tile)
+    _screen_is(page, "draw")
+    assert page.evaluate(state) == "out"
+    moon = _centre(page, '[data-act="home"]')
+    hand.hover(moon[0] + 300, moon[1] + 300)
+    hand.tap(*moon)                                            # a hand on the moon: nothing
+    page.wait_for_timeout(300)
+    assert page.evaluate(state) == "out"
+    _screen_is(page, "draw")
+    page.wait_for_timeout(1600)
+    hand.tap(*moon)
+    _screen_is(page, "goodnight")
+    assert page.evaluate(state) == "asleep"
+
+
+def test_last_one_after_a_puzzle_leaves_only_the_moon(server, page):
+    _home(page, server)
+    photo = _add_photo(page)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({pieces: 4}))")
+    page.evaluate("location.hash = '#/area/letters/0'")         # Home again, with the Puzzles tile
+    page.evaluate("location.hash = '#/'")
+    _screen_is(page, "home")
+    _set_last_one(page)
+    page.locator('.tile[data-area="puzzles"]').click()
+    page.locator(f'.photo-tile[data-photo="{photo}"]').click()
+    page.wait_for_function("window.__puzzle?.ready()")
+    expect(page.locator('[data-act="home"]')).to_have_attribute("aria-label", "Goodnight")
+    hand = _Hand(page)
+    for i in range(4):
+        p = _pieces(page)[i]
+        _drag_exposed(page, hand, p, p["home"]["x"], p["home"]["y"])
+    assert page.evaluate("window.__puzzle.done()")
+    expect(page.locator(".puzzle.last-done")).to_have_count(1)
+    expect(page.locator('[data-act="back"]')).not_to_be_visible()
+    expect(page.locator('[data-act="restart"]')).not_to_be_visible()
+    _photo_fills_tray(page)                                     # the finished photo stays to look at
+    page.locator('[data-act="home"]').click()
+    _screen_is(page, "goodnight")
+
 
 def test_free_puzzle_pieces_join_each_other_and_move_together(server, page):
     page.add_init_script("window.__plays = []; window.__clicks = []")
@@ -1232,7 +1370,7 @@ def test_free_puzzle_pieces_join_each_other_and_move_together(server, page):
     assert _pieces(page)[0]["x"] == pytest.approx(first["x"], abs=0.5)   # finished: it stays
 
 
-def _turned_puzzle(page, server, *, free=False, parent=False):
+def _turned_puzzle(page, server, *, free=False, parent=False, last_one=False):
     page.add_init_script("window.__clicks = []; window.__plays = []")
     _home(page, server)
     photo = _add_photo(page)
@@ -1247,6 +1385,8 @@ def _turned_puzzle(page, server, *, free=False, parent=False):
     else:
         page.evaluate("s => localStorage.setItem('toddler.settings.v1', JSON.stringify(s))",
                       {"turn": "on", "pieces": 4, "join": "free" if free else "frame"})
+    if last_one:                                              # he picked this puzzle on Last one
+        page.evaluate("sessionStorage.setItem('toddler.lastone.v1', 'out')")
     page.evaluate(f"location.hash = '#/puzzle/{photo}'")
     page.wait_for_function("window.__puzzle?.ready()")
     return _Hand(page)
@@ -1491,7 +1631,7 @@ def test_free_puzzle_rejects_mixed_turns_and_a_gliding_group_can_be_grabbed(serv
 
 
 def test_sideways_neighbours_click_together_and_group_taps_finish_the_photo(server, page):
-    hand = _turned_puzzle(page, server, free=True)
+    hand = _turned_puzzle(page, server, free=True, last_one=True)
     board = page.evaluate("window.__puzzle.board()")
     cx, cy = board["x"] + board["w"] / 2, board["y"] + board["h"] / 2
     # Assemble away from the frame's usual spot, rotated 90 degrees about the photo centre.
@@ -1547,6 +1687,17 @@ def test_sideways_neighbours_click_together_and_group_taps_finish_the_photo(serv
     hand.tap(*_centre_of(after[0]))
     assert _pieces(page) == after
     assert len(page.evaluate("window.__clicks")) == 3
+    # On Last one, the turn that finished it leaves only the moon, also once the iPad is turned and back.
+    expect(page.locator(".puzzle.last-done")).to_have_count(1)
+    for viewport in (None, PORTRAIT, LANDSCAPE):
+        if viewport:
+            before = page.evaluate("window.__puzzle.board()")
+            page.set_viewport_size(viewport)
+            page.wait_for_function("w => { const b = __puzzle.board(); return b.w !== w; }", arg=before["w"])
+        expect(page.locator('[data-act="home"]')).to_have_attribute("aria-label", "Goodnight")
+        expect(page.locator('[data-act="home"]')).to_be_visible()
+        expect(page.locator('[data-act="back"]')).not_to_be_visible()
+        expect(page.locator('[data-act="restart"]')).not_to_be_visible()
 
 
 def _check_all_out(page, count):

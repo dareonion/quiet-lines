@@ -28,14 +28,14 @@ children of about 2 to 4. It runs two ways from one codebase:
    (the owner's choice on 2026-11-30, when every piece was asked to be out at once). Targets are at
    least 88 pt with wide spacing; for a puzzle piece that means its body, since overlapping pieces
    can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
-   over without an adult.
+   over without an adult, except at the end of Last one, which a parent sets (Content decisions).
 6. No fail states. Ink always appears, and ink off the path fades out. There is no "wrong" sound,
    and the child can make marks freely whether or not a trace completes.
 7. No network calls during lessons, and no ads, external links, accounts or analytics. The only
    network use is installing and checking for updates.
 8. The parent area sits behind a 3-second press-and-hold on a small corner icon. Use iPadOS Guided
    Access, which has its own time limit, to keep the child in the app and to end sessions. The app
-   has no timer of its own.
+   has no timer of its own; its Last one button ends a session at a finished activity instead.
 
 Basis (inference from commonly cited OT pre-writing norms, Beery VMI): vertical line about 2 y,
 horizontal about 2.5 y, circle about 3 y, cross about 4 y, square and triangle 4.5–5 y. Tracing is
@@ -82,6 +82,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (`app/js/resized.js`), not on the window's resize event. Turning the iPad can fire that event before the
   page has its new size, with none once it settles (2026-11-30: a puzzle turned back to landscape was dealt
   for the portrait height, some pieces out of sight).
+- Last one (`app/js/lastone.js`, `app/js/screens/goodnight.js`, `app/js/hold.js` for the parent hold that
+  Home and the goodnight screen share): its state is in sessionStorage and changes only on taps, never on a
+  route (Content decisions).
 - `app/debug/glyphs.html` is the contact sheet: every glyph with numbered starts and direction arrows.
   It isn't part of the offline release.
 - `src/toddler_ipad/`: FastAPI. Serves `app/` at `/`, the release-stamped `/sw.js`, `/release.json`,
@@ -191,7 +194,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     the piece.
   - **The end:** once the photo is whole and upright, the seams fade and the photo grows to fill the
     tray, 12 pt in from its nearer edges (both 300 ms from the drop or tap that finished it; asked for on
-    2026-11-29). Home, Back and Start over stay. The pieces then give way to the photo under them, drawn
+    2026-11-29). Home, Back and Start over stay (with Last one, only the moon). The pieces then give way to the photo under them, drawn
     at the grown size, so it is sharp and seamless.
   - **Sound:** a light click as a piece lands in place or joins another (asked for on 2026-11-28; a
     parent setting turns it off). It is calm rule 3's one soft tone, after the child's own drop, never
@@ -255,6 +258,21 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     counting's last tap. No mark and no other sound for the others, no score, no auto-advance.
   - A self-hosted copy offers a question only when its prompt, sound and three pictures are
     recorded; otherwise the card has no ear button, and a saved quiz address opens the card.
+- Last one (asked for on 2026-12-01: the owner's child gets angry when the iPad is taken away). The
+  basis is one diary study (Hiniker et al., CHI 2016; parent-rated): endings went easier as a routine
+  and when the technology ended things rather than a parent.
+  - **Setting it:** a button at the top of the parent area, which goes straight back to Home for the
+    child to pick. The parent gear is only on Home, so mid-activity the parent goes Home first.
+  - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle
+    or trace hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
+    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing): the moon is their end.
+  - **Goodnight:** the moon shows a still crescent on the paper, with no sound and nothing to tap.
+    Nothing moves on by itself: the child taps the tile and the moon. Only the parent hold leaves it
+    (opening the parent area turns Last one off), or closing the app.
+  - **State:** in sessionStorage (memory where storage throws, which a reload then loses). It changes
+    only on those taps, never on a route, so history, a reload or a screen's own redirect can't start
+    or end it. While it's on, Home's corner tag adds "· last one".
+  - No voice yet: there's no "bye bye" clip.
 
 ## Voices (2026-11-22/23)
 
@@ -333,7 +351,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 uv run toddler-ipad            # serves on $PORT (8019, from .envrc); set TODDLER_APP_DIR=app for dev
 uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): about
     # 1.5 min, in parallel (pytest-xdist, a worker per core up to 8); `-n 0` runs serially (about 9 min)
-node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw),
+node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one),
     # plus every traceable glyph traced 3 ways
 scripts/deploy.sh              # tests, then snapshot and switch the self-hosted server (scripts/rollback.sh undoes)
 uv run toddler-ipad-build site --voices voices [--preview]   # the static site for GitHub Pages

@@ -2,10 +2,9 @@ import { icons } from '../icons.js';
 import { AREAS } from '../areas.js';
 import { hasClip } from '../audio.js';
 import { availableActivities } from '../play.js';
-import { palm } from '../pen.js';
+import { holdToOpen } from '../hold.js';
+import { lastOne } from '../lastone.js';
 import { loadPhotos, photoList } from '../photos.js';
-
-const HOLD_MS = 3000;
 
 /** Home offers Number play once an activity can speak, and Puzzles once there are photos. */
 export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
@@ -35,27 +34,12 @@ export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
   if (grid.children.length === 7) grid.classList.add('seven-tiles');
 
   // Parents: press and hold the gear for 3 s, without sliding off it. A tap does nothing.
-  const gear = el.querySelector('.parent-corner');
-  let timer = null;
-  const cancel = () => { clearTimeout(timer); timer = null; };
-  gear.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    cancel();
-    if (palm.isPalm(e.pointerId)) return;      // a hand resting while the Pencil is in use (pen.js)
-    const id = e.pointerId;
-    // Touch pointers are implicitly captured, so pointerleave wouldn't fire when the finger
-    // slides away: release the capture, and also check the position on every move.
-    if (gear.hasPointerCapture?.(e.pointerId)) gear.releasePointerCapture(e.pointerId);
-    timer = setTimeout(() => { timer = null; if (!palm.isPalm(id)) openParent(); }, HOLD_MS);
-  });
-  gear.addEventListener('pointermove', (e) => {
-    const r = gear.getBoundingClientRect();
-    if (e.clientX < r.left - 8 || e.clientX > r.right + 8 || e.clientY < r.top - 8 || e.clientY > r.bottom + 8) cancel();
-  });
-  for (const t of ['pointerup', 'pointercancel', 'pointerleave']) gear.addEventListener(t, cancel);
+  const unHold = holdToOpen(el.querySelector('.parent-corner'), openParent);
 
-  // A tiny tag for parents: the release, and ✓ once this copy works offline.
+  // A tiny tag for parents: the release, and ✓ once this copy works offline. "· last one" while Last
+  // one is set (lastone.js), so the parent can see it took.
   const tag = el.querySelector('.release-tag');
+  const lastOneSet = ['armed', 'out'].includes(lastOne());
   const show = (s) => {
     const id = s.release ? s.release.slice(0, 6) : '';
     // ✓ only inside the Home Screen app: a Safari tab's offline copy isn't the app's.
@@ -63,11 +47,11 @@ export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
     // so a parent doesn't wait on "…" for something that has stopped. The parent screen explains.
     const stopped = !s.installing && !s.waiting && !s.switching && s.lastCheck === 'failed';
     const mark = !s.standalone ? ' (browser tab)' : s.controlled && !s.installing ? ' ✓' : stopped ? ' !' : ' …';
-    tag.textContent = `${id}${mark}`;
+    tag.textContent = `${id}${mark}${lastOneSet ? ' · last one' : ''}`;
   };
   show(swStatus());
   const off = onSwStatus(show);
 
   root.append(el);
-  return () => { cancel(); off(); };
+  return () => { unHold(); off(); };
 }

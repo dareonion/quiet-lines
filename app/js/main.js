@@ -18,6 +18,8 @@ import { loadPhotos } from './photos.js';
 import { loadGlyphs } from './glyph.js';
 import { AREAS } from './areas.js';
 import { installPalmGuard } from './pen.js';
+import { act, installLastOne, lastOne, markScreen } from './lastone.js';
+import { renderGoodnight } from './screens/goodnight.js';
 
 const root = document.getElementById('app');
 let cleanup = () => {};
@@ -149,6 +151,14 @@ document.addEventListener('pointerup', unlock, { capture: true });
 document.addEventListener('touchend', unlock, { capture: true, passive: true });
 // Apple Pencil: a hand resting on the screen draws nothing and presses nothing (pen.js).
 installPalmGuard();
+// Last one watches for his tile and moon taps; after the palm guard, so a hand's tap doesn't count.
+installLastOne();
+// Safari's back-forward cache can bring back an earlier page of this tab, with its screen drawn for an
+// older Last one (a house where there should be a moon, or a lesson after goodnight): draw it again.
+let shownLastOne = null;   // Last one's state when the current screen was drawn (route)
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && ctx && lastOne() !== shownLastOne) route();
+});
 
 // ---------- routing ----------
 export function go(hash) {
@@ -178,12 +188,18 @@ function route() {
   if (screen === 'parent' && !parentUnlocked) { location.replace('#/'); return; }
   parentUnlocked = false;
   if (reloadOnHome && onHome() && !registration?.waiting) { location.reload(); return; }
+  // Opening the parent area (only the hold gets here) ends Last one, whatever its state. Asleep, every
+  // other address shows the goodnight screen, at Home's address, where an update can still take over.
+  if (screen === 'parent') act('parent');
+  const asleep = lastOne() === 'asleep';
+  if (asleep && !onHome()) { location.replace('#/'); return; }
   cleanup();
   cleanup = () => {};
   root.replaceChildren();
   const item = id && CATALOG_ROUTES.has(screen) ? ctx.catalog.items.find((i) => i.id === decoded(id)) : null;
   const args = { ...ctx, item, go, sayNow: takePrompt(location.hash) };
-  if (screen === 'card' && item) cleanup = renderCard(root, args);
+  if (asleep) cleanup = renderGoodnight(root, { openParent });
+  else if (screen === 'card' && item) cleanup = renderCard(root, args);
   else if (screen === 'trace' && item?.trace && item?.glyph) cleanup = renderTrace(root, { ...args, lower: page === 'lower' });
   else if (screen === 'quiz' && item?.kind === 'letter') cleanup = renderQuiz(root, args);
   else if (screen === 'area' && AREAS.some((a) => a.id === id && a.kind)) cleanup = renderPicker(root, { ...args, areaId: id, page: Number(page) || 0 });
@@ -196,7 +212,9 @@ function route() {
   else if (screen === 'puzzle' && id) cleanup = renderPuzzle(root, { go, id: decoded(id) });
   else if (screen === 'parent') cleanup = renderParent(root, { ...args, go: leaveParent, swStatus, onSwStatus, checkForUpdate });
   else cleanup = renderHome(root, { ...args, openParent, swStatus, onSwStatus });
-  root.dataset.screen = screen || 'home';
+  root.dataset.screen = asleep ? 'goodnight' : screen || 'home';
+  markScreen(root);   // while he's out on his last one, Home buttons are the moon
+  shownLastOne = lastOne();
   if (onHome()) maybeTakeOver();
 }
 

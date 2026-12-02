@@ -4,6 +4,7 @@ import { pageOf } from '../areas.js';
 import { palm } from '../pen.js';
 import { whenResized } from '../resized.js';
 import { getSettings } from '../settings.js';
+import { finished } from '../lastone.js';
 import { photoImage, photoList } from '../photos.js';
 import { cut, grid } from '../jigsaw/cut.js';
 import {
@@ -178,6 +179,7 @@ export function renderPuzzle(root, { go, id }) {
     // pieces give way to the whole photo, drawn at that size.
     layer.style.transform = done ? grown(at) : '';
     el.classList.toggle('done', done);
+    if (done) finished(el);   // Last one: only the moon is left (lastone.js)
   }
   const placeGroup = (i) => { for (const j of groupOf(state, i)) place(j); };
 

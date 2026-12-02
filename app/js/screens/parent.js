@@ -1,6 +1,7 @@
 import { playSequence, selectedVoice, silence } from '../audio.js';
 import { getSettings, saveSettings } from '../settings.js';
 import { mountParentPhotos } from './parent-photos.js';
+import { act } from '../lastone.js';
 
 /** Parent area (behind the 3-second hold): offline status and settings. */
 export function renderParent(root, { go, release, catalog, swStatus, onSwStatus, checkForUpdate }) {
@@ -9,6 +10,11 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
   el.innerHTML = `
     <div class="parent-body">
       <h1>For parents</h1>
+      <button class="pbtn lastone" data-act="lastone">Last one</button>
+      <p class="voice-note">Tap it, then tell your child the next thing is the last one. Home comes back
+        for them to choose. After that, the Home button is a moon, and when a puzzle or trace is finished
+        the moon is the only button left. Tapping it shows a goodnight screen, which stays until you hold
+        the corner again or the app is closed. Opening this screen turns Last one off.</p>
       <p class="status" data-role="status"></p>
       <button class="pbtn" data-act="update">Check for an update</button>
       <h2>Say numbers and shapes in</h2>
@@ -159,8 +165,13 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
   });
   const done = el.querySelector('[data-act="done"]');
   done.addEventListener('click', () => { if (!done.disabled) go('#/'); });
-  // While photos are being added, Done waits: leaving would stop the import part-way.
-  const unPhotos = mountParentPhotos(el.querySelector('[data-role="photos"]'), { busy: (on) => { done.disabled = on; } });
+  // Last one (lastone.js): set it and go straight back to Home, where the child picks.
+  const lastBtn = el.querySelector('[data-act="lastone"]');
+  lastBtn.addEventListener('click', () => { if (!lastBtn.disabled) { act('arm'); go('#/'); } });
+  // While photos are being added or removed, both ways out wait: leaving would stop it part-way.
+  const unPhotos = mountParentPhotos(el.querySelector('[data-role="photos"]'), {
+    busy: (on) => { done.disabled = on; lastBtn.disabled = on; },
+  });
   root.append(el);
   return () => { off(); unPhotos(); silence(); };
 }

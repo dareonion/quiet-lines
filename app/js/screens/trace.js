@@ -3,6 +3,7 @@ import { playSequence, silence } from '../audio.js';
 import { clipsToSay, getSettings } from '../settings.js';
 import { TraceSurface } from '../trace/surface.js';
 import { resolveGlyph } from '../glyph.js';
+import { finished } from '../lastone.js';
 
 /** Trace screen: the glyph's faint guide, a start dot, Home, back, and Start over. */
 export function renderTrace(root, { item, glyphs, go, lower = false }) {
@@ -27,7 +28,7 @@ export function renderTrace(root, { item, glyphs, go, lower = false }) {
   const surface = new TraceSurface(el.querySelector('canvas'), glyph, {
     mode: getSettings().ease,
     free: item.kind === 'shape',   // shapes have no handwriting order or direction
-    onComplete: () => playSequence(clipsToSay(item)),
+    onComplete: () => { finished(el); playSequence(clipsToSay(item)); },   // Last one: only the moon is left
   });
   el.querySelector('[data-act="restart"]').addEventListener('click', () => { silence(); surface.restart(); });
   // Exposed for the Playwright tests (scripted traces read the stroke geometry).
