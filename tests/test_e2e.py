@@ -1840,7 +1840,8 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
               "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
-              "#/area/numbers/1", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond"]:
+              "#/area/numbers/1", "#/card/num.30", "#/area/numbers/2", "#/trace/num.28",
+              "#/play", "#/play/dots", "#/play/bowl", "#/play/pond"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
         if h.startswith("#/puzzle/"):
@@ -1876,6 +1877,30 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         assert not small, f"{h}: under 88 pt: {small}"
         off = [b for b in boxes if b["r"] > vp["width"] + 0.5 or b["b"] > vp["height"] + 0.5]
         assert not off, f"{h}: off screen: {off}"
+        if h == "#/card/num.30":
+            assert sum("count-obj" in b["c"].split() for b in boxes) == 30, boxes
+
+    # Bear asks for up to 15: seventeen strawberries, all in the supply and then all in the bowl.
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({bowl: 15}))")
+    page.evaluate("location.hash = '#/'")
+    page.evaluate("location.hash = '#/play/bowl'")
+    page.wait_for_selector(".berry-supply .berry")
+    for moved in (False, True):
+        if moved:
+            for _ in range(17):
+                page.locator(".berry-supply .berry").first.click()
+            expect(page.locator(".berry-bowl .berry")).to_have_count(17)
+        boxes = page.evaluate(
+            """(sel) => [...document.querySelectorAll(sel)].map(e => { const r = e.getBoundingClientRect();
+                 return {c: e.className, w: r.width, h: r.height, l: r.left, t: r.top, r: r.right, b: r.bottom}; })""",
+            CHILD_TARGETS,
+        )
+        assert sum("berry" in b["c"].split() for b in boxes) == 17, boxes
+        bad = [b for b in boxes if b["w"] < 87.5 or b["h"] < 87.5 or b["l"] < -0.5 or b["t"] < -0.5
+               or b["r"] > vp["width"] + 0.5 or b["b"] > vp["height"] + 0.5]
+        assert not bad, f"bowl of 15 (moved={moved}): {bad}"
+        bowl, supply = page.locator(".berry-bowl").bounding_box(), page.locator(".berry-supply").bounding_box()
+        assert bowl["y"] + bowl["height"] <= supply["y"] + 0.5                 # the bowl stays above the supply
 
     page.evaluate("import('./js/settings.js').then(m => m.saveSettings({turn: 'on', pieces: 12}))")
     page.evaluate(f"location.hash = '#/puzzle/{photo}'")
@@ -2295,6 +2320,46 @@ def test_teens_count_the_first_ten_then_say_ten_and_some_more(server, page):
 
 
 @static_host
+def test_twenties_count_ten_by_ten_then_say_twenty_and_some_more(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.goto(server["base"] + "/#/area/numbers/2")
+    _ready(page)
+    expect(page.locator(".item-tile")).to_have_count(10)          # 21–30 on the third page
+    expect(page.locator('[data-act="next"]')).to_be_hidden()       # the last page
+    page.goto(server["base"] + "/#/card/num.23")
+    _ready(page)
+    page.evaluate("window.__plays = []")
+    frames = page.locator(".ten-frame")
+    expect(frames).to_have_count(3)
+    objs = [frames.nth(k).locator(".count-obj") for k in range(3)]
+    assert [o.count() for o in objs] == [10, 10, 3]
+    objs[2].first.click(force=True)                               # the later tens wait: nothing
+    objs[1].first.click(force=True)
+    assert page.evaluate("window.__plays") == [] and page.locator(".count-obj.counted").count() == 0
+    for i in range(10):
+        objs[0].nth(i).click()
+    expect(frames.nth(0)).to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    assert not objs[1].first.is_disabled() and all(objs[2].nth(i).is_disabled() for i in range(3))
+    for i in range(10):
+        objs[1].nth(i).click()
+    expect(frames.nth(1)).to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    assert not any(objs[2].nth(i).is_disabled() for i in range(3))
+    expect(frames.nth(2)).not_to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    for i in range(3):
+        objs[2].nth(i).click()
+    plays = _plays_en(page)
+    assert plays[:22] == [[f"num.{k}.en"] for k in range(1, 23)]
+    assert plays[22] == ["tens.23.en", "count.23.en"]             # "twenty and three more… twenty-three cupcakes"
+    objs[0].nth(5).click()                                        # done: any object says it all again
+    assert _plays_en(page)[-1] == ["tens.23.en", "count.23.en"]
+    page.locator('[data-act="recount"]').click()                  # count again: one ten open, the rest waiting
+    expect(page.locator(".count-obj.counted")).to_have_count(0)
+    assert page.locator(".group-of-ten").count() == 0 and page.locator(".count-obj:disabled").count() == 13
+
+
+@static_host
 def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page):
     page.add_init_script("window.__plays = []; window.__started = []")
     _home(page, server)
@@ -2318,13 +2383,16 @@ def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page
         assert _plays_en(page)[-1] == [f"num.{k}.en"]              # the running count
     counting = lambda k: [f"num.{j}.en" for j in range(1, k + 1)]  # noqa: E731
     # Bear takes the bowl: he counts it aloud, marking each strawberry, and names the total. A match
-    # fills the bowl as the total is said.
+    # fills Bear, his sign and the bowl as the total is said, and he says "Just right. Thank you!"
+    found = re.compile(r"\bfound\b")
     page.locator('[data-act="bear"]').click()
-    assert _plays_en(page)[-1] == counting(n) + [f"bowl.has.{n}.en"]
-    expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
+    assert _plays_en(page)[-1] == counting(n) + [f"bowl.has.{n}.en", "bowl.right.en"]
+    for part in (".berry-bowl", '[data-act="bear"]', '[data-act="sign"]'):
+        expect(page.locator(part)).to_have_class(found)
     expect(page.locator(".berry-bowl .berry.counted")).to_have_count(n)
     page.locator(".berry-bowl .berry").first.click()              # one back: no longer a match
-    expect(page.locator(".berry-bowl")).not_to_have_class(re.compile(r"\bfound\b"))
+    for part in (".berry-bowl", '[data-act="bear"]', '[data-act="sign"]'):
+        expect(page.locator(part)).not_to_have_class(found)
     assert page.locator(".berry.counted").count() == 0            # a change clears Bear's count
     page.locator('[data-act="bear"]').click()                     # too few: he counts, then asks again
     assert _plays_en(page)[-1] == counting(n - 1) + [f"bowl.has.{n - 1}.en", f"bowl.ask.{n}.en"]
@@ -2340,16 +2408,19 @@ def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page
     page.wait_for_function(f"window.__started.slice({before}).some((id) => id.endsWith('bowl.ask.{n}.en'))")
     started = [s.split("/")[-1] for s in page.evaluate("window.__started")[before:]]
     assert started[-len(expected):] == expected
-    assert page.locator(".berry-bowl .berry.counted").count() == n + 1 and page.locator(".berry-bowl.found").count() == 0
+    assert page.locator(".berry-bowl .berry.counted").count() == n + 1 and page.locator(".found").count() == 0
     page.locator(".berry-bowl .berry").first.click()              # back to the match
     page.locator('[data-act="bear"]').click()
-    expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
+    expect(page.locator(".berry-bowl")).to_have_class(found)
     before = page.evaluate("window.__started.length")
     page.locator('[data-act="bear"]').click()                     # handed over again: counts afresh
-    assert page.locator(".berry-bowl.found").count() == 0         # unfilled until the new total
+    assert page.locator(".found").count() == 0                    # unfilled until the new total
     page.wait_for_function(f"window.__started.slice({before}).some((id) => id.endsWith('bowl.has.{n}.en'))")
-    assert [s.split("/")[-1] for s in page.evaluate("window.__started")[before:]][-(n + 1):] == counting(n) + [f"bowl.has.{n}.en"]
-    expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
+    expect(page.locator(".berry-bowl")).to_have_class(found)
+    page.wait_for_function(f"window.__started.slice({before}).some((id) => id.endsWith('bowl.right.en'))")
+    started = [s.split("/")[-1] for s in page.evaluate("window.__started")[before:]]
+    assert started[-(n + 2):] == counting(n) + [f"bowl.has.{n}.en", "bowl.right.en"]
+    expect(page.locator(".found")).to_have_count(3)                # Bear, his sign and the bowl
     page.locator('[data-act="sign"]').click()                     # the sign repeats the request
     assert _plays_en(page)[-1] == [f"bowl.ask.{n}.en"]
     page.locator('[data-act="next"]').click()                     # a new round: an empty bowl

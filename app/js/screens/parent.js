@@ -23,11 +23,12 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       </div>
       <h2>Bear asks for up to</h2>
       <div class="seg" data-setting="bowl" data-number>
-        <button data-value="3">3</button><button data-value="5">5</button><button data-value="10">10</button>
+        <button data-value="3">3</button><button data-value="5">5</button><button data-value="10">10</button><button data-value="15">15</button>
       </div>
       <p class="voice-note">In Bear's bowl, tap a strawberry to put it in the bowl (or back), then tap
         Bear to give him the bowl. He counts the strawberries aloud and says how many he has. When it's
-        what he asked for, the bowl turns green; if not, he asks again.</p>
+        what he asked for, Bear, his number and the bowl turn green and he says “Just right. Thank
+        you!”; if not, he asks again. There are always two more strawberries than the largest number.</p>
       <h2>Tracing</h2>
       <div class="seg" data-setting="ease">
         <button data-value="easy">Easy (either direction, wide)</button><button data-value="normal">Normal</button>
@@ -100,16 +101,16 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       row.append(button);
     }
     // A voice without some words (YunJhe) plays those in the default voice: say which. The number
-    // work (11–20 and Number play, made in the default voices only) is named as one thing.
+    // work (11–30 and Number play, made in the default voices only) is named as one thing.
     const [defaultId, defaultPack] = packs[0];
-    const numberWork = (clip) => /^(teen|bowl|pond|ducks)\./.test(clip) || /^(num|count)\.(1[1-9]|20)\./.test(clip);
+    const numberWork = (clip) => /^(teen|tens|bowl|pond|ducks)\./.test(clip) || /^(num|count)\.(1[1-9]|2[0-9]|30)\./.test(clip);
     const gaps = packs.slice(1).map(([id, pack]) => {
       const missing = Object.keys(release.clips).filter((key) => key.startsWith(defaultId + '/'))
         .map((key) => key.slice(defaultId.length + 1)).filter((clip) => !release.clips[`${id}/${clip}`]);
       const parts = [];
       const words = missing.filter((clip) => !numberWork(clip)).map((clip) => catalog?.clips?.[clip]?.text).filter(Boolean);
       if (words.length) parts.push(words.join(' '));
-      if (missing.some(numberWork)) parts.push('the numbers 11–20 and Number play');
+      if (missing.some(numberWork)) parts.push('the numbers 11–30 and Number play');
       return parts.length ? `With ${pack.label.split(' (')[0]}, ${parts.join(', ')} are in ${defaultPack.label.split(' (')[0]}'s voice.` : '';
     }).filter(Boolean);
     el.querySelector('.note').before(heading, row);

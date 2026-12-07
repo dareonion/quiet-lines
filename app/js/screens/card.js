@@ -29,6 +29,7 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
       : `<button class="round trace-btn" data-act="trace" aria-label="Trace it">${icons.trace}</button>`;
   const el = document.createElement('section');
   el.className = `screen card card-${item.kind}`;
+  if (item.kind === 'number' && countOf(item) > 20) el.classList.add('three-tens');   // three frames: a smaller numeral
   el.innerHTML = `
     <div class="bar">
       <div class="bar-group">
@@ -104,8 +105,9 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
 }
 
 /**
- * Count each object once. For 11–20, finish the first ten before touching the second frame.
- * The last object says the whole set, and any object repeats it until the child starts again.
+ * Count each object once. Above ten, finish each ten before touching the next frame (11–20 have
+ * two frames, 21–30 three). The last object says the whole set, and any object repeats it until the
+ * child starts again.
  */
 const countOf = (item) => Number(item.glyph.split(':')[1]);
 
@@ -135,9 +137,11 @@ function renderCounting(box, item) {
         if (obj.classList.contains('counted')) return;
         obj.classList.add('counted');
         counted++;
-        if (counted === 10 && frames.length === 2) {
-          frames[0].classList.add('group-of-ten');
-          for (const next of frames[1].querySelectorAll('button')) next.disabled = false;
+        // A ten is done and another frame waits: outline the ten as a group and open the next.
+        const next = frames[counted / 10];
+        if (counted % 10 === 0 && next) {
+          frames[counted / 10 - 1].classList.add('group-of-ten');
+          for (const b of next.querySelectorAll('button')) b.disabled = false;
         }
         playSequence(counted === n ? countDoneClips(item, n, hasClip) : countClips(counted));
       });
@@ -146,5 +150,6 @@ function renderCounting(box, item) {
     frames.push(frame);
   }
   box.classList.toggle('two-frames', frames.length === 2);
+  box.classList.toggle('three-frames', frames.length === 3);
   box.append(...frames);
 }

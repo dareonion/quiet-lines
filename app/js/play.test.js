@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { availableActivities, bowlLimit, changeDucks, dealDots, duckAmount, requestDeck, supplySize } from './play.js';
+import { availableActivities, berryGrid, bowlLimit, changeDucks, dealDots, duckAmount, requestDeck, supplySize } from './play.js';
 import { armPrompt, takePrompt } from './prompt.js';
 import { seeded } from './random.js';
 
@@ -28,7 +28,8 @@ test('six cards cover the quantities and arrangements, with clear space around e
 test('each bowl limit has two spare berries and a shuffled cycle without immediate repeats', () => {
   const random = seeded('bowl');
   assert.equal(bowlLimit({}), 5);
-  for (const [limit, supply] of [[3, 5], [5, 7], [10, 12]]) {
+  assert.equal(bowlLimit({ bowl: 20 }), 5);   // not a choice: back to the default
+  for (const [limit, supply] of [[3, 5], [5, 7], [10, 12], [15, 17]]) {
     assert.equal(bowlLimit({ bowl: limit }), limit);
     assert.equal(supplySize(limit), supply);
     let previous;
@@ -37,6 +38,18 @@ test('each bowl limit has two spare berries and a shuffled cycle without immedia
       assert.deepEqual([...deck].sort((a, b) => a - b), Array.from({ length: limit }, (_, i) => i + 1));
       assert.notEqual(deck[0], previous);
       previous = deck.at(-1);
+    }
+  }
+});
+
+test('each tray has a place for every strawberry, in rows that fit a wide and a tall iPad', () => {
+  assert.deepEqual(berryGrid(5), { wide: [5, 1], tall: [5, 1] });
+  assert.deepEqual(berryGrid(7), { wide: [4, 2], tall: [4, 2] });
+  assert.deepEqual(berryGrid(12), { wide: [6, 2], tall: [6, 2] });
+  assert.deepEqual(berryGrid(17), { wide: [9, 2], tall: [6, 3] });
+  for (const supply of [5, 7, 12, 17]) {
+    for (const [cols, rows] of Object.values(berryGrid(supply))) {
+      assert.ok(cols * rows >= supply && cols * (rows - 1) < supply, `${supply}: ${cols} × ${rows}`);
     }
   }
 });
@@ -61,6 +74,12 @@ test('activities require all reachable clips in each selected language, includin
   assert.deepEqual(availableActivities((id) => id !== 'num.5.en', en), ['pond']);
   assert.deepEqual(availableActivities((id) => id !== 'count.3.zh', both), ['dots', 'bowl']);
   assert.deepEqual(availableActivities((id) => id !== 'num.12.en', { ...en, bowl: 10 }), ['dots', 'pond']);
+  for (const missing of ['bowl.ask.15.en', 'bowl.has.17.en', 'num.17.en']) {
+    assert.deepEqual(availableActivities((id) => id.endsWith('.en') && id !== missing, { ...en, bowl: 15 }), ['dots', 'pond']);
+    assert.deepEqual(availableActivities((id) => id.endsWith('.en') && id !== missing, { ...en, bowl: 10 }), ['dots', 'bowl', 'pond']);
+  }
+  // "Just right. Thank you!" is a nicety: a copy that hasn't recorded it still offers Bear's bowl.
+  assert.deepEqual(availableActivities((id) => id.endsWith('.en') && !id.startsWith('bowl.right'), en), ['dots', 'bowl', 'pond']);
 });
 
 test('only the tapped destination speaks, and a history visit stays quiet', () => {

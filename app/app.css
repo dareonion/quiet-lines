@@ -436,9 +436,19 @@ button {
   .home-grid.seven-tiles .tile { width: min(27vw, 22vh, 215px); }
 }
 
-.two-frames { display: grid; gap: 16px; }
-.two-frames .ten-frame { transition: border-color 200ms ease-out; }
-.two-frames .group-of-ten { border-color: var(--done); }
+.two-frames, .three-frames { display: grid; gap: 16px; }
+.two-frames .ten-frame, .three-frames .ten-frame { transition: border-color 200ms ease-out; }
+.two-frames .group-of-ten, .three-frames .group-of-ten { border-color: var(--done); }
+/* 21–30: three frames stand side by side, each two across and five down (a ten as a column), so
+   thirty objects fit at 88 pt in either orientation, with a smaller numeral beside or above them. */
+.three-frames { grid-auto-flow: column; gap: 14px; }
+.three-frames .ten-frame { grid-template-columns: repeat(2, max(88px, min(9vw, 12vh, 104px))); padding: 12px; }
+.card-number.three-tens .card-body { gap: 32px; }
+.card-number.three-tens .card-glyph { width: min(22vw, 46vh, 300px); }
+@media (orientation: portrait) {
+  .three-frames .ten-frame { grid-template-columns: repeat(2, max(88px, min(12vw, 9vh, 104px))); }
+  .card-number.three-tens .card-glyph { width: min(40vw, 24vh, 300px); }
+}
 .count-obj:disabled, .duck-control:disabled { opacity: 0.35; cursor: default; }
 @media (min-width: 1760px) and (orientation: landscape) {
   .two-frames { grid-auto-flow: column; }
@@ -481,11 +491,14 @@ button {
   font-size: 54px; font-weight: 600; line-height: 1;
   border-radius: 18px; border: 3px solid var(--guide); background: var(--tile); box-shadow: var(--shadow);
 }
+/* What he asked for: Bear and his sign fill in with the bowl (bowl.js match). */
+.bear-and-sign button { transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+.bear-and-sign button.found { border-color: var(--done); background: #dfe8dc; }
 .berry-trays { display: grid; gap: 24px; }
 .berry-bowl, .berry-supply {
   display: grid;
-  grid-template-columns: repeat(var(--berry-cols), var(--berry-size));
-  grid-template-rows: repeat(var(--berry-rows), var(--berry-size));
+  grid-template-columns: repeat(var(--berry-cols-wide), var(--berry-size));
+  grid-template-rows: repeat(var(--berry-rows-wide), var(--berry-size));
   gap: 8px;
   padding: 12px 20px;
   border: 3px solid var(--tile-edge);
@@ -499,11 +512,23 @@ button {
 .berry-bowl.found { border-color: var(--done); background: #dfe8dc; }
 .berry { display: grid; place-items: center; border-radius: 20px; font-size: 54px; line-height: 1; }
 .berry span { display: block; pointer-events: none; }
+.berry-slot { display: grid; }   /* a berry's home in the supply, open while it's in the bowl */
 .berry.counted { background: #dfe8dc; box-shadow: inset 0 0 0 3px var(--done); }   /* Bear has counted it */
 @media (orientation: portrait) {
   .bowl-body { grid-template-columns: auto; gap: 24px; }
   .bear-and-sign { display: flex; align-items: center; gap: 16px; }
+  .berry-bowl, .berry-supply {
+    grid-template-columns: repeat(var(--berry-cols-tall), var(--berry-size));
+    grid-template-rows: repeat(var(--berry-rows-tall), var(--berry-size));
+  }
 }
+/* Seventeen strawberries (Bear asks for up to 15): two rows of nine take a landscape iPad's width, so
+   Bear and his sign stand above the bowl, a little smaller, and the trays sit closer. */
+.bowl.many .bowl-body { grid-template-columns: auto; gap: 16px; padding-block: 12px; }
+.bowl.many .bear-and-sign { display: flex; align-items: center; gap: 16px; }
+.bowl.many .bear-and-sign [data-act="bear"] { font-size: min(12vmin, 120px); }
+.bowl.many .berry-trays { gap: 16px; }
+.bowl.many .berry-bowl, .bowl.many .berry-supply { padding: 10px 16px; }
 
 .pond-body { gap: 32px; }
 .duck-pond {

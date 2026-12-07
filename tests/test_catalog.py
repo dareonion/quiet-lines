@@ -15,7 +15,7 @@ LATIN = CONTENT / "glyphs/latin.json"
 ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 SHAPES = "vline hline diagonal circle cross zigzag wave square triangle heart star balloon ice-cream".split()
 HANZI = "一二三四五六七八九十人口大小山水火日月木手目魚鳥馬牛羊耳雨上下"
-# The counting picture and its nouns, in order from 1 to 20.
+# The counting picture and its nouns, in order from 1 to 30.
 COUNTED = [
     ("🍎", "apple", "顆蘋果"), ("🐟", "fish", "條魚"), ("🦆", "ducks", "隻鴨子"), ("🍐", "pears", "顆梨子"),
     ("🐢", "turtles", "隻烏龜"), ("🥕", "carrots", "根紅蘿蔔"), ("🍋", "lemons", "顆檸檬"),
@@ -23,10 +23,17 @@ COUNTED = [
     ("🐞", "ladybugs", "隻瓢蟲"), ("🌸", "flowers", "朵花"), ("🐸", "frogs", "隻青蛙"),
     ("🍪", "cookies", "片餅乾"), ("🐝", "bees", "隻蜜蜂"), ("🥚", "eggs", "顆蛋"),
     ("🐧", "penguins", "隻企鵝"), ("⭐", "stars", "顆星星"), ("🦋", "butterflies", "隻蝴蝶"), ("🐤", "chicks", "隻小雞"),
+    ("🐌", "snails", "隻蝸牛"), ("🦀", "crabs", "隻螃蟹"), ("🧁", "cupcakes", "個杯子蛋糕"), ("🐬", "dolphins", "隻海豚"),
+    ("🌻", "sunflowers", "朵向日葵"), ("🦔", "hedgehogs", "隻刺蝟"), ("⛵", "sailboats", "艘帆船"),
+    ("🐛", "caterpillars", "隻毛毛蟲"), ("🐚", "shells", "個貝殼"), ("🎈", "balloons", "顆氣球"),
 ]
 EN = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
       "sixteen seventeen eighteen nineteen twenty").split()
+EN += [f"twenty-{word}" for word in EN[1:10]] + ["thirty"]
 ZH = list("零一二三四五六七八九十") + ["十" + c for c in "一二三四五六七八九"] + ["二十"]
+ZH += ["二十" + c for c in "一二三四五六七八九"] + ["三十"]
+NUMBERS = 31          # 0–30
+BOWL_ASKS = 15        # Bear asks for up to 15, with two strawberries to spare
 
 
 def quantity(n):
@@ -34,10 +41,11 @@ def quantity(n):
 
 
 def activity_phrases():
-    phrases = {"pond.more": ("One more.", "多一隻。"), "pond.fewer": ("One fewer.", "少一隻。")}
-    for n in range(13):
+    phrases = {"pond.more": ("One more.", "多一隻。"), "pond.fewer": ("One fewer.", "少一隻。"),
+               "bowl.right": ("Just right. Thank you!", "剛剛好，謝謝你！")}
+    for n in range(BOWL_ASKS + 3):
         fruit = f"{EN[n]} strawberries" if n > 1 else ("one strawberry" if n else "no strawberries")
-        if 1 <= n <= 10:
+        if 1 <= n <= BOWL_ASKS:
             phrases[f"bowl.ask.{n}"] = f"Can you give Bear {fruit}?", f"可以給小熊{quantity(n)}顆草莓嗎？"
         phrases[f"bowl.has.{n}"] = f"Bear has {fruit}.", f"小熊有{quantity(n)}顆草莓。" if n else "小熊沒有草莓。"
         if n <= 10 and n != 3:
@@ -102,7 +110,7 @@ def test_pilot_recording_compatibility(catalog):
 
 def test_v1_sequence_and_glyph_references(catalog):
     expected = [("shape", "latin:" + name) for name in SHAPES]
-    expected += [("number", f"latin:{n}") for n in range(21)]
+    expected += [("number", f"latin:{n}") for n in range(NUMBERS)]
     expected += [("letter", "latin:" + letter) for letter in string.ascii_uppercase]
     expected += [("hanzi", "hanzi:" + char) for char in HANZI]
     assert [(item["kind"], item["glyph"]) for item in catalog["items"]] == expected
@@ -124,10 +132,12 @@ def test_counting_and_picture_words(catalog):
             assert item["id"] == f"num.{n}"
             assert [catalog["clips"][f"num.{n}.{lang}"]["text"] for lang in ("en", "zh")] == [EN[n], ZH[n]]
             if n > 10:
-                measure = COUNTED[n - 1][2][0]
-                assert item["teen_clips"] == {lang: f"teen.{n}.{lang}" for lang in ("en", "zh")}
-                assert catalog["clips"][f"teen.{n}.en"]["text"] == f"ten and {EN[n - 10]} more"
-                assert catalog["clips"][f"teen.{n}.zh"]["text"] == f"十{measure}，再加{quantity(n - 10)}{measure}"
+                # "ten and four more" before 14's count; 21–30 say "twenty and four more" (tens.24).
+                measure, tens = COUNTED[n - 1][2][0], 10 if n <= 20 else 20
+                stem = "teen" if n <= 20 else "tens"
+                assert item["teen_clips"] == {lang: f"{stem}.{n}.{lang}" for lang in ("en", "zh")}
+                assert catalog["clips"][f"{stem}.{n}.en"]["text"] == f"{EN[tens]} and {EN[n - tens]} more"
+                assert catalog["clips"][f"{stem}.{n}.zh"]["text"] == f"{ZH[tens]}{measure}，再加{quantity(n - tens)}{measure}"
             else:
                 assert "teen_clips" not in item
             if glyph == "0":

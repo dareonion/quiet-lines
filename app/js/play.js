@@ -9,11 +9,25 @@ export function playClips(stem, langs) {
   return langs.map((lang) => `${stem}.${lang}`);
 }
 
+export const BOWL_LIMITS = [3, 5, 10, 15];
+
 export function bowlLimit(settings) {
-  return [3, 5, 10].includes(settings.bowl) ? settings.bowl : 5;
+  return BOWL_LIMITS.includes(settings.bowl) ? settings.bowl : 5;
 }
 
 export const supplySize = (limit) => limit + 2;
+
+/**
+ * The supply's and the bowl's grid, each roomy enough for every strawberry: [columns, rows] for a
+ * wide screen and for a tall one. Up to 12 they're two rows either way; 17 (Bear asks for up to 15)
+ * are two rows of nine across a landscape iPad and three rows of six on a portrait one.
+ */
+export function berryGrid(supply) {
+  if (supply <= 5) return { wide: [supply, 1], tall: [supply, 1] };
+  const wide = Math.ceil(supply / 2);
+  const tall = supply > 12 ? Math.ceil(supply / 3) : wide;
+  return { wide: [wide, Math.ceil(supply / wide)], tall: [tall, Math.ceil(supply / tall)] };
+}
 export const duckAmount = (n) => n === 3 ? 'count.3' : `ducks.${n}`;
 export const changeDucks = (n, delta) => Math.max(0, Math.min(10, n + delta));
 
@@ -28,6 +42,7 @@ export function availableActivities(has, settings = getSettings()) {
   const supply = supplySize(limit);
   const stems = {
     dots: numbers(1, 5).map((n) => `num.${n}`),
+    // Bear's "Just right. Thank you!" (bowl.right) isn't needed: a copy without it still fills in.
     bowl: [...numbers(1, limit).map((n) => `bowl.ask.${n}`),
       ...numbers(0, supply).map((n) => `bowl.has.${n}`), ...numbers(1, supply).map((n) => `num.${n}`)],
     pond: ['pond.more', 'pond.fewer', ...numbers(0, 10).map(duckAmount)],

@@ -49,8 +49,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     A letter's sound (`sound.b.en`) and quiz question (`quiz.b.en`) also carry `ipa`, and the
     question `at: start|end`; the voice generator says the sound with SSML `<phoneme>`.
   - `items`: `{id, kind: shape|number|letter|hanzi, glyph: "latin:<name>"|"hanzi:<char>", label?,
-    emoji?, word?, count_emoji? and count_clips? (numbers 1–20: {en, zh}, said after the last
-    object), teen_clips? (11–20: {en, zh}, "ten and four more", said before it), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
+    emoji?, word?, count_emoji? and count_clips? (numbers 1–30: {en, zh}, said after the last
+    object), teen_clips? (11–30: {en, zh}, said before it: `teen.14` "ten and four more", `tens.24`
+    "twenty and four more"), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
     ("latin:a"–"latin:z"), `words` ({word, emoji or art, clip, ipa, first, last, quiz, also?}; `art` names a drawing in
     `app/js/art.js`, for a word with no emoji: igloo, quilt, zipper (drawn on 2026-11-29: the only
     zipper emoji, 🤐, is a face, and the owner found it odd); the first is
@@ -110,12 +111,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 91 items and 395 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
-  English reuses the letter I's "ice cream"), 0–20, A–Z with a–z and 107 picture words, and 31
+- 101 items and 477 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+  English reuses the letter I's "ice cream"), 0–30, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
   questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
   quilt, iguana and ladybug, less insect, three more (2026-11-28). The 2026-11-29 number work
-  added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond). Every item is
+  added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond), and the 2026-12-07
+  work 82 (41 per language: 21–30 with their counts and "twenty and … more", Bear's requests to 15,
+  and his "Just right. Thank you!"). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -135,8 +138,18 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   are "ten and some more" (Common Core K.NBT; Mandarin says it aloud, 十四 is ten-four). They count
   on two ten-frames. The second frame waits, faded, until the first ten are counted; then the first
   frame is outlined as a group of ten. The last object says "ten and four more… fourteen cookies" /
-  十片，再加四片…十四片餅乾 (20: "ten and ten more"). The 123 picker has two pages, 0–10 and 11–20.
-  Ten objects in a frame are one activity, not ten choices (calm rule 5); 20 is two.
+  十片，再加四片…十四片餅乾 (20: "ten and ten more"). The 123 picker has three pages, 0–10, 11–20
+  and 21–30. Ten objects in a frame are one activity, not ten choices (calm rule 5); 20 is two, 30
+  three.
+- 21–30 (asked for on 2026-12-07: "higher numbers… past 20"): three frames, the same ten at a time,
+  the last saying "twenty and four more… twenty-four dolphins" / 二十隻，再加四隻…二十四隻海豚 (30:
+  "twenty and ten more"). Three frames of two rows don't fit beside the numeral at 88 pt (1133 × 744
+  leaves the card about 590 pt of height under the bar), so they stand side by side, each two across
+  and five down (a ten as a column, like a tens rod), with a smaller numeral; 11–20 keep their two
+  frames of two rows. 30 is where counting every object stops fitting: four frames of 88-pt objects
+  and the numeral don't fit a 1024 × 768 iPad, so 31 and up would need another picture of tens (not
+  yet asked for). The
+  glyphs are made the way 20 is: the tens digit squeezed into x 6–45, the ones into x 55–95.
 - Every item opens a card (shapes too, so a child can hear a shape's name without tracing it).
 - Puzzles (asked for on 2026-11-28):
   - **Where:** a Home tile, shown once a photo has been added (a Home tile rather than a separate app,
@@ -215,11 +228,22 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     running count is said (support; stopping at the number is the child's). Tapping Bear (framed like a
     button) hands him the bowl: he counts it aloud, marking each strawberry as its number is said, and
     names the total ("one, two, three, four. Bear has four strawberries": counting, then the set named,
-    the modelling the research favours). When it matches, the bowl fills in softly as the total is
-    said, like the quiz's right answer; when it doesn't, he asks again, with no other mark. (Until
-    2026-11-29 Bear only said the total, and the owner couldn't tell how to hand over the bowl or
-    whether it was right; the parent screen now says how.) A parent setting caps the request at 3, 5 (default) or 10; the supply is two
-    more than the cap (up to 12 strawberries: like a frame's counters, one activity, not 12 choices).
+    the modelling the research favours). When it matches, Bear, his sign and the bowl fill in softly
+    as the total is said, like the quiz's right answer, and he says "Just right. Thank you!" /
+    剛剛好，謝謝你！; when it doesn't, he asks again, with no other mark. (Until 2026-11-29 Bear only
+    said the total, and the owner couldn't tell how to hand over the bowl or whether it was right;
+    the parent screen now says how. On 2026-12-07 the owner asked for "a more obvious way to say
+    you've put the right number in": before then only the bowl filled, and nothing was said. The
+    thank-you is social, not a score: it's what anyone says when handed what they asked for. A
+    self-hosted copy that hasn't recorded it still offers the bowl, which then only fills in.)
+  - **Bear's limit:** a parent setting caps the request at 3, 5 (default), 10 or 15 (15 asked for on 2026-12-07: the
+    owner's child was fine up to 5, to try 10 next, "higher numbers could be good too"). The supply
+    is two more than the cap (up to 17 strawberries: like a frame's counters, one activity, not 17
+    choices). The supply and the bowl each hold every strawberry: up to 12, two rows; 17 are two rows
+    of nine in landscape, with Bear and his sign above the bowl (as in portrait), and three rows of
+    six in portrait (`berryGrid`). Each strawberry keeps its own slot in the supply, so its home
+    stays put when the iPad turns. 20 (22 strawberries) doesn't fit: 44 places at 88 pt with spacing,
+    plus Bear, need more than a 1024 × 768 iPad has, in either orientation.
   - **More and fewer:** a pond of 0–10 ducks in two rows of five. One control brings a duck in, one
     takes one out ("One more… four ducks"; at zero "no ducks"); the one that can't act is faded.
   - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)
@@ -291,7 +315,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (Jenny and HsiaoChen, the owner's choice): the other four packs list them as `skip` in
   `recipes.json`, so they play in the default voice. They were released unheard, also the owner's
   choice that day (`--direct … --unheard`: each note says "approved unheard", and README and
-  CREDITS say so). The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
+  CREDITS say so). The 82 clips of 2026-12-07 (21–30, Bear to 15, `bowl.right`) are the same: the
+  default voices only, `skip` in the other four packs. They were written into the catalog before
+  any audio existed, so the hosted build fails until Jenny and HsiaoChen have them on S0. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
   cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
   and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said

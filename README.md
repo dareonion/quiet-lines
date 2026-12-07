@@ -19,14 +19,16 @@ Home screen's corner shows ✓, it works with no connection at all.
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Three pictures with no emoji, an
   igloo, a quilt and a zipper, are drawn.
-- **Counting:** number cards from 0 to 20 have a ten-frame (two for 11–20) that counts out loud as
-  the child taps. The last one says what was counted: "five turtles", or 五隻烏龜. From 11, the
-  first ten are counted first, and the end says "ten and four more… fourteen cookies".
+- **Counting:** number cards from 0 to 30 have a ten-frame (two for 11–20, three for 21–30) that
+  counts out loud as the child taps. The last one says what was counted: "five turtles", or 五隻烏龜.
+  From 11, each ten is counted before the next, and the end says "ten and four more… fourteen
+  cookies" (from 21, "twenty and four more… twenty-four dolphins").
 - **Number play:** small games for the next steps after counting, chosen from early-math research.
-  Dot cards for seeing 1–5 at a glance; Bear's bowl ("Can you give Bear three strawberries?"), for
-  making a set of a given size (tap Bear to give him the bowl: he counts it aloud and says how many,
-  the bowl turns green when it's what he asked for, and otherwise he asks again); and a pond where
-  one duck comes in or goes out ("One more… four ducks"). Each says what happened. Nothing is scored.
+  Dot cards for seeing 1–5 at a glance; Bear's bowl ("Can you give Bear three strawberries?", up to
+  3, 5, 10 or 15), for making a set of a given size (tap Bear to give him the bowl: he counts it
+  aloud and says how many; when it's what he asked for, Bear, his number and the bowl turn green and
+  he says "Just right. Thank you!", and otherwise he asks again); and a pond where one duck comes in
+  or goes out ("One more… four ducks"). Each says what happened. Nothing is scored.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
   a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
   stays when the finger lifts. Digits, letters and
@@ -76,7 +78,7 @@ or an earlier take that the shipped file matches almost exactly.
   Yunfan is an HD voice, which says a clip differently each time it is made. For one-syllable clips
   (the numbers, the characters and 線), the kept take passed a pitch check of its tone, then a
   listen; longer words and phrases had the listen only.
-- The clips added for the numbers 11–20 and Number play are in the two default voices only, for
+- The clips added for the numbers 11–30 and Number play are in the two default voices only, for
   now: with another voice chosen, those clips play in Jenny's or HsiaoChen's voice (the parent
   screen says so). These 130 clips, added on 29 November 2026, were released without anyone
   listening to them first, by the owner's choice; their approval notes say so.
