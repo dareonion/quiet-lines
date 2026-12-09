@@ -48,3 +48,29 @@ test('old settings start with turned pieces off and remember a parent’s choice
   assert.equal(getSettings().turn, 'on');
   assert.equal(getSettings().edges, 'wavy');
 });
+
+// A letter card's big letter (letterClips): its name, then a consonant's sound when that can play.
+import { letterClips } from './settings.js';
+
+test('a consonant says its name then its sound; a vowel only its name', () => {
+  const b = { id: 'letter.b', kind: 'letter', clips: { en: 'letter.b.en' }, phonics: { sound: 'sound.b.en' } };
+  const a = { id: 'letter.a', kind: 'letter', clips: { en: 'letter.a.en' }, phonics: { sound: 'sound.a.en' } };
+  const x = { id: 'letter.x', kind: 'letter', clips: { en: 'letter.x.en' }, phonics: { sound: 'sound.x.en', at: 'end' } };
+  const any = () => true;
+  assert.deepEqual(letterClips(b, any, { lang: 'zh' }), ['letter.b.en', 'sound.b.en']);   // letters are English
+  assert.deepEqual(letterClips(a, any, { lang: 'both' }), ['letter.a.en']);
+  assert.deepEqual(letterClips(x, any, { lang: 'en' }), ['letter.x.en', 'sound.x.en']);
+  // A self-hosted copy where nobody has recorded the sound: the name, as before.
+  assert.deepEqual(letterClips(b, (id) => id !== 'sound.b.en', { lang: 'en' }), ['letter.b.en']);
+  // The sound recorded but not the name: no sound on its own (the name, which plays nothing there).
+  assert.deepEqual(letterClips(b, (id) => id === 'sound.b.en', { lang: 'en' }), ['letter.b.en']);
+});
+
+test('21 consonants get a sound, 5 vowels do not', async () => {
+  const fs = await import('node:fs');
+  const catalog = JSON.parse(fs.readFileSync(new URL('../content/catalog.json', import.meta.url)));
+  const letters = catalog.items.filter((i) => i.kind === 'letter');
+  const withSound = letters.filter((i) => letterClips(i, () => true, { lang: 'en' }).length === 2);
+  assert.equal(withSound.length, 21);
+  assert.deepEqual(letters.filter((i) => !withSound.includes(i)).map((i) => i.text).join(''), 'AEIOU');
+});

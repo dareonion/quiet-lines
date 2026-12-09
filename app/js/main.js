@@ -20,6 +20,9 @@ import { AREAS } from './areas.js';
 import { installPalmGuard } from './pen.js';
 import { act, installLastOne, lastOne, markScreen } from './lastone.js';
 import { renderGoodnight } from './screens/goodnight.js';
+import { renderName } from './screens/name.js';
+import { nameLetters } from './name.js';
+import { getSettings } from './settings.js';
 
 const root = document.getElementById('app');
 let cleanup = () => {};
@@ -207,6 +210,9 @@ function route() {
   else if (screen === 'play') {
     if (!availableActivities(hasClip).includes(id)) { location.replace('#/play'); return; }
     cleanup = { dots: renderDots, bowl: renderBowl, pond: renderPond }[id](root, args);
+  } else if (screen === 'name') {
+    if (!nameLetters(getSettings().name, ctx.catalog).length) { location.replace('#/'); return; }
+    cleanup = renderName(root, args);
   } else if (screen === 'draw') cleanup = renderDraw(root, args);
   else if (screen === 'photos') cleanup = renderPhotos(root, { go, page: Number(id) || 0 });
   else if (screen === 'puzzle' && id) cleanup = renderPuzzle(root, { go, id: decoded(id) });

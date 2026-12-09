@@ -10,11 +10,15 @@ Home screen's corner shows ✓, it works with no connection at all.
 
 ## What it is like
 
-- **Seven areas:** Draw, Shapes, 123, Number play, ABC, 中文 and Puzzles (once a parent adds a
-  photo). Each screen offers at most twelve big choices.
+- **Up to eight areas:** Draw, Shapes, 123, Number play, ABC, 中文, Puzzles (once a parent adds a
+  photo) and the child's name (once a parent types it). Each screen offers at most twelve big choices.
 - **Item cards:** every item has a card. Tapping the glyph says its name, and tapping the picture
   says its word. Letter cards show both cases ("Aa") and up to five pictures of words that start
-  with the letter (X's end with its sound: box, socks).
+  with the letter (X's end with its sound: box, socks). A consonant's letter says its name and then its
+  sound ("B… b"); a vowel says its name.
+- **Your child's name:** typed in the parent area (letters A–Z, up to 12), it becomes a tile on Home.
+  Its screen shows the name a letter at a time; tapping a letter says that letter's name. The name stays
+  on the iPad.
 - **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Three pictures with no emoji, an
@@ -57,7 +61,7 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
   both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest
-  number Bear asks for, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  number Bear asks for, your child's name, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 - **Last one:** a button in the parent area for ending a session at a natural stop. After it, the
   child picks one more thing on Home, and the Home button becomes a moon. A finished puzzle or trace

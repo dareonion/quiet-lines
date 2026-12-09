@@ -5,9 +5,12 @@ import { availableActivities } from '../play.js';
 import { holdToOpen } from '../hold.js';
 import { lastOne } from '../lastone.js';
 import { loadPhotos, photoList } from '../photos.js';
+import { getSettings } from '../settings.js';
+import { cleanName, wordSVG } from '../name.js';
 
-/** Home offers Number play once an activity can speak, and Puzzles once there are photos. */
-export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
+/** Home offers Number play once an activity can speak, Puzzles once there are photos, and his name once
+ *  a parent has typed it. */
+export function renderHome(root, { go, glyphs, openParent, swStatus, onSwStatus }) {
   const el = document.createElement('section');
   el.className = 'screen home';
   el.innerHTML = `
@@ -19,19 +22,21 @@ export function renderHome(root, { go, openParent, swStatus, onSwStatus }) {
   // Storage not read yet (slow or failed at launch): try again now. A tile that comes of it appears on
   // the next visit to Home, never while Home is showing (calm rule 2).
   if (!photos) loadPhotos();
+  const name = cleanName(getSettings().name);
   for (const area of AREAS) {
     if (area.id === 'play' && !availableActivities(hasClip).length) continue;
     if (area.photos && !photos?.length) continue;
+    if (area.name && !name) continue;
     const b = document.createElement('button');
     b.className = 'tile';
     b.dataset.area = area.id;
     b.setAttribute('aria-label', area.label);
-    b.innerHTML = area.icon ?? `<span class="glyph area-text">${area.text}</span>`;
+    b.innerHTML = area.name ? wordSVG(name, glyphs) : area.icon ?? `<span class="glyph area-text">${area.text}</span>`;
     b.addEventListener('click', () => go(area.hash ?? `#/area/${area.id}/0`));
     grid.append(b);
   }
 
-  if (grid.children.length === 7) grid.classList.add('seven-tiles');
+  if (grid.children.length >= 7) grid.classList.add('many-tiles');
 
   // Parents: press and hold the gear for 3 s, without sliding off it. A tap does nothing.
   const unHold = holdToOpen(el.querySelector('.parent-corner'), openParent);

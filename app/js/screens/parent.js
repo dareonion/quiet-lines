@@ -2,6 +2,7 @@ import { playSequence, selectedVoice, silence } from '../audio.js';
 import { getSettings, saveSettings } from '../settings.js';
 import { mountParentPhotos } from './parent-photos.js';
 import { act } from '../lastone.js';
+import { cleanName, MAX_NAME } from '../name.js';
 
 /** Parent area (behind the 3-second hold): offline status and settings. */
 export function renderParent(root, { go, release, catalog, swStatus, onSwStatus, checkForUpdate }) {
@@ -15,6 +16,12 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
         for them to choose. After that, the Home button is a moon, and when a puzzle or trace is finished
         the moon is the only button left. Tapping it shows a goodnight screen, which stays until you hold
         the corner again or the app is closed. Opening this screen turns Last one off.</p>
+      <h2>Your child's name</h2>
+      <input class="name-input" data-role="name" type="text" autocomplete="off" autocapitalize="words"
+        autocorrect="off" spellcheck="false" aria-label="Your child's name">
+      <p class="voice-note">Home shows it as a tile, spelled the way you type it (Sam or SAM). On its screen,
+        tapping a letter says that letter's name. Letters A–Z only, up to ${MAX_NAME}. It stays on this iPad;
+        leave it empty for no tile.</p>
       <p class="status" data-role="status"></p>
       <button class="pbtn" data-act="update">Check for an update</button>
       <h2>Say numbers and shapes in</h2>
@@ -160,6 +167,22 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       paint(b.dataset.value);
     });
   }
+  // His name: only A–Z, kept as typed, saved as it's typed.
+  const nameInput = el.querySelector('[data-role="name"]');
+  nameInput.value = cleanName(settings.name);
+  const typed = (e) => {
+    if (e.isComposing) return;              // a keyboard still composing: wait for it to finish
+    const raw = nameInput.value;
+    const v = cleanName(raw);
+    if (v !== raw) {                          // keep the caret where it was, less what was dropped
+      const at = cleanName(raw.slice(0, nameInput.selectionStart ?? raw.length)).length;
+      nameInput.value = v;
+      nameInput.setSelectionRange(at, at);
+    }
+    saveSettings({ name: v });
+  };
+  nameInput.addEventListener('input', typed);
+  nameInput.addEventListener('compositionend', typed);
   el.querySelector('[data-act="update"]').addEventListener('click', () => {
     Promise.resolve(checkForUpdate()).finally(() => showStatus(swStatus()));
   });

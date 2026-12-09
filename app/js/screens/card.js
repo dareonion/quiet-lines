@@ -1,7 +1,7 @@
 import { icons } from '../icons.js';
 import { showPicture } from '../art.js';
 import { hasClip, playSequence, silence } from '../audio.js';
-import { clipsToSay, countClips, countDoneClips } from '../settings.js';
+import { clipsToSay, countClips, countDoneClips, letterClips } from '../settings.js';
 import { pickerHashFor } from '../areas.js';
 import { glyphSVG } from '../glyph.js';
 import { question } from '../quiz.js';
@@ -9,7 +9,7 @@ import { armPrompt } from '../prompt.js';
 
 /**
  * Item card. Nothing plays until he taps:
- * - the big glyph says its name (numbers: in the chosen language(s));
+ * - the big glyph says its name (numbers: in the chosen language(s)); a consonant then says its sound, "B… b";
  * - the picture says its word (中文: its name); letters show both cases ("Aa") and 4–5 pictures, each
  *   saying its word, with a trace button per case and an ear button for the phonics quiz;
  * - numbers show a ten-frame to count instead of a picture (plan, "Counting").
@@ -57,7 +57,7 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
     await playSequence(ids);
     if (mine === speaking) btn.classList.remove('speaking');
   };
-  glyphBtn.addEventListener('click', () => speak(glyphBtn, clipsToSay(item)));
+  glyphBtn.addEventListener('click', () => speak(glyphBtn, letter ? letterClips(item, hasClip) : clipsToSay(item)));
 
   const picture = el.querySelector('.card-picture');
   if (item.kind === 'number') {

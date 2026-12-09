@@ -30,7 +30,8 @@ export function columns(n, across) {
   return Math.max(1, Math.ceil(n / rows));
 }
 
-/** The things on Home. Puzzles shows only once a parent has added a photo (photos.js). */
+/** The things on Home. Puzzles shows only once a parent has added a photo (photos.js), and the name once a
+ *  parent has typed it (name.js). */
 export const AREAS = [
   { id: 'draw', icon: icons.draw, label: 'Draw', hash: '#/draw' },
   { id: 'shapes', kind: 'shape', icon: icons.shapes, label: 'Shapes' },
@@ -39,6 +40,7 @@ export const AREAS = [
   { id: 'letters', kind: 'letter', text: 'ABC', label: 'Letters' },
   { id: 'hanzi', kind: 'hanzi', text: '中文', label: 'Chinese' },
   { id: 'puzzles', icon: icons.puzzle, label: 'Puzzles', hash: '#/photos/0', photos: true },
+  { id: 'name', label: 'Name', hash: '#/name', name: true },
 ];
 
 export function areaOf(kind) {

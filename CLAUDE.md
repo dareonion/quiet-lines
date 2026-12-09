@@ -19,7 +19,9 @@ children of about 2 to 4. It runs two ways from one codebase:
 2. Motion only in direct response to the child's touch, at most 300 ms. No idle animation, bouncing,
    particles or confetti, and no shaking on mistakes.
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
-   clip stops the previous one; clips never overlap. No music and no per-tap effects.
+   clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
+   short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
+   b") and a consonant card's letter ("B… b").
 4. No rewards economy: no stars, points, streaks, stickers, scores, timers or unlocks. When a trace is
    finished, the glyph fills in softly and the voice says its name once. Then the app waits.
 5. Nothing autoplays or auto-advances. A screen offers at most 12 content choices (6 until
@@ -82,6 +84,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (`app/js/resized.js`), not on the window's resize event. Turning the iPad can fire that event before the
   page has its new size, with none once it settles (2026-11-30: a puzzle turned back to landscape was dealt
   for the portrait height, some pieces out of sight).
+- The child's name (`app/js/name.js`, pure and tested; `app/js/screens/name.js`): the parent area's field, the Home
+  tile and the name screen (Content decisions).
 - Last one (`app/js/lastone.js`, `app/js/screens/goodnight.js`, `app/js/hold.js` for the parent hold that
   Home and the goodnight screen share): its state is in sessionStorage and changes only on taps, never on a
   route (Content decisions).
@@ -258,6 +262,27 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     counting's last tap. No mark and no other sound for the others, no score, no auto-advance.
   - A self-hosted copy offers a question only when its prompt, sound and three pictures are
     recorded; otherwise the card has no ear button, and a saved quiz address opens the card.
+  - The card's big letter (asked for on 2026-12-09): a consonant's tap says its name, then its sound,
+    "B… b" (21 letters, Y included; X is "X… ks"), using the quiz's sound clips. Vowels say only their
+    name: their cards' pictures mix the short sound the clip makes with long ones (ice cream on I). A
+    self-hosted copy adds the sound only when the name is recorded too. A finished trace still says just
+    the name, once.
+- The child's name (asked for on 2026-12-09; the owner's child recognises his name and knows letter names):
+  - **Setting it:** a text field in the parent area. Only A–Z and a–z are kept, as typed (Sam or SAM), up
+    to 12 (`app/js/name.js`). It's kept in the settings (localStorage), so it stays on the iPad and the name
+    itself is never sent anywhere. Like all of this app's storage it's readable by other pages of the same
+    web address, and a Safari tab and the Home Screen app each keep their own. Before the offline copy is
+    saved, a tapped letter's clip comes from the site, as every clip does. Empty: no tile.
+  - **Home:** a last tile, after the others so their order stays the same (the grid can reflow, as when
+    Puzzles appears), drawing the name in the glyphs' strokes (never a font; 8 letters or more take two
+    lines). Home can now have 8 tiles.
+  - **Its screen** (`#/name`): a block per letter, on one baseline (capitals scaled by 0.9 onto the
+    lowercase baseline, as tall as an ascender). One row while its letters can be at least 110 px tall,
+    else two, more only in a narrow window such as Split View (`fitName`, measured: a narrow letter's block
+    is still 88 pt wide; refitted when the iPad turns). A tap says that letter's
+    name and shades its block while it speaks. Letter names only, never sounds: a name's letters often
+    don't make their usual sound. No clip says the whole name (none exists, and the iPad makes none).
+    Nothing finishes here: with Last one, the moon is its end.
 - Last one (asked for on 2026-12-01: the owner's child gets angry when the iPad is taken away). The
   basis is one diary study (Hiniker et al., CHI 2016; parent-rated): endings went easier as a routine
   and when the technology ended things rather than a parent.
@@ -265,7 +290,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     child to pick. The parent gear is only on Home, so mid-activity the parent goes Home first.
   - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle
     or trace hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
-    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing): the moon is their end.
+    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, the name): the moon is their end.
   - **Goodnight:** the moon shows a still crescent on the paper, with no sound and nothing to tap.
     Nothing moves on by itself: the child taps the tile and the moon. Only the parent hold leaves it
     (opening the parent area turns Last one off), or closing the app.
@@ -351,7 +376,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 uv run toddler-ipad            # serves on $PORT (8019, from .envrc); set TODDLER_APP_DIR=app for dev
 uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): about
     # 1.5 min, in parallel (pytest-xdist, a worker per core up to 8); `-n 0` runs serially (about 9 min)
-node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one),
+node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one, name),
     # plus every traceable glyph traced 3 ways
 scripts/deploy.sh              # tests, then snapshot and switch the self-hosted server (scripts/rollback.sh undoes)
 uv run toddler-ipad-build site --voices voices [--preview]   # the static site for GitHub Pages

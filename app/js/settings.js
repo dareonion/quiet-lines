@@ -5,8 +5,9 @@ const KEY = 'toddler.settings.v1';
 // pieces: about how many pieces a puzzle has (4–24, all out from the start); edges:
 // classic knobs or wavy; turn: off or on (tap to rotate a loose piece); join: into the frame or free (pieces join each other); under: the faint photo
 // in the frame; lines: the pieces' shapes drawn in the frame; click: a light click when a piece goes in
-// or joins another. bowl: the largest number Bear asks for in Number play (3, 5 or 10).
-const DEFAULTS = { lang: 'both', ease: 'easy', voices: {}, bowl: 5, pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on' };
+// or joins another. bowl: the largest number Bear asks for in Number play (3, 5 or 10). name: the child's
+// name as typed (name.js; empty: no Home tile).
+const DEFAULTS = { lang: 'both', ease: 'easy', voices: {}, bowl: 5, pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '' };
 
 export function getSettings() {
   try {
@@ -35,6 +36,21 @@ export function langsFor(kind, settings = getSettings()) {
 export function clipsToSay(item, settings = getSettings()) {
   const c = item.clips || {};
   return langsFor(item.kind, settings).map((l) => c[l]).filter(Boolean);
+}
+
+const VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
+
+/**
+ * A letter card's big letter: its name, then for a consonant its sound, "B… b" (asked for on 2026-12-09),
+ * when that clip can play (`has`: audio.js hasClip). Vowels say only their name: their cards' pictures mix
+ * the short sound the clip makes with long ones (ice cream on I).
+ */
+export function letterClips(item, has, settings = getSettings()) {
+  const ids = clipsToSay(item, settings);
+  const sound = item.phonics?.sound;
+  // Only after the name: a self-hosted copy with the sound recorded but not the name says nothing new.
+  if (sound && ids.length && ids.every(has) && !VOWELS.has(item.id.split('.')[1]) && has(sound)) ids.push(sound);
+  return ids;
 }
 
 /** The clips for saying a running count, in the chosen language(s) (plan, "Counting"). */

@@ -1827,7 +1827,7 @@ def test_a_puzzle_opens_offline(server, page):
 VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
 CHILD_TARGETS = (".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic, .berry, "
-                 ".bear-and-sign button, .duck-control, .duck-pond")
+                 ".bear-and-sign button, .duck-control, .duck-pond, .name-letter")
 
 
 @static_host   # the hosted voices: the quiz button and pictures appear only when they can be heard
@@ -1836,11 +1836,12 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     page.set_viewport_size(vp)
     _home(page, server)
     photo = _add_photo(page, 1200, 1600)                     # a portrait photo; its puzzle has 9 pieces
-    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({bowl: 10}))")   # 12 strawberries
+    # 12 strawberries, and the widest name there can be: 12 wide capitals, on two rows
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({bowl: 10, name: 'MMMMMMWWWWWW'}))")
     for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
               "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
-              "#/area/numbers/1", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond"]:
+              "#/area/numbers/1", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/name"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
         if h.startswith("#/puzzle/"):
@@ -1860,7 +1861,20 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         if h == "#/quiz/letter.b":
             assert sum("quiz-pic" in b["c"].split() for b in boxes) == 3, boxes   # measured, not hidden
         if h == "#/":
-            assert sum("tile" in b["c"].split() for b in boxes) == 7, boxes       # Puzzles and Number play too
+            assert sum("tile" in b["c"].split() for b in boxes) == 8, boxes       # Puzzles, Number play, his name
+            gear = page.locator(".parent-corner").bounding_box()
+            clash = [b for b in boxes if b["r"] > gear["x"] and b["l"] < gear["x"] + gear["width"]
+                     and b["b"] > gear["y"] and b["t"] < gear["y"] + gear["height"]]
+            assert not clash, f"tiles over the parent gear: {clash}"
+        if h == "#/name":
+            letters = [b for b in boxes if "name-letter" in b["c"].split()]
+            assert len(letters) == 12, boxes
+            assert len({round(b["t"]) for b in letters}) == 2, letters        # two rows of six
+            assert all(b["h"] >= 100 for b in letters), letters                # 12 wide capitals: still big
+            for i, a in enumerate(boxes):                                      # nothing overlaps
+                for b in boxes[i + 1:]:
+                    assert a["r"] <= b["l"] + 0.5 or b["r"] <= a["l"] + 0.5 or a["b"] <= b["t"] + 0.5 \
+                        or b["b"] <= a["t"] + 0.5, (a, b)
         if h.startswith("#/play"):
             assert page.evaluate("location.hash") == h                         # not sent elsewhere
         if h == "#/play/bowl":
@@ -2418,3 +2432,159 @@ def test_number_play_waits_for_its_recordings(server, page):
     assert page.locator('.tile[data-area="play"]').count() == 0
     page.goto(server["base"] + "/#/play")
     page.wait_for_function("location.hash === '#/' || location.hash === ''")
+
+
+# His name (asked for on 2026-12-09): a parent types it, Home shows it, each letter says its name.
+@static_host
+def test_the_name_tile_from_the_parent_area_to_its_letters(server, page):
+    page.add_init_script("window.__plays = []; window.__started = []")
+    _home(page, server)
+    assert page.locator('.tile[data-area="name"]').count() == 0              # no name: no tile
+    _open_parent(page)
+    field = page.locator('[data-role="name"]')
+    field.press_sequentially("Sa m2!")                                       # only A–Z, as typed
+    expect(field).to_have_value("Sam")
+    field.press_sequentially("antha-Rose")
+    expect(field).to_have_value("SamanthaRose")                              # 12 letters at most
+    field.press("Backspace")
+    expect(field).to_have_value("SamanthaRos")
+    field.fill("MaryAnn")
+    for _ in range(3):
+        field.press("ArrowLeft")
+    field.press_sequentially("-Jo")                                        # a dropped hyphen keeps the caret
+    expect(field).to_have_value("MaryJoAnn")
+    field.fill("")
+    field.press_sequentially("Sam")
+    page.locator('[data-act="done"]').click()
+    _screen_is(page, "home")
+    tile = page.locator('.tile[data-area="name"]')
+    expect(tile).to_have_count(1)
+    assert page.locator(".tile[data-area]").last.get_attribute("data-area") == "name"   # the others stay put
+    assert tile.locator("svg.name-word path").count() >= 3                   # drawn in strokes, not a font
+    page.reload()                                                            # kept
+    _ready(page)
+    tile.click()
+    _screen_is(page, "name")
+    letters = page.locator(".name-letter")
+    expect(letters).to_have_count(3)
+    assert [letters.nth(i).get_attribute("data-letter") for i in range(3)] == ["S", "a", "m"]
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []                             # nothing plays unasked
+    letters.nth(1).click()
+    assert page.evaluate("window.__plays.at(-1)") == ["en-jenny/letter.a.en"]   # its name, never a sound
+    expect(letters.nth(1)).to_have_class(re.compile(r"\bspeaking\b"))
+    page.wait_for_function("window.__started.includes('en-jenny/letter.a.en')")
+    expect(letters.nth(1)).not_to_have_class(re.compile(r"\bspeaking\b"), timeout=5000)
+    letters.nth(0).click()
+    assert page.evaluate("window.__plays.at(-1)") == ["en-jenny/letter.s.en"]
+    page.locator('[data-act="home"]').click()
+    _screen_is(page, "home")
+    _open_parent(page)                                                       # emptied: the tile goes
+    page.locator('[data-role="name"]').fill("")
+    page.locator('[data-act="done"]').click()
+    _screen_is(page, "home")
+    assert page.locator('.tile[data-area="name"]').count() == 0
+    page.evaluate("location.hash = '#/name'")                                # a saved address: Home
+    page.wait_for_function("location.hash === '#/'")
+    _screen_is(page, "home")
+
+
+@static_host
+def test_last_one_through_the_name_tile(server, page):
+    _home(page, server)
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({name: 'Sam'}))")
+    page.reload()
+    _ready(page)
+    _set_last_one(page)
+    page.locator('.tile[data-area="name"]').click()                         # his pick
+    _screen_is(page, "name")
+    assert page.evaluate("sessionStorage.getItem('toddler.lastone.v1')") == "out"
+    moon = page.locator('[data-act="home"]')
+    expect(moon).to_have_attribute("aria-label", "Goodnight")
+    page.evaluate("window.__started = []")
+    page.locator(".name-letter").first.click()
+    moon.click()                                                             # mid-letter: the moon
+    _screen_is(page, "goodnight")
+    page.wait_for_timeout(400)
+    assert page.evaluate("document.querySelectorAll('.name-letter').length") == 0
+
+
+# The card's big letter: a consonant says its name then its sound, "B… b" (asked for on 2026-12-09).
+@static_host
+def test_a_consonant_card_says_its_name_then_its_sound(server, page):
+    page.add_init_script("window.__plays = []; window.__started = []")
+    _home(page, server)
+    for letter, expected in [("b", ["letter.b.en", "sound.b.en"]), ("a", ["letter.a.en"]),
+                             ("x", ["letter.x.en", "sound.x.en"]), ("y", ["letter.y.en", "sound.y.en"])]:
+        page.goto(server["base"] + f"/#/card/letter.{letter}")
+        page.wait_for_selector(".card-letter .card-glyph")
+        page.evaluate("window.__started = []")
+        page.locator(".card-glyph").click()
+        want = [f"en-jenny/{c}" for c in expected]
+        assert page.evaluate("window.__plays.at(-1)") == want
+        page.wait_for_function("w => JSON.stringify(window.__started) === JSON.stringify(w)", arg=want, timeout=8000)
+
+
+@pytest.mark.parametrize("server", ["fastapi"], indirect=True)
+def test_a_self_hosted_card_says_the_sound_only_after_a_recorded_name(server, page):
+    """A self-hosted copy plays only what was recorded: a sound recorded without the name stays unsaid."""
+    page.add_init_script("window.__plays = []")
+    _record_and_keep(page, server["base"], "sound.b.en", _tone(server["tmp"] / "b.m4a"))
+    _home(page, server)
+    page.goto(server["base"] + "/#/card/letter.b")
+    page.wait_for_selector(".card-letter .card-glyph")
+    assert page.evaluate("import('./js/audio.js').then(m => m.hasClip('sound.b.en'))")   # it is there
+    page.locator(".card-glyph").click()
+    assert page.evaluate("window.__plays.at(-1)") == ["letter.b.en"]          # the name only (unrecorded)
+
+
+@static_host
+@pytest.mark.parametrize("vp", VIEWPORTS, ids=lambda v: f"{v['width']}x{v['height']}")
+def test_names_fit_their_screen_with_the_right_letters(server, page, vp):
+    """Narrow letters' blocks are 88 pt wide anyway (William), so the fit is measured; every block shows its
+    own letter's glyph, in its case."""
+    latin = json.loads((REPO / "app/content/glyphs/latin.json").read_bytes())["glyphs"]
+    page.set_viewport_size(vp)
+    _home(page, server)
+    for name in ["William", "Sam", "Alexander", "illi", "MMMMMMWWWWWW"]:
+        page.evaluate(f"import('./js/settings.js').then(m => m.saveSettings({{name: '{name}'}}))")
+        page.evaluate("location.hash = '#/'")
+        _screen_is(page, "home")
+        page.evaluate("location.hash = '#/name'")
+        _screen_is(page, "name")
+        blocks = page.evaluate("""() => [...document.querySelectorAll('.name-letter')].map(e => {
+            const r = e.getBoundingClientRect(); const s = e.querySelector('svg').getBoundingClientRect();
+            return {ch: e.dataset.letter, d: [...e.querySelectorAll('path')].map(p => p.getAttribute('d')),
+                    l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height, gh: s.height}; })""")
+        assert "".join(b["ch"] for b in blocks) == name
+        assert all(b["d"] == latin[b["ch"]]["strokes"] for b in blocks), name        # its own glyph, case, every stroke
+        assert all(b["w"] >= 87.5 and b["h"] >= 87.5 for b in blocks), (name, blocks)
+        assert all(b["l"] >= 0 and b["t"] >= 0 and b["r"] <= vp["width"] + 0.5 and b["b"] <= vp["height"] + 0.5
+                   for b in blocks), (name, blocks)
+        rows = sorted({round(b["t"]) for b in blocks})
+        assert len(rows) <= 2, (name, blocks)
+        for i, a in enumerate(blocks):
+            for b in blocks[i + 1:]:
+                assert a["r"] <= b["l"] + 0.5 or b["r"] <= a["l"] + 0.5 or a["b"] <= b["t"] + 0.5 \
+                    or b["b"] <= a["t"] + 0.5, (name, a, b)
+        assert min(b["gh"] for b in blocks) >= 60, (name, blocks)                  # letters big enough to see
+    page.set_viewport_size({"width": vp["height"], "height": vp["width"]})          # turned: fits again
+    page.wait_for_timeout(300)
+    blocks = page.locator(".name-letter").evaluate_all("els => els.map(e => e.getBoundingClientRect().toJSON())")
+    assert all(b["right"] <= vp["height"] + 0.5 and b["bottom"] <= vp["width"] + 0.5 for b in blocks), blocks
+    # William on one screen, turned both ways: two rows upright, one on its side, and back
+    page.set_viewport_size(vp)
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({name: 'William'}))")
+    page.evaluate("location.hash = '#/'")
+    _screen_is(page, "home")
+    page.evaluate("location.hash = '#/name'")
+    _screen_is(page, "name")
+    upright = vp["height"] > vp["width"]
+    rows = lambda: page.locator(".name-row").count()
+    for turn in range(3):
+        size = vp if turn % 2 == 0 else {"width": vp["height"], "height": vp["width"]}
+        page.set_viewport_size(size)
+        tall = size["height"] > size["width"]
+        page.wait_for_function("n => document.querySelectorAll('.name-row').length === n", arg=2 if tall else 1)
+        assert rows() == (2 if tall else 1)
+    assert upright == (rows() == 2)
