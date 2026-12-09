@@ -29,8 +29,10 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **Number play:** small games for the next steps after counting, chosen from early-math research.
   Dot cards for seeing 1–5 at a glance; Bear's bowl ("Can you give Bear three strawberries?"), for
   making a set of a given size (tap Bear to give him the bowl: he counts it aloud and says how many,
-  the bowl turns green when it's what he asked for, and otherwise he asks again); and a pond where
-  one duck comes in or goes out ("One more… four ducks"). Each says what happened. Nothing is scored.
+  the bowl turns green when it's what he asked for, and otherwise he asks again); a pond where
+  one duck comes in or goes out ("One more… four ducks"); and Which has more?, two rows of pictures
+  lined up, where tapping the row with more says so ("Four is more.") and turns it green. Each says
+  what happened. Nothing is scored.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
   a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
   stays when the finger lifts. Digits, letters and
@@ -38,7 +40,9 @@ Home screen's corner shows ✓, it works with no connection at all.
   Normal follows the writing direction. Shapes have no set order in either mode: their lines go in
   any order and either way. A loop (circle, square, triangle, star) can start anywhere on it; the
   heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
-- **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure.
+- **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure. In tracing, a
+  parent setting (Gentle or Firm) makes the Pencil's line bolder the harder it presses, like a crayon,
+  without ever changing whether a trace counts.
 - **Puzzles:** jigsaws of your own photos, with a choice of about 4 to 24 pieces (9 is the default), classic or wavy.
   Every piece is out from the start; with many pieces they overlap a little around the frame, like
   a tipped-out box. A parent adds photos

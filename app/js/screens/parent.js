@@ -3,90 +3,134 @@ import { getSettings, saveSettings } from '../settings.js';
 import { mountParentPhotos } from './parent-photos.js';
 import { act } from '../lastone.js';
 import { cleanName, MAX_NAME } from '../name.js';
+import { FULL_AT, lastPencil } from '../trace/ink.js';
 
 /** Parent area (behind the 3-second hold): offline status and settings. */
 export function renderParent(root, { go, release, catalog, swStatus, onSwStatus, checkForUpdate }) {
   const el = document.createElement('section');
   el.className = 'screen parent';
+  // Grouped into cards (a UI pass asked for on 2026-12-10): two columns on a landscape iPad, one in
+  // portrait. Done stays at the top while the page scrolls. Each note sits under the setting it explains.
   el.innerHTML = `
-    <div class="parent-body">
+    <header class="parent-top">
       <h1>For parents</h1>
-      <button class="pbtn lastone" data-act="lastone">Last one</button>
-      <p class="voice-note">Tap it, then tell your child the next thing is the last one. Home comes back
-        for them to choose. After that, the Home button is a moon, and when a puzzle or trace is finished
-        the moon is the only button left. Tapping it shows a goodnight screen, which stays until you hold
-        the corner again or the app is closed. Opening this screen turns Last one off.</p>
-      <h2>Your child's name</h2>
-      <input class="name-input" data-role="name" type="text" autocomplete="off" autocapitalize="words"
-        autocorrect="off" spellcheck="false" aria-label="Your child's name">
-      <p class="voice-note">Home shows it as a tile, spelled the way you type it (Sam or SAM). On its screen,
-        tapping a letter says that letter's name. Letters A–Z only, up to ${MAX_NAME}. It stays on this iPad;
-        leave it empty for no tile.</p>
-      <p class="status" data-role="status"></p>
-      <button class="pbtn" data-act="update">Check for an update</button>
-      <h2>Say numbers and shapes in</h2>
-      <div class="seg" data-setting="lang">
-        <button data-value="en">English</button><button data-value="zh">中文</button><button data-value="both">Both</button>
-      </div>
-      <h2>Bear asks for up to</h2>
-      <div class="seg" data-setting="bowl" data-number>
-        <button data-value="3">3</button><button data-value="5">5</button><button data-value="10">10</button>
-      </div>
-      <p class="voice-note">In Bear's bowl, tap a strawberry to put it in the bowl (or back), then tap
-        Bear to give him the bowl. He counts the strawberries aloud and says how many he has. When it's
-        what he asked for, the bowl turns green; if not, he asks again.</p>
-      <h2>Tracing</h2>
-      <div class="seg" data-setting="ease">
-        <button data-value="easy">Easy (either direction, wide)</button><button data-value="normal">Normal</button>
-      </div>
-      <div data-role="photos"></div>
-      <h2>Puzzle pieces</h2>
-      <div class="seg" data-setting="pieces" data-number>
-        <button data-value="4">4</button><button data-value="6">6</button><button data-value="9">9</button><button data-value="12">12</button><button data-value="16">16</button><button data-value="20">20</button><button data-value="24">24</button>
-      </div>
-      <h2>Piece edges</h2>
-      <div class="seg" data-setting="edges">
-        <button data-value="classic">Classic</button><button data-value="wavy">Wavy</button>
-      </div>
-      <h2>Turned pieces</h2>
-      <div class="seg" data-setting="turn">
-        <button data-value="off">Off</button><button data-value="on">On</button>
-      </div>
-      <h2>How pieces fit</h2>
-      <div class="seg" data-setting="join">
-        <button data-value="frame">Into the frame</button><button data-value="free">To each other</button>
-      </div>
-      <h2>Picture in the frame</h2>
-      <div class="seg" data-setting="under">
-        <button data-value="faint">Faint</button><button data-value="off">Off</button>
-      </div>
-      <h2>Piece shapes in the frame</h2>
-      <div class="seg" data-setting="lines">
-        <button data-value="show">Show</button><button data-value="hide">Hide</button>
-      </div>
-      <h2>Click when a piece fits</h2>
-      <div class="seg" data-setting="click">
-        <button data-value="on">On</button><button data-value="off">Off</button>
-      </div>
-      <p class="voice-note">With both off the frame is empty. "To each other" has no frame: pieces join
-        when one is put next to where it belongs, and then move together. Every piece is out from the
-        start; with many pieces they overlap a little around the frame. With Turned pieces on, tap a piece or group to
-        turn it a quarter turn. Pieces fit the frame upright. In “To each other”, matching edges join
-        when the pieces face the same way. Turn the whole photo upright to finish.</p>
-      <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.
-        Add them in the Home Screen app: a Safari tab keeps a separate copy. Deleting the app deletes
-        them; the originals stay in Photos.</p>
-      <p class="note">Keep your child in the app with Guided Access (Settings → Accessibility → Guided
-        Access), which can also end the session after a set time.${release?.recorder
-          ? ' Recordings are made at <b>/record</b> on this app\'s address, from a phone or a computer.' : ''}</p>
       <button class="pbtn done" data-act="done">Done</button>
+    </header>
+    <div class="parent-body">
+      <section class="pcard lastone-card">
+        <button class="pbtn lastone" data-act="lastone">Last one</button>
+        <p class="voice-note">Tap it, then tell your child the next thing is the last one. Home comes back
+          for them to choose. After that, the Home button is a moon, and when a puzzle or trace is finished
+          the moon is the only button left. Tapping it shows a goodnight screen, which stays until you hold
+          the corner again or the app is closed. Opening this screen turns Last one off.</p>
+      </section>
+      <div class="pcols">
+        <div class="pcol">
+          <section class="pcard">
+            <h2>Your child</h2>
+            <h3>Name</h3>
+            <input class="name-input" data-role="name" type="text" autocomplete="off" autocapitalize="words"
+              autocorrect="off" spellcheck="false" aria-label="Your child's name">
+            <p class="voice-note">Home shows it as a tile, spelled the way you type it (Sam or SAM). On its
+              screen, tapping a letter says that letter's name. Letters A–Z only, up to ${MAX_NAME}. It stays on
+              this iPad; leave it empty for no tile.</p>
+            <h3 id="p-lang">Say numbers and shapes in</h3>
+            <div class="seg" data-setting="lang" role="group" aria-labelledby="p-lang">
+              <button data-value="en">English</button><button data-value="zh">中文</button><button data-value="both">Both</button>
+            </div>
+          </section>
+          <section class="pcard">
+            <h2>Tracing</h2>
+            <h3 id="p-ease">How exact</h3>
+            <div class="seg" data-setting="ease" role="group" aria-labelledby="p-ease">
+              <button data-value="easy">Easy (either direction, wide)</button><button data-value="normal">Normal</button>
+            </div>
+            <h3 id="p-press">Pencil line</h3>
+            <div class="seg" data-setting="press" role="group" aria-labelledby="p-press">
+              <button data-value="even">Even</button><button data-value="gentle">Gentle</button><button data-value="firm">Firm</button>
+            </div>
+            <p class="voice-note">With Gentle or Firm, a light Apple Pencil touch draws a thin line and a
+              firmer press a bold one, like a crayon; Firm needs a harder press for the bold line. Even draws
+              the same line at any press. Fingers always draw the even line, and a trace counts however
+              lightly your child presses.<span data-role="press"></span></p>
+          </section>
+          <section class="pcard">
+            <h2>Number play</h2>
+            <h3 id="p-bowl">Bear asks for up to</h3>
+            <div class="seg" data-setting="bowl" data-number role="group" aria-labelledby="p-bowl">
+              <button data-value="3">3</button><button data-value="5">5</button><button data-value="10">10</button>
+            </div>
+            <p class="voice-note">In Bear's bowl, tap a strawberry to put it in the bowl (or back), then tap
+              Bear to give him the bowl. He counts the strawberries aloud and says how many he has. When it's
+              what he asked for, the bowl turns green; if not, he asks again. In Which has more?, tapping the
+              row with more says so ("Four is more.") and turns it green; the other row says its number.</p>
+          </section>
+          <section class="pcard" data-role="voices" hidden>
+            <h2>Voices</h2>
+          </section>
+        </div>
+        <div class="pcol">
+          <section class="pcard">
+            <h2>Puzzles</h2>
+            <div data-role="photos"></div>
+            <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.
+              Add them in the Home Screen app: a Safari tab keeps a separate copy. Deleting the app deletes
+              them; the originals stay in Photos.</p>
+            <h3 id="p-pieces">Pieces</h3>
+            <div class="seg" data-setting="pieces" data-number role="group" aria-labelledby="p-pieces">
+              <button data-value="4">4</button><button data-value="6">6</button><button data-value="9">9</button><button data-value="12">12</button><button data-value="16">16</button><button data-value="20">20</button><button data-value="24">24</button>
+            </div>
+            <p class="voice-note">Every piece is out from the start; with many pieces they overlap a little
+              around the frame.</p>
+            <h3 id="p-edges">Piece edges</h3>
+            <div class="seg" data-setting="edges" role="group" aria-labelledby="p-edges">
+              <button data-value="classic">Classic</button><button data-value="wavy">Wavy</button>
+            </div>
+            <h3 id="p-join">How pieces fit</h3>
+            <div class="seg" data-setting="join" role="group" aria-labelledby="p-join">
+              <button data-value="frame">Into the frame</button><button data-value="free">To each other</button>
+            </div>
+            <p class="voice-note">"To each other" has no frame: pieces join when one is put next to where it
+              belongs, and then move together.</p>
+            <h3 id="p-turn">Turned pieces</h3>
+            <div class="seg" data-setting="turn" role="group" aria-labelledby="p-turn">
+              <button data-value="off">Off</button><button data-value="on">On</button>
+            </div>
+            <p class="voice-note">Tap a piece or group to turn it a quarter turn. Pieces fit the frame upright.
+              In "To each other", matching edges join when the pieces face the same way. Turn the whole photo
+              upright to finish.</p>
+            <h3 id="p-under">Picture in the frame</h3>
+            <div class="seg" data-setting="under" role="group" aria-labelledby="p-under">
+              <button data-value="faint">Faint</button><button data-value="off">Off</button>
+            </div>
+            <h3 id="p-lines">Piece shapes in the frame</h3>
+            <div class="seg" data-setting="lines" role="group" aria-labelledby="p-lines">
+              <button data-value="show">Show</button><button data-value="hide">Hide</button>
+            </div>
+            <p class="voice-note">With the picture off and the shapes hidden, the frame is empty.</p>
+            <h3 id="p-click">Click when a piece fits</h3>
+            <div class="seg" data-setting="click" role="group" aria-labelledby="p-click">
+              <button data-value="on">On</button><button data-value="off">Off</button>
+            </div>
+          </section>
+          <section class="pcard">
+            <h2>This copy of the app</h2>
+            <p class="status" data-role="status"></p>
+            <button class="pbtn" data-act="update">Check for an update</button>
+            <p class="note">Keep your child in the app with Guided Access (Settings → Accessibility → Guided
+              Access), which can also end the session after a set time.${release?.recorder
+                ? ' Recordings are made at <b>/record</b> on this app\'s address, from a phone or a computer.' : ''}</p>
+          </section>
+        </div>
+      </div>
     </div>`;
 
+  const voicesCard = el.querySelector('[data-role="voices"]');
   for (const [lang, title] of [['en', 'English voice'], ['zh', '中文 voice']]) {
     const packs = Object.entries(release?.voices?.packs ?? {}).filter(([, pack]) => pack.lang === lang)
       .sort(([, a], [, b]) => (b.default - a.default) || a.label.localeCompare(b.label));   // default first
     if (packs.length < 2) continue;
-    const heading = document.createElement('h2');
+    const heading = document.createElement('h3');
     heading.textContent = title;
     const row = document.createElement('div');
     row.className = 'seg';
@@ -109,7 +153,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
     // A voice without some words (YunJhe) plays those in the default voice: say which. The number
     // work (11–20 and Number play, made in the default voices only) is named as one thing.
     const [defaultId, defaultPack] = packs[0];
-    const numberWork = (clip) => /^(teen|bowl|pond|ducks)\./.test(clip) || /^(num|count)\.(1[1-9]|20)\./.test(clip);
+    const numberWork = (clip) => /^(teen|bowl|pond|ducks|more)\./.test(clip) || /^(num|count)\.(1[1-9]|20)\./.test(clip);
     const gaps = packs.slice(1).map(([id, pack]) => {
       const missing = Object.keys(release.clips).filter((key) => key.startsWith(defaultId + '/'))
         .map((key) => key.slice(defaultId.length + 1)).filter((clip) => !release.clips[`${id}/${clip}`]);
@@ -119,12 +163,13 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       if (missing.some(numberWork)) parts.push('the numbers 11–20 and Number play');
       return parts.length ? `With ${pack.label.split(' (')[0]}, ${parts.join(', ')} are in ${defaultPack.label.split(' (')[0]}'s voice.` : '';
     }).filter(Boolean);
-    el.querySelector('.note').before(heading, row);
+    voicesCard.append(heading, row);
+    voicesCard.hidden = false;
     if (gaps.length) {
       const note = document.createElement('p');
       note.className = 'voice-note';
       note.textContent = gaps.join(' ');
-      el.querySelector('.note').before(note);
+      voicesCard.append(note);
     }
   }
 
@@ -132,7 +177,8 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
     const disclosure = document.createElement('p');
     disclosure.className = 'note';
     disclosure.textContent = release.voices.disclosure;
-    el.querySelector('.done').before(disclosure);
+    voicesCard.append(disclosure);
+    voicesCard.hidden = false;
   }
 
   const statusEl = el.querySelector('[data-role="status"]');
@@ -166,6 +212,20 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       saveSettings({ [key]: seg.hasAttribute('data-number') ? Number(b.dataset.value) : b.dataset.value });
       paint(b.dataset.value);
     });
+  }
+  // How hard the last Pencil trace pressed (ink.js: in memory only), to help choose Gentle or Firm.
+  const pressed = lastPencil();
+  const n = (v) => v.toFixed(2);
+  if (pressed?.none) {
+    el.querySelector('[data-role="press"]').textContent = ' The last Pencil trace gave no pressure readings,'
+      + ' so Gentle and Firm draw the even line.';
+  } else if (pressed?.steady) {
+    el.querySelector('[data-role="press"]').textContent = ` The last Pencil trace read ${n(pressed.typical)} the`
+      + ' whole time, so this Pencil probably doesn\'t measure pressure, and its line won\'t change with Gentle or Firm.';
+  } else if (pressed) {
+    el.querySelector('[data-role="press"]').textContent = ` The last Pencil trace pressed about ${n(pressed.typical)}`
+      + ` (firmest ${n(pressed.firmest)}), where 1 is the hardest the iPad measures. Gentle gives the bold line`
+      + ` from ${n(FULL_AT.gentle)}, Firm from ${n(FULL_AT.firm)}.`;
   }
   // His name: only A–Z, kept as typed, saved as it's typed.
   const nameInput = el.querySelector('[data-role="name"]');

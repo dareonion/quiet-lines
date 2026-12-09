@@ -7,6 +7,11 @@ const tiles = {
   dots: ['Dots', icons.play],
   bowl: ["Bear's bowl", '🐻'],
   pond: ['More and fewer', '🦆'],
+  // Two framed rows lined up, the lower one short: "Which has more?"
+  compare: ['Which has more?', `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <rect x="6" y="18" width="88" height="28" rx="8" fill="none" stroke="#d8ccb8" stroke-width="3"/>
+    <rect x="6" y="54" width="88" height="28" rx="8" fill="none" stroke="#d8ccb8" stroke-width="3"/>
+    <g fill="#6f8fad">${[[22, 32], [42, 32], [62, 32], [22, 68]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g></svg>`],
 };
 
 export function roundButton(action, label, icon) {
@@ -32,6 +37,7 @@ export function renderPlay(root, { go }) {
   if (!choices.length) { location.replace('#/'); return () => {}; }
   const el = playScreen(root, go, 'play', '<div class="activity-tiles"></div>');
   const grid = el.querySelector('.activity-tiles');
+  grid.classList.toggle('four', choices.length === 4);
   for (const id of choices) {
     const [label, picture] = tiles[id];
     const tile = document.createElement('button');
@@ -41,7 +47,7 @@ export function renderPlay(root, { go }) {
     tile.innerHTML = picture;
     tile.onclick = () => {
       const hash = `#/play/${id}`;
-      if (id === 'bowl') armPrompt(hash);
+      if (id === 'bowl' || id === 'compare') armPrompt(hash);   // their question, said once on arrival
       go(hash);
     };
     grid.append(tile);

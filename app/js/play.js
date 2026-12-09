@@ -31,6 +31,9 @@ export function availableActivities(has, settings = getSettings()) {
     bowl: [...numbers(1, limit).map((n) => `bowl.ask.${n}`),
       ...numbers(0, supply).map((n) => `bowl.has.${n}`), ...numbers(1, supply).map((n) => `num.${n}`)],
     pond: ['pond.more', 'pond.fewer', ...numbers(0, 10).map(duckAmount)],
+    // The larger row says "N is more"; only the smaller says its bare number.
+    compare: ['more.ask', ...new Set(comparePairs.map(([, big]) => `more.is.${big}`)),
+      ...new Set(comparePairs.map(([small]) => `num.${small}`))],
   };
   return Object.keys(stems).filter((id) => stems[id].every((stem) => playClips(stem, langs).every(has)));
 }
@@ -84,4 +87,27 @@ export function dealDots(random = Math.random) {
   return shuffle(cards, random).map(({ n, pattern }) => ({
     n, pattern, dots: layout(n, pattern, random), radius: pattern === 'frame' || pattern === 'line' ? 8 : 10,
   }));
+}
+
+// "Which has more?" (asked for on 2026-12-10): two rows of the same picture, one above the other and lined
+// up, never equal. The pairs have the larger at most 6 and at least half as many again as the smaller
+// (1 against 2 up to 4 against 6).
+export const COMPARE_MAX = 6;
+export const comparePairs = numbers(1, COMPARE_MAX).flatMap((small) =>
+  numbers(small + 1, COMPARE_MAX).filter((big) => big >= 1.5 * small).map((big) => [small, big]));
+
+/**
+ * Each pair once before refilling, the larger on top in half the rounds. At a refill, the last pair
+ * isn't first. A round is {top, bottom}.
+ */
+export function compareDeck(previous, random = Math.random) {
+  const tops = shuffle(comparePairs.map((_, i) => i < comparePairs.length / 2), random);
+  const deck = shuffle(comparePairs.map(([small, big], i) => (tops[i] ? { top: big, bottom: small } : { top: small, bottom: big })), random);
+  const same = (r) => previous && Math.min(r.top, r.bottom) === Math.min(previous.top, previous.bottom)
+    && Math.max(r.top, r.bottom) === Math.max(previous.top, previous.bottom);
+  if (same(deck[0])) {
+    const j = 1 + Math.floor(random() * (deck.length - 1));
+    [deck[0], deck[j]] = [deck[j], deck[0]];
+  }
+  return deck;
 }

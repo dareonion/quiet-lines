@@ -43,6 +43,9 @@ def activity_phrases():
         if n <= 10 and n != 3:
             ducks = f"{EN[n]} ducks" if n > 1 else ("one duck" if n else "no ducks")
             phrases[f"ducks.{n}"] = ducks, f"{quantity(n)}隻鴨子" if n else "沒有鴨子"
+        if 2 <= n <= 6:
+            phrases[f"more.is.{n}"] = f"{EN[n].capitalize()} is more.", f"{quantity(n)}個比較多。"
+    phrases["more.ask"] = "Which one has more?", "哪一排比較多？"
     return phrases
 
 

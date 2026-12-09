@@ -9,7 +9,7 @@ const CONFIRM_MS = 4000;      // "Tap again to remove" waits this long for the s
  */
 export function mountParentPhotos(box, { busy }) {
   box.innerHTML = `
-    <h2>Puzzle photos</h2>
+    <h3>Photos</h3>
     <div class="photo-list" data-role="list"></div>
     <p class="voice-note" data-role="photo-status" aria-live="polite"></p>
     <input type="file" accept="image/*" multiple hidden data-role="file">

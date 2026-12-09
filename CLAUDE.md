@@ -77,9 +77,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   by side, and moves pieces (into the frame, or in free mode joined into groups that move as one). Both are pure
   and tested with `node --test`.
 - Number play (`app/js/play.js`, pure and tested; `app/js/screens/play.js`, `dots.js`, `bowl.js`,
-  `pond.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
-  spoken question on the next screen (the letters quiz and Bear's bowl), so a direct load, reload or
+  `pond.js`, `compare.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
+  spoken question on the next screen (the letters quiz, Bear's bowl and Which has more?), so a direct load, reload or
   history visit says nothing.
+- Tracing ink (`app/js/trace/ink.js`, pure and tested): how Pencil pressure sets the child's ink width, and
+  the parent area's pressure readout (Content decisions, Pencil line).
 - Fitting the screen: the puzzle, tracing and drawing re-fit when their own element changes size
   (`app/js/resized.js`), not on the window's resize event. Turning the iPad can fire that event before the
   page has its new size, with none once it settles (2026-11-30: a puzzle turned back to landscape was dealt
@@ -114,12 +116,13 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 91 items and 395 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+- 91 items and 407 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
   English reuses the letter I's "ice cream"), 0–20, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
   questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
   quilt, iguana and ladybug, less insect, three more (2026-11-28). The 2026-11-29 number work
-  added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond). Every item is
+  added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond), and Which has more? 12
+  (2026-12-10). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -226,10 +229,21 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     more than the cap (up to 12 strawberries: like a frame's counters, one activity, not 12 choices).
   - **More and fewer:** a pond of 0–10 ducks in two rows of five. One control brings a duck in, one
     takes one out ("One more… four ducks"; at zero "no ducks"); the one that can't act is faded.
+  - **Which has more?** (asked for on 2026-12-10, from the later strands below; the session had advised
+    trying Bear's bowl at 3 and real objects first, and the owner chose to build it): two rows of the same
+    picture (🍪 🍎 🧁 🍊), one above the other and lined up from the left, so the extra pictures have no
+    partner. Never equal: the 12 pairs with the larger at most 6 and at least half as many again as the
+    smaller (1 and 2 up to 4 and 6), each once per deck, the larger on top in half. The question ("Which
+    one has more?" / 哪一排比較多？) is said only after a tap (the tile, the ear, ›). A tap on the row
+    with more fills it in softly and says "Four is more." / 四個比較多。; it stays filled until the next
+    round. The other row says its number, with no mark. A tap names the total rather than counting aloud
+    (counting six in both languages took about 7 s; Codex's plan critique). In a narrow window (Split View)
+    the pictures shrink to fit a row of six; the row stays at least 88 pt tall. Scattered rows, rows whose
+    spread misleads, and "fewer" wait until the child has tried this.
   - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)
     (a self-hosted copy offers them once they're recorded, as the quiz does).
-  - Later strands (comparing two sets, patterns, length, five as two parts, a number path) wait
-    until the child has tried these on the iPad.
+  - Later strands (patterns, length, five as two parts, a number path) wait until the child has tried
+    these on the iPad.
 - Shapes have no handwriting order (asked for on 2026-11-23: the diagonal and heart either way, the cross
   either line first, the star from any corner). In both tracing modes a shape's strokes go in any
   order and from either end, and a closed one starts wherever it's picked up (`free` in
@@ -267,6 +281,18 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     name: their cards' pictures mix the short sound the clip makes with long ones (ice cream on I). A
     self-hosted copy adds the sound only when the name is recorded too. A finished trace still says just
     the name, once.
+- Pencil line (asked for on 2026-12-10, to encourage the owner's child to press harder when tracing): a
+  parent setting, Even (default: one 12 px line at any press), Gentle or Firm. With Gentle or Firm a
+  Pencil's ink goes from 3 px at the lightest touch to 16 px at a pressure of 0.25 (Gentle) or 0.5 (Firm),
+  like a crayon (`app/js/trace/ink.js`). Fingers always draw the even line, and trace progress never
+  depends on pressure: making a trace count only above a pressure was passed over (calm rule 6, and a
+  finger would still finish it). A Pencil event with no reading keeps the line's last width. The parent
+  area shows how hard the last Pencil trace pressed (typical and firmest, in memory only), says when it
+  had no readings, and says when every reading was the same (a Pencil that doesn't measure pressure).
+  Draw already followed pressure (3 + 13 × pressure px) and is unchanged.
+- The parent area (UI pass asked for on 2026-12-10): cards by topic (Your child, Tracing, Number play,
+  Voices, Puzzles, This copy of the app), two columns on a landscape iPad and one in portrait, Last one
+  first, and a header with Done that stays at the top. Each note sits under the setting it explains.
 - The child's name (asked for on 2026-12-09; the owner's child recognises his name and knows letter names):
   - **Setting it:** a text field in the parent area. Only A–Z and a–z are kept, as typed (Sam or SAM), up
     to 12 (`app/js/name.js`). It's kept in the settings (localStorage), so it stays on the iPad and the name
@@ -316,7 +342,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (Jenny and HsiaoChen, the owner's choice): the other four packs list them as `skip` in
   `recipes.json`, so they play in the default voice. They were released unheard, also the owner's
   choice that day (`--direct … --unheard`: each note says "approved unheard", and README and
-  CREDITS say so). The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
+  CREDITS say so). Which has more?'s 12 clips (2026-12-10) are default-voice only the same way. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
   cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
   and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said
@@ -357,6 +383,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   64 px apart. At 96 px apart, a swipe of about 5,000 px/s that is nothing like tracing, sharp
   shapes (star, 3, 9, B, W) can stall, because a chord cutting a sharp tip moves more than 105° off
   the stroke.
+- The Pencil line's pressures (0.25 and 0.5 for a full line) are guesses, untried on the iPad: tested in
+  Chromium with emulated Pencil pressure. The parent area's readout is there to tune them.
 - If a release handover takes over 4 s and a lesson is opened meanwhile, that lesson keeps its old
   code. A clip it hasn't loaded yet may come from the new release (the newer recording of the same
   word, or silence). It reloads cleanly on the next visit to Home.

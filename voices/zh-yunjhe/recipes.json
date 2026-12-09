@@ -76,5 +76,11 @@
   "ducks.7.zh": {"skip": true},
   "ducks.8.zh": {"skip": true},
   "ducks.9.zh": {"skip": true},
-  "ducks.10.zh": {"skip": true}
+  "ducks.10.zh": {"skip": true},
+  "more.ask.zh": {"skip": true},
+  "more.is.2.zh": {"skip": true},
+  "more.is.3.zh": {"skip": true},
+  "more.is.4.zh": {"skip": true},
+  "more.is.5.zh": {"skip": true},
+  "more.is.6.zh": {"skip": true}
 }

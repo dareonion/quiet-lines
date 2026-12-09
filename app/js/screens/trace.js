@@ -27,6 +27,7 @@ export function renderTrace(root, { item, glyphs, go, lower = false }) {
   if (!glyph) return () => {};
   const surface = new TraceSurface(el.querySelector('canvas'), glyph, {
     mode: getSettings().ease,
+    press: getSettings().press,   // a firmer Pencil press, a bolder line (ink.js)
     free: item.kind === 'shape',   // shapes have no handwriting order or direction
     onComplete: () => { finished(el); playSequence(clipsToSay(item)); },   // Last one: only the moon is left
   });

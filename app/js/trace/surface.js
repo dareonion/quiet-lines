@@ -6,17 +6,25 @@ import { createTracer } from './engine.js';
 import { layoutGlyph } from '../glyph.js';
 import { palm } from '../pen.js';
 import { whenResized } from '../resized.js';
+import { inkWidth, notePencilTrace } from './ink.js';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const INK_FADE_MS = 300;   // calm rule 2: motion <= 300 ms
 const FILL_MS = 300;
 
+// Safari frees a canvas's memory late: shrink a faded line's layer at once. False, for filter().
+function freeLayer(trail) {
+  if (trail.layer) { trail.layer.width = 0; trail.layer.height = 0; trail.layer = null; }
+  return false;
+}
+
 export class TraceSurface {
   /**
    * @param {HTMLCanvasElement} canvas
    * @param {object} glyph  from resolveGlyph() (latin strokes or hanzi outlines + medians)
-   * @param {{mode?: 'easy'|'normal', free?: boolean, onComplete?: () => void}} opts  free: a shape (any
-   *   stroke first, either way, a closed one from anywhere: engine.js)
+   * @param {{mode?: 'easy'|'normal', free?: boolean, press?: 'even'|'gentle'|'firm', onComplete?: () => void}} opts
+   *   free: a shape (any stroke first, either way, a closed one from anywhere: engine.js); press: how
+   *   the Pencil's pressure shapes his ink (ink.js)
    */
   constructor(canvas, glyph, opts = {}) {
     this.canvas = canvas;
@@ -24,9 +32,11 @@ export class TraceSurface {
     this.glyph = glyph;
     this.mode = opts.mode ?? 'easy';
     this.free = !!opts.free;
+    this.press = opts.press ?? 'even';
     this.onComplete = opts.onComplete ?? (() => {});
-    this.ink = new Map();          // pointerId -> {pts: [[x,y,t]], color}
+    this.ink = new Map();          // pointerId -> {pts: [[x,y,t,width]], varies, press?, layer?, drawn?}
     this.fading = [];              // finished ink trails, fading out
+    this.pressHistory = new Map(); // Pencil pointerId -> {pressures, width}, kept across a rotation's rebuild
     this.fillStart = null;         // when the finished glyph started filling
     this.raf = null;
     this.colors = {
@@ -47,24 +57,42 @@ export class TraceSurface {
       if (palm.isPalm(e.pointerId)) return;      // a resting hand, while the Pencil is in use (pen.js)
       c.setPointerCapture?.(e.pointerId);
       const [x, y] = pos(e);
-      this.ink.set(e.pointerId, { pts: [[x, y, performance.now()]] });
+      const pen = e.pointerType === 'pen';
+      // A Pencil's readings and line width, kept across a rotation's rebuild: a Pencil still down then is
+      // picked up again by its next move (below), whose own readings the move adds, once.
+      let press = null;
+      if (pen) {
+        if (e.type === 'pointerdown' || !this.pressHistory.has(e.pointerId)) {
+          this.pressHistory.set(e.pointerId, { pressures: [], width: undefined });
+        }
+        press = this.pressHistory.get(e.pointerId);
+        if (e.type === 'pointerdown') press.pressures.push(e.pressure);
+      }
+      const width = inkWidth(e.pointerType, e.pressure, this.press, press?.width);
+      if (press) press.width = width;
+      this.ink.set(e.pointerId, { pts: [[x, y, performance.now(), width]], varies: false, press });
       this._handle(this.tracer.pointerDown(e.pointerId, x, y));
       this._kick();
     };
     this._move = (e) => {
       if (palm.isPalm(e.pointerId)) return;
       let trail = this.ink.get(e.pointerId);
+      const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      const samples = list.length ? list : [e];
       if (!trail) {
-        // A finger still down across a rotation/resize: pick it up again as a new touch.
+        // A finger still down across a rotation/resize: pick it up again as a new touch, at its first
+        // sample, so a Pencil sample with no reading keeps the width the line had before the turn.
         if (!e.buttons && !(e.pointerType === 'touch' && e.pressure > 0)) return;
-        this._down(e);
+        this._down(samples[0]);
         trail = this.ink.get(e.pointerId);
       }
       e.preventDefault();
-      const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-      for (const ev of (list.length ? list : [e])) {
+      for (const ev of samples) {
         const [x, y] = pos(ev);
-        trail.pts.push([x, y, performance.now()]);
+        const w = inkWidth(ev.pointerType ?? e.pointerType, ev.pressure, this.press, trail.pts.at(-1)[3]);
+        if (w !== trail.pts[0][3]) trail.varies = true;
+        trail.pts.push([x, y, performance.now(), w]);
+        if (trail.press) { trail.press.pressures.push(ev.pressure); trail.press.width = w; }
         this._handle(this.tracer.pointerMove(e.pointerId, x, y));
       }
       this._kick();
@@ -76,6 +104,8 @@ export class TraceSurface {
         this.fading.push(trail);
         this.ink.delete(e.pointerId);
       }
+      const press = this.pressHistory.get(e.pointerId);   // the parent area's readout
+      if (press) { notePencilTrace(press.pressures); this.pressHistory.delete(e.pointerId); }
       if (counts && trail && !palm.isPalm(e.pointerId)) {
         const [x, y] = pos(e);   // the lift position counts: it can be past the last move
         this._handle(this.tracer.pointerUp(e.pointerId, x, y));
@@ -116,6 +146,7 @@ export class TraceSurface {
     this._unWatch();
     this._unPalm();
     if (this.raf) cancelAnimationFrame(this.raf);
+    for (const trail of [...this.ink.values(), ...this.fading]) freeLayer(trail);
   }
 
   resize() {
@@ -125,6 +156,7 @@ export class TraceSurface {
     c.width = Math.round(r.width * dpr);
     c.height = Math.round(r.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.dpr = dpr;
     this.w = r.width; this.h = r.height;
     const side = Math.min(r.width, r.height) * 0.78;
     this.side = side;
@@ -143,6 +175,7 @@ export class TraceSurface {
     this.lineWidth = this.layout.lineWidth;
     const tolerance = this.mode === 'easy' ? 40 : 26;
     this.tracer = createTracer(this.strokePts, { tolerance, mode: this.mode, free: this.free, step }, snap);
+    for (const trail of [...this.ink.values(), ...this.fading]) freeLayer(trail);
     this.ink.clear();
     this.fading = [];
     this._kick();
@@ -161,6 +194,40 @@ export class TraceSurface {
         this.onComplete();
       }
     }
+  }
+
+  // A Pencil line whose width varies gets its own layer. Each new segment is drawn on it once, opaque, at
+  // its later point's width, and the layer is laid on the page at the ink's alpha: no darker beads where
+  // segments overlap, and a long scribble costs only its new segments each frame. Freed once it has faded.
+  _paintLayer(trail) {
+    if (!trail.layer) {
+      trail.layer = document.createElement('canvas');
+      trail.layer.width = this.canvas.width;
+      trail.layer.height = this.canvas.height;
+      const lc = trail.layer.getContext('2d');
+      lc.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      lc.strokeStyle = lc.fillStyle = this.colors.ink;
+      lc.lineCap = 'round';
+      trail.drawn = 0;
+    }
+    const lc = trail.layer.getContext('2d');
+    const pts = trail.pts;
+    for (let i = trail.drawn; i < pts.length; i++) {
+      const [x, y, , w] = pts[i];
+      const prev = pts[i - 1];
+      lc.beginPath();
+      if (!prev || (prev[0] === x && prev[1] === y)) {
+        lc.arc(x, y, w / 2, 0, Math.PI * 2);       // a dot: the start, or a press deepening in place
+        lc.fill();
+      } else {
+        lc.lineWidth = w;
+        lc.moveTo(prev[0], prev[1]);
+        lc.lineTo(x, y);
+        lc.stroke();
+      }
+    }
+    trail.drawn = pts.length;
+    return trail.layer;
   }
 
   _kick() {
@@ -237,16 +304,25 @@ export class TraceSurface {
       }
     }
 
-    // 4. his ink: always appears, then fades
+    // 4. his ink: always appears, then fades. Its width can follow the Pencil's pressure (ink.js).
     ctx.strokeStyle = this.colors.ink;
-    ctx.lineWidth = 12;
     const drawTrail = (trail, alpha) => {
       if (trail.pts.length === 0 || alpha <= 0) return;
+      if (!trail.varies) {
+        ctx.lineWidth = trail.pts[0][3];
+        ctx.globalAlpha = alpha * 0.55;
+        polyline(trail.pts);
+        return;
+      }
+      const layer = this._paintLayer(trail);
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalAlpha = alpha * 0.55;
-      polyline(trail.pts);
+      ctx.drawImage(layer, 0, 0);
+      ctx.restore();
     };
     for (const trail of this.ink.values()) drawTrail(trail, 1);
-    this.fading = this.fading.filter((trail) => now - trail.ended < INK_FADE_MS);
+    this.fading = this.fading.filter((trail) => now - trail.ended < INK_FADE_MS || freeLayer(trail));
     for (const trail of this.fading) drawTrail(trail, 1 - (now - trail.ended) / INK_FADE_MS);
     ctx.globalAlpha = 1;
 

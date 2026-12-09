@@ -739,6 +739,66 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "more.ask.zh": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.428,
+  "generated_at": "2026-12-09T23:12:32+00:00",
+  "sha256": "a2ea636bb4fda4657365522504ee3344d0f03c999236910dc819d5575bbeb2b7",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>哪一排比較多？</prosody></voice></speak>",
+  "text": "哪一排比較多？",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "more.is.2.zh": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.268,
+  "generated_at": "2026-12-09T23:12:35+00:00",
+  "sha256": "9b7aa5832fbbff55211c36c512bc1066ce558f57a31b08e1ed64c78eb24da9da",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>兩個比較多。</prosody></voice></speak>",
+  "text": "兩個比較多。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "more.is.3.zh": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.319,
+  "generated_at": "2026-12-09T23:12:38+00:00",
+  "sha256": "49ef8790c29cd86f4ce984c1104fcc22eb2b4a56a6d1bca1ee1ab3b7e0e2a92d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三個比較多。</prosody></voice></speak>",
+  "text": "三個比較多。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "more.is.4.zh": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.302,
+  "generated_at": "2026-12-09T23:12:41+00:00",
+  "sha256": "87d8d48606c23d332037e1362d60f8916db795314f6add21cf8da141a6da8c36",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>四個比較多。</prosody></voice></speak>",
+  "text": "四個比較多。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "more.is.5.zh": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.151,
+  "generated_at": "2026-12-09T23:12:44+00:00",
+  "sha256": "e0a05604f2c537b128f0054ad274ede0debfb59ba6894e4a75a336844be940f4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>五個比較多。</prosody></voice></speak>",
+  "text": "五個比較多。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "more.is.6.zh": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.244,
+  "generated_at": "2026-12-09T23:12:47+00:00",
+  "sha256": "60aa2b1cfb575fe219501d0351d2a1fbd5419d3dd9d6e9517aede0ca8ad13c16",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六個比較多。</prosody></voice></speak>",
+  "text": "六個比較多。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "num.0.zh": {
   "approval": "carried from the heard file a6097e22ac41 (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.479,

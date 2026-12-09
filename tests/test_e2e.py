@@ -387,6 +387,29 @@ def test_parent_gate_needs_the_full_hold(server, page):
     page.wait_for_selector(".home")
 
 
+def test_parent_area_is_grouped_and_done_stays_in_reach(server, page):
+    """Cards by topic, in two columns on a landscape iPad; Done stays at the top while the page scrolls."""
+    _home(page, server)
+    _open_parent(page)
+    cols = page.locator(".parent .pcol").evaluate_all("cs => cs.map((c) => c.getBoundingClientRect().left)")
+    assert len(cols) == 2 and cols[1] > cols[0] + 300, cols
+    titles = page.locator(".parent .pcard h2").all_inner_texts()
+    assert titles[:3] == ["Your child", "Tracing", "Number play"] and "Puzzles" in titles, titles
+    page.locator(".parent").evaluate("p => { p.scrollTop = p.scrollHeight; }")
+    page.wait_for_timeout(100)
+    done = page.locator('[data-act="done"]').bounding_box()
+    assert 0 <= done["y"] < 100, done
+    page.locator('[data-act="done"]').click()
+    page.wait_for_selector(".home")
+    for size in ({"width": 820, "height": 1180}, {"width": 1024, "height": 1366}):
+        page.set_viewport_size(size)
+        _open_parent(page)
+        cols = page.locator(".parent .pcol").evaluate_all("cs => cs.map((c) => c.getBoundingClientRect().left)")
+        assert cols[0] == cols[1], f"portrait {size}: one column"
+        page.locator('[data-act="done"]').click()
+        page.wait_for_selector(".home")
+
+
 @pytest.mark.parametrize("action", ["keep", "discard"])
 def test_recorder_review(server, page, action):
     key = "letter.b.en"
@@ -1827,7 +1850,7 @@ def test_a_puzzle_opens_offline(server, page):
 VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
 CHILD_TARGETS = (".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic, .berry, "
-                 ".bear-and-sign button, .duck-control, .duck-pond, .name-letter")
+                 ".bear-and-sign button, .duck-control, .duck-pond, .name-letter, .compare-row")
 
 
 @static_host   # the hosted voices: the quiz button and pictures appear only when they can be heard
@@ -1841,7 +1864,7 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
               "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
-              "#/area/numbers/1", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/name"]:
+              "#/area/numbers/1", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare", "#/name"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
         if h.startswith("#/puzzle/"):
@@ -1883,6 +1906,14 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
             assert sum("duck-control" in b["c"].split() for b in boxes) == 2, boxes
         if h == "#/play/dots":
             assert sum("dot-card" in b["c"].split() for b in boxes) == 6, boxes
+        if h == "#/play":
+            assert sum("tile" in b["c"].split() for b in boxes) == 4, boxes
+        if h == "#/play/compare":
+            assert sum("compare-row" in b["c"].split() for b in boxes) == 2, boxes
+            # a row of six would fit too: every column is reserved, so the widest row is this wide
+            pics = page.locator(".compare-row span").evaluate_all(
+                "els => els.map((e) => e.getBoundingClientRect().width)")
+            assert pics and min(pics) >= 87.5, pics
         offscreen = [b for b in boxes if b["l"] < -0.5 or b["t"] < -0.5 or b["r"] > vp["width"] + 0.5
                      or b["b"] > vp["height"] + 0.5]
         assert not offscreen, f"{h}: off screen: {offscreen}"
@@ -1957,11 +1988,12 @@ class _Hand:
     def __init__(self, page):
         self.cdp = page.context.new_cdp_session(page)
 
-    def pen(self, kind, x, y):
+    def pen(self, kind, x, y, force=0.5):
+        """force becomes the PointerEvent's pressure (0–1)."""
         down = kind != "mouseReleased"
         self.cdp.send("Input.dispatchMouseEvent", {
             "type": kind, "x": x, "y": y, "button": "left", "buttons": 1 if down else 0,
-            "clickCount": 1, "pointerType": "pen", "force": 0.5})
+            "clickCount": 1, "pointerType": "pen", "force": force})
 
     def hover(self, x, y):
         self.cdp.send("Input.dispatchMouseEvent", {
@@ -2069,8 +2101,11 @@ def test_a_resting_hand_does_not_open_the_parent_area(server, page):
         hand.touch("touchEnd")
 
 
-def test_trace_follows_the_pencil_not_a_hand_on_the_line(server, page):
+@pytest.mark.parametrize(("press", "force"), [("even", 0.5), ("firm", 0.05)])
+def test_trace_follows_the_pencil_not_a_hand_on_the_line(server, page, press, force):
+    """With Firm, a light Pencil line is thin, and still completes the trace: pressure shapes only the ink."""
     _home(page, server)
+    page.evaluate(f"localStorage.setItem('toddler.settings.v1', JSON.stringify({{press: '{press}'}}))")
     _open_trace(page)
     pts = page.evaluate("window.__trace.strokePts[0]")
     box = page.locator(".trace-stage canvas").bounding_box()
@@ -2078,14 +2113,152 @@ def test_trace_follows_the_pencil_not_a_hand_on_the_line(server, page):
     hand = _Hand(page)
     hand.touch("touchStart", *at(pts[len(pts) // 2]))                  # the hand rests on the line first
     assert page.evaluate("window.__trace.tracer.activePointer") is not None
-    hand.pen("mousePressed", *at(pts[0]))
+    hand.pen("mousePressed", *at(pts[0]), force)
     assert page.evaluate("window.__trace.ink.size") == 1, "the hand's ink should be fading, not live"
     for p in pts[:: max(1, len(pts) // 40)] + [pts[-1]]:
-        hand.pen("mouseMoved", *at(p))
+        hand.pen("mouseMoved", *at(p), force)
         hand.touch("touchMove", *at(pts[len(pts) // 2]))
-    hand.pen("mouseReleased", *at(pts[-1]))
+    widths = page.evaluate("[...window.__trace.ink.values()].find((t) => t.press).pts.map((p) => p[3])")
+    expected = 12 if press == "even" else 3 + 13 * force / 0.5
+    assert widths and all(w == pytest.approx(expected, abs=0.01) for w in widths), widths
+    hand.pen("mouseReleased", *at(pts[-1]), force)
     hand.touch("touchEnd")
     assert page.evaluate("window.__trace.tracer.coverage()[0].done"), "the Pencil's trace didn't complete"
+
+
+def _frame(page):
+    page.evaluate("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+
+
+def _ink_across(page, x: float, y0: float, y1: float) -> list[int]:
+    """Alpha of the trace canvas down the column at CSS x from y0 to y1, one value per device pixel."""
+    return page.evaluate(
+        """([x, y0, y1]) => { const c = document.querySelector('#app canvas');
+                              const dpr = c.width / c.getBoundingClientRect().width;
+                              const top = Math.round(y0 * dpr), n = Math.round((y1 - y0) * dpr);
+                              const d = c.getContext('2d').getImageData(Math.round(x * dpr), top, 1, n).data;
+                              return { dpr, a: Array.from({ length: n }, (_, i) => d[i * 4 + 3]) }; }""",
+        [x, y0, y1],
+    )
+
+
+def _ink_width(page, x: float, y: float) -> float:
+    """Width in CSS px of the ink crossing the column at x near height y (pixels at least half the ink's alpha)."""
+    col = _ink_across(page, x, y - 20, y + 20)
+    return sum(1 for a in col["a"] if a >= 70) / col["dpr"]
+
+
+@pytest.mark.parametrize("press", ["even", "firm"])
+def test_pencil_pressure_sets_the_tracing_ink(server, page, press):
+    """Firm: a light Pencil touch draws a thin line, a firm press a bold one. Even: the same line either way.
+    A finger always draws the even line. Ink drawn off the glyph's guide, held down while it is measured."""
+    _home(page, server)
+    page.evaluate(f"localStorage.setItem('toddler.settings.v1', JSON.stringify({{press: '{press}'}}))")
+    _open_trace(page)
+    box = page.locator(".trace-stage canvas").bounding_box()
+    hand = _Hand(page)
+    assert page.evaluate("window.__trace.ox") > 200, "the guide should leave room for ink on its left"
+    widths = {}
+    for force, y in ((0.1, 80), (0.5, 160)):
+        hand.pen("mousePressed", box["x"] + 30, box["y"] + y, force)
+        for i in range(1, 13):
+            hand.pen("mouseMoved", box["x"] + 30 + i * 10, box["y"] + y, force)
+        _frame(page)
+        widths[force] = _ink_width(page, 90, y)
+        hand.pen("mouseReleased", box["x"] + 150, box["y"] + y, force)
+    page.wait_for_timeout(1600)                       # the Pencil put down: a finger works again (pen.js)
+    hand.touch("touchStart", box["x"] + 30, box["y"] + 240)
+    for i in range(1, 13):
+        hand.touch("touchMove", box["x"] + 30 + i * 10, box["y"] + 240)
+    _frame(page)
+    finger = _ink_width(page, 90, 240)
+    hand.touch("touchEnd")
+    assert finger == pytest.approx(12, abs=2)
+    if press == "even":
+        assert widths[0.1] == pytest.approx(12, abs=2) and widths[0.5] == pytest.approx(12, abs=2), widths
+    else:
+        assert widths[0.1] == pytest.approx(3 + 13 * 0.1 / 0.5, abs=1.5) and widths[0.5] == pytest.approx(16, abs=2), widths
+
+
+def test_a_pencil_line_that_changes_pressure_is_even_in_tone(server, page):
+    """Drawn segment by segment, its overlapping round caps would show as darker beads at the joins;
+    the ink's layer keeps one alpha along the line."""
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({press: 'firm'}))")
+    _open_trace(page)
+    box = page.locator(".trace-stage canvas").bounding_box()
+    hand = _Hand(page)
+    hand.pen("mousePressed", box["x"] + 30, box["y"] + 100, 0.1)
+    for i in range(1, 41):
+        hand.pen("mouseMoved", box["x"] + 30 + i * 4, box["y"] + 100, 0.1 + i * 0.01)
+    _frame(page)
+    assert page.evaluate("[...window.__trace.ink.values()][0].varies")
+    # Drawn as it goes: every point is on the line's layer once, and the layer is freed after the fade.
+    assert page.evaluate("""(() => { const t = [...window.__trace.ink.values()][0]; window.__layer = t.layer;
+                                     return t.drawn === t.pts.length && t.layer.width > 0; })()""")
+    # One more sample draws one more segment on the layer, not the whole line again.
+    page.evaluate("""(() => { const p = CanvasRenderingContext2D.prototype; window.__layerDraws = 0;
+        for (const name of ['stroke', 'fill']) { const f = p[name];
+          p[name] = function (...a) { if (this.canvas === window.__layer) window.__layerDraws++; return f.apply(this, a); }; }
+      })()""")
+    hand.pen("mouseMoved", box["x"] + 30 + 41 * 4, box["y"] + 100, 0.5)
+    _frame(page)
+    assert page.evaluate("window.__layerDraws") == 1
+    alphas = [_pixel(page, x, 100)[3] for x in range(40, 186, 3)]
+    widths = [_ink_width(page, x, 100) for x in (50, 170)]
+    hand.pen("mouseReleased", box["x"] + 190, box["y"] + 100, 0.5)
+    # A press deepening in place: the dot grows to the full width.
+    hand.pen("mousePressed", box["x"] + 100, box["y"] + 220, 0.1)
+    hand.pen("mouseMoved", box["x"] + 100, box["y"] + 220, 0.5)
+    _frame(page)
+    dot = _ink_width(page, 100, 220)
+    hand.pen("mouseReleased", box["x"] + 100, box["y"] + 220, 0.5)
+    assert all(a == pytest.approx(0.55 * 255, abs=8) for a in alphas), alphas      # the ink's own alpha, even
+    page.wait_for_function("window.__trace.fading.length === 0 && window.__layer.width === 0")
+    assert widths[0] < widths[1], widths
+    assert dot == pytest.approx(16, abs=2), dot
+
+
+def test_the_parent_area_shows_how_hard_the_last_pencil_trace_pressed(server, page):
+    _home(page, server)
+    _open_parent(page)
+    assert page.locator('[data-role="press"]').text_content() == ""
+    page.locator('[data-setting="press"] [data-value="gentle"]').click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('toddler.settings.v1')).press") == "gentle"
+    page.locator('[data-act="done"]').click()
+    _open_trace(page)
+    box = page.locator(".trace-stage canvas").bounding_box()
+    hand = _Hand(page)
+    forces = [0.2, 0.3, 0.3, 0.4, 0.45]
+    hand.pen("mousePressed", box["x"] + 30, box["y"] + 100, forces[0])
+    for i, f in enumerate(forces[1:], start=1):
+        hand.pen("mouseMoved", box["x"] + 30 + i * 10, box["y"] + 100, f)
+    hand.pen("mouseReleased", box["x"] + 80, box["y"] + 100, 0.45)
+    page.locator('[data-act="home"]').click()
+    page.wait_for_timeout(1600)                       # the Pencil put down: the gear hold works again
+    _open_parent(page)
+    text = page.locator('[data-role="press"]').text_content()
+    assert "pressed about 0.30 (firmest 0.45)" in text, text
+    assert "from 0.25" in text and "from 0.50" in text, text
+
+
+def test_the_pencil_readout_keeps_readings_from_before_a_turn(server, page):
+    """Turning the iPad mid-stroke rebuilds the trace and ends its live ink; the readings so far still count."""
+    _home(page, server)
+    _open_trace(page)
+    box = page.locator(".trace-stage canvas").bounding_box()
+    hand = _Hand(page)
+    hand.pen("mousePressed", box["x"] + 30, box["y"] + 100, 0.1)
+    hand.pen("mouseMoved", box["x"] + 40, box["y"] + 100, 0.1)
+    page.set_viewport_size({"width": 820, "height": 1180})
+    page.wait_for_function("window.__trace.ink.size === 0")      # the rebuild dropped the live line
+    hand.pen("mouseMoved", box["x"] + 50, box["y"] + 100, 0.5)  # picked up again: this reading counts once
+    hand.pen("mouseReleased", box["x"] + 50, box["y"] + 100, 0.5)
+    page.locator('[data-act="home"]').click()
+    page.wait_for_timeout(1600)
+    _open_parent(page)
+    text = page.locator('[data-role="press"]').text_content()
+    assert "pressed about 0.10 (firmest 0.50)" in text, text     # [0.1, 0.1, 0.5]: twice would make it 0.30
 
 
 @both_hosts
@@ -2370,6 +2543,74 @@ def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page
     m = int(page.locator('[data-act="sign"]').text_content())
     assert m != n and page.locator(".berry-bowl .berry").count() == 0
     assert _plays_en(page)[-1] == [f"bowl.ask.{m}.en"]
+
+
+@static_host
+def test_which_has_more_asks_after_a_tap_and_the_larger_row_fills(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.goto(server["base"] + "/#/play/compare")                 # straight to the address: silent
+    _ready(page)
+    page.wait_for_selector(".compare-row span")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []
+    page.goto(server["base"] + "/#/")
+    _ready(page)
+    page.locator('.tile[data-area="play"]').click()
+    page.locator('.tile[data-activity="compare"]').click()        # from the tile: the question
+    page.wait_for_selector(".compare-row span")
+    assert _plays_en(page)[-1] == ["more.ask.en"]
+    rows = page.locator(".compare-row")
+    seen = set()
+    for _ in range(3):
+        counts = [rows.nth(i).locator("span").count() for i in (0, 1)]
+        small, big = sorted(counts)
+        assert small != big and big <= 6 and big >= 1.5 * small, counts
+        seen.add((small, big))
+        b, s = (0, 1) if counts[0] > counts[1] else (1, 0)
+        # Lined up from the left: the rows' pictures share columns, so the extras have no partner.
+        lefts = [rows.nth(i).locator("span").evaluate_all("els => els.map((e) => e.getBoundingClientRect().left)")
+                 for i in (0, 1)]
+        assert lefts[s] == pytest.approx(lefts[b][:small], abs=0.5), lefts
+        rows.nth(s).click()                                       # the other row: its number, no mark
+        assert _plays_en(page)[-1] == [f"num.{small}.en"]
+        assert page.locator(".compare-row.found").count() == 0
+        rows.nth(b).click()
+        assert _plays_en(page)[-1] == [f"more.is.{big}.en"]
+        expect(rows.nth(b)).to_have_class(re.compile(r"\bfound\b"))
+        rows.nth(s).click()                                       # the green stays until the next round
+        expect(rows.nth(b)).to_have_class(re.compile(r"\bfound\b"))
+        page.locator('[data-act="ask"]').click()
+        assert _plays_en(page)[-1] == ["more.ask.en"]
+        before = page.evaluate("window.__plays.length")
+        page.locator('[data-act="next"]').click()                 # new rows, and the question
+        assert page.evaluate("window.__plays.length") == before + 1 and _plays_en(page)[-1] == ["more.ask.en"]
+        assert page.locator(".compare-row.found").count() == 0
+    assert len(seen) == 3                                         # no pair twice within a deck
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'both'}))")
+    page.reload()
+    _ready(page)
+    page.wait_for_selector(".compare-row span")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []                  # a reload is silent
+    counts = [rows.nth(i).locator("span").count() for i in (0, 1)]
+    rows.nth(0 if counts[0] > counts[1] else 1).click()
+    big = max(counts)
+    assert [c.split("/")[-1] for c in page.evaluate("window.__plays.at(-1)")] == [f"more.is.{big}.en", f"more.is.{big}.zh"]
+    # Split View: a row of six still fits, its pictures smaller, the row still a big target.
+    page.set_viewport_size({"width": 507, "height": 820})
+    for _ in range(12):
+        if max(rows.nth(i).locator("span").count() for i in (0, 1)) == 6:
+            break
+        page.locator('[data-act="next"]').click()
+    assert max(rows.nth(i).locator("span").count() for i in (0, 1)) == 6, "no row of six to measure"
+    fit = page.evaluate("""[...document.querySelectorAll('.compare-row')].map((r) => {
+        const b = r.getBoundingClientRect();
+        return { row: [b.left, b.right, b.height], pics: [...r.children].map((p) => p.getBoundingClientRect().right) }; })""")
+    for r in fit:
+        assert r["row"][0] >= 0 and r["row"][1] <= 507 and r["row"][2] >= 88, fit
+        assert all(x <= r["row"][1] for x in r["pics"]), fit
 
 
 @static_host

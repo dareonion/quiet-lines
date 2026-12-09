@@ -2053,6 +2053,66 @@
       "lang": "zh",
       "text": "十隻鴨子",
       "prompt": "請說：十隻鴨子（shí zhī yāzi）"
+    },
+    "more.ask.en": {
+      "lang": "en",
+      "text": "Which one has more?",
+      "prompt": "Say: Which one has more?"
+    },
+    "more.ask.zh": {
+      "lang": "zh",
+      "text": "哪一排比較多？",
+      "prompt": "請說：哪一排比較多？（nǎ yì pái bǐjiào duō）"
+    },
+    "more.is.2.en": {
+      "lang": "en",
+      "text": "Two is more.",
+      "prompt": "Say: Two is more."
+    },
+    "more.is.2.zh": {
+      "lang": "zh",
+      "text": "兩個比較多。",
+      "prompt": "請說：兩個比較多。（liǎng ge bǐjiào duō）"
+    },
+    "more.is.3.en": {
+      "lang": "en",
+      "text": "Three is more.",
+      "prompt": "Say: Three is more."
+    },
+    "more.is.3.zh": {
+      "lang": "zh",
+      "text": "三個比較多。",
+      "prompt": "請說：三個比較多。（sān ge bǐjiào duō）"
+    },
+    "more.is.4.en": {
+      "lang": "en",
+      "text": "Four is more.",
+      "prompt": "Say: Four is more."
+    },
+    "more.is.4.zh": {
+      "lang": "zh",
+      "text": "四個比較多。",
+      "prompt": "請說：四個比較多。（sì ge bǐjiào duō）"
+    },
+    "more.is.5.en": {
+      "lang": "en",
+      "text": "Five is more.",
+      "prompt": "Say: Five is more."
+    },
+    "more.is.5.zh": {
+      "lang": "zh",
+      "text": "五個比較多。",
+      "prompt": "請說：五個比較多。（wǔ ge bǐjiào duō）"
+    },
+    "more.is.6.en": {
+      "lang": "en",
+      "text": "Six is more.",
+      "prompt": "Say: Six is more."
+    },
+    "more.is.6.zh": {
+      "lang": "zh",
+      "text": "六個比較多。",
+      "prompt": "請說：六個比較多。（liù ge bǐjiào duō）"
     }
   },
   "items": [

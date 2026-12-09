@@ -14,6 +14,7 @@ import { renderPlay } from './screens/play.js';
 import { renderDots } from './screens/dots.js';
 import { renderBowl } from './screens/bowl.js';
 import { renderPond } from './screens/pond.js';
+import { renderCompare } from './screens/compare.js';
 import { loadPhotos } from './photos.js';
 import { loadGlyphs } from './glyph.js';
 import { AREAS } from './areas.js';
@@ -209,7 +210,7 @@ function route() {
   else if (screen === 'play' && !id) cleanup = renderPlay(root, args);
   else if (screen === 'play') {
     if (!availableActivities(hasClip).includes(id)) { location.replace('#/play'); return; }
-    cleanup = { dots: renderDots, bowl: renderBowl, pond: renderPond }[id](root, args);
+    cleanup = { dots: renderDots, bowl: renderBowl, pond: renderPond, compare: renderCompare }[id](root, args);
   } else if (screen === 'name') {
     if (!nameLetters(getSettings().name, ctx.catalog).length) { location.replace('#/'); return; }
     cleanup = renderName(root, args);

@@ -63,5 +63,11 @@
   "ducks.7.en": {"skip": true},
   "ducks.8.en": {"skip": true},
   "ducks.9.en": {"skip": true},
-  "ducks.10.en": {"skip": true}
+  "ducks.10.en": {"skip": true},
+  "more.ask.en": {"skip": true},
+  "more.is.2.en": {"skip": true},
+  "more.is.3.en": {"skip": true},
+  "more.is.4.en": {"skip": true},
+  "more.is.5.en": {"skip": true},
+  "more.is.6.en": {"skip": true}
 }

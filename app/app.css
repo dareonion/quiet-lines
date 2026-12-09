@@ -387,22 +387,44 @@ button {
 .puzzle.resetting .puzzle-layer { transition: none; }
 
 /* ---------- parent area (for adults: ordinary text is fine here) ---------- */
-.parent { overflow-y: auto; -webkit-user-select: text; user-select: text; }
-.parent-body { max-width: 640px; margin: 0 auto; padding: 32px 24px 48px; }
-.parent h1 { font-size: 28px; margin: 0 0 8px; }
-.parent h2 { font-size: 17px; margin: 28px 0 10px; color: var(--ink-soft); font-weight: 600; }
-.parent .status { font-size: 16px; line-height: 1.4; }
-.parent .note { font-size: 14px; line-height: 1.5; color: var(--ink-soft); margin-top: 28px; }
+/* Cards by topic, two columns on a landscape iPad; the header with Done stays at the top (2026-12-10). */
+.parent { overflow-y: auto; -webkit-user-select: text; user-select: text; --pmax: 1120px; }
+.parent-top {
+  position: sticky; top: 0; z-index: 1; flex: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px max(24px, calc((100% - var(--pmax)) / 2 + 24px)); background: var(--paper);
+  border-bottom: 1px solid var(--tile-edge);
+}
+.parent-body { width: 100%; max-width: var(--pmax); margin: 0 auto; padding: 20px 24px 48px; }
+.parent h1 { font-size: 26px; margin: 0; }
+.parent h2 { font-size: 19px; margin: 0 0 4px; color: var(--ink); font-weight: 600; }
+.parent h3 { font-size: 15px; margin: 20px 0 8px; color: var(--ink-soft); font-weight: 600; }
+.parent .pcols { display: grid; gap: 20px; grid-template-columns: 1fr; }
+.parent .pcol { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.parent .pcard {
+  background: var(--tile); border: 2px solid var(--tile-edge); border-radius: 18px; padding: 18px 20px 22px;
+}
+.parent .pcard[hidden] { display: none; }
+.parent .lastone-card { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+.parent .lastone-card .voice-note { margin: 0; }
+.parent .status { font-size: 15px; line-height: 1.45; margin: 12px 0; }
+.parent .note { font-size: 14px; line-height: 1.5; color: var(--ink-soft); margin: 16px 0 0; }
 .parent .voice-note { font-size: 14px; line-height: 1.5; color: var(--ink-soft); margin: 8px 0 0; }
 .parent .seg { display: flex; gap: 10px; flex-wrap: wrap; }
 .parent .seg button, .parent .pbtn {
-  font-size: 16px; padding: 14px 18px; border-radius: 14px; background: var(--tile);
-  border: 2px solid var(--tile-edge);
+  font-size: 16px; padding: 13px 18px; border-radius: 14px; background: var(--paper);
+  border: 2px solid var(--tile-edge); color: var(--ink);
 }
 .parent .seg button[aria-pressed="true"] { border-color: var(--trace); background: #e9eef3; }
-.parent .pbtn.done { margin-top: 24px; background: var(--done); color: white; border-color: var(--done); }
-.parent .pbtn.lastone { margin: 8px 0 0; }
-.parent .lastone + .voice-note { margin-bottom: 20px; }
+.parent .pbtn.done { flex: none; padding: 12px 28px; background: var(--done); color: white; border-color: var(--done); }
+.parent .pbtn.lastone { flex: none; padding: 16px 26px; font-size: 18px; }
+.parent .photo-list:empty { display: none; }
+@media (min-width: 1000px) and (orientation: landscape) {
+  .parent .pcols { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (max-width: 600px) {
+  .parent .lastone-card { flex-direction: column; align-items: flex-start; }
+}
 
 /* ---------- Last one (lastone.js) ---------- */
 /* A finished puzzle or trace: only the moon is left. Hidden in place, so the moon doesn't move. */
@@ -469,7 +491,7 @@ button {
 .name-letter.speaking { background: var(--paper-deep); }
 .parent .name-input {
   font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; width: min(100%, 320px);
-  border: 2px solid var(--tile-edge); background: var(--tile); color: var(--ink);
+  border: 2px solid var(--tile-edge); background: var(--paper); color: var(--ink);
   -webkit-user-select: text; user-select: text;
 }
 
@@ -494,6 +516,25 @@ button {
 }
 .activity-tiles { grid-auto-flow: column; }
 .activity-tiles .tile { width: min(28vw, 32vh, 230px); font-size: min(13vw, 16vh, 118px); }
+/* Four activities: one row in landscape, two by two in portrait. */
+@media (orientation: portrait) {
+  .activity-tiles.four { grid-auto-flow: row; grid-template-columns: repeat(2, auto); }
+}
+
+/* Which has more: two rows lined up from the left, the larger filling in softly once chosen. */
+.compare-body {
+  flex: 1; min-height: 0; display: grid; place-content: center; gap: 28px; padding: 20px;
+  /* A row of six fits the width (Split View too); pictures can shrink there, the row stays a big target. */
+  --pic: min(clamp(88px, 12.5vmin, 130px), calc((100vw - 150px) / 6));
+}
+.compare-row {
+  min-height: var(--tap); display: grid; grid-template-columns: repeat(var(--compare-cols), var(--pic)); grid-auto-rows: var(--pic);
+  gap: 12px; padding: 16px 20px; justify-content: start;
+  border-radius: 26px; border: 3px solid var(--tile-edge); background: var(--tile); box-shadow: var(--shadow);
+  transition: background-color 250ms ease-out, border-color 250ms ease-out;
+}
+.compare-row span { display: grid; place-items: center; font-size: calc(var(--pic) * 0.68); line-height: 1; pointer-events: none; }
+.compare-row.found { border-color: var(--done); background: #dfe8dc; }
 .dot-cards { grid-template-columns: repeat(3, min(27vw, 34vh, 310px)); }
 .dot-card { width: 100%; aspect-ratio: 3 / 2; border-radius: 28px; }
 .dot-card svg { width: 94%; height: 94%; }

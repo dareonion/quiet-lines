@@ -789,6 +789,66 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "more.ask.en": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.253,
+  "generated_at": "2026-12-09T23:12:15+00:00",
+  "sha256": "1ebe3ea389271a3abf30879d836424730b08a5a8b769451b974a3d2152a65ba2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Which one has more?</prosody></voice></speak>",
+  "text": "Which one has more?",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "more.is.2.en": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.055,
+  "generated_at": "2026-12-09T23:12:18+00:00",
+  "sha256": "eda51b662a4143c7c13d45b9a4a37a4fb5dbf883be4f2d64afa1ce96def26d3a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two is more.</prosody></voice></speak>",
+  "text": "Two is more.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "more.is.3.en": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.03,
+  "generated_at": "2026-12-09T23:12:21+00:00",
+  "sha256": "3045731ba5896db4bd83432e2337ec1dd3d5c68160d8b259f5887b409f105e7b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Three is more.</prosody></voice></speak>",
+  "text": "Three is more.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "more.is.4.en": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.041,
+  "generated_at": "2026-12-09T23:12:24+00:00",
+  "sha256": "771b4d0766afe432af46279ced41de1fab1293255d6cbcb92e685aa0e87d02da",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Four is more.</prosody></voice></speak>",
+  "text": "Four is more.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "more.is.5.en": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.099,
+  "generated_at": "2026-12-09T23:12:27+00:00",
+  "sha256": "9d129900af4af4e02e775746c98323afb4b2c4103844c2d78b55d9081882e542",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Five is more.</prosody></voice></speak>",
+  "text": "Five is more.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "more.is.6.en": {
+  "approval": "direct listening 2026-12-10",
+  "duration": 1.171,
+  "generated_at": "2026-12-09T23:12:30+00:00",
+  "sha256": "49d6e694a2c941d8000ce219c6a44cdf27ee2e59dbf90df9f11581447114b972",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Six is more.</prosody></voice></speak>",
+  "text": "Six is more.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "num.0.en": {
   "approval": "carried from the heard file 0ad5dcaf18c7 (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.773,
