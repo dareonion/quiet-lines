@@ -365,6 +365,33 @@ export function createTracer(strokes, opts = {}, snap = null) {
       last = pt;
       return events;
     },
+    /**
+     * A move that earns nothing (a Pencil pressing too lightly, with Bold line only): the touch is still
+     * this pointer, and keeps what it has done and may do (a carried drag's limits, a loop's candidates);
+     * it just isn't tracing here, and its distance gives no allowance. The next move carries on from here.
+     */
+    pointerSkip(id, x, y) {
+      if (id === pointer) {
+        last = [x, y];
+        // Where it went isn't known to be near the path or its way, so a look-ahead grown before it
+        // (a cut corner) doesn't carry across it, as an off-path move wouldn't.
+        for (const i of field()) for (const c of state[i].cands) c.stall = 0;
+      } else if (loose.has(id)) loose.set(id, [x, y]);
+      return [];
+    },
+    /**
+     * A touch still down across a rebuild (a rotation): picked up again where it is, like a touch
+     * landing there, except that it isn't a fresh dab, so it never finishes a dot by being on it.
+     */
+    pointerResume(id, x, y) {
+      if (active >= state.length) return [];
+      const pt = [x, y];
+      if (pointer !== null || !nearOpen(pt)) { loose.set(id, pt); return []; }
+      pointer = id;
+      last = pt;
+      pickUp(pt, false);
+      return [];
+    },
     /** Lift: the final position still counts (it can be past the last move event). */
     pointerUp(id, x, y) {
       let events = [];

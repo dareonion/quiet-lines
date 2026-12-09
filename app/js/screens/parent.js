@@ -51,8 +51,16 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             </div>
             <p class="voice-note">With Gentle or Firm, a light Apple Pencil touch draws a thin line and a
               firmer press a bold one, like a crayon; Firm needs a harder press for the bold line. Even draws
-              the same line at any press. Fingers always draw the even line, and a trace counts however
-              lightly your child presses.<span data-role="press"></span></p>
+              the same line at any press. Fingers always draw the even line. Unless you choose Bold line only
+              below, a trace counts however lightly your child presses.<span data-role="press"></span></p>
+            <h3 id="p-gate">Trace counts</h3>
+            <div class="seg" data-setting="gate" role="group" aria-labelledby="p-gate">
+              <button data-value="any">At any press</button><button data-value="bold">Bold line only</button>
+            </div>
+            <p class="voice-note">With Bold line only, the Pencil's line still always appears, but the trace
+              fills in only where the line is bold, pressed as hard as Gentle or Firm asks (with Even, as
+              Gentle). A lighter press draws a thin line that doesn't count; pressing harder carries on
+              from there, and a short light patch is forgiven. Fingers count as usual.</p>
           </section>
           <section class="pcard">
             <h2>Number play</h2>
@@ -218,10 +226,12 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
   const n = (v) => v.toFixed(2);
   if (pressed?.none) {
     el.querySelector('[data-role="press"]').textContent = ' The last Pencil trace gave no pressure readings,'
-      + ' so Gentle and Firm draw the even line.';
+      + ' so its line can\'t follow the press: Gentle and Firm draw the even line, and with Bold line only it'
+      + ' draws a thin line that never counts.';
   } else if (pressed?.steady) {
     el.querySelector('[data-role="press"]').textContent = ` The last Pencil trace read ${n(pressed.typical)} the`
-      + ' whole time, so this Pencil probably doesn\'t measure pressure, and its line won\'t change with Gentle or Firm.';
+      + ' whole time, so this Pencil probably doesn\'t measure pressure: its line won\'t change with Gentle or Firm,'
+      + ' and Bold line only can\'t tell a light press from a firm one.';
   } else if (pressed) {
     el.querySelector('[data-role="press"]').textContent = ` The last Pencil trace pressed about ${n(pressed.typical)}`
       + ` (firmest ${n(pressed.firmest)}), where 1 is the hardest the iPad measures. Gentle gives the bold line`

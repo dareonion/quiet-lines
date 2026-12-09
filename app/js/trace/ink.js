@@ -49,3 +49,34 @@ export function notePencilTrace(pressures) {
 export function lastPencil() {
   return last;
 }
+
+// "Trace counts: Bold line only" (asked for on 2026-12-10, a parent's opt-in exception to calm rule 6): a
+// Pencil sample counts toward the trace only once it presses hard enough for the bold line. Counting starts
+// at that pressure and stops below STOP_BELOW of it, so a press hovering at the line doesn't flicker. A
+// sample with no reading keeps the state it had. The ink itself always appears.
+export const STOP_BELOW = 0.8;
+
+/** The Pencil line's look: with the gate on, Even follows Gentle, so the bold line shows when it counts. */
+export function lineMode(press, gate) {
+  return gate === 'bold' && !FULL_AT[press] ? 'gentle' : press;
+}
+
+/**
+ * The Pencil's width with Bold line only: bold (16 px) exactly while it counts, so the line shows when it
+ * counts; below that a thinner line, 3 px at the lightest touch to 8 px just short of the bold line.
+ */
+export const LIGHT_MAX = 8;
+export function gateWidth(pointerType, pressure, press, counting, prev) {
+  if (pointerType !== 'pen') return EVEN_WIDTH;
+  if (counting) return BOLD;
+  if (!reading(pressure)) return Math.min(prev ?? THIN, LIGHT_MAX);
+  return THIN + (LIGHT_MAX - THIN) * Math.min(1, pressure / FULL_AT[lineMode(press, 'bold')]);
+}
+
+/** Whether this sample counts: always for fingers, a mouse or the gate off. */
+export function counts(pointerType, pressure, press, gate, wasCounting) {
+  if (gate !== 'bold' || pointerType !== 'pen') return true;
+  const full = FULL_AT[lineMode(press, gate)];
+  if (!reading(pressure)) return !!wasCounting;
+  return pressure >= (wasCounting ? full * STOP_BELOW : full);
+}

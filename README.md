@@ -41,8 +41,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   any order and either way. A loop (circle, square, triangle, star) can start anywhere on it; the
   heart starts at its top dip or its bottom tip. Ink off the path fades. There is no wrong sound.
 - **Drawing:** five muted crayons and a new page. Apple Pencil works too, with pressure. In tracing, a
-  parent setting (Gentle or Firm) makes the Pencil's line bolder the harder it presses, like a crayon,
-  without ever changing whether a trace counts.
+  parent setting (Gentle or Firm) makes the Pencil's line bolder the harder it presses, like a crayon.
+  Another, off unless a parent chooses it, makes a Pencil trace count only where the line is bold.
 - **Puzzles:** jigsaws of your own photos, with a choice of about 4 to 24 pieces (9 is the default), classic or wavy.
   Every piece is out from the start; with many pieces they overlap a little around the frame, like
   a tipped-out box. A parent adds photos

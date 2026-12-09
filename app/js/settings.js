@@ -7,8 +7,8 @@ const KEY = 'toddler.settings.v1';
 // in the frame; lines: the pieces' shapes drawn in the frame; click: a light click when a piece goes in
 // or joins another. bowl: the largest number Bear asks for in Number play (3, 5 or 10). name: the child's
 // name as typed (name.js; empty: no Home tile). press: how the Pencil's pressure shapes the tracing ink
-// (even, gentle or firm: trace/ink.js).
-const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', voices: {}, bowl: 5, pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '' };
+// (even, gentle or firm: trace/ink.js); gate: when a Pencil trace counts (any press, or bold line only).
+const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '' };
 
 export function getSettings() {
   try {

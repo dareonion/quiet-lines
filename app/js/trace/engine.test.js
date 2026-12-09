@@ -208,6 +208,89 @@ test('jittery taps (3 px each, 4 px apart) never complete a short stroke', () =>
   }
 });
 
+test('a skipped stretch (a light Pencil) earns nothing and keeps the touch as it was', () => {
+  // A carried drag that goes light and then firm again still can't lock the next stroke's way.
+  const a = samplePath('M100 100 L300 100', 4);
+  const b = samplePath('M300 100 L300 400', 4);
+  const t = createTracer([a, b], { mode: 'easy' });
+  t.pointerDown(1, 100, 100);
+  for (const x of range(100, 300, 50)) t.pointerMove(1, x, 100);
+  t.pointerSkip(1, 300, 110);
+  for (const y of range(110, 160, 12)) t.pointerMove(1, 300, y);
+  t.pointerUp(1);
+  t.pointerDown(1, 300, 400);
+  const ev = [];
+  for (const y of range(400, 100, 75)) ev.push(...t.pointerMove(1, 300, y));
+  assert.ok(ev.some((e) => e.type === 'complete'));
+
+  // Skipping along the line earns nothing; firm moves after it carry on.
+  const u = createTracer([line], { mode: 'normal' });
+  u.pointerDown(1, 100, 100);
+  for (const y of range(100, 200, 25)) u.pointerMove(1, 100, y);
+  const before = u.coverage()[0].ranges;
+  for (const y of range(200, 480, 70)) assert.deepEqual(u.pointerSkip(1, 100, y), []);
+  assert.deepEqual(u.coverage()[0].ranges, before);
+  assert.equal(u.activePointer, 1);
+
+  // The dot after a stem: gliding light onto it and pressing there is not a fresh dab.
+  const dot = samplePath('M100 25 H100', 4);
+  const v = createTracer([line, dot], { mode: 'easy', tolerance: 26 });
+  v.pointerDown(1, ...line[0]);
+  for (const p of line.slice(1)) v.pointerMove(1, ...p);
+  v.pointerSkip(1, 100, 60);
+  assert.deepEqual(v.pointerMove(1, 100, 25), []);
+  v.pointerUp(1);
+  assert.deepEqual(v.pointerDown(1, 100, 25), [{ type: 'strokeDone', index: 1 }, { type: 'complete' }]);
+
+  // A shape's loop keeps the short arc it has (no way chosen yet) after a skip across to the far side;
+  // a lift and a new touch there would trade it for a new start.
+  const far = Math.floor(circle.length * 0.6);
+  for (const skip of [true, false]) {
+    const w = createTracer([circle], { mode: 'easy', free: true });
+    w.pointerDown(1, 300, 100);
+    for (const p of circle.slice(1, 4)) w.pointerMove(1, ...p);
+    assert.deepEqual(w.coverage()[0].ranges, [[0, 3]]);
+    if (skip) w.pointerSkip(1, ...circle[far]);
+    else { w.pointerCancel(1); w.pointerDown(1, ...circle[far]); }
+    for (const p of circle.slice(far + 1, far + 8)) w.pointerMove(1, ...p);
+    if (skip) assert.deepEqual(w.coverage()[0].ranges, [[0, 3]]);
+    else assert.notDeepEqual(w.coverage()[0].ranges, [[0, 3]]);
+  }
+
+  // A look-ahead grown by moving alongside the line doesn't survive a skip (an off-path move ends it).
+  const x = createTracer([line], { mode: 'normal' });
+  x.pointerDown(1, 100, 100);
+  for (const y of range(100, 140, 10)) x.pointerMove(1, 100, y);
+  x.pointerMove(1, 150, 140);
+  for (const y of range(140, 240, 25)) x.pointerMove(1, 150, y);
+  x.pointerSkip(1, 300, 240);
+  x.pointerSkip(1, 100, 240);
+  x.pointerMove(1, 100, 244);
+  // 26 is as far as any one move reaches from 10 (the window, 16 samples, plus tolerance); a look-ahead
+  // kept across the skip reached 36.
+  const hi = Math.max(...x.coverage()[0].ranges.map((r) => r[1]));
+  assert.ok(hi <= 28, JSON.stringify(x.coverage()[0]));
+});
+
+test('a touch picked up again after a rebuild is not a fresh dab', () => {
+  const dot = samplePath('M100 25 H100', 4);
+  const t = createTracer([line, dot], { mode: 'easy', tolerance: 26 });
+  t.pointerDown(1, ...line[0]);
+  for (const p of line.slice(1)) t.pointerMove(1, ...p);
+  t.pointerMove(1, 100, 25);                       // carried over the dot, then the iPad turns
+  const r = createTracer([line, dot], { mode: 'easy', tolerance: 26 }, t.snapshot());
+  assert.deepEqual(r.pointerResume(1, 100, 25), []);
+  assert.deepEqual(r.pointerMove(1, 100, 26), []);
+  r.pointerUp(1);
+  assert.ok(!r.complete);
+  assert.deepEqual(r.pointerDown(1, 100, 25), [{ type: 'strokeDone', index: 1 }, { type: 'complete' }]);
+  // Anywhere else it is picked up as a touch landing there would be.
+  const u = createTracer([line], { mode: 'normal' });
+  u.pointerResume(1, 100, 100);
+  for (const y of range(100, 500, 50)) u.pointerMove(1, 100, y);
+  assert.ok(u.complete);
+});
+
 test('a drag carried on from the previous stroke cannot lock the next one the wrong way', () => {
   // Stroke A ends where stroke B starts; the tail of A's drag runs a little way along B.
   const a = samplePath('M100 100 L300 100', 4);

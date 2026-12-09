@@ -32,7 +32,9 @@ children of about 2 to 4. It runs two ways from one codebase:
    can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
    over without an adult, except at the end of Last one, which a parent sets (Content decisions).
 6. No fail states. Ink always appears, and ink off the path fades out. There is no "wrong" sound,
-   and the child can make marks freely whether or not a trace completes.
+   and the child can make marks freely whether or not a trace completes. The one exception is a
+   parent's choice: with Trace counts set to Bold line only, a light Pencil stretch doesn't count
+   toward the trace (Content decisions, Pencil line).
 7. No network calls during lessons, and no ads, external links, accounts or analytics. The only
    network use is installing and checking for updates.
 8. The parent area sits behind a 3-second press-and-hold on a small corner icon. Use iPadOS Guided
@@ -284,12 +286,36 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 - Pencil line (asked for on 2026-12-10, to encourage the owner's child to press harder when tracing): a
   parent setting, Even (default: one 12 px line at any press), Gentle or Firm. With Gentle or Firm a
   Pencil's ink goes from 3 px at the lightest touch to 16 px at a pressure of 0.25 (Gentle) or 0.5 (Firm),
-  like a crayon (`app/js/trace/ink.js`). Fingers always draw the even line, and trace progress never
-  depends on pressure: making a trace count only above a pressure was passed over (calm rule 6, and a
-  finger would still finish it). A Pencil event with no reading keeps the line's last width. The parent
+  like a crayon (`app/js/trace/ink.js`). Fingers always draw the even line. Trace progress doesn't
+  depend on pressure unless a parent turns on Bold line only (below; at first passed over for calm rule
+  6, and because a finger would still finish it). A Pencil event with no reading keeps the line's last width. The parent
   area shows how hard the last Pencil trace pressed (typical and firmest, in memory only), says when it
   had no readings, and says when every reading was the same (a Pencil that doesn't measure pressure).
   Draw already followed pressure (3 + 13 × pressure px) and is unchanged.
+  - **Trace counts: Bold line only** (asked for the same day, after the session had passed it over; off
+    by default): a Pencil sample counts toward the trace only from the bold line's pressure (0.25
+    Gentle, 0.5 Firm; Even uses Gentle's), and stops counting below 80% of it, so a press hovering at
+    the line doesn't flicker. The ink always appears, bold (16 px) exactly while it counts and 3–8 px
+    below (`gateWidth`), so the line shows when it counts. A touch that lands light reaches the engine
+    as a touch when it first presses hard enough (a press builds over its first readings, so a light
+    landing that firms up in place still dabs a dot). After that a light stretch is `pointerSkip`, a
+    move within the same touch that earns nothing and gives no allowance; a lift-and-new-touch there
+    (the first design) gave a carried drag a fresh touch's rights, let a light glide onto a dot finish
+    it, and could reset a loop (Codex's plan critique). A lift ends the trace at the last sample that
+    counted (a lift has no reading). A sample with no reading keeps the state it had. The way into the
+    first counting sample of a touch that landed light stays thin (it earned nothing), and the bold line
+    starts with a dab there. A skip also ends a look-ahead grown by cutting a corner (Codex's code
+    review: a firm move alongside the line, a light detour back onto it, and 4 px of press jumped the
+    fill 200 px). A touch held across a rebuild is picked up with `pointerResume`, which never finishes
+    a dot by being on it; before, a finger or Pencil held on i's dot through a rotation finished it.
+    - What counts (measured on the vertical line): the engine's usual allowance (progress up to 1.5×
+      the distance moved) forgives a light patch of a quarter of the line in the middle, in both modes;
+      a patch of 40% stops the trace there. Starting light and pressing harder halfway earns nothing,
+      like a finger landing mid-line: the trace starts at the start dot. Strict per-sample credit would
+      need the engine to hold broken ranges; not done.
+    - Fingers count as usual (they have no pressure), so a child can get round it with a finger; the
+      owner can ask for that to change. A Pencil that doesn't measure pressure reports a steady 0.5 and
+      always counts (Firm included); the parent readout says when every reading was the same.
 - The parent area (UI pass asked for on 2026-12-10): cards by topic (Your child, Tracing, Number play,
   Voices, Puzzles, This copy of the app), two columns on a landscape iPad and one in portrait, Last one
   first, and a header with Done that stays at the top. Each note sits under the setting it explains.

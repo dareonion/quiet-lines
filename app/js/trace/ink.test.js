@@ -1,7 +1,10 @@
 // Tracing ink and Pencil pressure (ink.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EVEN_WIDTH, FULL_AT, inkWidth, lastPencil, notePencilTrace, pressSummary } from './ink.js';
+import {
+  counts, EVEN_WIDTH, FULL_AT, gateWidth, inkWidth, LIGHT_MAX, lastPencil, lineMode, notePencilTrace, pressSummary,
+  STOP_BELOW,
+} from './ink.js';
 
 test('Even, fingers and a mouse draw the same line at any pressure', () => {
   for (const p of [0, 0.1, 0.5, 1]) {
@@ -53,4 +56,44 @@ test('the last Pencil trace is the one shown, readings or not', () => {
   assert.deepEqual(lastPencil(), { none: true });
   notePencilTrace([0.6]);
   assert.deepEqual(lastPencil(), { typical: 0.6, firmest: 0.6 });
+});
+
+test('the gate off, fingers and a mouse: every sample counts', () => {
+  for (const p of [0, 0.01, 0.5]) {
+    assert.ok(counts('pen', p, 'firm', 'any', false));
+    assert.ok(counts('touch', p, 'firm', 'bold', false));
+    assert.ok(counts('mouse', p, 'gentle', 'bold', false));
+  }
+});
+
+test('Bold line only: a Pencil sample counts from the bold line, and stops a little below it', () => {
+  for (const press of ['gentle', 'firm']) {
+    const full = FULL_AT[press];
+    assert.ok(!counts('pen', full * 0.99, press, 'bold', false));
+    assert.ok(counts('pen', full, press, 'bold', false));
+    assert.ok(counts('pen', full * 0.85, press, 'bold', true));                 // hovering: still counting
+    assert.ok(!counts('pen', full * STOP_BELOW * 0.99, press, 'bold', true));   // clearly lighter: stops
+    for (const was of [true, false]) assert.equal(counts('pen', 0, press, 'bold', was), was);   // no reading
+  }
+  assert.ok(!counts('pen', 0.3, 'firm', 'bold', false) && counts('pen', 0.3, 'gentle', 'bold', false));
+});
+
+test('with the gate on, Even follows Gentle so the bold line shows when it counts', () => {
+  assert.equal(lineMode('even', 'bold'), 'gentle');
+  assert.equal(lineMode('even', 'any'), 'even');
+  assert.equal(lineMode('firm', 'bold'), 'firm');
+  assert.ok(!counts('pen', 0.2, 'even', 'bold', false) && counts('pen', 0.25, 'even', 'bold', false));
+});
+
+test('with Bold line only the line is bold exactly while it counts, and clearly thinner before', () => {
+  for (const press of ['gentle', 'firm']) {
+    const full = FULL_AT[press];
+    assert.equal(gateWidth('pen', full * 0.99, press, false), 3 + (LIGHT_MAX - 3) * 0.99);
+    assert.equal(gateWidth('pen', full, press, true), 16);
+    assert.equal(gateWidth('pen', full * 0.85, press, true), 16);       // still counting: still bold
+    assert.equal(gateWidth('pen', 0, press, false, 6), 6);              // no reading keeps the width
+    assert.equal(gateWidth('pen', 0, press, false, 16), LIGHT_MAX);     // ...but a line that stopped counting isn't bold
+  }
+  assert.equal(gateWidth('pen', 0.2, 'even', false), 3 + (LIGHT_MAX - 3) * 0.8);   // Even follows Gentle
+  assert.equal(gateWidth('touch', 0.9, 'firm', true), EVEN_WIDTH);
 });

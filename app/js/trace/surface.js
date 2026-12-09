@@ -6,7 +6,7 @@ import { createTracer } from './engine.js';
 import { layoutGlyph } from '../glyph.js';
 import { palm } from '../pen.js';
 import { whenResized } from '../resized.js';
-import { inkWidth, notePencilTrace } from './ink.js';
+import { counts, gateWidth, inkWidth, lineMode, notePencilTrace } from './ink.js';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const INK_FADE_MS = 300;   // calm rule 2: motion <= 300 ms
@@ -22,9 +22,10 @@ export class TraceSurface {
   /**
    * @param {HTMLCanvasElement} canvas
    * @param {object} glyph  from resolveGlyph() (latin strokes or hanzi outlines + medians)
-   * @param {{mode?: 'easy'|'normal', free?: boolean, press?: 'even'|'gentle'|'firm', onComplete?: () => void}} opts
-   *   free: a shape (any stroke first, either way, a closed one from anywhere: engine.js); press: how
-   *   the Pencil's pressure shapes his ink (ink.js)
+   * @param {{mode?: 'easy'|'normal', free?: boolean, press?: 'even'|'gentle'|'firm', gate?: 'any'|'bold',
+   *   onComplete?: () => void}} opts  free: a shape (any stroke first, either way, a closed one from
+   *   anywhere: engine.js); press: how the Pencil's pressure shapes his ink; gate 'bold': a Pencil sample
+   *   counts toward the trace only at the bold line's pressure (ink.js)
    */
   constructor(canvas, glyph, opts = {}) {
     this.canvas = canvas;
@@ -32,11 +33,12 @@ export class TraceSurface {
     this.glyph = glyph;
     this.mode = opts.mode ?? 'easy';
     this.free = !!opts.free;
-    this.press = opts.press ?? 'even';
+    this.gate = opts.gate ?? 'any';
+    this.press = lineMode(opts.press ?? 'even', this.gate);
     this.onComplete = opts.onComplete ?? (() => {});
-    this.ink = new Map();          // pointerId -> {pts: [[x,y,t,width]], varies, press?, layer?, drawn?}
+    this.ink = new Map();          // pointerId -> {pts: [[x,y,t,width]], varies, gated, counting, engaged, press?, layer?, drawn?}
     this.fading = [];              // finished ink trails, fading out
-    this.pressHistory = new Map(); // Pencil pointerId -> {pressures, width}, kept across a rotation's rebuild
+    this.pressHistory = new Map(); // Pencil pointerId -> {pressures, width, counting}, kept across a rebuild
     this.fillStart = null;         // when the finished glyph started filling
     this.raf = null;
     this.colors = {
@@ -63,16 +65,33 @@ export class TraceSurface {
       let press = null;
       if (pen) {
         if (e.type === 'pointerdown' || !this.pressHistory.has(e.pointerId)) {
-          this.pressHistory.set(e.pointerId, { pressures: [], width: undefined });
+          this.pressHistory.set(e.pointerId, { pressures: [], width: undefined, pressed: false });
         }
         press = this.pressHistory.get(e.pointerId);
         if (e.type === 'pointerdown') press.pressures.push(e.pressure);
       }
-      const width = inkWidth(e.pointerType, e.pressure, this.press, press?.width);
-      if (press) press.width = width;
-      this.ink.set(e.pointerId, { pts: [[x, y, performance.now(), width]], varies: false, press });
-      this._handle(this.tracer.pointerDown(e.pointerId, x, y));
+      // Bold line only: the trace counts this Pencil only while it presses hard enough, and its line is
+      // bold exactly then. The ink always appears. A touch that lands light reaches the trace as a touch
+      // when it first presses hard enough (a press builds over its first readings); after that, a light
+      // stretch is a skip within the same touch, never a lift and a new touch.
+      const gated = pen && this.gate === 'bold';
+      const counting = counts(e.pointerType, e.pressure, this.press, this.gate, press?.counting);
+      const width = gated ? gateWidth(e.pointerType, e.pressure, this.press, counting, press?.width)
+        : inkWidth(e.pointerType, e.pressure, this.press, press?.width);
+      if (press) { press.width = width; press.counting = counting; }
+      // A touch still down across a rebuild has already been a touch (a Pencil, if it has counted since it
+      // landed): picked up again, it isn't a fresh dab.
+      const resumed = e.type !== 'pointerdown' && (press ? press.pressed : true);
+      const trail = { pts: [[x, y, performance.now(), width]], varies: false, gated, counting, engaged: false,
+        resumed, press };
+      this.ink.set(e.pointerId, trail);
+      if (counting) this._engage(trail, e.pointerId, x, y);
       this._kick();
+    };
+    this._engage = (trail, id, x, y) => {
+      this._handle(trail.resumed ? this.tracer.pointerResume(id, x, y) : this.tracer.pointerDown(id, x, y));
+      trail.engaged = trail.resumed = true;
+      if (trail.press) trail.press.pressed = true;
     };
     this._move = (e) => {
       if (palm.isPalm(e.pointerId)) return;
@@ -89,15 +108,31 @@ export class TraceSurface {
       e.preventDefault();
       for (const ev of samples) {
         const [x, y] = pos(ev);
-        const w = inkWidth(ev.pointerType ?? e.pointerType, ev.pressure, this.press, trail.pts.at(-1)[3]);
+        const type = ev.pointerType ?? e.pointerType, prev = trail.pts.at(-1)[3];
+        const counting = counts(type, ev.pressure, this.press, this.gate, trail.counting);
+        const w = trail.gated ? gateWidth(type, ev.pressure, this.press, counting, prev)
+          : inkWidth(type, ev.pressure, this.press, prev);
         if (w !== trail.pts[0][3]) trail.varies = true;
+        if (!trail.engaged && counting) {
+          // The way here earned nothing, so it stays thin; the bold line starts with a dab where it counts.
+          trail.pts.push([x, y, performance.now(), prev]);
+          trail.varies = true;
+        }
         trail.pts.push([x, y, performance.now(), w]);
-        if (trail.press) { trail.press.pressures.push(ev.pressure); trail.press.width = w; }
-        this._handle(this.tracer.pointerMove(e.pointerId, x, y));
+        if (!trail.engaged) {
+          if (counting) this._engage(trail, e.pointerId, x, y);
+        } else if (counting) this._handle(this.tracer.pointerMove(e.pointerId, x, y));
+        else this.tracer.pointerSkip(e.pointerId, x, y);
+        trail.counting = counting;
+        if (trail.press) {
+          trail.press.pressures.push(ev.pressure);
+          trail.press.width = w;
+          trail.press.counting = counting;
+        }
       }
       this._kick();
     };
-    this._end = (e, counts) => {
+    this._end = (e, lifted) => {
       const trail = this.ink.get(e.pointerId);
       if (trail) {
         trail.ended = performance.now();
@@ -106,7 +141,10 @@ export class TraceSurface {
       }
       const press = this.pressHistory.get(e.pointerId);   // the parent area's readout
       if (press) { notePencilTrace(press.pressures); this.pressHistory.delete(e.pointerId); }
-      if (counts && trail && !palm.isPalm(e.pointerId)) {
+      if (lifted && trail?.engaged && trail.gated) {
+        // A lift has no pressure reading: the trace ends at the last sample that counted.
+        this._handle(this.tracer.pointerUp(e.pointerId));
+      } else if (lifted && trail?.engaged && !palm.isPalm(e.pointerId)) {
         const [x, y] = pos(e);   // the lift position counts: it can be past the last move
         this._handle(this.tracer.pointerUp(e.pointerId, x, y));
       } else {

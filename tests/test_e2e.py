@@ -2242,6 +2242,123 @@ def test_the_parent_area_shows_how_hard_the_last_pencil_trace_pressed(server, pa
     assert "from 0.25" in text and "from 0.50" in text, text
 
 
+def _gated_stroke(page, path, forces, land=None, lift=None):
+    """One Pencil stroke along `path` (canvas points), force forces(t) at t in [0, 1); returns the live ink."""
+    box = page.locator(".trace-stage canvas").bounding_box()
+    at = lambda p: (box["x"] + p[0], box["y"] + p[1])   # noqa: E731
+    hand = _Hand(page)
+    hand.pen("mousePressed", *at(path[0]), forces(0) if land is None else land)
+    for i, q in enumerate(path[1:], start=1):
+        hand.pen("mouseMoved", *at(q), forces(i / len(path)))
+    _frame(page)
+    ink = page.evaluate("[...window.__trace.ink.values()][0].pts")
+    hand.pen("mouseReleased", *at(lift or path[-1]), 0)
+    return ink
+
+
+def test_bold_line_only_counts_a_trace_only_where_the_pencil_presses_hard_enough(server, page):
+    """A parent's opt-in exception to calm rule 6: the ink always appears, bold exactly where it counts.
+    A light stretch earns nothing; pressing harder carries on in the same touch. Fingers count as usual."""
+    _home(page, server)
+    _open_parent(page)
+    page.locator('[data-setting="press"] [data-value="firm"]').click()
+    page.locator('[data-setting="gate"] [data-value="bold"]').click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('toddler.settings.v1')).gate") == "bold"
+    page.locator('[data-act="done"]').click()
+    _open_trace(page)                                   # the vertical line
+    pts = page.evaluate("window.__trace.strokePts[0]")
+    path = pts[:: max(1, len(pts) // 40)] + [pts[-1]]
+    coverage = lambda: page.evaluate("window.__trace.tracer.coverage()[0]")   # noqa: E731
+    frontier = lambda: max([b for _, b in coverage()["ranges"]], default=-1)   # noqa: E731
+    restart = lambda: page.locator('[data-act="restart"]').click()   # noqa: E731
+
+    seen = [p[3] for p in _gated_stroke(page, path, lambda t: 0.3)]
+    assert seen and max(seen) <= 8, seen                           # a light line still draws, thin
+    assert coverage()["ranges"] == [], coverage()                  # but counts for nothing
+    seen = [p[3] for p in _gated_stroke(page, path, lambda t: 0.6 if t < 0.5 else 0.3)]   # lighter halfway
+    assert 16 in seen and max(w for w in seen if w != 16) <= 8, seen   # bold exactly while it counts
+    assert coverage()["ranges"][0][0] <= 2 and len(pts) * 0.35 <= frontier() <= len(pts) * 0.6, coverage()
+    restart()
+    half = path[: len(path) // 2]
+    _gated_stroke(page, half, lambda t: 0.6, lift=path[-1])        # a lift far past the last firm sample
+    assert frontier() <= len(pts) * 0.6, coverage()                # ...ends the trace where it counted
+    restart()
+    ink = _gated_stroke(page, path[:1] + path[8:], lambda t: 0.6, land=0.1)   # lands light, first firm far on
+    first = next(i for i, p in enumerate(ink) if p[3] == 16)
+    assert ink[first - 1][:2] == ink[first][:2] and ink[first - 1][3] <= 8, ink[: first + 1]   # thin way in
+    assert coverage()["ranges"] == [], coverage()                  # that touch landed mid-line: nothing yet
+    restart()
+    _gated_stroke(page, path, lambda t: 0.6, land=0.1)             # lands light, firms up at once: counts
+    assert coverage()["done"]
+    # Fingers count as usual (once the Pencil has been put down: pen.js).
+    restart()
+    page.wait_for_timeout(1600)
+    box = page.locator(".trace-stage canvas").bounding_box()
+    hand = _Hand(page)
+    hand.touch("touchStart", box["x"] + path[0][0], box["y"] + path[0][1])
+    for q in path[1:]:
+        hand.touch("touchMove", box["x"] + q[0], box["y"] + q[1])
+    hand.touch("touchEnd")
+    assert coverage()["done"]
+    # The engine's usual allowance (progress up to 1.5x the distance moved) forgives a short light patch
+    # in the middle; a long one stops the trace there. Starting light and pressing harder halfway earns
+    # nothing: like a finger landing mid-line, the trace starts at the start dot. Both modes.
+    for mode in ("easy", "normal"):
+        page.evaluate(f"""(() => {{ const s = JSON.parse(localStorage.getItem('toddler.settings.v1'));
+                          s.ease = '{mode}'; localStorage.setItem('toddler.settings.v1', JSON.stringify(s)); }})()""")
+        page.locator('[data-act="home"]').click()
+        _open_trace(page)
+        for light, done, top in [((0.4, 0.64), True, None), ((0.3, 0.7), False, 0.35), ((0, 0.5), False, -1)]:
+            restart()
+            _gated_stroke(page, path, lambda t: 0.3 if light[0] <= t < light[1] else 0.6)
+            assert coverage()["done"] == done, (mode, light, coverage())
+            if top is not None:
+                assert frontier() <= max(top * len(pts), top), (mode, light, coverage())
+
+
+def test_bold_line_only_dots_need_a_fresh_firm_dab(server, page):
+    """i's dot: a light dab doesn't count, nor does gliding light onto it and pressing in the same touch, even
+    across a turn of the iPad; a dab that lands light and firms up where it is does."""
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({press: 'firm', gate: 'bold'}))")
+    page.evaluate("location.hash = '#/trace/letter.i/lower'")
+    page.wait_for_function("window.__trace && window.__trace.strokePts")
+    stem, dot = page.evaluate("window.__trace.strokePts")
+    assert len(dot) == 1
+    stem_path = stem[:: max(1, len(stem) // 30)] + [stem[-1]]
+    done = lambda: [s["done"] for s in page.evaluate("window.__trace.tracer.coverage()")]   # noqa: E731
+    box = page.locator(".trace-stage canvas").bounding_box()
+    at = lambda p: (box["x"] + p[0], box["y"] + p[1])   # noqa: E731
+    hand = _Hand(page)
+    for turn in (False, True):
+        page.locator('[data-act="restart"]').click()
+        _gated_stroke(page, stem_path, lambda t: 0.6)
+        assert done() == [True, False]
+        hand.pen("mousePressed", *at(dot[0]), 0.1)                 # a light dab
+        hand.pen("mouseReleased", *at(dot[0]), 0)
+        assert done() == [True, False]
+        page.locator('[data-act="restart"]').click()
+        hand.pen("mousePressed", *at(stem_path[0]), 0.6)          # the stem, then light onto the dot
+        for q in stem_path[1:]:
+            hand.pen("mouseMoved", *at(q), 0.6)
+        hand.pen("mouseMoved", *at(dot[0]), 0.1)
+        if turn:
+            page.set_viewport_size({"width": 820, "height": 1180})
+            page.wait_for_function("window.__trace.ink.size === 0")
+            box = page.locator(".trace-stage canvas").bounding_box()
+            stem, dot = page.evaluate("window.__trace.strokePts")
+            stem_path = stem[:: max(1, len(stem) // 30)] + [stem[-1]]
+            hand.pen("mouseMoved", *at(dot[0]), 0.1)
+        hand.pen("mouseMoved", *at(dot[0]), 0.6)                   # pressing on it in the same touch
+        hand.pen("mouseReleased", *at(dot[0]), 0)
+        assert done() == [True, False], turn
+        hand.pen("mousePressed", *at(dot[0]), 0.1)                 # a fresh dab, landing light, firming up
+        hand.pen("mouseMoved", *at(dot[0]), 0.6)
+        hand.pen("mouseReleased", *at(dot[0]), 0)
+        assert done() == [True, True], turn
+    page.set_viewport_size({"width": 1180, "height": 820})
+
+
 def test_the_pencil_readout_keeps_readings_from_before_a_turn(server, page):
     """Turning the iPad mid-stroke rebuilds the trace and ends its live ink; the readings so far still count."""
     _home(page, server)
