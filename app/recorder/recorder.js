@@ -87,7 +87,7 @@ function fmtWhen(iso) {
   } catch { return iso; }
 }
 
-const GROUPS = [['shape.', 'Shapes'], ['num.', 'Numbers'], ['letter.', 'Letters and picture words'], ['word.', 'Letters and picture words'], ['char.', '中文 characters']];
+const GROUPS = [['shape.', 'Shapes'], ['num.', 'Numbers'], ['count.', 'Numbers'], ['teen.', 'Numbers'], ['letter.', 'Letters and picture words'], ['word.', 'Letters and picture words'], ['char.', '中文 characters']];
 const groupOf = (id) => (GROUPS.find(([prefix]) => id.startsWith(prefix)) ?? ['', 'Other'])[1];
 
 function renderList() {
@@ -96,7 +96,10 @@ function renderList() {
   const done = clips.filter((c) => c.active).length;
   $('#summary').textContent = `${done} of ${clips.length} clips kept.`;
   let group = null;
-  for (const c of clips) {
+  // One section per heading, in catalog order within it (11–40 were added after the letters).
+  const order = [...new Set(clips.map((c) => groupOf(c.id)))];
+  const grouped = order.flatMap((g) => clips.filter((c) => groupOf(c.id) === g));
+  for (const c of grouped) {
     if (filter === 'missing' && c.active) continue;
     if ((filter === 'en' || filter === 'zh') && c.lang !== filter) continue;
     const g = groupOf(c.id);

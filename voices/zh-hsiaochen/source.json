@@ -569,6 +569,96 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "count.21.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.499,
+  "generated_at": "2026-12-11T12:50:41+00:00",
+  "sha256": "283d1d68ab7fa62293a0618b320ca129c7570ee645c63d7ad2669c4ad6ed8f48",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十一輛汽車</prosody></voice></speak>",
+  "text": "二十一輛汽車",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.22.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.603,
+  "generated_at": "2026-12-11T12:50:46+00:00",
+  "sha256": "e75ba770a34ef5d81c293f27f0be6222889e10045fe5b81f4fa068dca61d52c6",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十二隻蝸牛</prosody></voice></speak>",
+  "text": "二十二隻蝸牛",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.23.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.57,
+  "generated_at": "2026-12-11T12:53:04+00:00",
+  "sha256": "b73b200381f174fc9e26f38646b64ea73bc0fdf62bde48b272428f9e76885d22",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十三顆鳳梨</prosody></voice></speak>",
+  "text": "二十三顆鳳梨",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.24.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.31,
+  "generated_at": "2026-12-11T12:50:57+00:00",
+  "sha256": "31ac10e3b22d2f2e37ea961b422d45390416ec0e2aa0730812cfac23d54ccc83",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十四隻豬</prosody></voice></speak>",
+  "text": "二十四隻豬",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.25.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.301,
+  "generated_at": "2026-12-11T12:51:02+00:00",
+  "sha256": "5064faf39f53b7e8ee60752df28faf0cb06655ac0204fb2ac76319f9bb637388",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十五棵樹</prosody></voice></speak>",
+  "text": "二十五棵樹",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.26.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.587,
+  "generated_at": "2026-12-11T12:51:07+00:00",
+  "sha256": "fc65d7b9b5d3753d6412892c490b7a0de029ad764172a9bee021b3cf35eaa896",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十六隻螃蟹</prosody></voice></speak>",
+  "text": "二十六隻螃蟹",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.27.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.407,
+  "generated_at": "2026-12-11T12:51:14+00:00",
+  "sha256": "20e37fb325f5dcc42c9d04ccdc752931d125ab149301bc7189a569407f507b3f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十七顆球</prosody></voice></speak>",
+  "text": "二十七顆球",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.28.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.267,
+  "generated_at": "2026-12-11T12:51:19+00:00",
+  "sha256": "d4f033177944346a71bf777a5c0f4ff69807f5e817269fb40c438b6aab0afe29",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十八隻貓</prosody></voice></speak>",
+  "text": "二十八隻貓",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.29.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.711,
+  "generated_at": "2026-12-11T12:51:24+00:00",
+  "sha256": "f000eb93e35a731d6fd8b441f02f7eec2038741afdbaf140b7baa206bc0dcbfa",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十九個甜甜圈</prosody></voice></speak>",
+  "text": "二十九個甜甜圈",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "count.3.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 1.197,
@@ -579,6 +669,106 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "count.30.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.485,
+  "generated_at": "2026-12-11T12:51:29+00:00",
+  "sha256": "2338fbe1119096fd9d41a1caae8bef00808b69a6d65bccacc07dc07efc7256b4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十隻章魚</prosody></voice></speak>",
+  "text": "三十隻章魚",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.31.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.599,
+  "generated_at": "2026-12-11T12:51:34+00:00",
+  "sha256": "50dcb2b5ce4e0b6ad1b1fa925f2da615dc54a2353a207c5cfbcfce8c3fdb80e5",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十一輛公車</prosody></voice></speak>",
+  "text": "三十一輛公車",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.32.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.395,
+  "generated_at": "2026-12-11T12:51:39+00:00",
+  "sha256": "d8a6cfc983bf7eb3c69c9b329f8ab670fcf12edd3e81ad0bd6b3655cea0ec348",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十二隻狗</prosody></voice></speak>",
+  "text": "三十二隻狗",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.33.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.772,
+  "generated_at": "2026-12-11T12:51:45+00:00",
+  "sha256": "a93ab272f0b884912ff48af0d456e67b400c0f9f12eb518d8f81fe69f05c2c9d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十三顆番茄</prosody></voice></speak>",
+  "text": "三十三顆番茄",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.34.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.53,
+  "generated_at": "2026-12-11T12:51:50+00:00",
+  "sha256": "29f6e0cc3f421ba5176e1514082ae8486723ac4c2c82a4a8a074c8a149e2177c",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十四艘船</prosody></voice></speak>",
+  "text": "三十四艘船",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.35.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.602,
+  "generated_at": "2026-12-11T12:51:56+00:00",
+  "sha256": "3efc8ab7f688816ccdf2eaf9bd72b01e903ddcfba72276ae3becf06bc44bc1eb",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十五隻老鼠</prosody></voice></speak>",
+  "text": "三十五隻老鼠",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.36.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.861,
+  "generated_at": "2026-12-11T12:52:02+00:00",
+  "sha256": "c02a6c4e3e3d8a01fc6ec0510b7ac8c84650d6e105661a19ac67f7f9efa13c8a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十六朵向日葵</prosody></voice></speak>",
+  "text": "三十六朵向日葵",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.37.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.855,
+  "generated_at": "2026-12-11T12:52:07+00:00",
+  "sha256": "a4bd7f3cf866323c33a61ebb16d6952afeeed65a2a00ab7857a464094b68afff",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十七隻貓頭鷹</prosody></voice></speak>",
+  "text": "三十七隻貓頭鷹",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.38.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.631,
+  "generated_at": "2026-12-11T12:53:06+00:00",
+  "sha256": "e6c764179cd56faf8058bd864080b82d586c19142e1fa7e900973a56d948a7d5",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十八顆草莓</prosody></voice></speak>",
+  "text": "三十八顆草莓",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.39.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.92,
+  "generated_at": "2026-12-11T12:52:24+00:00",
+  "sha256": "4a5762445f61f0ec087118e017170e3ed9955a9e04f88f2c53843c3eca4113b1",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十九隻長頸鹿</prosody></voice></speak>",
+  "text": "三十九隻長頸鹿",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "count.4.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 1.224,
@@ -586,6 +776,16 @@
   "sha256": "670a7c6c50b65969aae62520babecaae035941783db6992569a68ebe9f0e4df7",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>四顆梨子</prosody></voice></speak>",
   "text": "四顆梨子",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "count.40.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.445,
+  "generated_at": "2026-12-11T12:52:30+00:00",
+  "sha256": "c413aab3ac79f761391f19f961faa18cab5b38e2968157392afa63619c4476e0",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>四十片葉子</prosody></voice></speak>",
+  "text": "四十片葉子",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -939,6 +1139,96 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "num.21.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.843,
+  "generated_at": "2026-12-11T12:50:39+00:00",
+  "sha256": "eaf301b5d0334ab58f8171ba8c69affa5a2b1bce0aee5849129b7df781f5d190",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十一</prosody></voice></speak>",
+  "text": "二十一",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.22.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.89,
+  "generated_at": "2026-12-11T12:50:44+00:00",
+  "sha256": "fcaee1dc9a9bc68a4b35055fae2405405aef12adfb5f884c0ccb98ff4d403611",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十二</prosody></voice></speak>",
+  "text": "二十二",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.23.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.903,
+  "generated_at": "2026-12-11T12:50:49+00:00",
+  "sha256": "7aa80d8ad07c8c26f426057be617b017d0961cae35100c46f3b6661c4492180d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十三</prosody></voice></speak>",
+  "text": "二十三",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.24.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.944,
+  "generated_at": "2026-12-11T12:50:55+00:00",
+  "sha256": "a9ee66fd63c89525df0d3253f7cad518922a97f1562b938ccf5704c60d87b37a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十四</prosody></voice></speak>",
+  "text": "二十四",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.25.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.837,
+  "generated_at": "2026-12-11T12:51:00+00:00",
+  "sha256": "8f4655d8a4880518f126658e655e4f9b6900c7da0a6af96e4ae796b26e878b39",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十五</prosody></voice></speak>",
+  "text": "二十五",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.26.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.913,
+  "generated_at": "2026-12-11T12:51:05+00:00",
+  "sha256": "406bcf683ef7900bc23800cb3accbd41e6920c6062f84597182e5004f3033e87",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十六</prosody></voice></speak>",
+  "text": "二十六",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.27.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.918,
+  "generated_at": "2026-12-11T12:51:12+00:00",
+  "sha256": "08cdf9507b331c3a20cdb0291a1ff47ea3291c7b71d531c4f1df91c1ba072136",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十七</prosody></voice></speak>",
+  "text": "二十七",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.28.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.885,
+  "generated_at": "2026-12-11T12:51:17+00:00",
+  "sha256": "80279682afd47cfd159cc9416bddae441e77b12de6eb0f7ddffc0f20f502814b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十八</prosody></voice></speak>",
+  "text": "二十八",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.29.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.901,
+  "generated_at": "2026-12-11T12:51:22+00:00",
+  "sha256": "085192c17611fe632bc52becd0480825b44ed24f345db090b5703257c3bf9165",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十九</prosody></voice></speak>",
+  "text": "二十九",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "num.3.zh": {
   "approval": "carried from the heard file 5525ff0f2315 (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.544,
@@ -949,6 +1239,106 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "num.30.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.889,
+  "generated_at": "2026-12-11T12:51:27+00:00",
+  "sha256": "0ed959410814d0dcc7760d6a9f2f30c1f76b10e1ddc233bfd449d53e06cbbafa",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十</prosody></voice></speak>",
+  "text": "三十",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.31.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.933,
+  "generated_at": "2026-12-11T12:51:32+00:00",
+  "sha256": "1c4cecc8314534330603d07d6ffcc686628876ac2d50d73bd7fd93115421d20d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十一</prosody></voice></speak>",
+  "text": "三十一",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.32.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.979,
+  "generated_at": "2026-12-11T12:51:37+00:00",
+  "sha256": "4172f3d9a8b4ee76ee3174bd6a2181ebb0c456002ce3010147d7991a50e55334",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十二</prosody></voice></speak>",
+  "text": "三十二",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.33.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.012,
+  "generated_at": "2026-12-11T12:51:43+00:00",
+  "sha256": "42bc902bbc5277768984723eeaa232a72ff14a82c2174812792f123bec6c597e",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十三</prosody></voice></speak>",
+  "text": "三十三",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.34.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.031,
+  "generated_at": "2026-12-11T12:51:48+00:00",
+  "sha256": "e1a8a502089a85b15f6a0b1639b97a2c3adf50fc8f9cdd708fa6a93b4d80eb2f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十四</prosody></voice></speak>",
+  "text": "三十四",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.35.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.926,
+  "generated_at": "2026-12-11T12:51:54+00:00",
+  "sha256": "decb7b0b9a71acf5debaa047556fc7ddfcf5ed84b2e7d1637ed260efb08573c8",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十五</prosody></voice></speak>",
+  "text": "三十五",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.36.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.02,
+  "generated_at": "2026-12-11T12:52:00+00:00",
+  "sha256": "a247b6f6bf2cdae46ea2e66ccd3d45149ca9bc4ec923a5866a5d74db6ea7ed36",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十六</prosody></voice></speak>",
+  "text": "三十六",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.37.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.987,
+  "generated_at": "2026-12-11T12:52:05+00:00",
+  "sha256": "8038c97e54237de33585b4df5dbd9ce16248dceb1800ad8718c2af8102d27e6a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十七</prosody></voice></speak>",
+  "text": "三十七",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.38.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.954,
+  "generated_at": "2026-12-11T12:52:11+00:00",
+  "sha256": "51a92a71a0ec432301d8a65babc0f573b4befe8572a9212ef6499ba578e2513f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十八</prosody></voice></speak>",
+  "text": "三十八",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.39.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.994,
+  "generated_at": "2026-12-11T12:52:21+00:00",
+  "sha256": "b9f08b2528f65fe95132d0f592a7255e45678a698f305054ce2c692d6bb698c2",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十九</prosody></voice></speak>",
+  "text": "三十九",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "num.4.zh": {
   "approval": "carried from the heard file a9ea72109def (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.602,
@@ -956,6 +1346,16 @@
   "sha256": "a9ea72109defc3cbadb80ad0bc9dbe6cbb3e7b44e5e4299541f5c806df69116a",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>四</prosody></voice></speak>",
   "text": "四",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "num.40.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.858,
+  "generated_at": "2026-12-11T12:52:28+00:00",
+  "sha256": "99cec57472e882f043efba6cf4a81d45fae34c2c131ced9f7c16b14ee5284b61",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>四十</prosody></voice></speak>",
+  "text": "四十",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -1236,6 +1636,206 @@
   "sha256": "3507454a7a16b292ae08a098b199a3613ea2c00387f643c2239db2efde807aa2",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>十隻，再加十隻</prosody></voice></speak>",
   "text": "十隻，再加十隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.21.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.091,
+  "generated_at": "2026-12-11T12:50:43+00:00",
+  "sha256": "8ea441d39a6be9947ae78df838fab3b43eb35899eba405be54fa2f8a5ff7f78f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十輛，再加一輛</prosody></voice></speak>",
+  "text": "二十輛，再加一輛",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.22.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.096,
+  "generated_at": "2026-12-11T12:50:48+00:00",
+  "sha256": "683af5c86a9d12ba398c610ef7185ca6eb1e10a0653853e24b5dbd4408f26b25",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十隻，再加兩隻</prosody></voice></speak>",
+  "text": "二十隻，再加兩隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.23.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.204,
+  "generated_at": "2026-12-11T12:50:53+00:00",
+  "sha256": "45fed060884a11e6ab6eaf06e1127ec3ec308b9b747c0e1429df5a7fe5f396eb",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十顆，再加三顆</prosody></voice></speak>",
+  "text": "二十顆，再加三顆",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.24.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.181,
+  "generated_at": "2026-12-11T12:50:59+00:00",
+  "sha256": "77fde7cf550fc6e7f3f42de2f9513f2ed18903ab4b009161eb16650b3d1febdb",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十隻，再加四隻</prosody></voice></speak>",
+  "text": "二十隻，再加四隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.25.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.116,
+  "generated_at": "2026-12-11T12:51:04+00:00",
+  "sha256": "60edfffb6a9da96ebde6c9b36915a1e4deccbd7eaf9780b08103d362cfbe6339",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十棵，再加五棵</prosody></voice></speak>",
+  "text": "二十棵，再加五棵",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.26.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.109,
+  "generated_at": "2026-12-11T12:51:10+00:00",
+  "sha256": "628b842faf77757410fc03ed6ef8da531b94f8a785fbf5004703750263cb6c37",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十隻，再加六隻</prosody></voice></speak>",
+  "text": "二十隻，再加六隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.27.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.114,
+  "generated_at": "2026-12-11T12:51:16+00:00",
+  "sha256": "f84ef0f3b57bef4046e0d70dec3663a70c359ccdca0678424f2c5ecb2c7b9583",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十顆，再加七顆</prosody></voice></speak>",
+  "text": "二十顆，再加七顆",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.28.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.081,
+  "generated_at": "2026-12-11T12:51:20+00:00",
+  "sha256": "fc9e94ce03e56a609864c6a3e295c217ba2017da61c03da34aa4b833d679a79a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十隻，再加八隻</prosody></voice></speak>",
+  "text": "二十隻，再加八隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.29.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.099,
+  "generated_at": "2026-12-11T12:51:26+00:00",
+  "sha256": "4e43ffcd7d011fb82a403d984f02af363dad1d0da4b5d0356a06aced3f554835",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十個，再加九個</prosody></voice></speak>",
+  "text": "二十個，再加九個",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.30.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.118,
+  "generated_at": "2026-12-11T12:51:31+00:00",
+  "sha256": "b1a563f9baac860b7aaad1f02651c92e41763a93ee7eee77e0169d8bee80d0e2",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二十隻，再加十隻</prosody></voice></speak>",
+  "text": "二十隻，再加十隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.31.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.229,
+  "generated_at": "2026-12-11T12:51:36+00:00",
+  "sha256": "03ac4b500c6b8549072229d99b6d2e8656be9f4e093671ec6a4fd9e68e1ac6d9",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十輛，再加一輛</prosody></voice></speak>",
+  "text": "三十輛，再加一輛",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.32.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.178,
+  "generated_at": "2026-12-11T12:51:42+00:00",
+  "sha256": "26d96ce0133978210b3d2cdf3e960000f5b6e5f972e5ee5efbf85acc5ad22f5a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十隻，再加兩隻</prosody></voice></speak>",
+  "text": "三十隻，再加兩隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.33.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.229,
+  "generated_at": "2026-12-11T12:51:47+00:00",
+  "sha256": "e30b17805bbe2be48445831b6a52196549b78b53d06d97c2ec553db9d13a8783",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十顆，再加三顆</prosody></voice></speak>",
+  "text": "三十顆，再加三顆",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.34.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.293,
+  "generated_at": "2026-12-11T12:51:51+00:00",
+  "sha256": "d1c9e0ada2cc918b0f6df5eb1a5cfaa6b72b3fa140800c86f80b43aa3eb01be4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十艘，再加四艘</prosody></voice></speak>",
+  "text": "三十艘，再加四艘",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.35.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.201,
+  "generated_at": "2026-12-11T12:51:59+00:00",
+  "sha256": "d81f87edacd9c5ec48737b3331c97fdf483aadddd56ab06e8dae3ebf789825cb",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十隻，再加五隻</prosody></voice></speak>",
+  "text": "三十隻，再加五隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.36.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.185,
+  "generated_at": "2026-12-11T12:52:04+00:00",
+  "sha256": "53797fdff8fba3e72efecbeb13a6e503882168407602b1fd6f1b51ec12879567",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十朵，再加六朵</prosody></voice></speak>",
+  "text": "三十朵，再加六朵",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.37.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.222,
+  "generated_at": "2026-12-11T12:52:09+00:00",
+  "sha256": "46c5f27c517a856bef6ddf66167dbe2c7ea994ee7c565faf226f2acfa7c5b84a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十隻，再加七隻</prosody></voice></speak>",
+  "text": "三十隻，再加七隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.38.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.224,
+  "generated_at": "2026-12-11T12:52:20+00:00",
+  "sha256": "7ae5bec6b7aade5e1de8029317d7d58c5d7f2f6c07e994e7f05e80b246b08624",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十顆，再加八顆</prosody></voice></speak>",
+  "text": "三十顆，再加八顆",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.39.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.233,
+  "generated_at": "2026-12-11T12:52:26+00:00",
+  "sha256": "a1917f0b5db458794b383128703d7d681e83aefe36238b1d4c07720e55670a70",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十隻，再加九隻</prosody></voice></speak>",
+  "text": "三十隻，再加九隻",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "teen.40.zh": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 2.361,
+  "generated_at": "2026-12-11T12:52:32+00:00",
+  "sha256": "d87d439b7e6eb052eedc942beaffa2541bcf48a4a1d3c5ac3e13371326002b85",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三十片，再加十片</prosody></voice></speak>",
+  "text": "三十片，再加十片",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  }

@@ -29,6 +29,9 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
       : `<button class="round trace-btn" data-act="trace" aria-label="Trace it">${icons.trace}</button>`;
   const el = document.createElement('section');
   el.className = `screen card card-${item.kind}`;
+  // 21–40 count on three or four frames, laid out to fit beside a smaller numeral (app.css).
+  const frameCount = item.kind === 'number' ? Math.ceil(countOf(item) / 10) : 0;
+  if (frameCount > 2) el.classList.add('many-frames', `frames-${frameCount}`);
   el.innerHTML = `
     <div class="bar">
       <div class="bar-group">
@@ -65,6 +68,7 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
     el.querySelector('[data-act="recount"]')?.addEventListener('click', () => {
       silence();
       renderCounting(picture, item);
+      el.querySelector('.card-body').scrollTop = 0;   // a short window had scrolled: back to the first ten
     });
   } else if (letter && item.words?.length) {
     picture.classList.add('card-words');
@@ -104,8 +108,9 @@ export function renderCard(root, { item, catalog, glyphs, go }) {
 }
 
 /**
- * Count each object once. For 11–20, finish the first ten before touching the second frame.
- * The last object says the whole set, and any object repeats it until the child starts again.
+ * Count each object once, a ten-frame at a time: above ten, each frame waits, faded, until the one
+ * before it is full, which is then outlined as a group of ten. The last object says the whole set,
+ * and any object repeats it until the child starts again.
  */
 const countOf = (item) => Number(item.glyph.split(':')[1]);
 
@@ -135,9 +140,11 @@ function renderCounting(box, item) {
         if (obj.classList.contains('counted')) return;
         obj.classList.add('counted');
         counted++;
-        if (counted === 10 && frames.length === 2) {
-          frames[0].classList.add('group-of-ten');
-          for (const next of frames[1].querySelectorAll('button')) next.disabled = false;
+        // Each full frame is outlined as a group of ten (the last one too, so 30 shows three tens), and
+        // the next frame wakes.
+        if (counted % 10 === 0) {
+          frames[counted / 10 - 1].classList.add('group-of-ten');
+          for (const next of frames[counted / 10]?.querySelectorAll('button') ?? []) next.disabled = false;
         }
         playSequence(counted === n ? countDoneClips(item, n, hasClip) : countClips(counted));
       });
@@ -145,6 +152,7 @@ function renderCounting(box, item) {
     }
     frames.push(frame);
   }
+  box.classList.toggle('frames', frames.length > 1);
   box.classList.toggle('two-frames', frames.length === 2);
   box.append(...frames);
 }

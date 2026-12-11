@@ -53,8 +53,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     A letter's sound (`sound.b.en`) and quiz question (`quiz.b.en`) also carry `ipa`, and the
     question `at: start|end`; the voice generator says the sound with SSML `<phoneme>`.
   - `items`: `{id, kind: shape|number|letter|hanzi, glyph: "latin:<name>"|"hanzi:<char>", label?,
-    emoji?, word?, count_emoji? and count_clips? (numbers 1–20: {en, zh}, said after the last
-    object), teen_clips? (11–20: {en, zh}, "ten and four more", said before it), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
+    emoji?, word?, count_emoji? and count_clips? (numbers 1–40: {en, zh}, said after the last
+    object), teen_clips? (11–40: {en, zh}, "ten and four more", "twenty and four more", said after it), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
     ("latin:a"–"latin:z"), `words` ({word, emoji or art, clip, ipa, first, last, quiz, also?}; `art` names a drawing in
     `app/js/art.js`, for a word with no emoji: igloo, quilt, zipper (drawn on 2026-11-29: the only
     zipper emoji, 🤐, is a face, and the owner found it odd); the first is
@@ -118,13 +118,13 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 91 items and 407 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
-  English reuses the letter I's "ice cream"), 0–20, A–Z with a–z and 107 picture words, and 31
+- 111 items and 527 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+  English reuses the letter I's "ice cream"), 0–40, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
   questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
   quilt, iguana and ladybug, less insect, three more (2026-11-28). The 2026-11-29 number work
-  added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond), and Which has more? 12
-  (2026-12-10). Every item is
+  added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond), Which has more? 12
+  (2026-12-10), and 21–40 120 (2026-12-11; 60 per language). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -143,9 +143,26 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 - 11–20 (asked for on 2026-11-29: the owner's child counts sets of up to 19, touching each): teens
   are "ten and some more" (Common Core K.NBT; Mandarin says it aloud, 十四 is ten-four). They count
   on two ten-frames. The second frame waits, faded, until the first ten are counted; then the first
-  frame is outlined as a group of ten. The last object says "ten and four more… fourteen cookies" /
-  十片，再加四片…十四片餅乾 (20: "ten and ten more"). The 123 picker has two pages, 0–10 and 11–20.
-  Ten objects in a frame are one activity, not ten choices (calm rule 5); 20 is two.
+  frame is outlined as a group of ten. The last object says "fourteen cookies… ten and four more" /
+  十四片餅乾…十片，再加四片 (20: "ten and ten more"). Until 2026-12-11 the "ten and … more" came first;
+  the owner asked for the number first. Ten objects in a frame are one activity, not ten choices
+  (calm rule 5); 40 is four.
+- 21–40 (asked for on 2026-12-11, "have the numbers tracing go up to 40"; built as full number items,
+  counting included, which the owner then confirmed over Codex's numeral-and-trace-only idea): the same, a frame at a time, on three frames (21–30) or four (31–40). Each frame
+  waits, faded, until the one before it is full. Every full ten is outlined as it fills, the last one
+  too, so 30 ends with three outlined tens (since 2026-12-11, 10's lone frame included; before, only a
+  frame with another after it was, Codex's critiques). The end says the count, then the full frames
+  and the rest: "twenty-four pigs… twenty and four more" / 二十四隻豬…二十隻，再加四隻
+  (30: "twenty and ten more", 40: "thirty and ten more", as 20 is "ten and ten more"). The clip ids
+  keep the `teen.` prefix. In landscape the frames stand upright in a row, two columns of five (the
+  first five fill the left column); in portrait they lie in a column; the numeral sits beside them and
+  shrinks first (about 120 px on the 1024 × 768 iPad with 40). Counters are 88 to 104 pt, sized from
+  the card body's real size (container units). The 123 picker has four pages: 0–10, 11–20, 21–30 and
+  31–40. Twenty more count pictures, each one object per tile (🍒 and 🫐 were dropped: they show two
+  cherries and a cluster), each with its Taiwan measure word (輛 for cars and buses, 棵 for trees, 艘
+  for boats, 個 for donuts, 片 for leaves; 艘 is sāo in Taiwan, 蝸 guā). A window too short for the
+  frames (a Safari tab with its toolbars) scrolls inside the card body, under the bar. Split View is
+  too narrow for three or four frames at 88 pt, as it is for two.
 - Every item opens a card (shapes too, so a child can hear a shape's name without tracing it).
 - Puzzles (asked for on 2026-11-28):
   - **Where:** a Home tile, shown once a photo has been added (a Home tile rather than a separate app,
@@ -368,7 +385,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (Jenny and HsiaoChen, the owner's choice): the other four packs list them as `skip` in
   `recipes.json`, so they play in the default voice. They were released unheard, also the owner's
   choice that day (`--direct … --unheard`: each note says "approved unheard", and README and
-  CREDITS say so). Which has more?'s 12 clips (2026-12-10) are default-voice only the same way. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
+  CREDITS say so). Which has more?'s 12 clips (2026-12-10) and 21–40's 120 (2026-12-11; approved after the owner's listening page, `--direct`) are default-voice only the same way. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
   cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
   and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said

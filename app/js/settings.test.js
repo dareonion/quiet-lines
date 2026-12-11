@@ -21,10 +21,10 @@ test('without every chosen phrase (a self-hosted copy part-recorded), the number
   assert.deepEqual(countDoneClips(five, 5, has([]), { lang: 'en' }), ['num.5.en', 'num.5.en']);
 });
 
-test('teen counts finish each language before the next and need every chosen clip', () => {
+test('above ten: the total, then the tens and the rest, each language before the next, every clip needed', () => {
   const item = { kind: 'number', clips: { en: 'num.14.en', zh: 'num.14.zh' },
     teen_clips: { en: 'teen.14.en', zh: 'teen.14.zh' }, count_clips: { en: 'count.14.en', zh: 'count.14.zh' } };
-  const phrases = ['teen.14.en', 'count.14.en', 'teen.14.zh', 'count.14.zh'];
+  const phrases = ['count.14.en', 'teen.14.en', 'count.14.zh', 'teen.14.zh'];   // "fourteen cookies… ten and four more"
   assert.deepEqual(countDoneClips(item, 14, has(phrases), { lang: 'both' }), phrases);
   assert.deepEqual(countDoneClips(item, 14, has(phrases.slice(2)), { lang: 'zh' }), phrases.slice(2));
   for (const missing of phrases) {

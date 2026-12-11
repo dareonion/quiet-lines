@@ -1704,6 +1704,606 @@
       "text": "十隻，再加十隻",
       "prompt": "請說：十隻，再加十隻（shí zhī, zài jiā shí zhī）"
     },
+    "num.21.en": {
+      "lang": "en",
+      "text": "twenty-one",
+      "prompt": "Say: twenty-one"
+    },
+    "num.21.zh": {
+      "lang": "zh",
+      "text": "二十一",
+      "prompt": "請說：二十一（èr shí yī）"
+    },
+    "count.21.en": {
+      "lang": "en",
+      "text": "twenty-one cars",
+      "prompt": "Say: twenty-one cars"
+    },
+    "count.21.zh": {
+      "lang": "zh",
+      "text": "二十一輛汽車",
+      "prompt": "請說：二十一輛汽車（èr shí yī liàng qìchē）"
+    },
+    "teen.21.en": {
+      "lang": "en",
+      "text": "twenty and one more",
+      "prompt": "Say: twenty and one more"
+    },
+    "teen.21.zh": {
+      "lang": "zh",
+      "text": "二十輛，再加一輛",
+      "prompt": "請說：二十輛，再加一輛（èr shí liàng, zài jiā yí liàng）"
+    },
+    "num.22.en": {
+      "lang": "en",
+      "text": "twenty-two",
+      "prompt": "Say: twenty-two"
+    },
+    "num.22.zh": {
+      "lang": "zh",
+      "text": "二十二",
+      "prompt": "請說：二十二（èr shí èr）"
+    },
+    "count.22.en": {
+      "lang": "en",
+      "text": "twenty-two snails",
+      "prompt": "Say: twenty-two snails"
+    },
+    "count.22.zh": {
+      "lang": "zh",
+      "text": "二十二隻蝸牛",
+      "prompt": "請說：二十二隻蝸牛（èr shí èr zhī guāniú）"
+    },
+    "teen.22.en": {
+      "lang": "en",
+      "text": "twenty and two more",
+      "prompt": "Say: twenty and two more"
+    },
+    "teen.22.zh": {
+      "lang": "zh",
+      "text": "二十隻，再加兩隻",
+      "prompt": "請說：二十隻，再加兩隻（èr shí zhī, zài jiā liǎng zhī）"
+    },
+    "num.23.en": {
+      "lang": "en",
+      "text": "twenty-three",
+      "prompt": "Say: twenty-three"
+    },
+    "num.23.zh": {
+      "lang": "zh",
+      "text": "二十三",
+      "prompt": "請說：二十三（èr shí sān）"
+    },
+    "count.23.en": {
+      "lang": "en",
+      "text": "twenty-three pineapples",
+      "prompt": "Say: twenty-three pineapples"
+    },
+    "count.23.zh": {
+      "lang": "zh",
+      "text": "二十三顆鳳梨",
+      "prompt": "請說：二十三顆鳳梨（èr shí sān kē fènglí）"
+    },
+    "teen.23.en": {
+      "lang": "en",
+      "text": "twenty and three more",
+      "prompt": "Say: twenty and three more"
+    },
+    "teen.23.zh": {
+      "lang": "zh",
+      "text": "二十顆，再加三顆",
+      "prompt": "請說：二十顆，再加三顆（èr shí kē, zài jiā sān kē）"
+    },
+    "num.24.en": {
+      "lang": "en",
+      "text": "twenty-four",
+      "prompt": "Say: twenty-four"
+    },
+    "num.24.zh": {
+      "lang": "zh",
+      "text": "二十四",
+      "prompt": "請說：二十四（èr shí sì）"
+    },
+    "count.24.en": {
+      "lang": "en",
+      "text": "twenty-four pigs",
+      "prompt": "Say: twenty-four pigs"
+    },
+    "count.24.zh": {
+      "lang": "zh",
+      "text": "二十四隻豬",
+      "prompt": "請說：二十四隻豬（èr shí sì zhī zhū）"
+    },
+    "teen.24.en": {
+      "lang": "en",
+      "text": "twenty and four more",
+      "prompt": "Say: twenty and four more"
+    },
+    "teen.24.zh": {
+      "lang": "zh",
+      "text": "二十隻，再加四隻",
+      "prompt": "請說：二十隻，再加四隻（èr shí zhī, zài jiā sì zhī）"
+    },
+    "num.25.en": {
+      "lang": "en",
+      "text": "twenty-five",
+      "prompt": "Say: twenty-five"
+    },
+    "num.25.zh": {
+      "lang": "zh",
+      "text": "二十五",
+      "prompt": "請說：二十五（èr shí wǔ）"
+    },
+    "count.25.en": {
+      "lang": "en",
+      "text": "twenty-five trees",
+      "prompt": "Say: twenty-five trees"
+    },
+    "count.25.zh": {
+      "lang": "zh",
+      "text": "二十五棵樹",
+      "prompt": "請說：二十五棵樹（èr shí wǔ kē shù）"
+    },
+    "teen.25.en": {
+      "lang": "en",
+      "text": "twenty and five more",
+      "prompt": "Say: twenty and five more"
+    },
+    "teen.25.zh": {
+      "lang": "zh",
+      "text": "二十棵，再加五棵",
+      "prompt": "請說：二十棵，再加五棵（èr shí kē, zài jiā wǔ kē）"
+    },
+    "num.26.en": {
+      "lang": "en",
+      "text": "twenty-six",
+      "prompt": "Say: twenty-six"
+    },
+    "num.26.zh": {
+      "lang": "zh",
+      "text": "二十六",
+      "prompt": "請說：二十六（èr shí liù）"
+    },
+    "count.26.en": {
+      "lang": "en",
+      "text": "twenty-six crabs",
+      "prompt": "Say: twenty-six crabs"
+    },
+    "count.26.zh": {
+      "lang": "zh",
+      "text": "二十六隻螃蟹",
+      "prompt": "請說：二十六隻螃蟹（èr shí liù zhī pángxiè）"
+    },
+    "teen.26.en": {
+      "lang": "en",
+      "text": "twenty and six more",
+      "prompt": "Say: twenty and six more"
+    },
+    "teen.26.zh": {
+      "lang": "zh",
+      "text": "二十隻，再加六隻",
+      "prompt": "請說：二十隻，再加六隻（èr shí zhī, zài jiā liù zhī）"
+    },
+    "num.27.en": {
+      "lang": "en",
+      "text": "twenty-seven",
+      "prompt": "Say: twenty-seven"
+    },
+    "num.27.zh": {
+      "lang": "zh",
+      "text": "二十七",
+      "prompt": "請說：二十七（èr shí qī）"
+    },
+    "count.27.en": {
+      "lang": "en",
+      "text": "twenty-seven balls",
+      "prompt": "Say: twenty-seven balls"
+    },
+    "count.27.zh": {
+      "lang": "zh",
+      "text": "二十七顆球",
+      "prompt": "請說：二十七顆球（èr shí qī kē qiú）"
+    },
+    "teen.27.en": {
+      "lang": "en",
+      "text": "twenty and seven more",
+      "prompt": "Say: twenty and seven more"
+    },
+    "teen.27.zh": {
+      "lang": "zh",
+      "text": "二十顆，再加七顆",
+      "prompt": "請說：二十顆，再加七顆（èr shí kē, zài jiā qī kē）"
+    },
+    "num.28.en": {
+      "lang": "en",
+      "text": "twenty-eight",
+      "prompt": "Say: twenty-eight"
+    },
+    "num.28.zh": {
+      "lang": "zh",
+      "text": "二十八",
+      "prompt": "請說：二十八（èr shí bā）"
+    },
+    "count.28.en": {
+      "lang": "en",
+      "text": "twenty-eight cats",
+      "prompt": "Say: twenty-eight cats"
+    },
+    "count.28.zh": {
+      "lang": "zh",
+      "text": "二十八隻貓",
+      "prompt": "請說：二十八隻貓（èr shí bā zhī māo）"
+    },
+    "teen.28.en": {
+      "lang": "en",
+      "text": "twenty and eight more",
+      "prompt": "Say: twenty and eight more"
+    },
+    "teen.28.zh": {
+      "lang": "zh",
+      "text": "二十隻，再加八隻",
+      "prompt": "請說：二十隻，再加八隻（èr shí zhī, zài jiā bā zhī）"
+    },
+    "num.29.en": {
+      "lang": "en",
+      "text": "twenty-nine",
+      "prompt": "Say: twenty-nine"
+    },
+    "num.29.zh": {
+      "lang": "zh",
+      "text": "二十九",
+      "prompt": "請說：二十九（èr shí jiǔ）"
+    },
+    "count.29.en": {
+      "lang": "en",
+      "text": "twenty-nine donuts",
+      "prompt": "Say: twenty-nine donuts"
+    },
+    "count.29.zh": {
+      "lang": "zh",
+      "text": "二十九個甜甜圈",
+      "prompt": "請說：二十九個甜甜圈（èr shí jiǔ ge tiántiánquān）"
+    },
+    "teen.29.en": {
+      "lang": "en",
+      "text": "twenty and nine more",
+      "prompt": "Say: twenty and nine more"
+    },
+    "teen.29.zh": {
+      "lang": "zh",
+      "text": "二十個，再加九個",
+      "prompt": "請說：二十個，再加九個（èr shí ge, zài jiā jiǔ ge）"
+    },
+    "num.30.en": {
+      "lang": "en",
+      "text": "thirty",
+      "prompt": "Say: thirty"
+    },
+    "num.30.zh": {
+      "lang": "zh",
+      "text": "三十",
+      "prompt": "請說：三十（sān shí）"
+    },
+    "count.30.en": {
+      "lang": "en",
+      "text": "thirty octopuses",
+      "prompt": "Say: thirty octopuses"
+    },
+    "count.30.zh": {
+      "lang": "zh",
+      "text": "三十隻章魚",
+      "prompt": "請說：三十隻章魚（sān shí zhī zhāngyú）"
+    },
+    "teen.30.en": {
+      "lang": "en",
+      "text": "twenty and ten more",
+      "prompt": "Say: twenty and ten more"
+    },
+    "teen.30.zh": {
+      "lang": "zh",
+      "text": "二十隻，再加十隻",
+      "prompt": "請說：二十隻，再加十隻（èr shí zhī, zài jiā shí zhī）"
+    },
+    "num.31.en": {
+      "lang": "en",
+      "text": "thirty-one",
+      "prompt": "Say: thirty-one"
+    },
+    "num.31.zh": {
+      "lang": "zh",
+      "text": "三十一",
+      "prompt": "請說：三十一（sān shí yī）"
+    },
+    "count.31.en": {
+      "lang": "en",
+      "text": "thirty-one buses",
+      "prompt": "Say: thirty-one buses"
+    },
+    "count.31.zh": {
+      "lang": "zh",
+      "text": "三十一輛公車",
+      "prompt": "請說：三十一輛公車（sān shí yī liàng gōngchē）"
+    },
+    "teen.31.en": {
+      "lang": "en",
+      "text": "thirty and one more",
+      "prompt": "Say: thirty and one more"
+    },
+    "teen.31.zh": {
+      "lang": "zh",
+      "text": "三十輛，再加一輛",
+      "prompt": "請說：三十輛，再加一輛（sān shí liàng, zài jiā yí liàng）"
+    },
+    "num.32.en": {
+      "lang": "en",
+      "text": "thirty-two",
+      "prompt": "Say: thirty-two"
+    },
+    "num.32.zh": {
+      "lang": "zh",
+      "text": "三十二",
+      "prompt": "請說：三十二（sān shí èr）"
+    },
+    "count.32.en": {
+      "lang": "en",
+      "text": "thirty-two dogs",
+      "prompt": "Say: thirty-two dogs"
+    },
+    "count.32.zh": {
+      "lang": "zh",
+      "text": "三十二隻狗",
+      "prompt": "請說：三十二隻狗（sān shí èr zhī gǒu）"
+    },
+    "teen.32.en": {
+      "lang": "en",
+      "text": "thirty and two more",
+      "prompt": "Say: thirty and two more"
+    },
+    "teen.32.zh": {
+      "lang": "zh",
+      "text": "三十隻，再加兩隻",
+      "prompt": "請說：三十隻，再加兩隻（sān shí zhī, zài jiā liǎng zhī）"
+    },
+    "num.33.en": {
+      "lang": "en",
+      "text": "thirty-three",
+      "prompt": "Say: thirty-three"
+    },
+    "num.33.zh": {
+      "lang": "zh",
+      "text": "三十三",
+      "prompt": "請說：三十三（sān shí sān）"
+    },
+    "count.33.en": {
+      "lang": "en",
+      "text": "thirty-three tomatoes",
+      "prompt": "Say: thirty-three tomatoes"
+    },
+    "count.33.zh": {
+      "lang": "zh",
+      "text": "三十三顆番茄",
+      "prompt": "請說：三十三顆番茄（sān shí sān kē fānqié）"
+    },
+    "teen.33.en": {
+      "lang": "en",
+      "text": "thirty and three more",
+      "prompt": "Say: thirty and three more"
+    },
+    "teen.33.zh": {
+      "lang": "zh",
+      "text": "三十顆，再加三顆",
+      "prompt": "請說：三十顆，再加三顆（sān shí kē, zài jiā sān kē）"
+    },
+    "num.34.en": {
+      "lang": "en",
+      "text": "thirty-four",
+      "prompt": "Say: thirty-four"
+    },
+    "num.34.zh": {
+      "lang": "zh",
+      "text": "三十四",
+      "prompt": "請說：三十四（sān shí sì）"
+    },
+    "count.34.en": {
+      "lang": "en",
+      "text": "thirty-four boats",
+      "prompt": "Say: thirty-four boats"
+    },
+    "count.34.zh": {
+      "lang": "zh",
+      "text": "三十四艘船",
+      "prompt": "請說：三十四艘船（sān shí sì sāo chuán）"
+    },
+    "teen.34.en": {
+      "lang": "en",
+      "text": "thirty and four more",
+      "prompt": "Say: thirty and four more"
+    },
+    "teen.34.zh": {
+      "lang": "zh",
+      "text": "三十艘，再加四艘",
+      "prompt": "請說：三十艘，再加四艘（sān shí sāo, zài jiā sì sāo）"
+    },
+    "num.35.en": {
+      "lang": "en",
+      "text": "thirty-five",
+      "prompt": "Say: thirty-five"
+    },
+    "num.35.zh": {
+      "lang": "zh",
+      "text": "三十五",
+      "prompt": "請說：三十五（sān shí wǔ）"
+    },
+    "count.35.en": {
+      "lang": "en",
+      "text": "thirty-five mice",
+      "prompt": "Say: thirty-five mice"
+    },
+    "count.35.zh": {
+      "lang": "zh",
+      "text": "三十五隻老鼠",
+      "prompt": "請說：三十五隻老鼠（sān shí wǔ zhī lǎoshǔ）"
+    },
+    "teen.35.en": {
+      "lang": "en",
+      "text": "thirty and five more",
+      "prompt": "Say: thirty and five more"
+    },
+    "teen.35.zh": {
+      "lang": "zh",
+      "text": "三十隻，再加五隻",
+      "prompt": "請說：三十隻，再加五隻（sān shí zhī, zài jiā wǔ zhī）"
+    },
+    "num.36.en": {
+      "lang": "en",
+      "text": "thirty-six",
+      "prompt": "Say: thirty-six"
+    },
+    "num.36.zh": {
+      "lang": "zh",
+      "text": "三十六",
+      "prompt": "請說：三十六（sān shí liù）"
+    },
+    "count.36.en": {
+      "lang": "en",
+      "text": "thirty-six sunflowers",
+      "prompt": "Say: thirty-six sunflowers"
+    },
+    "count.36.zh": {
+      "lang": "zh",
+      "text": "三十六朵向日葵",
+      "prompt": "請說：三十六朵向日葵（sān shí liù duǒ xiàngrìkuí）"
+    },
+    "teen.36.en": {
+      "lang": "en",
+      "text": "thirty and six more",
+      "prompt": "Say: thirty and six more"
+    },
+    "teen.36.zh": {
+      "lang": "zh",
+      "text": "三十朵，再加六朵",
+      "prompt": "請說：三十朵，再加六朵（sān shí duǒ, zài jiā liù duǒ）"
+    },
+    "num.37.en": {
+      "lang": "en",
+      "text": "thirty-seven",
+      "prompt": "Say: thirty-seven"
+    },
+    "num.37.zh": {
+      "lang": "zh",
+      "text": "三十七",
+      "prompt": "請說：三十七（sān shí qī）"
+    },
+    "count.37.en": {
+      "lang": "en",
+      "text": "thirty-seven owls",
+      "prompt": "Say: thirty-seven owls"
+    },
+    "count.37.zh": {
+      "lang": "zh",
+      "text": "三十七隻貓頭鷹",
+      "prompt": "請說：三十七隻貓頭鷹（sān shí qī zhī māotóuyīng）"
+    },
+    "teen.37.en": {
+      "lang": "en",
+      "text": "thirty and seven more",
+      "prompt": "Say: thirty and seven more"
+    },
+    "teen.37.zh": {
+      "lang": "zh",
+      "text": "三十隻，再加七隻",
+      "prompt": "請說：三十隻，再加七隻（sān shí zhī, zài jiā qī zhī）"
+    },
+    "num.38.en": {
+      "lang": "en",
+      "text": "thirty-eight",
+      "prompt": "Say: thirty-eight"
+    },
+    "num.38.zh": {
+      "lang": "zh",
+      "text": "三十八",
+      "prompt": "請說：三十八（sān shí bā）"
+    },
+    "count.38.en": {
+      "lang": "en",
+      "text": "thirty-eight strawberries",
+      "prompt": "Say: thirty-eight strawberries"
+    },
+    "count.38.zh": {
+      "lang": "zh",
+      "text": "三十八顆草莓",
+      "prompt": "請說：三十八顆草莓（sān shí bā kē cǎoméi）"
+    },
+    "teen.38.en": {
+      "lang": "en",
+      "text": "thirty and eight more",
+      "prompt": "Say: thirty and eight more"
+    },
+    "teen.38.zh": {
+      "lang": "zh",
+      "text": "三十顆，再加八顆",
+      "prompt": "請說：三十顆，再加八顆（sān shí kē, zài jiā bā kē）"
+    },
+    "num.39.en": {
+      "lang": "en",
+      "text": "thirty-nine",
+      "prompt": "Say: thirty-nine"
+    },
+    "num.39.zh": {
+      "lang": "zh",
+      "text": "三十九",
+      "prompt": "請說：三十九（sān shí jiǔ）"
+    },
+    "count.39.en": {
+      "lang": "en",
+      "text": "thirty-nine giraffes",
+      "prompt": "Say: thirty-nine giraffes"
+    },
+    "count.39.zh": {
+      "lang": "zh",
+      "text": "三十九隻長頸鹿",
+      "prompt": "請說：三十九隻長頸鹿（sān shí jiǔ zhī chángjǐnglù）"
+    },
+    "teen.39.en": {
+      "lang": "en",
+      "text": "thirty and nine more",
+      "prompt": "Say: thirty and nine more"
+    },
+    "teen.39.zh": {
+      "lang": "zh",
+      "text": "三十隻，再加九隻",
+      "prompt": "請說：三十隻，再加九隻（sān shí zhī, zài jiā jiǔ zhī）"
+    },
+    "num.40.en": {
+      "lang": "en",
+      "text": "forty",
+      "prompt": "Say: forty"
+    },
+    "num.40.zh": {
+      "lang": "zh",
+      "text": "四十",
+      "prompt": "請說：四十（sì shí）"
+    },
+    "count.40.en": {
+      "lang": "en",
+      "text": "forty leaves",
+      "prompt": "Say: forty leaves"
+    },
+    "count.40.zh": {
+      "lang": "zh",
+      "text": "四十片葉子",
+      "prompt": "請說：四十片葉子（sì shí piàn yèzi）"
+    },
+    "teen.40.en": {
+      "lang": "en",
+      "text": "thirty and ten more",
+      "prompt": "Say: thirty and ten more"
+    },
+    "teen.40.zh": {
+      "lang": "zh",
+      "text": "三十片，再加十片",
+      "prompt": "請說：三十片，再加十片（sān shí piàn, zài jiā shí piàn）"
+    },
     "bowl.has.0.en": {
       "lang": "en",
       "text": "Bear has no strawberries.",
@@ -2668,6 +3268,406 @@
       "teen_clips": {
         "en": "teen.20.en",
         "zh": "teen.20.zh"
+      }
+    },
+    {
+      "id": "num.21",
+      "kind": "number",
+      "text": "21",
+      "glyph": "latin:21",
+      "clips": {
+        "en": "num.21.en",
+        "zh": "num.21.zh"
+      },
+      "count_emoji": "🚗",
+      "trace": true,
+      "count_clips": {
+        "en": "count.21.en",
+        "zh": "count.21.zh"
+      },
+      "teen_clips": {
+        "en": "teen.21.en",
+        "zh": "teen.21.zh"
+      }
+    },
+    {
+      "id": "num.22",
+      "kind": "number",
+      "text": "22",
+      "glyph": "latin:22",
+      "clips": {
+        "en": "num.22.en",
+        "zh": "num.22.zh"
+      },
+      "count_emoji": "🐌",
+      "trace": true,
+      "count_clips": {
+        "en": "count.22.en",
+        "zh": "count.22.zh"
+      },
+      "teen_clips": {
+        "en": "teen.22.en",
+        "zh": "teen.22.zh"
+      }
+    },
+    {
+      "id": "num.23",
+      "kind": "number",
+      "text": "23",
+      "glyph": "latin:23",
+      "clips": {
+        "en": "num.23.en",
+        "zh": "num.23.zh"
+      },
+      "count_emoji": "🍍",
+      "trace": true,
+      "count_clips": {
+        "en": "count.23.en",
+        "zh": "count.23.zh"
+      },
+      "teen_clips": {
+        "en": "teen.23.en",
+        "zh": "teen.23.zh"
+      }
+    },
+    {
+      "id": "num.24",
+      "kind": "number",
+      "text": "24",
+      "glyph": "latin:24",
+      "clips": {
+        "en": "num.24.en",
+        "zh": "num.24.zh"
+      },
+      "count_emoji": "🐷",
+      "trace": true,
+      "count_clips": {
+        "en": "count.24.en",
+        "zh": "count.24.zh"
+      },
+      "teen_clips": {
+        "en": "teen.24.en",
+        "zh": "teen.24.zh"
+      }
+    },
+    {
+      "id": "num.25",
+      "kind": "number",
+      "text": "25",
+      "glyph": "latin:25",
+      "clips": {
+        "en": "num.25.en",
+        "zh": "num.25.zh"
+      },
+      "count_emoji": "🌳",
+      "trace": true,
+      "count_clips": {
+        "en": "count.25.en",
+        "zh": "count.25.zh"
+      },
+      "teen_clips": {
+        "en": "teen.25.en",
+        "zh": "teen.25.zh"
+      }
+    },
+    {
+      "id": "num.26",
+      "kind": "number",
+      "text": "26",
+      "glyph": "latin:26",
+      "clips": {
+        "en": "num.26.en",
+        "zh": "num.26.zh"
+      },
+      "count_emoji": "🦀",
+      "trace": true,
+      "count_clips": {
+        "en": "count.26.en",
+        "zh": "count.26.zh"
+      },
+      "teen_clips": {
+        "en": "teen.26.en",
+        "zh": "teen.26.zh"
+      }
+    },
+    {
+      "id": "num.27",
+      "kind": "number",
+      "text": "27",
+      "glyph": "latin:27",
+      "clips": {
+        "en": "num.27.en",
+        "zh": "num.27.zh"
+      },
+      "count_emoji": "⚽",
+      "trace": true,
+      "count_clips": {
+        "en": "count.27.en",
+        "zh": "count.27.zh"
+      },
+      "teen_clips": {
+        "en": "teen.27.en",
+        "zh": "teen.27.zh"
+      }
+    },
+    {
+      "id": "num.28",
+      "kind": "number",
+      "text": "28",
+      "glyph": "latin:28",
+      "clips": {
+        "en": "num.28.en",
+        "zh": "num.28.zh"
+      },
+      "count_emoji": "🐱",
+      "trace": true,
+      "count_clips": {
+        "en": "count.28.en",
+        "zh": "count.28.zh"
+      },
+      "teen_clips": {
+        "en": "teen.28.en",
+        "zh": "teen.28.zh"
+      }
+    },
+    {
+      "id": "num.29",
+      "kind": "number",
+      "text": "29",
+      "glyph": "latin:29",
+      "clips": {
+        "en": "num.29.en",
+        "zh": "num.29.zh"
+      },
+      "count_emoji": "🍩",
+      "trace": true,
+      "count_clips": {
+        "en": "count.29.en",
+        "zh": "count.29.zh"
+      },
+      "teen_clips": {
+        "en": "teen.29.en",
+        "zh": "teen.29.zh"
+      }
+    },
+    {
+      "id": "num.30",
+      "kind": "number",
+      "text": "30",
+      "glyph": "latin:30",
+      "clips": {
+        "en": "num.30.en",
+        "zh": "num.30.zh"
+      },
+      "count_emoji": "🐙",
+      "trace": true,
+      "count_clips": {
+        "en": "count.30.en",
+        "zh": "count.30.zh"
+      },
+      "teen_clips": {
+        "en": "teen.30.en",
+        "zh": "teen.30.zh"
+      }
+    },
+    {
+      "id": "num.31",
+      "kind": "number",
+      "text": "31",
+      "glyph": "latin:31",
+      "clips": {
+        "en": "num.31.en",
+        "zh": "num.31.zh"
+      },
+      "count_emoji": "🚌",
+      "trace": true,
+      "count_clips": {
+        "en": "count.31.en",
+        "zh": "count.31.zh"
+      },
+      "teen_clips": {
+        "en": "teen.31.en",
+        "zh": "teen.31.zh"
+      }
+    },
+    {
+      "id": "num.32",
+      "kind": "number",
+      "text": "32",
+      "glyph": "latin:32",
+      "clips": {
+        "en": "num.32.en",
+        "zh": "num.32.zh"
+      },
+      "count_emoji": "🐶",
+      "trace": true,
+      "count_clips": {
+        "en": "count.32.en",
+        "zh": "count.32.zh"
+      },
+      "teen_clips": {
+        "en": "teen.32.en",
+        "zh": "teen.32.zh"
+      }
+    },
+    {
+      "id": "num.33",
+      "kind": "number",
+      "text": "33",
+      "glyph": "latin:33",
+      "clips": {
+        "en": "num.33.en",
+        "zh": "num.33.zh"
+      },
+      "count_emoji": "🍅",
+      "trace": true,
+      "count_clips": {
+        "en": "count.33.en",
+        "zh": "count.33.zh"
+      },
+      "teen_clips": {
+        "en": "teen.33.en",
+        "zh": "teen.33.zh"
+      }
+    },
+    {
+      "id": "num.34",
+      "kind": "number",
+      "text": "34",
+      "glyph": "latin:34",
+      "clips": {
+        "en": "num.34.en",
+        "zh": "num.34.zh"
+      },
+      "count_emoji": "⛵",
+      "trace": true,
+      "count_clips": {
+        "en": "count.34.en",
+        "zh": "count.34.zh"
+      },
+      "teen_clips": {
+        "en": "teen.34.en",
+        "zh": "teen.34.zh"
+      }
+    },
+    {
+      "id": "num.35",
+      "kind": "number",
+      "text": "35",
+      "glyph": "latin:35",
+      "clips": {
+        "en": "num.35.en",
+        "zh": "num.35.zh"
+      },
+      "count_emoji": "🐭",
+      "trace": true,
+      "count_clips": {
+        "en": "count.35.en",
+        "zh": "count.35.zh"
+      },
+      "teen_clips": {
+        "en": "teen.35.en",
+        "zh": "teen.35.zh"
+      }
+    },
+    {
+      "id": "num.36",
+      "kind": "number",
+      "text": "36",
+      "glyph": "latin:36",
+      "clips": {
+        "en": "num.36.en",
+        "zh": "num.36.zh"
+      },
+      "count_emoji": "🌻",
+      "trace": true,
+      "count_clips": {
+        "en": "count.36.en",
+        "zh": "count.36.zh"
+      },
+      "teen_clips": {
+        "en": "teen.36.en",
+        "zh": "teen.36.zh"
+      }
+    },
+    {
+      "id": "num.37",
+      "kind": "number",
+      "text": "37",
+      "glyph": "latin:37",
+      "clips": {
+        "en": "num.37.en",
+        "zh": "num.37.zh"
+      },
+      "count_emoji": "🦉",
+      "trace": true,
+      "count_clips": {
+        "en": "count.37.en",
+        "zh": "count.37.zh"
+      },
+      "teen_clips": {
+        "en": "teen.37.en",
+        "zh": "teen.37.zh"
+      }
+    },
+    {
+      "id": "num.38",
+      "kind": "number",
+      "text": "38",
+      "glyph": "latin:38",
+      "clips": {
+        "en": "num.38.en",
+        "zh": "num.38.zh"
+      },
+      "count_emoji": "🍓",
+      "trace": true,
+      "count_clips": {
+        "en": "count.38.en",
+        "zh": "count.38.zh"
+      },
+      "teen_clips": {
+        "en": "teen.38.en",
+        "zh": "teen.38.zh"
+      }
+    },
+    {
+      "id": "num.39",
+      "kind": "number",
+      "text": "39",
+      "glyph": "latin:39",
+      "clips": {
+        "en": "num.39.en",
+        "zh": "num.39.zh"
+      },
+      "count_emoji": "🦒",
+      "trace": true,
+      "count_clips": {
+        "en": "count.39.en",
+        "zh": "count.39.zh"
+      },
+      "teen_clips": {
+        "en": "teen.39.en",
+        "zh": "teen.39.zh"
+      }
+    },
+    {
+      "id": "num.40",
+      "kind": "number",
+      "text": "40",
+      "glyph": "latin:40",
+      "clips": {
+        "en": "num.40.en",
+        "zh": "num.40.zh"
+      },
+      "count_emoji": "🍁",
+      "trace": true,
+      "count_clips": {
+        "en": "count.40.en",
+        "zh": "count.40.zh"
+      },
+      "teen_clips": {
+        "en": "teen.40.en",
+        "zh": "teen.40.zh"
       }
     },
     {

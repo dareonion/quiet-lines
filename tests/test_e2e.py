@@ -1864,7 +1864,8 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
               "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
-              "#/area/numbers/1", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare", "#/name"]:
+              "#/area/numbers/1", "#/card/num.21", "#/card/num.30", "#/card/num.40", "#/area/numbers/3",
+              "#/trace/num.38", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare", "#/name"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
         if h.startswith("#/puzzle/"):
@@ -1898,6 +1899,15 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
                 for b in boxes[i + 1:]:
                     assert a["r"] <= b["l"] + 0.5 or b["r"] <= a["l"] + 0.5 or a["b"] <= b["t"] + 0.5 \
                         or b["b"] <= a["t"] + 0.5, (a, b)
+        if h in ("#/card/num.21", "#/card/num.30", "#/card/num.40"):
+            # every counter out at once, the numeral beside them, nothing on top of anything else
+            n = int(h.rsplit(".", 1)[1])
+            assert sum("count-obj" in b["c"].split() for b in boxes) == n, boxes
+            card = [b for b in boxes if "count-obj" in b["c"].split() or "card-glyph" in b["c"].split()]
+            for i, a in enumerate(card):
+                for b in card[i + 1:]:
+                    assert a["r"] <= b["l"] + 0.5 or b["r"] <= a["l"] + 0.5 or a["b"] <= b["t"] + 0.5 \
+                        or b["b"] <= a["t"] + 0.5, (h, a, b)
         if h.startswith("#/play"):
             assert page.evaluate("location.hash") == h                         # not sent elsewhere
         if h == "#/play/bowl":
@@ -2565,7 +2575,7 @@ def _plays_en(page):
 
 
 @static_host
-def test_teens_count_the_first_ten_then_say_ten_and_some_more(server, page):
+def test_teens_count_the_first_ten_then_say_the_total_and_ten_and_some_more(server, page):
     page.add_init_script("window.__plays = []")
     _home(page, server)
     page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
@@ -2591,11 +2601,147 @@ def test_teens_count_the_first_ten_then_say_ten_and_some_more(server, page):
         second.nth(i).click()
     plays = _plays_en(page)
     assert plays[:13] == [[f"num.{k}.en"] for k in range(1, 14)]
-    assert plays[13] == ["teen.14.en", "count.14.en"]             # "ten and four more… fourteen cookies"
+    assert plays[13] == ["count.14.en", "teen.14.en"]             # "fourteen cookies… ten and four more"
     count = page.evaluate("window.__plays.length")
     first.nth(3).click()                                          # done: any object says it all again
     assert page.evaluate("window.__plays.length") == count + 1
-    assert _plays_en(page)[-1] == ["teen.14.en", "count.14.en"]
+    assert _plays_en(page)[-1] == ["count.14.en", "teen.14.en"]
+
+
+@static_host
+def test_twenties_and_thirties_count_a_frame_at_a_time(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'both'}))")
+    for p, first_item in ((2, "num.21"), (3, "num.31")):          # 21–30 and 31–40 on pages of their own
+        page.goto(server["base"] + f"/#/area/numbers/{p}")
+        _ready(page)
+        expect(page.locator(".item-tile")).to_have_count(10)
+        assert page.locator(".item-tile").first.get_attribute("data-item") == first_item
+    page.goto(server["base"] + "/#/card/num.24")
+    _ready(page)
+    page.evaluate("window.__plays = []")
+    frames = page.locator(".ten-frame")
+    expect(frames).to_have_count(3)
+    objs = [frames.nth(i).locator(".count-obj") for i in range(3)]
+    assert [o.count() for o in objs] == [10, 10, 4]
+    for later in (objs[1], objs[2]):                              # the later tens wait: nothing
+        later.first.click(force=True)
+    assert page.evaluate("window.__plays") == [] and page.locator(".count-obj.counted").count() == 0
+    for i in range(10):
+        objs[0].nth(i).click()
+    expect(frames.nth(0)).to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    assert not any(objs[1].nth(i).is_disabled() for i in range(10))
+    assert all(objs[2].nth(i).is_disabled() for i in range(4))   # the third waits for the second
+    objs[2].first.click(force=True)
+    assert page.locator(".count-obj.counted").count() == 10
+    for i in range(10):
+        objs[1].nth(i).click()
+    expect(frames.nth(1)).to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    assert not any(objs[2].nth(i).is_disabled() for i in range(4))
+    for i in range(4):
+        objs[2].nth(i).click()
+    plays = _plays_en(page)
+    assert plays[:23] == [[f"num.{k}.en", f"num.{k}.zh"] for k in range(1, 24)]
+    # "twenty-four pigs… twenty and four more", then 二十四隻豬…二十隻，再加四隻
+    assert plays[23] == ["count.24.en", "teen.24.en", "count.24.zh", "teen.24.zh"]
+    assert "group-of-ten" not in (frames.nth(2).get_attribute("class") or "")
+
+
+@static_host
+def test_forty_wakes_each_frame_in_turn_and_outlines_all_four_tens(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.goto(server["base"] + "/#/area/numbers/3")               # 31–40
+    _ready(page)
+    page.locator('.tile[data-item="num.40"]').click()
+    frames = page.locator(".ten-frame")
+    expect(frames).to_have_count(4)
+    objs = [frames.nth(i).locator(".count-obj") for i in range(4)]
+    assert [o.count() for o in objs] == [10, 10, 10, 10]
+    page.evaluate("window.__plays = []")
+    for f in range(3):
+        for i in range(10):
+            assert all(objs[3].nth(k).is_disabled() for k in range(10)), (f, i)   # the fourth waits through 29
+            objs[f].nth(i).click()
+    assert not any(objs[3].nth(k).is_disabled() for k in range(10))           # and wakes at 30
+    for i in range(10):
+        objs[3].nth(i).click()
+    for f in range(4):                                            # all four tens outlined, the last too
+        expect(frames.nth(f)).to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    page.wait_for_timeout(250)                                    # the outline's 200 ms fade
+    done = page.evaluate("getComputedStyle(document.body).getPropertyValue('--done').trim()")
+    border = page.evaluate("color => { const probe = document.createElement('i'); probe.style.color = color;"
+                           " document.body.append(probe); const c = getComputedStyle(probe).color; probe.remove();"
+                           " return c; }", done)
+    assert [frames.nth(f).evaluate("e => getComputedStyle(e).borderTopColor") for f in range(4)] == [border] * 4
+    plays = _plays_en(page)
+    assert plays[:39] == [[f"num.{k}.en"] for k in range(1, 40)]
+    assert plays[39] == ["count.40.en", "teen.40.en"]             # "forty leaves… thirty and ten more"
+    count = page.evaluate("window.__plays.length")
+    objs[1].nth(4).click()                                        # done: any object says it again
+    assert page.evaluate("window.__plays.length") == count + 1
+    assert _plays_en(page)[-1] == ["count.40.en", "teen.40.en"]
+    page.locator('[data-act="recount"]').click()                  # count again: the later tens wait again
+    expect(page.locator(".count-obj.counted")).to_have_count(0)
+    expect(page.locator(".group-of-ten")).to_have_count(0)
+    assert page.locator(".ten-frame").nth(0).evaluate("e => getComputedStyle(e).borderTopColor") != border
+    assert all(page.locator(".ten-frame").nth(f).locator(".count-obj").nth(0).is_disabled() for f in (1, 2, 3))
+    page.locator('[data-act="trace"]').click()                    # trace 40, then back to its card and page
+    page.wait_for_function("location.hash === '#/trace/num.40'")
+    page.locator('[data-act="back"]').click()
+    page.wait_for_function("location.hash === '#/card/num.40'")
+    page.locator('[data-act="back"]').click()
+    page.wait_for_function("location.hash === '#/area/numbers/3'")
+
+
+@static_host
+def test_ten_is_outlined_when_full_and_forty_scrolls_in_a_short_window(server, page):
+    _home(page, server)
+    page.goto(server["base"] + "/#/card/num.10")
+    _ready(page)
+    objs = page.locator(".count-obj")
+    for i in range(9):
+        objs.nth(i).click()
+    assert "group-of-ten" not in (page.locator(".ten-frame").get_attribute("class") or "")
+    objs.nth(9).click()                                           # a full ten is outlined, even on its own
+    expect(page.locator(".ten-frame")).to_have_class(re.compile(r"\bgroup-of-ten\b"))
+    # A Safari tab with its toolbars on the 768 × 1024 iPad: too short for four frames at 88 pt. The
+    # card scrolls inside its body, so nothing covers the bar, and every counter can still be reached.
+    page.set_viewport_size({"width": 768, "height": 900})
+    page.goto(server["base"] + "/#/card/num.40")
+    _ready(page)
+    bar = page.locator(".bar").bounding_box()
+    body = page.locator(".card-body")
+    assert body.evaluate("e => e.scrollHeight > e.clientHeight")
+    top = body.bounding_box()["y"]
+    assert top >= bar["y"] + bar["height"] - 0.5
+    first = page.locator(".count-obj").first.bounding_box()
+    assert first["y"] >= top                                      # the first ten starts in view, not cut off
+    for button in page.locator(".bar .round").all():              # the bar's buttons are on top, tappable
+        b = button.bounding_box()
+        hit = page.evaluate("([x, y]) => document.elementFromPoint(x, y)?.closest('.round')?.dataset.act",
+                            [b["x"] + b["width"] / 2, b["y"] + b["height"] / 2])
+        assert hit == button.get_attribute("data-act")
+    # A finger swipe that starts on a counter scrolls the card and counts nothing; a tap then counts once.
+    hand = _Hand(page)
+    start = page.locator(".count-obj").nth(9).bounding_box()
+    x, y = start["x"] + start["width"] / 2, start["y"] + start["height"] / 2
+    hand.drag([((x, y), (x, y - 300))], steps=12)
+    page.wait_for_timeout(300)
+    scrolled = body.evaluate("e => e.scrollTop")
+    assert scrolled > 50, scrolled
+    assert page.locator(".count-obj.counted").count() == 0
+    first = page.locator(".count-obj").first.bounding_box()
+    hand.tap(first["x"] + first["width"] / 2, max(first["y"], top) + 20)
+    expect(page.locator(".count-obj.counted")).to_have_count(1)
+    body.evaluate("e => { e.scrollTop = e.scrollHeight; }")
+    box = page.locator(".count-obj").last.bounding_box()
+    assert box["y"] + box["height"] <= 900.5 and box["y"] >= top       # the last ten can be reached
+    page.locator('[data-act="recount"]').click()                  # count again: back to the first ten
+    assert body.evaluate("e => e.scrollTop") == 0
+    assert page.locator(".count-obj").first.bounding_box()["y"] >= top
 
 
 @static_host

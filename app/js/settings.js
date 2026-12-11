@@ -60,15 +60,16 @@ export function countClips(n, settings = getSettings()) {
 }
 
 /**
- * After the last object: what was counted, "five turtles" / 五隻烏龜, in the chosen language(s).
- * Unless every chosen language's phrase can play (a self-hosted copy where nobody has recorded
- * them yet), it says the count and then the number again, as before there were phrases. `has`
- * says whether a clip can play (audio.js hasClip).
+ * After the last object: what was counted, "five turtles" / 五隻烏龜, in the chosen language(s). Above
+ * ten it then says the tens and the rest, "fourteen cookies… ten and four more" / 十四片餅乾…十片，再加四片
+ * (the total first since 2026-12-11; it came second before). Unless every chosen language's phrase can
+ * play (a self-hosted copy where nobody has recorded them yet), it says the count and then the number
+ * again, as before there were phrases. `has` says whether a clip can play (audio.js hasClip).
  */
 export function countDoneClips(item, n, has, settings = getSettings()) {
   const langs = langsFor('number', settings);
   const phrases = langs.flatMap((l) => n > 10
-    ? [item.teen_clips?.[l], item.count_clips?.[l]]
+    ? [item.count_clips?.[l], item.teen_clips?.[l]]
     : [item.count_clips?.[l]]);
   if (phrases.every((id) => id && has(id))) return phrases;
   return [...countClips(n, settings), ...clipsToSay(item, settings)];

@@ -15,7 +15,7 @@ LATIN = CONTENT / "glyphs/latin.json"
 ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 SHAPES = "vline hline diagonal circle cross zigzag wave square triangle heart star balloon ice-cream".split()
 HANZI = "一二三四五六七八九十人口大小山水火日月木手目魚鳥馬牛羊耳雨上下"
-# The counting picture and its nouns, in order from 1 to 20.
+# The counting picture and its nouns, in order from 1 to 40.
 COUNTED = [
     ("🍎", "apple", "顆蘋果"), ("🐟", "fish", "條魚"), ("🦆", "ducks", "隻鴨子"), ("🍐", "pears", "顆梨子"),
     ("🐢", "turtles", "隻烏龜"), ("🥕", "carrots", "根紅蘿蔔"), ("🍋", "lemons", "顆檸檬"),
@@ -23,10 +23,18 @@ COUNTED = [
     ("🐞", "ladybugs", "隻瓢蟲"), ("🌸", "flowers", "朵花"), ("🐸", "frogs", "隻青蛙"),
     ("🍪", "cookies", "片餅乾"), ("🐝", "bees", "隻蜜蜂"), ("🥚", "eggs", "顆蛋"),
     ("🐧", "penguins", "隻企鵝"), ("⭐", "stars", "顆星星"), ("🦋", "butterflies", "隻蝴蝶"), ("🐤", "chicks", "隻小雞"),
+    ("🚗", "cars", "輛汽車"), ("🐌", "snails", "隻蝸牛"), ("🍍", "pineapples", "顆鳳梨"), ("🐷", "pigs", "隻豬"),
+    ("🌳", "trees", "棵樹"), ("🦀", "crabs", "隻螃蟹"), ("⚽", "balls", "顆球"), ("🐱", "cats", "隻貓"),
+    ("🍩", "donuts", "個甜甜圈"), ("🐙", "octopuses", "隻章魚"), ("🚌", "buses", "輛公車"), ("🐶", "dogs", "隻狗"),
+    ("🍅", "tomatoes", "顆番茄"), ("⛵", "boats", "艘船"), ("🐭", "mice", "隻老鼠"), ("🌻", "sunflowers", "朵向日葵"),
+    ("🦉", "owls", "隻貓頭鷹"), ("🍓", "strawberries", "顆草莓"), ("🦒", "giraffes", "隻長頸鹿"), ("🍁", "leaves", "片葉子"),
 ]
 EN = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
-      "sixteen seventeen eighteen nineteen twenty").split()
-ZH = list("零一二三四五六七八九十") + ["十" + c for c in "一二三四五六七八九"] + ["二十"]
+      "sixteen seventeen eighteen nineteen").split()
+EN += [tens + (f"-{one}" if one != "zero" else "") for tens in ("twenty", "thirty") for one in EN[:10]] + ["forty"]
+ZH = list("零一二三四五六七八九十") + ["十" + c for c in "一二三四五六七八九"]
+ZH += [tens + "十" + (c if c != "零" else "") for tens in "二三" for c in ZH[:10]] + ["四十"]
+assert len(COUNTED) == 40 and len(EN) == len(ZH) == 41 and (EN[24], ZH[24], ZH[30]) == ("twenty-four", "二十四", "三十")
 
 
 def quantity(n):
@@ -105,7 +113,7 @@ def test_pilot_recording_compatibility(catalog):
 
 def test_v1_sequence_and_glyph_references(catalog):
     expected = [("shape", "latin:" + name) for name in SHAPES]
-    expected += [("number", f"latin:{n}") for n in range(21)]
+    expected += [("number", f"latin:{n}") for n in range(41)]
     expected += [("letter", "latin:" + letter) for letter in string.ascii_uppercase]
     expected += [("hanzi", "hanzi:" + char) for char in HANZI]
     assert [(item["kind"], item["glyph"]) for item in catalog["items"]] == expected
@@ -127,10 +135,13 @@ def test_counting_and_picture_words(catalog):
             assert item["id"] == f"num.{n}"
             assert [catalog["clips"][f"num.{n}.{lang}"]["text"] for lang in ("en", "zh")] == [EN[n], ZH[n]]
             if n > 10:
+                # The full frames and the last one: 14 is "ten and four more", 24 "twenty and four more",
+                # 30 "twenty and ten more" (as 20 is "ten and ten more").
                 measure = COUNTED[n - 1][2][0]
+                tens = 10 * ((n - 1) // 10)
                 assert item["teen_clips"] == {lang: f"teen.{n}.{lang}" for lang in ("en", "zh")}
-                assert catalog["clips"][f"teen.{n}.en"]["text"] == f"ten and {EN[n - 10]} more"
-                assert catalog["clips"][f"teen.{n}.zh"]["text"] == f"十{measure}，再加{quantity(n - 10)}{measure}"
+                assert catalog["clips"][f"teen.{n}.en"]["text"] == f"{EN[tens]} and {EN[n - tens]} more"
+                assert catalog["clips"][f"teen.{n}.zh"]["text"] == f"{ZH[tens]}{measure}，再加{quantity(n - tens)}{measure}"
             else:
                 assert "teen_clips" not in item
             if glyph == "0":

@@ -495,12 +495,48 @@ button {
   -webkit-user-select: text; user-select: text;
 }
 
-.two-frames { display: grid; gap: 16px; }
-.two-frames .ten-frame { transition: border-color 200ms ease-out; }
-.two-frames .group-of-ten { border-color: var(--done); }
+.frames { display: grid; gap: 16px; }
+.ten-frame { transition: border-color 200ms ease-out; }
+.ten-frame.group-of-ten { border-color: var(--done); }
 .count-obj:disabled, .duck-control:disabled { opacity: 0.35; cursor: default; }
 @media (min-width: 1760px) and (orientation: landscape) {
   .two-frames { grid-auto-flow: column; }
+}
+
+/* 21–40: three or four frames (card.js adds .many-frames and .frames-3 or .frames-4). Landscape: the
+   frames stand upright in a row, two columns of five (the first five fill the left column); portrait:
+   they lie in a column. Either way the numeral sits beside them and gives way first. A counter (--cell)
+   takes what the card body has room for (container units: the real space, after the iPad's safe areas),
+   leaving about 180 px for the numeral, and is never under 88 pt; on the 1024 × 768 iPad the numeral
+   shrinks to about 120 px. The frame counts are written out (no division by a variable). Split View is
+   too narrow for these cards, as it is for 11–20. A frame is 2 cells + 32 px across its short side
+   (8 px gap, 10 px padding, 2 px border) and 5 cells + 56 px along its long side; frames are 10 px apart,
+   the numeral 16 px away. */
+.many-frames .card-body { flex-direction: row; gap: 16px; padding: 12px; container-type: size;
+  /* A window too short for 88 pt counters (a Safari tab with its toolbars on the 768 × 1024 iPad)
+     scrolls inside the body, so nothing covers the bar; the auto margins centre the pair when it fits
+     and start it at the top when it doesn't (plain centring would push its top out of reach). */
+  overflow: auto; justify-content: flex-start; align-items: flex-start; }
+.many-frames .card-glyph { flex: 0 1 auto; width: min(300px, 100%); min-width: var(--tap); max-height: 100%;
+  margin: auto 0 auto auto; }
+.many-frames .frames { gap: 10px; flex: none; margin: auto auto auto 0; }
+.many-frames .ten-frame { gap: 8px; padding: 10px; grid-template-columns: repeat(5, var(--cell)); }
+.many-frames .count-obj { font-size: calc(var(--cell) * 0.6); }
+.many-frames { --cell: max(88px, min(104px, 9vw, 12vh)); }
+@media (orientation: landscape) {
+  .many-frames .frames { grid-auto-flow: column; }
+  .many-frames .ten-frame { grid-template-columns: repeat(2, var(--cell)); grid-template-rows: repeat(5, var(--cell));
+    grid-auto-flow: column; }
+}
+@supports (width: 1cqw) {
+  /* landscape: F frames of (2c + 32) in a row, 10 px apart, plus 16 + 180 for the numeral; 5c + 56 tall */
+  .many-frames.frames-3 .card-body > * { --cell: max(88px, min(104px, (100cqh - 56px) / 5, (100cqw - 312px) / 6)); }
+  .many-frames.frames-4 .card-body > * { --cell: max(88px, min(104px, (100cqh - 56px) / 5, (100cqw - 354px) / 8)); }
+  @media (orientation: portrait) {
+    /* portrait: 5c + 56 across, plus 16 + 180 for the numeral; F frames of (2c + 32) in a column, 10 px apart */
+    .many-frames.frames-3 .card-body > * { --cell: max(88px, min(104px, (100cqw - 252px) / 5, (100cqh - 116px) / 6)); }
+    .many-frames.frames-4 .card-body > * { --cell: max(88px, min(104px, (100cqw - 252px) / 5, (100cqh - 158px) / 8)); }
+  }
 }
 
 /* Number play: the top bar holds navigation; the activity fills the remaining paper. */

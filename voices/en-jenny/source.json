@@ -359,6 +359,96 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "count.21.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.429,
+  "generated_at": "2026-12-11T12:45:14+00:00",
+  "sha256": "e6d1963c278b47870c872bd05dbf7da8c6727e5a70d547c0c51a5acc3d59533f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-one cars</prosody></voice></speak>",
+  "text": "twenty-one cars",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.22.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.427,
+  "generated_at": "2026-12-11T12:45:24+00:00",
+  "sha256": "42471f4253e0a557920f0cadc3e5a8f58c1904c2e3d8abed37ae36def1eecb2c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-two snails</prosody></voice></speak>",
+  "text": "twenty-two snails",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.23.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.633,
+  "generated_at": "2026-12-11T12:53:01+00:00",
+  "sha256": "24ed77606842c7054bcdd33edac37099b42a837ab631974695ab00285e9a7e49",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-three pineapples</prosody></voice></speak>",
+  "text": "twenty-three pineapples",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.24.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.379,
+  "generated_at": "2026-12-11T12:45:44+00:00",
+  "sha256": "65e7255d7ef1ca86b88f9f21c1263626388cc3f26c7f2700a6a807056cd72819",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-four pigs</prosody></voice></speak>",
+  "text": "twenty-four pigs",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.25.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.453,
+  "generated_at": "2026-12-11T12:45:53+00:00",
+  "sha256": "38e73c72b0e81a9b400c4076fddd61b3320d0cc5a9d3a1ad9468fa9fe42d8867",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-five trees</prosody></voice></speak>",
+  "text": "twenty-five trees",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.26.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.508,
+  "generated_at": "2026-12-11T12:49:25+00:00",
+  "sha256": "907003291eea75c9c08ca74bd0e7286841ebac7ca49de8944ad02017dd71e05d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-six crabs</prosody></voice></speak>",
+  "text": "twenty-six crabs",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.27.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.503,
+  "generated_at": "2026-12-11T12:49:30+00:00",
+  "sha256": "94f8e523484f7d1bd0bd9a3216f629164ef75200e34740f3f1d7324060353316",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-seven balls</prosody></voice></speak>",
+  "text": "twenty-seven balls",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.28.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.358,
+  "generated_at": "2026-12-11T12:49:34+00:00",
+  "sha256": "5ed11416d251fcd05149921221339549aa385492efa9a88e51d5a2cf757bbf52",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-eight cats</prosody></voice></speak>",
+  "text": "twenty-eight cats",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.29.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.459,
+  "generated_at": "2026-12-11T12:49:39+00:00",
+  "sha256": "a0345f804eb9941c57a6135bdd65b1b6399d34dbfb00834e2d8461b1d132285b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-nine donuts</prosody></voice></speak>",
+  "text": "twenty-nine donuts",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "count.3.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 1.04,
@@ -369,6 +459,106 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "count.30.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.471,
+  "generated_at": "2026-12-11T12:49:44+00:00",
+  "sha256": "8dfe79c96589f5c3471f3504c1d7922c3872cc537507bb948074e2a9bff74a6a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty octopuses</prosody></voice></speak>",
+  "text": "thirty octopuses",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.31.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.466,
+  "generated_at": "2026-12-11T12:49:48+00:00",
+  "sha256": "93cb66ab64d506a4d3b3d7e645bdd86c1afc0f3776d2d223d8f0e1a5060e02a9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-one buses</prosody></voice></speak>",
+  "text": "thirty-one buses",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.32.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.3,
+  "generated_at": "2026-12-11T12:49:53+00:00",
+  "sha256": "aa1f941750f2fbd67468d4afcbd61b6a704c93f6f6be0ffb9ba198100a0ca65f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-two dogs</prosody></voice></speak>",
+  "text": "thirty-two dogs",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.33.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.554,
+  "generated_at": "2026-12-11T12:49:58+00:00",
+  "sha256": "7111293aee1cc5a5f861b15b13704b2cab45481cdc4a4f8c75f1e9ddc90948a7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-three tomatoes</prosody></voice></speak>",
+  "text": "thirty-three tomatoes",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.34.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.279,
+  "generated_at": "2026-12-11T12:50:02+00:00",
+  "sha256": "4400b8e161dba20e96f0fabf21f5f5ff5ab7ddace2abbb1f3145f3da2199345e",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-four boats</prosody></voice></speak>",
+  "text": "thirty-four boats",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.35.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.304,
+  "generated_at": "2026-12-11T12:50:12+00:00",
+  "sha256": "0362e7819b980009ccc768b7d1afeee7d7e268820e414d765b155e3c43d5a3ca",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-five mice</prosody></voice></speak>",
+  "text": "thirty-five mice",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.36.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.704,
+  "generated_at": "2026-12-11T12:50:17+00:00",
+  "sha256": "7d2c83f70beadcea6672bfd76fc06f914886741f93fe5c11668c0dcd474a83c8",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-six sunflowers</prosody></voice></speak>",
+  "text": "thirty-six sunflowers",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.37.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.303,
+  "generated_at": "2026-12-11T12:50:21+00:00",
+  "sha256": "84e23bec4fe8ee0ad9b3c6c98bff1cae564404c7fc0ff7066fb76bdcef4d1f9c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-seven owls</prosody></voice></speak>",
+  "text": "thirty-seven owls",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.38.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.528,
+  "generated_at": "2026-12-11T12:53:02+00:00",
+  "sha256": "e08c7c2c1963314899ea89ed96786a66b87e01d793df255e85d11f8fed016b2f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-eight strawberries</prosody></voice></speak>",
+  "text": "thirty-eight strawberries",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.39.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.379,
+  "generated_at": "2026-12-11T12:50:31+00:00",
+  "sha256": "aed4f6c3c1b9218e670185c0a434f9beca5840c6cd5072693d1d07351564ce34",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-nine giraffes</prosody></voice></speak>",
+  "text": "thirty-nine giraffes",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "count.4.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 1.149,
@@ -376,6 +566,16 @@
   "sha256": "20cb7f9361670a5862ca4a3ae0dcd796ed69aaa5dc0d3dcf627eee230596e925",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>four pears</prosody></voice></speak>",
   "text": "four pears",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "count.40.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.173,
+  "generated_at": "2026-12-11T12:50:35+00:00",
+  "sha256": "4cdb152df131fa9c3a59c8166f21b7e9c4501aa0f5af9a30f685dff8198a7c33",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>forty leaves</prosody></voice></speak>",
+  "text": "forty leaves",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
@@ -989,6 +1189,96 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "num.21.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.949,
+  "generated_at": "2026-12-11T12:45:07+00:00",
+  "sha256": "0d47c38c33771e8cebb4b85d4daea3fc2859a2a22832503d1dfed6f9123f585d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-one</prosody></voice></speak>",
+  "text": "twenty-one",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.22.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.981,
+  "generated_at": "2026-12-11T12:45:20+00:00",
+  "sha256": "978e272670ecb1ed9ea94b5e2f7648b469c1ab3107912b8008a75fb8bea7d2d0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-two</prosody></voice></speak>",
+  "text": "twenty-two",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.23.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.966,
+  "generated_at": "2026-12-11T12:45:31+00:00",
+  "sha256": "55af737b274d95b16e7abba90bb1245a122d2e1103909d94b61e4571a6e4d6ff",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-three</prosody></voice></speak>",
+  "text": "twenty-three",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.24.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.995,
+  "generated_at": "2026-12-11T12:45:40+00:00",
+  "sha256": "1b3d508a4e82abf6648e9407cbbae62273884d927813be43e45e641696768c10",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-four</prosody></voice></speak>",
+  "text": "twenty-four",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.25.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.08,
+  "generated_at": "2026-12-11T12:45:50+00:00",
+  "sha256": "f9b43267e83d4b4b0bc3ccbad05fff785f4668914b3948db912dbc612e10f316",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-five</prosody></voice></speak>",
+  "text": "twenty-five",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.26.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.155,
+  "generated_at": "2026-12-11T12:49:23+00:00",
+  "sha256": "9d3b1ee33fa902a12222f213a316f484d34f39c32265c61c4f20fd5219acc3fe",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-six</prosody></voice></speak>",
+  "text": "twenty-six",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.27.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.069,
+  "generated_at": "2026-12-11T12:49:28+00:00",
+  "sha256": "c6b117d2242f802c29c198bc6eac991b7450b4655bedc22e6361b0d61424d4a0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-seven</prosody></voice></speak>",
+  "text": "twenty-seven",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.28.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.931,
+  "generated_at": "2026-12-11T12:49:32+00:00",
+  "sha256": "f864672aebeadb652542102bdaa754d12d1dde83bd246eefdba25fd5a3b31471",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-eight</prosody></voice></speak>",
+  "text": "twenty-eight",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.29.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.962,
+  "generated_at": "2026-12-11T12:49:37+00:00",
+  "sha256": "6af2dd6af3e3b16116a2bb77ca1b92e881068b43eb2ed9344e6fdd8708d045cc",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty-nine</prosody></voice></speak>",
+  "text": "twenty-nine",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "num.3.en": {
   "approval": "carried from the heard file a042fccc4499 (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.59,
@@ -999,6 +1289,106 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "num.30.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.62,
+  "generated_at": "2026-12-11T12:49:42+00:00",
+  "sha256": "27d8f4019381b56171a9a7904c5bb13231407ccdc061756c2b636d1ad6866b4f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty</prosody></voice></speak>",
+  "text": "thirty",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.31.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.918,
+  "generated_at": "2026-12-11T12:49:47+00:00",
+  "sha256": "8823ccdccd7474698925386c1c0d517bc2e68ed9f380043e78e4df802e1b0b0f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-one</prosody></voice></speak>",
+  "text": "thirty-one",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.32.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.963,
+  "generated_at": "2026-12-11T12:49:51+00:00",
+  "sha256": "75216212289a068025fd2ce2dfe0f24e01a5c16bb4561d21acad1c76ea46d8b2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-two</prosody></voice></speak>",
+  "text": "thirty-two",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.33.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.939,
+  "generated_at": "2026-12-11T12:49:56+00:00",
+  "sha256": "bae14b094faede29122405a85caba150999ea9ca11e6d8ef1bff9e265d2f4f10",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-three</prosody></voice></speak>",
+  "text": "thirty-three",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.34.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.988,
+  "generated_at": "2026-12-11T12:50:01+00:00",
+  "sha256": "11cc53f5dc0d1a476649a8314045bfb4973a82d565b1d5c04ef6def9d52a141b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-four</prosody></voice></speak>",
+  "text": "thirty-four",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.35.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.026,
+  "generated_at": "2026-12-11T12:50:10+00:00",
+  "sha256": "d6fdb9d0e277160433f4bdef10896ce381760629dd544b9092d7ded96db4c08d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-five</prosody></voice></speak>",
+  "text": "thirty-five",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.36.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.071,
+  "generated_at": "2026-12-11T12:50:15+00:00",
+  "sha256": "290046781335d8092c9b79ff17b5e168c74c2dc6ddd5a7c4d4bf480449ad18c0",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-six</prosody></voice></speak>",
+  "text": "thirty-six",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.37.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.983,
+  "generated_at": "2026-12-11T12:50:20+00:00",
+  "sha256": "fabbee2873e8b2e002f5df792abe368993a4646f01b80aaceedafcaa055fdd74",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-seven</prosody></voice></speak>",
+  "text": "thirty-seven",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.38.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.874,
+  "generated_at": "2026-12-11T12:50:25+00:00",
+  "sha256": "c7ffde472d5b54da77bc7b87f28b4dc0fc9439774cab80fb14afdd269acfdcdb",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-eight</prosody></voice></speak>",
+  "text": "thirty-eight",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.39.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.922,
+  "generated_at": "2026-12-11T12:50:30+00:00",
+  "sha256": "cff90b92bfaa3c89ad169523bb4e0890b721d83762913dbfa8179423a7d1b362",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty-nine</prosody></voice></speak>",
+  "text": "thirty-nine",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "num.4.en": {
   "approval": "carried from the heard file 45ecde4d02ef (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.718,
@@ -1006,6 +1396,16 @@
   "sha256": "d6aa3c0a6046b1b0a6ad5516e670d054e4db6b524aa4802d0411d716ce88d70d",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>four</prosody></voice></speak>",
   "text": "four",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "num.40.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 0.724,
+  "generated_at": "2026-12-11T12:50:34+00:00",
+  "sha256": "969a53de4ccd6eb4e8aa99479bd3c7f92535965a65b267f25d6aa7d4002cfb51",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>forty</prosody></voice></speak>",
+  "text": "forty",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
@@ -1848,6 +2248,206 @@
   "sha256": "0477dcccc10a9341ad97b02b4633e936197e2b8ca810a64d9f6dabedf7f69dc7",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>ten and ten more</prosody></voice></speak>",
   "text": "ten and ten more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.21.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.401,
+  "generated_at": "2026-12-11T12:45:17+00:00",
+  "sha256": "71a6730b7c5f254522a3c324e1f7637a38f8e7c0f349a74ab7975574d0c6b7c6",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and one more</prosody></voice></speak>",
+  "text": "twenty and one more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.22.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.346,
+  "generated_at": "2026-12-11T12:45:28+00:00",
+  "sha256": "bbec81558f2ac8a4497ad2e49bfe285ae672765a07098245d879d300a52d4fbf",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and two more</prosody></voice></speak>",
+  "text": "twenty and two more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.23.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.397,
+  "generated_at": "2026-12-11T12:45:37+00:00",
+  "sha256": "eb89c25de9fc38af441fa23599b0637ff94bb4aed1aae18dbb09f45e6beaed46",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and three more</prosody></voice></speak>",
+  "text": "twenty and three more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.24.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.436,
+  "generated_at": "2026-12-11T12:45:47+00:00",
+  "sha256": "41926b8c138ba07e24b0c0375db21439652b956d0b6cacbc11855dd609c27390",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and four more</prosody></voice></speak>",
+  "text": "twenty and four more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.25.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.455,
+  "generated_at": "2026-12-11T12:45:57+00:00",
+  "sha256": "d1fe1878ac00af0cc53bb42f1fa32638552e7c4f0d7b1936971528af6fa69166",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and five more</prosody></voice></speak>",
+  "text": "twenty and five more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.26.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.505,
+  "generated_at": "2026-12-11T12:49:27+00:00",
+  "sha256": "7a60375306ea58ef01cfb6272e3e389a37f740cb3f04164d25877cef06e160a9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and six more</prosody></voice></speak>",
+  "text": "twenty and six more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.27.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.492,
+  "generated_at": "2026-12-11T12:49:31+00:00",
+  "sha256": "7542a3684f821e5af8282fb58273c14ef0d753cf6795e3ae5aa759cf75e17542",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and seven more</prosody></voice></speak>",
+  "text": "twenty and seven more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.28.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.369,
+  "generated_at": "2026-12-11T12:49:35+00:00",
+  "sha256": "03d9daf1a590d194c7c22dd5348849149eac2f6e465d3915e2d868af97d59b44",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and eight more</prosody></voice></speak>",
+  "text": "twenty and eight more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.29.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.44,
+  "generated_at": "2026-12-11T12:49:41+00:00",
+  "sha256": "d8aaa0fe4ac66de62fb0094ac550c43fcca5f898bedc8d36302ec985b3837dc9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and nine more</prosody></voice></speak>",
+  "text": "twenty and nine more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.30.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.403,
+  "generated_at": "2026-12-11T12:49:45+00:00",
+  "sha256": "b39866c3a689429426f3deade915690fe80e0223aad324161c3a37b2b1cd8b83",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>twenty and ten more</prosody></voice></speak>",
+  "text": "twenty and ten more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.31.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.382,
+  "generated_at": "2026-12-11T12:49:50+00:00",
+  "sha256": "753d1df95d5e6f52b1d5e243962f31c003f3335ee4856477a3ac6ab7ce1b399e",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and one more</prosody></voice></speak>",
+  "text": "thirty and one more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.32.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.316,
+  "generated_at": "2026-12-11T12:49:55+00:00",
+  "sha256": "ec12d5b771e38ba8369f462d41ec2dae673831c2026c298f7716baa344791bc4",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and two more</prosody></voice></speak>",
+  "text": "thirty and two more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.33.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.366,
+  "generated_at": "2026-12-11T12:49:59+00:00",
+  "sha256": "9f7ca9d5507822f27b402211d9b2203254c70786514b6a33c4b4a9f01c9a9285",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and three more</prosody></voice></speak>",
+  "text": "thirty and three more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.34.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.367,
+  "generated_at": "2026-12-11T12:50:03+00:00",
+  "sha256": "30db423ae90be33a888721b2f72eac920030179e857176b1afbeb8c874b58cbb",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and four more</prosody></voice></speak>",
+  "text": "thirty and four more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.35.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.406,
+  "generated_at": "2026-12-11T12:50:14+00:00",
+  "sha256": "961e987e9ce79b6d46a5f40be3e3869b21f8e29c5d515fb4a7aee1ca42143055",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and five more</prosody></voice></speak>",
+  "text": "thirty and five more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.36.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.448,
+  "generated_at": "2026-12-11T12:50:18+00:00",
+  "sha256": "0ae62002713cd3ea84e080b5f50b65388dde89e3b9886b7aa2ac85be321f1b5f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and six more</prosody></voice></speak>",
+  "text": "thirty and six more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.37.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.446,
+  "generated_at": "2026-12-11T12:50:23+00:00",
+  "sha256": "1c5a09b42d2a3ea5fc1f544521388d8d0ec41caa692b1615c2a8e6bb9efb3523",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and seven more</prosody></voice></speak>",
+  "text": "thirty and seven more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.38.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.306,
+  "generated_at": "2026-12-11T12:50:28+00:00",
+  "sha256": "4a6a9bb99b68e84581a4887c8c13d3d64f76948529b6fe89652380ad05072c0b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and eight more</prosody></voice></speak>",
+  "text": "thirty and eight more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.39.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.401,
+  "generated_at": "2026-12-11T12:50:33+00:00",
+  "sha256": "c9e84d7b2a1e3c5a0b9cdd35a030452229b2de9f415df75b59fba53f87c36a6d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and nine more</prosody></voice></speak>",
+  "text": "thirty and nine more",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "teen.40.en": {
+  "approval": "direct listening 2026-12-11",
+  "duration": 1.39,
+  "generated_at": "2026-12-11T12:50:37+00:00",
+  "sha256": "2bacf575a9cc5edf9ecb048e63d7cc08470403fc393f4b580074f9217287add2",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>thirty and ten more</prosody></voice></speak>",
+  "text": "thirty and ten more",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
