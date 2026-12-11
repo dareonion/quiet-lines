@@ -68,10 +68,16 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             <div class="seg" data-setting="bowl" data-number role="group" aria-labelledby="p-bowl">
               <button data-value="3">3</button><button data-value="5">5</button><button data-value="10">10</button>
             </div>
-            <p class="voice-note">In Bear's bowl, tap a strawberry to put it in the bowl (or back), then tap
-              Bear to give him the bowl. He counts the strawberries aloud and says how many he has. When it's
-              what he asked for, the bowl turns green; if not, he asks again. In Which has more?, tapping the
-              row with more says so ("Four is more.") and turns it green; the other row says its number.</p>
+            <h3 id="p-berries">As strawberries go in the bowl</h3>
+            <div class="seg" data-setting="berries" role="group" aria-labelledby="p-berries">
+              <button data-value="count">Count aloud</button><button data-value="quiet">Quiet</button>
+            </div>
+            <p class="voice-note">In Bear's bowl, tap a strawberry to put it in the bowl (or back). With Count
+              aloud, each move says how many are in the bowl (nothing once it's empty); with Quiet, moving
+              strawberries makes no sound. Tap Bear to give him the bowl: he counts the strawberries aloud and
+              says how many he has. When it's what he asked for, the bowl turns green; if not, he asks again.
+              Only Bear checks: › starts a new request without checking. In Which has more?, tapping the row
+              with more says so ("Four is more.") and turns it green; the other row says its number.</p>
           </section>
           <section class="pcard" data-role="voices" hidden>
             <h2>Voices</h2>

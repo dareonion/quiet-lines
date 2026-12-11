@@ -2808,6 +2808,97 @@ def test_bears_bowl_asks_only_after_a_tap_and_fills_when_it_matches(server, page
     assert _plays_en(page)[-1] == [f"bowl.ask.{m}.en"]
 
 
+# The test tones last 0.3 s, too short to tap during. Here a clip can be held playing (looped until
+# released), and a clip's download held back, so each tap lands at a known point.
+_HOLD_AUDIO = """
+window.__plays = []; window.__started = []; window.__cut = [];
+window.__looping = false;
+const start = AudioBufferSourceNode.prototype.start;
+AudioBufferSourceNode.prototype.start = function (...args) {
+  if (window.__looping && this.buffer && this.buffer.length > 1) { this.loop = true; window.__looped = this; }
+  return start.apply(this, args);
+};
+window.__release = () => { window.__looping = false; if (window.__looped) window.__looped.loop = false; };
+const fetchNow = window.fetch;
+window.__gate = null;   // {part, waiting, open}: a download whose address contains part waits for open()
+window.fetch = function (url, ...rest) {
+  const gate = window.__gate;
+  if (!gate || !String(url).includes(gate.part)) return fetchNow.call(window, url, ...rest);
+  return new Promise((resolve) => { gate.waiting = true; gate.open = () => resolve(fetchNow.call(window, url, ...rest)); });
+};
+"""
+
+
+@static_host
+def test_bears_bowl_quiet_says_nothing_as_strawberries_go_in(server, page):
+    """Quiet (asked for on 2026-12-11): taps say nothing and leave a question playing; Bear still checks."""
+    page.add_init_script(_HOLD_AUDIO)
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en', bowl: 3}))")
+    page.reload()
+    _ready(page)
+    _open_parent(page)                                            # Count aloud is the default
+    quiet = page.locator('.seg[data-setting="berries"] button[data-value="quiet"]')
+    expect(page.locator('.seg[data-setting="berries"] button[data-value="count"]')).to_have_attribute("aria-pressed", "true")
+    quiet.click()
+    expect(quiet).to_have_attribute("aria-pressed", "true")
+    page.locator('[data-act="done"]').click()
+    page.wait_for_selector('.tile[data-area="play"]')
+    page.goto(server["base"] + "/#/play/bowl")                    # straight to the address: no question yet
+    page.wait_for_selector(".berry-supply .berry")
+    n = int(page.locator('[data-act="sign"]').text_content())
+    counting = lambda k: [f"num.{j}.en" for j in range(1, k + 1)]  # noqa: E731
+    started = lambda: [c.split("/")[-1] for c in page.evaluate("window.__started")]  # noqa: E731
+
+    # One too few, all silent. Bear counts, says the total, then asks again. His question's download is
+    # held back: a tap then (his count is over) leaves the question to play once it arrives.
+    for _ in range(n - 1):
+        page.locator(".berry-supply .berry").first.click()
+    assert page.evaluate("window.__plays") == []
+    page.evaluate(f"window.__gate = {{part: 'bowl.ask.{n}.en'}}")
+    page.locator('[data-act="bear"]').click()
+    assert _plays_en(page)[-1] == counting(n - 1) + [f"bowl.has.{n - 1}.en", f"bowl.ask.{n}.en"]
+    page.wait_for_function("window.__gate.waiting === true")
+    assert started()[-1] == f"bowl.has.{n - 1}.en"
+    page.locator(".berry-supply .berry").first.click()            # now n in the bowl
+    page.evaluate("window.__gate.open()")
+    page.wait_for_function(f"window.__started.at(-1).endsWith('bowl.ask.{n}.en')")
+    assert page.evaluate("window.__cut") == [] and len(page.evaluate("window.__plays")) == 1
+
+    # A question held playing: a tap leaves it playing and says nothing.
+    page.evaluate("window.__looping = true")
+    before = len(started())
+    page.locator('[data-act="ask"]').click()
+    page.wait_for_function(f"window.__started.length === {before + 1}")
+    assert started()[-1] == f"bowl.ask.{n}.en"
+    cut = page.evaluate("window.__cut.length")                   # (the ear may have cut the last question)
+    page.locator(".berry-supply .berry").first.click()            # n + 1 in the bowl (a tap acts at once)
+    assert page.evaluate("window.__cut.length") == cut and len(page.evaluate("window.__plays")) == 2
+    page.evaluate("window.__release()")
+
+    # Bear's count held at "one": a tap stops it, clears his marks, and nothing else is said.
+    page.evaluate("window.__looping = true")
+    page.locator('[data-act="bear"]').click()
+    page.wait_for_function("document.querySelectorAll('.berry.counted').length === 1")
+    assert started()[-1] == "num.1.en"
+    cut = page.evaluate("window.__cut.length")
+    page.evaluate("window.__ended = false; window.__looped.addEventListener('ended', () => { window.__ended = true; })")
+    page.locator(".berry-bowl .berry").last.click()               # back to n
+    page.wait_for_function("window.__ended", timeout=5000)        # still looping: only a stop ends it
+    assert page.evaluate(f"window.__cut.slice({cut})") == ["en-jenny/num.1.en"]
+    page.evaluate("window.__release()")
+    stopped = len(started())
+    page.wait_for_timeout(600)                                    # (and his "two" never comes)
+    assert len(started()) == stopped and page.locator(".berry.counted").count() == 0
+    assert len(page.evaluate("window.__plays")) == 3
+
+    # The match: Bear counts and the bowl fills, as with Count aloud.
+    page.locator('[data-act="bear"]').click()
+    assert _plays_en(page)[-1] == counting(n) + [f"bowl.has.{n}.en"]
+    expect(page.locator(".berry-bowl")).to_have_class(re.compile(r"\bfound\b"))
+    assert started()[-(n + 1):] == counting(n) + [f"bowl.has.{n}.en"]
+
+
 @static_host
 def test_which_has_more_asks_after_a_tap_and_the_larger_row_fills(server, page):
     page.add_init_script("window.__plays = []")

@@ -238,7 +238,10 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - **Bear's bowl:** making a set of N on request ("Can you give Bear three strawberries?" /
     可以給小熊三顆草莓嗎？). The question is said only after a tap (the tile, ›, the ear button or
     Bear's sign, which shows the numeral). A strawberry tapped goes into the bowl, or back, and the
-    running count is said (support; stopping at the number is the child's). Tapping Bear (framed like a
+    running count is said (support; stopping at the number is the child's). With Quiet (a parent
+    setting, asked for on 2026-12-11, when the said count made it easy) a tap says nothing: a question
+    plays on, and only Bear's count and total stop, since the bowl changed under them (his question
+    after a mismatch plays on from the moment the total ends, even while its clip loads). Tapping Bear (framed like a
     button) hands him the bowl: he counts it aloud, marking each strawberry as its number is said, and
     names the total ("one, two, three, four. Bear has four strawberries": counting, then the set named,
     the modelling the research favours). When it matches, the bowl fills in softly as the total is
