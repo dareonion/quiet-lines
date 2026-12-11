@@ -72,7 +72,8 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
   both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest
-  number Bear asks for, your child's name, the words to make, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  number Bear asks for, whether strawberries are counted aloud as they go into his bowl, whether the ›
+  arrow to a new request waits until Bear has counted the right number, your child's name, the words to make, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 - **Last one:** a button in the parent area for ending a session at a natural stop. After it, the
   child picks one more thing on Home, and the Home button becomes a moon. A finished word, puzzle or
@@ -82,7 +83,7 @@ Home screen's corner shows ✓, it works with no connection at all.
 ## Voices
 
 The hosted app's voices are **computer-generated** with Microsoft Azure Speech. Before release, a
-person listened to and approved every clip but the newest (below): either the shipped file itself,
+person listened to and approved every clip but one group (below): either the shipped file itself,
 or an earlier take that the shipped file matches almost exactly.
 
 - **English:** Jenny (the default), Guy or Andrew.
@@ -99,13 +100,15 @@ or an earlier take that the shipped file matches almost exactly.
 
 See [voices/CREDITS.md](voices/CREDITS.md). These audio files are not under the code's MIT licence.
 
-To use your own family's voices, self-host it (below) and record each word on its `/record` page
+To use your own family's voices, self-host it (below) and record the built-in clips listed on its `/record` page
 from a phone or computer. A self-hosted copy plays only your recordings.
 
 ## Privacy
 
-Lessons run entirely on the iPad once it's installed. The app contacts its website only to install
-and to check for and download updates: when it opens or comes back on screen, or when a parent taps
+Lessons run from the iPad's saved copy once it's installed. The app contacts its website to install,
+to fetch a file the saved copy lacks (a sound tapped before installing finishes, or while an update
+switches over), and to check for and download updates: when it opens or comes back on screen
+(even mid-lesson), or when a parent taps
 "Check for an update". Settings stay in the iPad's browser storage. Puzzle photos and the
 pictures of words to make stay there too (as do the words): they are shrunk and saved as new pictures without their camera details (such as
 location), and never uploaded. Add them in the Home Screen app, since a Safari tab keeps a separate

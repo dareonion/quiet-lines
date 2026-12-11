@@ -26,8 +26,9 @@ children of about 2 to 4. It runs two ways from one codebase:
    finished, the glyph fills in softly and the voice says its name once. Then the app waits.
 5. Nothing autoplays or auto-advances. A screen offers at most 12 content choices (6 until
    2026-11-27, when more per screen was asked for); a Home button and, where needed, big prev/next
-   arrows don't count toward that. A puzzle's pieces are one activity, like a ten-frame's counters (and a word's loose letters, 2026-12-11)
-   (the owner's choice on 2026-11-30, when every piece was asked to be out at once). Targets are at
+   arrows don't count toward that. A puzzle's pieces are one activity (the owner's choice on 2026-11-30,
+   when every piece was asked to be out at once), like a ten-frame's counters, and so are a word's
+   loose letters (2026-12-11). Targets are at
    least 88 pt with wide spacing; for a puzzle piece that means its body, since overlapping pieces
    can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
    over without an adult, except at the end of Last one, which a parent sets (Content decisions).
@@ -36,8 +37,11 @@ children of about 2 to 4. It runs two ways from one codebase:
    choices: with Trace counts set to Bold line only, a light Pencil stretch doesn't count toward the
    trace (Content decisions, Pencil line), and with Bear's bowl set to After a match, › waits for
    Bear's match (Home and Back still leave; Content decisions, Bear's bowl).
-7. No network calls during lessons, and no ads, external links, accounts or analytics. The only
-   network use is installing and checking for updates.
+7. Lessons need no network once the app is saved for offline use: their files come from the saved copy.
+   A file the saved copy lacks is asked of the site: before installing finishes, a clip not yet saved,
+   and during a release handover a file the new release doesn't have (Known limits).
+   The other network use is installing and checking for and downloading updates; a check can start
+   when the app comes back on screen, mid-lesson included. No ads, external links, accounts or analytics.
 8. The parent area sits behind a 3-second press-and-hold on a small corner icon. Use iPadOS Guided
    Access, which has its own time limit, to keep the child in the app and to end sessions. The app
    has no timer of its own; its Last one button ends a session at a finished activity instead.
@@ -244,7 +248,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - **Bear's bowl:** making a set of N on request ("Can you give Bear three strawberries?" /
     可以給小熊三顆草莓嗎？). The question is said only after a tap (the tile, ›, the ear button or
     Bear's sign, which shows the numeral). A strawberry tapped goes into the bowl, or back, and the
-    running count is said (support; stopping at the number is the child's). With Quiet (a parent
+    running count is said (nothing once the bowl is empty; support; stopping at the number is the child's). With Quiet (a parent
     setting, asked for on 2026-12-11, when the said count made it easy) a tap says nothing: a question
     plays on, and only Bear's count and total stop, since the bowl changed under them (his question
     after a mismatch plays on from the moment the total ends, even while its clip loads). Tapping Bear (framed like a
@@ -347,8 +351,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     - Fingers count as usual (they have no pressure), so a child can get round it with a finger; the
       owner can ask for that to change. A Pencil that doesn't measure pressure reports a steady 0.5 and
       always counts (Firm included); the parent readout says when every reading was the same.
-- The parent area (UI pass asked for on 2026-12-10): cards by topic (Your child, Tracing, Number play,
-  Voices, Puzzles, This copy of the app), two columns on a landscape iPad and one in portrait, Last one
+- The parent area (UI pass asked for on 2026-12-10): cards by topic (Your child, Words to make, Tracing,
+  Number play, Voices, Puzzles, This copy of the app), two columns on a landscape iPad and one in portrait, Last one
   first, and a header with Done that stays at the top. Each note sits under the setting it explains.
 - The child's name (asked for on 2026-12-09; the owner's child recognises his name and knows letter names):
   - **Setting it:** a text field in the parent area. Only A–Z and a–z are kept, as typed (Sam or SAM), up
@@ -356,12 +360,15 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     itself is never sent anywhere. Like all of this app's storage it's readable by other pages of the same
     web address, and a Safari tab and the Home Screen app each keep their own. Before the offline copy is
     saved, a tapped letter's clip comes from the site, as every clip does. Empty: no tile.
-  - **Home:** a last tile, after the others so their order stays the same (the grid can reflow, as when
+  - **Home:** a tile after the others, so their order stays the same (the grid can reflow, as when
     Puzzles appears), drawing the name in the glyphs' strokes (never a font; 8 letters or more take two
-    lines). Home can now have 8 tiles (9 with Words to make).
+    lines). Only Words to make comes after it, and a name brings that tile too, so with a name Home has up to 8
+    tiles, 9 with Puzzles.
   - **Its screen** (`#/name`): a block per letter, on one baseline (capitals scaled by 0.9 onto the
     lowercase baseline, as tall as an ascender). One row while its letters can be at least 110 px tall,
-    else two, more only in a narrow window such as Split View (`fitName`, measured: a narrow letter's block
+    else the taller of one row and two, and more rows only where that leaves letters under 60 px, as in a
+    narrow window such as Split View; a name of under 4 letters keeps one row wherever it fits, else takes
+    the tallest layout (`fitName`, measured: a narrow letter's block
     is still 88 pt wide; refitted when the iPad turns). A tap says that letter's
     name and shades its block while it speaks. Letter names only, never sounds: a name's letters often
     don't make their usual sound. No clip says the whole name (none exists, and the iPad makes none).
@@ -410,7 +417,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   basis is one diary study (Hiniker et al., CHI 2016; parent-rated): endings went easier as a routine
   and when the technology ended things rather than a parent.
   - **Setting it:** a button at the top of the parent area, which goes straight back to Home for the
-    child to pick. The parent gear is only on Home, so mid-activity the parent goes Home first.
+    child to pick. The parent gear is only on Home (and the goodnight screen), so mid-activity the parent goes Home first.
   - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle,
     trace or made word hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
     finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, the name): the moon is their end.
@@ -424,12 +431,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Voices (2026-11-22/23)
 
-- Azure Speech, generated once per clip. Microsoft grants use of prebuilt-voice output to paid-tier
+- Azure Speech, generated ahead of time: one shipped file for each clip a voice pack includes. Microsoft grants use of prebuilt-voice output to paid-tier
   (S0) customers only, so the shipped files come from an S0 resource. A free (F0) resource is for
   listening samples. The voices are disclosed as computer-generated (parent area, README, CREDITS).
-- **Standard neural voices** repeat their audio to rounding noise: same length, correlation 0.9998 or
-  more, not byte for byte. Approve the F0 files people heard, then regenerate on S0 and run
-  `scripts/carry_approvals.py`, which moves each approval to the S0 file if it matches the heard one.
+- **Standard neural voices** repeat their audio closely, not byte for byte: same length, correlation
+  0.9998 to 1.0000 in the 2026-11-22 measurement. Approve the F0 files people heard, then regenerate on S0
+  and run `scripts/carry_approvals.py`, which moves each approval to the S0 file if it matches the heard
+  one (length within 5 ms, correlation at least 0.999, level within 0.5 dB; 29 of Andrew's 39 carried
+  clips and one of YunJhe's 38 had recorded correlations below 0.9998).
   On 2026-11-23 this carried all of Jenny, HsiaoChen and YunJhe, and 71 of Guy's 72. Only 39 of
   Andrew's 72 carried. S0 itself repeated exactly (three regenerations identical), but 33 Andrew clips
   differ from the F0 files heard the day before: same length, correlation 0.83 to 0.999, level within
@@ -550,8 +559,9 @@ Playwright is pinned to 1.63.0, whose Chromium build is 1243.
 - The iPad picks up any change (code, content or a kept recording) the next time it opens the app
   online. The update installs in the background (files it already has, by hash, are copied rather
   than downloaded; the rest come six at a time) and switches over on the Home screen. The corner tag
-  on Home shows the release, a ✓ once that copy works offline, and "!" if a download stopped (the
-  parent screen says why).
+  on Home shows the release, a ✓ once that copy works offline (kept if a later update fails), and "!"
+  if, before then, the last attempt failed and nothing is downloading (the parent screen says the check
+  failed, or that there's no connection).
 
 ## How Claude and Codex share the work
 
