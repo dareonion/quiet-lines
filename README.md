@@ -10,8 +10,9 @@ Home screen's corner shows ✓, it works with no connection at all.
 
 ## What it is like
 
-- **Up to eight areas:** Draw, Shapes, 123, Number play, ABC, 中文, Puzzles (once a parent adds a
-  photo) and the child's name (once a parent types it). Each screen offers at most twelve big choices.
+- **Up to nine areas:** Draw, Shapes, 123, Number play, ABC, 中文, Puzzles (once a parent adds a
+  photo), the child's name (once a parent types it) and Words to make (once there is a name or a word).
+  Each screen offers at most twelve big choices.
 - **Item cards:** every item has a card. Tapping the glyph says its name, and tapping the picture
   says its word. Letter cards show both cases ("Aa") and up to five pictures of words that start
   with the letter (X's end with its sound: box, socks). A consonant's letter says its name and then its
@@ -19,6 +20,11 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **Your child's name:** typed in the parent area (letters A–Z, up to 12), it becomes a tile on Home.
   Its screen shows the name a letter at a time; tapping a letter says that letter's name. The name stays
   on the iPad.
+- **Words to make:** a parent adds up to 11 words (letters A–Z, up to 10 each), such as Mommy, each with
+  a picture from the iPad's Photos if they like. The child picks one (or their name), sees its letters
+  faintly where they go, and drags the loose letters into place; a letter dropped anywhere else just
+  stays there. Tapping a letter says its name. A finished word fills in softly. An easier setting leaves
+  only the first letter to place.
 - **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Three pictures with no emoji, an
@@ -66,11 +72,11 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
   both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest
-  number Bear asks for, your child's name, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  number Bear asks for, your child's name, the words to make, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 - **Last one:** a button in the parent area for ending a session at a natural stop. After it, the
-  child picks one more thing on Home, and the Home button becomes a moon. A finished puzzle or trace
-  leaves only the moon, and the moon shows a quiet goodnight screen that stays until a parent opens
+  child picks one more thing on Home, and the Home button becomes a moon. A finished word, puzzle or
+  trace leaves only the moon, and the moon shows a quiet goodnight screen that stays until a parent opens
   the parent area again.
 
 ## Voices
@@ -100,8 +106,8 @@ from a phone or computer. A self-hosted copy plays only your recordings.
 
 Lessons run entirely on the iPad once it's installed. The app contacts its website only to install
 and to check for and download updates: when it opens or comes back on screen, or when a parent taps
-"Check for an update". Settings stay in the iPad's browser storage. Puzzle photos
-stay there too: they are shrunk and saved as new pictures without their camera details (such as
+"Check for an update". Settings stay in the iPad's browser storage. Puzzle photos and the
+pictures of words to make stay there too (as do the words): they are shrunk and saved as new pictures without their camera details (such as
 location), and never uploaded. Add them in the Home Screen app, since a Safari tab keeps a separate
 copy; deleting the app deletes them, and the originals stay in Photos. Nothing about the child is
 collected or sent anywhere. GitHub Pages hosts the files and, like any web host, sees

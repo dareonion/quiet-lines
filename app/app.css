@@ -641,3 +641,40 @@ button {
 }
 .duck-control svg { width: 38px; fill: none; stroke: var(--ink-soft); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .duck-control .water { stroke: var(--trace); }
+
+/* Three rows, including the short side of a landscape iPad and space around the parent corner. */
+.home-grid.nine-tiles {
+  display: grid; place-content: center;
+  grid-template-columns: repeat(3, max(88px, min(25vmin, 215px)));
+}
+/* A narrow window (Split View): the tiles keep 88 pt and the spacing gives way instead. */
+@media (max-width: 420px) {
+  .home-grid.nine-tiles { gap: 10px; padding: 12px; }
+}
+.home-grid.nine-tiles .tile { width: 100%; }
+.words .picker-body { display: flex; }
+.word-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; }
+.tile.word-tile .name-word { height: 42%; }
+.word-thumb, .make-picture { background: center / contain no-repeat; pointer-events: none; }
+.word-thumb { width: 72%; height: 38%; }
+.make-body { flex: 1; min-height: 0; margin: 12px; overflow: auto; }
+.make-stage { position: relative; width: 100%; background: var(--paper-deep); border-radius: 26px; }
+.make-picture, .make-place, .make-letter { position: absolute; top: 0; left: 0; }
+.make-place, .make-letter {
+  display: grid; place-items: center; border-radius: 22px; border: 2px solid var(--tile-edge);
+}
+.make-place { color: #c7bbab; background: var(--paper); pointer-events: none; }
+.make-letter { background: var(--tile); box-shadow: var(--shadow); touch-action: none; }
+.make-letter svg { pointer-events: none; }
+.make-letter.placed { background: var(--paper); box-shadow: none; color: var(--ink); opacity: 1; }
+.make-letter.gliding { transition: transform 200ms ease-out; }
+.make.done .make-letter { background: #dfe8dc; transition: background-color 250ms ease-out; }
+.make.done .make-letter.gliding { transition: transform 200ms ease-out, background-color 250ms ease-out; }
+.make .round[hidden], .round[data-act="retry"][hidden] { display: none; }
+
+.parent .word-list { display: grid; gap: 16px; }
+.parent .word-row { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--tile-edge); }
+.parent .word-list:not(:empty) { margin: 12px 0 16px; }
+.parent .word-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.parent .word-actions .pbtn { font-size: 14px; padding: 8px 12px; }
+.parent .word-actions .has-picture { padding-left: 58px; background-position: 5px center; background-size: 44px auto; background-repeat: no-repeat; }

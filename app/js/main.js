@@ -16,6 +16,10 @@ import { renderBowl } from './screens/bowl.js';
 import { renderPond } from './screens/pond.js';
 import { renderCompare } from './screens/compare.js';
 import { loadPhotos } from './photos.js';
+import { loadWords, wordEntries, wordList } from './words.js';
+import { renderWords } from './screens/words.js';
+import { renderMake } from './screens/make.js';
+import { icons } from './icons.js';
 import { loadGlyphs } from './glyph.js';
 import { AREAS } from './areas.js';
 import { installPalmGuard } from './pen.js';
@@ -187,6 +191,25 @@ function decoded(part) {
   try { return decodeURIComponent(part); } catch { return ''; }
 }
 
+// An unread database can't tell us whether a saved address is stale. Keep the address while
+// reading, with a way home and a manual retry if this connection also fails.
+function waitForWords() {
+  const hash = location.hash;
+  const el = document.createElement('section');
+  el.className = 'screen';
+  el.innerHTML = `<div class="bar"><button class="round" data-act="home" aria-label="Home">${icons.home}</button>
+    <button class="round" data-act="retry" aria-label="Try again" hidden>${icons.restart}</button></div>`;
+  el.querySelector('[data-act="home"]').onclick = () => go('#/');
+  const retry = el.querySelector('[data-act="retry"]');
+  retry.onclick = route;
+  root.append(el);
+  loadWords().then((list) => {
+    if (!el.isConnected || location.hash !== hash) return;
+    if (list) route();
+    else retry.hidden = false;
+  });
+}
+
 function route() {
   const [, screen, id, page] = (location.hash || '#/').split('/');
   if (screen === 'parent' && !parentUnlocked) { location.replace('#/'); return; }
@@ -214,6 +237,19 @@ function route() {
   } else if (screen === 'name') {
     if (!nameLetters(getSettings().name, ctx.catalog).length) { location.replace('#/'); return; }
     cleanup = renderName(root, args);
+  } else if (screen === 'words' || screen === 'make') {
+    const list = wordList();
+    if (!list) waitForWords();
+    else {
+      const entries = wordEntries(getSettings().name, list);
+      if (!entries.length) { location.replace('#/'); return; }
+      if (screen === 'words') cleanup = renderWords(root, { ...args, entries });
+      else {
+        const word = entries.find((entry) => entry.id === decoded(id));
+        if (!word) { location.replace('#/words'); return; }
+        cleanup = renderMake(root, { ...args, entries, word });
+      }
+    }
   } else if (screen === 'draw') cleanup = renderDraw(root, args);
   else if (screen === 'photos') cleanup = renderPhotos(root, { go, page: Number(id) || 0 });
   else if (screen === 'puzzle' && id) cleanup = renderPuzzle(root, { go, id: decoded(id) });
@@ -234,6 +270,7 @@ async function boot() {
       fetch('content/catalog.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch('release.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       loadPhotos(1500),   // the puzzle photos (on this iPad only); never rejects, unknown if slow
+      loadWords(1500),
     ]);
     const glyphs = await loadGlyphs(catalog);
     setAvailable(release.clips, release.voices, catalog.clips);

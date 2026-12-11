@@ -10,7 +10,9 @@ const KEY = 'toddler.settings.v1';
 // › gives a new request any time (any) or only once Bear has counted the right number (match). name: the child's
 // name as typed (name.js; empty: no Home tile). press: how the Pencil's pressure shapes the tracing ink
 // (even, gentle or firm: trace/ink.js); gate: when a Pencil trace counts (any press, or bold line only).
-const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, berries: 'count', bowlnext: 'any', pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '' };
+// place: Words to make's letters to place (all, or first: the rest already in place; make.js); wordpics:
+// pictures on the word tiles (show or hide). The words themselves are in IndexedDB (words.js).
+const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, berries: 'count', bowlnext: 'any', pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '', place: 'all', wordpics: 'show' };
 
 export function getSettings() {
   try {

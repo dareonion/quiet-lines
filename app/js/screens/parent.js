@@ -1,6 +1,7 @@
 import { playSequence, selectedVoice, silence } from '../audio.js';
 import { getSettings, saveSettings } from '../settings.js';
 import { mountParentPhotos } from './parent-photos.js';
+import { mountParentWords } from './parent-words.js';
 import { act } from '../lastone.js';
 import { cleanName, MAX_NAME } from '../name.js';
 import { FULL_AT, lastPencil } from '../trace/ink.js';
@@ -20,7 +21,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       <section class="pcard lastone-card">
         <button class="pbtn lastone" data-act="lastone">Last one</button>
         <p class="voice-note">Tap it, then tell your child the next thing is the last one. Home comes back
-          for them to choose. After that, the Home button is a moon, and when a puzzle or trace is finished
+          for them to choose. After that, the Home button is a moon, and when a word, puzzle or trace is finished
           the moon is the only button left. Tapping it shows a goodnight screen, which stays until you hold
           the corner again or the app is closed. Opening this screen turns Last one off.</p>
       </section>
@@ -38,6 +39,23 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             <div class="seg" data-setting="lang" role="group" aria-labelledby="p-lang">
               <button data-value="en">English</button><button data-value="zh">中文</button><button data-value="both">Both</button>
             </div>
+          </section>
+          <section class="pcard">
+            <h2>Words to make</h2>
+            <p class="voice-note">Add up to 11 words. Each can have 10 letters, A–Z or a–z.</p>
+            <div data-role="words"></div>
+            <h3 id="p-place">Letters to place</h3>
+            <div class="seg" data-setting="place" role="group" aria-labelledby="p-place">
+              <button data-value="all">All</button><button data-value="first">First letter</button>
+            </div>
+            <p class="voice-note">Your child's name is offered too. First letter fills in the rest.
+              A word uses just its first letter if all its loose letters need more room.</p>
+            <h3 id="p-wordpics">Pictures on word tiles</h3>
+            <div class="seg" data-setting="wordpics" role="group" aria-labelledby="p-wordpics">
+              <button data-value="show">Show</button><button data-value="hide">Hide</button>
+            </div>
+            <p class="voice-note">Words and pictures stay on this iPad. A word's picture still shows
+              while your child makes it.</p>
           </section>
           <section class="pcard">
             <h2>Tracing</h2>
@@ -269,14 +287,28 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
     Promise.resolve(checkForUpdate()).finally(() => showStatus(swStatus()));
   });
   const done = el.querySelector('[data-act="done"]');
-  done.addEventListener('click', () => { if (!done.disabled) go('#/'); });
+  const words = mountParentWords(el.querySelector('[data-role="words"]'));
   // Last one (lastone.js): set it and go straight back to Home, where the child picks.
   const lastBtn = el.querySelector('[data-act="lastone"]');
-  lastBtn.addEventListener('click', () => { if (!lastBtn.disabled) { act('arm'); go('#/'); } });
+  // A word change that couldn't be saved stops the next Done (or Last one), which says so; the one after
+  // leaves without it, unless another change has failed meanwhile.
+  let leaving = false, warned = -1;     // the failed saves (words.flush's serial) already told about
+  async function leave(arm) {
+    if (leaving || done.disabled) return;
+    leaving = true;
+    const { saved, serial } = await words.flush();
+    leaving = false;
+    if (!el.isConnected || done.disabled) return;
+    if (!saved && warned !== serial) { warned = serial; return; }
+    if (arm) act('arm');
+    go('#/');
+  }
+  done.addEventListener('click', () => leave(false));
+  lastBtn.addEventListener('click', () => leave(true));
   // While photos are being added or removed, both ways out wait: leaving would stop it part-way.
   const unPhotos = mountParentPhotos(el.querySelector('[data-role="photos"]'), {
     busy: (on) => { done.disabled = on; lastBtn.disabled = on; },
   });
   root.append(el);
-  return () => { off(); unPhotos(); silence(); };
+  return () => { off(); unPhotos(); words.close(); silence(); };
 }

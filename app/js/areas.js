@@ -41,6 +41,7 @@ export const AREAS = [
   { id: 'hanzi', kind: 'hanzi', text: '中文', label: 'Chinese' },
   { id: 'puzzles', icon: icons.puzzle, label: 'Puzzles', hash: '#/photos/0', photos: true },
   { id: 'name', label: 'Name', hash: '#/name', name: true },
+  { id: 'words', label: 'Words to make', icon: icons.words, hash: '#/words' },
 ];
 
 export function areaOf(kind) {

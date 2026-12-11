@@ -10,6 +10,7 @@
 // - presses nothing: the click its lift makes on that element is dropped.
 // A finger works again QUIET_MS after the Pencil was last seen. Mouse input is never a hand.
 
+export const TAP_SLOP = 8;     // motion in CSS pixels still treated as a tap on a draggable tile or piece
 export const QUIET_MS = 1500;
 const CLICK_MS = 600;          // a click follows its lift at once; this is generous
 const PEN_STALE_MS = 30000;    // a Pencil "down" with no event for this long lost its lift

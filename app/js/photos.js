@@ -210,7 +210,7 @@ function newId() {
 
 // ---------- shrinking a picked file ----------
 
-async function shrink(file) {
+export async function shrink(file) {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();

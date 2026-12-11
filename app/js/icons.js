@@ -1,5 +1,6 @@
 // Inline SVG icons: simple strokes, no text, so he never has to read.
 export const icons = {
+  words: '<svg viewBox="0 0 100 100" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="48" width="34" height="36" rx="7" fill="#e0e7da"/><path d="M17 74l9-18 9 18m-14-6h10" fill="none" stroke="#71896c" stroke-width="4"/><rect x="50" y="48" width="34" height="36" rx="7" fill="none" stroke="#d8cdbd" stroke-width="3" stroke-dasharray="4 6"/><g transform="rotate(9 73 26)"><rect x="56" y="8" width="34" height="36" rx="7" fill="#e1e8ec"/><path d="M67 16v20h6c10 0 10-11 0-11h-6m0-9h6c8 0 8 9 0 9" fill="none" stroke="#6f8fad" stroke-width="4"/></g></svg>',
   home: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 L32 12 L54 30"/><path d="M18 26 V52 H46 V26"/></svg>',
   // Last one's Home button: the moon takes him to the goodnight screen (lastone.js).
   moon: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M38 10 A23 23 0 1 0 54 42 A18 18 0 0 1 38 10 Z"/></svg>',

@@ -26,7 +26,7 @@ children of about 2 to 4. It runs two ways from one codebase:
    finished, the glyph fills in softly and the voice says its name once. Then the app waits.
 5. Nothing autoplays or auto-advances. A screen offers at most 12 content choices (6 until
    2026-11-27, when more per screen was asked for); a Home button and, where needed, big prev/next
-   arrows don't count toward that. A puzzle's pieces are one activity, like a ten-frame's counters
+   arrows don't count toward that. A puzzle's pieces are one activity, like a ten-frame's counters (and a word's loose letters, 2026-12-11)
    (the owner's choice on 2026-11-30, when every piece was asked to be out at once). Targets are at
    least 88 pt with wide spacing; for a puzzle piece that means its body, since overlapping pieces
    can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
@@ -91,6 +91,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   for the portrait height, some pieces out of sight).
 - The child's name (`app/js/name.js`, pure and tested; `app/js/screens/name.js`): the parent area's field, the Home
   tile and the name screen (Content decisions).
+- Words to make (`app/js/words.js`, the words and their pictures; `app/js/make.js`, pure and tested;
+  `app/js/screens/words.js`, `make.js` and `parent-words.js`): the parent area's card, the Home tile, the picker
+  and the make screen (Content decisions). Their IndexedDB database is `quiet-lines-words:<app folder>`, apart
+  from the photos' so neither needs a schema upgrade for the other: stores `words`, `pictures` and `takes` (empty
+  until a word can be recorded).
 - Last one (`app/js/lastone.js`, `app/js/screens/goodnight.js`, `app/js/hold.js` for the parent hold that
   Home and the goodnight screen share): its state is in sessionStorage and changes only on taps, never on a
   route (Content decisions).
@@ -353,7 +358,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     saved, a tapped letter's clip comes from the site, as every clip does. Empty: no tile.
   - **Home:** a last tile, after the others so their order stays the same (the grid can reflow, as when
     Puzzles appears), drawing the name in the glyphs' strokes (never a font; 8 letters or more take two
-    lines). Home can now have 8 tiles.
+    lines). Home can now have 8 tiles (9 with Words to make).
   - **Its screen** (`#/name`): a block per letter, on one baseline (capitals scaled by 0.9 onto the
     lowercase baseline, as tall as an ascender). One row while its letters can be at least 110 px tall,
     else two, more only in a narrow window such as Split View (`fitName`, measured: a narrow letter's block
@@ -361,13 +366,53 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     name and shades its block while it speaks. Letter names only, never sounds: a name's letters often
     don't make their usual sound. No clip says the whole name (none exists, and the iPad makes none).
     Nothing finishes here: with Last one, the moon is its end.
+- Words to make (asked for on 2026-12-11: seeing his name tile, the owner's child wanted to make "Mommy";
+  the owner asked for a general way for parents to put words in and for the child to build them):
+  - **Adding them:** a card in the parent area. Up to 11 words (with the name, one picker page of 12), A–Z
+    and a–z as typed, up to 10 letters (room under calm rule 5 for a say-the-word button later). A word is
+    saved when its field is committed (Enter or leaving it), not per keystroke; clearing a field and leaving
+    restores the saved spelling; a failed save says so, and Done waits for pending saves. Each word can
+    have a picture from the iPad's Photos, shrunk and re-encoded like a puzzle photo (no EXIF or location)
+    and stored with the word; it doesn't become a puzzle. Like the photos, words stay on the iPad (their own
+    database, Layout), never uploaded or in a release, and a Safari tab and the Home Screen app keep
+    separate copies.
+  - **Home:** a last tile (letter blocks), shown once there's a name or a word. With one entry it opens
+    that entry; with more, a picker (`#/words`): the child's name first, then the words in the order added,
+    each drawn in the glyphs' strokes with its picture under it, unless "Pictures on word tiles" is set to
+    Hide (for once the child reads them; the picture still shows while making the word). A tile tap says
+    nothing.
+  - **Making a word** (`#/make/<id>`, `#/make/name`): its picture at the top, if any; the word's places,
+    each letter faint; its letters loose below in a mixed-up order (never the word's own, unless all its
+    letters are the same) and never within snapping distance of a matching place. Square blocks of 88 to
+    184 px in balanced rows, 16 px in from the play area's edge where that fits (`makeLayout`).
+    - A tap on a letter, loose or placed, says its name; a drag says nothing. A letter dropped within half
+      its side (at least 56 px) of an empty place with the same letter, in the same case, glides in (200 ms)
+      with the puzzle's click (the same parent switch) and stays; repeated letters fit either place.
+      Anywhere else it stays where dropped, inside the play area. No wrong sound and no mark. A word's loose
+      letters are one activity (calm rule 5), like a puzzle's pieces.
+    - The drop that completes the word fills its blocks in softly. Nothing is said: no clip says a family
+      word. The word in the family's own voice, recorded on the iPad, is the planned next step, after a
+      check that the microphone works in the Home Screen app. Start over appears after the first move. With
+      Last one, a finished word leaves only the moon.
+    - **Letters to place** (a parent setting): All (default) or First letter, the rest already in place.
+      All is offered only where the places and the loose letters fit at 88 px on this iPad both ways up
+      (`placeMode`), so turning never changes it; otherwise that word gets First letter. A turn keeps
+      placed letters placed. It re-deals the loose letters if none has been moved yet, or if any would
+      fall outside the new space or overlap another; otherwise they keep their places. A window too small even for First letter (a narrow Split View) scrolls rather than shrink
+      the blocks under 88 px.
+  - **Addresses:** a word address waits for the words database before deciding (boot waits up to 1.5 s, as
+    for photos; then Home and a Retry). A word that's gone goes silently (the address replaced) to the
+    picker if entries remain, else Home, as does `#/make/name` with no name.
+  - Not built: harder making (copying from a model, from the picture alone, a spare letter, "Where's
+    Mommy?"), and Chinese words (their characters' stroke data isn't vendored). Free spelling from a whole
+    alphabet was set aside: 26 letters break calm rule 5, and the app can't say an arbitrary string.
 - Last one (asked for on 2026-12-01: the owner's child gets angry when the iPad is taken away). The
   basis is one diary study (Hiniker et al., CHI 2016; parent-rated): endings went easier as a routine
   and when the technology ended things rather than a parent.
   - **Setting it:** a button at the top of the parent area, which goes straight back to Home for the
     child to pick. The parent gear is only on Home, so mid-activity the parent goes Home first.
-  - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle
-    or trace hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
+  - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle,
+    trace or made word hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
     finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, the name): the moon is their end.
   - **Goodnight:** the moon shows a still crescent on the paper, with no sound and nothing to tap.
     Nothing moves on by itself: the child taps the tile and the moon. Only the parent hold leaves it
@@ -456,7 +501,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 uv run toddler-ipad            # serves on $PORT (8019, from .envrc); set TODDLER_APP_DIR=app for dev
 uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): about
     # 1.5 min, in parallel (pytest-xdist, a worker per core up to 8); `-n 0` runs serially (about 9 min)
-node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one, name),
+node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one, name, words to make),
     # plus every traceable glyph traced 3 ways
 scripts/deploy.sh              # tests, then snapshot and switch the self-hosted server (scripts/rollback.sh undoes)
 uv run toddler-ipad-build site --voices voices [--preview]   # the static site for GitHub Pages

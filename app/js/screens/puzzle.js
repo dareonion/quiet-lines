@@ -1,7 +1,7 @@
 import { icons } from '../icons.js';
 import { click } from '../audio.js';
 import { pageOf } from '../areas.js';
-import { palm } from '../pen.js';
+import { palm, TAP_SLOP } from '../pen.js';
 import { whenResized } from '../resized.js';
 import { getSettings } from '../settings.js';
 import { finished } from '../lastone.js';
@@ -210,7 +210,6 @@ export function renderPuzzle(root, { go, id }) {
   let resetting = false;      // Start over is under way: no new drags until both fades are done
   // Where each finger came down, and whether it has really moved since: a tap without a drag never
   // places, joins or clicks (calm rule 3: sound after the child's own drop, never on a tap).
-  const TAP_SLOP = 8;
   const touches = new Map();  // pointerId -> {x, y, moved, start}
   // Glides and turns end on a timer per piece (a newer glide replaces an older one's), and a pending click is
   // dropped by Start over or by the app going into the background.

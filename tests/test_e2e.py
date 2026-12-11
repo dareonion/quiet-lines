@@ -394,7 +394,7 @@ def test_parent_area_is_grouped_and_done_stays_in_reach(server, page):
     cols = page.locator(".parent .pcol").evaluate_all("cs => cs.map((c) => c.getBoundingClientRect().left)")
     assert len(cols) == 2 and cols[1] > cols[0] + 300, cols
     titles = page.locator(".parent .pcard h2").all_inner_texts()
-    assert titles[:3] == ["Your child", "Tracing", "Number play"] and "Puzzles" in titles, titles
+    assert titles[:4] == ["Your child", "Words to make", "Tracing", "Number play"] and "Puzzles" in titles, titles
     page.locator(".parent").evaluate("p => { p.scrollTop = p.scrollHeight; }")
     page.wait_for_timeout(100)
     done = page.locator('[data-act="done"]').bounding_box()
@@ -1850,7 +1850,7 @@ def test_a_puzzle_opens_offline(server, page):
 VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
 CHILD_TARGETS = (".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic, .berry, "
-                 ".bear-and-sign button, .duck-control, .duck-pond, .name-letter, .compare-row")
+                 ".bear-and-sign button, .duck-control, .duck-pond, .name-letter, .compare-row, .make-letter")
 
 
 @static_host   # the hosted voices: the quiz button and pictures appear only when they can be heard
@@ -1861,11 +1861,19 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
     photo = _add_photo(page, 1200, 1600)                     # a portrait photo; its puzzle has 9 pieces
     # 12 strawberries, and the widest name there can be: 12 wide capitals, on two rows
     page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({bowl: 10, name: 'MMMMMMWWWWWW'}))")
+    # the longest word there can be, with a picture (the name above is longer still, at 12)
+    word = page.evaluate(_PHOTO.replace("return btoa(s);", """
+  const m = await import('./js/words.js');
+  await m.loadWords();
+  const id = await m.addWord('Watermelon');
+  await m.setWordPicture(id, new File([blob], 'p.jpg', {type: 'image/jpeg'}));
+  return id;"""), [1600, 1200])
     for h in ["#/", "#/area/letters/0", "#/area/numbers/0", "#/area/hanzi/0", "#/card/letter.n",
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
               "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
               "#/area/numbers/1", "#/card/num.21", "#/card/num.30", "#/card/num.40", "#/area/numbers/3",
-              "#/trace/num.38", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare", "#/name"]:
+              "#/trace/num.38", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare", "#/name",
+              "#/words", f"#/make/{word}", "#/make/name"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
         if h.startswith("#/puzzle/"):
@@ -1885,7 +1893,7 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         if h == "#/quiz/letter.b":
             assert sum("quiz-pic" in b["c"].split() for b in boxes) == 3, boxes   # measured, not hidden
         if h == "#/":
-            assert sum("tile" in b["c"].split() for b in boxes) == 8, boxes       # Puzzles, Number play, his name
+            assert sum("tile" in b["c"].split() for b in boxes) == 9, boxes       # Puzzles, Number play, name and Words to make
             gear = page.locator(".parent-corner").bounding_box()
             clash = [b for b in boxes if b["r"] > gear["x"] and b["l"] < gear["x"] + gear["width"]
                      and b["b"] > gear["y"] and b["t"] < gear["y"] + gear["height"]]
@@ -1908,8 +1916,12 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
                 for b in card[i + 1:]:
                     assert a["r"] <= b["l"] + 0.5 or b["r"] <= a["l"] + 0.5 or a["b"] <= b["t"] + 0.5 \
                         or b["b"] <= a["t"] + 0.5, (h, a, b)
-        if h.startswith("#/play"):
+        if h.startswith("#/play") or h.startswith("#/make") or h == "#/words":
             assert page.evaluate("location.hash") == h                         # not sent elsewhere
+        if h == "#/words":
+            assert sum("word-tile" in b["c"].split() for b in boxes) == 2, boxes
+        if h.startswith("#/make"):
+            assert sum("make-letter" in b["c"].split() for b in boxes) == (10 if h == f"#/make/{word}" else 12), boxes
         if h == "#/play/bowl":
             assert sum("berry" in b["c"].split() for b in boxes) == 12, boxes
         if h == "#/play/pond":
@@ -3159,7 +3171,7 @@ def test_the_name_tile_from_the_parent_area_to_its_letters(server, page):
     _screen_is(page, "home")
     tile = page.locator('.tile[data-area="name"]')
     expect(tile).to_have_count(1)
-    assert page.locator(".tile[data-area]").last.get_attribute("data-area") == "name"   # the others stay put
+    assert page.locator(".tile[data-area]").evaluate_all("bs => bs.slice(-2).map(b => b.dataset.area)") == ["name", "words"]
     assert tile.locator("svg.name-word path").count() >= 3                   # drawn in strokes, not a font
     page.reload()                                                            # kept
     _ready(page)
@@ -3288,3 +3300,336 @@ def test_names_fit_their_screen_with_the_right_letters(server, page, vp):
         page.wait_for_function("n => document.querySelectorAll('.name-row').length === n", arg=2 if tall else 1)
         assert rows() == (2 if tall else 1)
     assert upright == (rows() == 2)
+
+
+def _word_list(page):
+    return page.evaluate("import('./js/words.js').then(m => m.wordList())")
+
+
+def _add_word_row(page, text):
+    page.locator('[data-act="add-word"]').click()
+    row = page.locator(".word-row").last
+    field = row.locator(".name-input")
+    field.fill(text)
+    field.press("Enter")
+    expect(row).to_have_attribute("data-word", re.compile(r".+"))
+    return row
+
+
+def test_word_editor_picker_pictures_and_stale_links(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    words = page.locator('.home [data-area="words"]')
+    expect(words).to_have_count(0)
+    _open_parent(page)
+    mom = _add_word_row(page, "Mom")
+    field = mom.locator(".name-input")
+    field.fill("M2om-my!")
+    expect(field).to_have_value("Mommy")
+    assert _word_list(page)[0]["text"] == "Mom"
+    field.press("Tab")
+    page.wait_for_function("async () => (await import('./js/words.js')).wordList()[0].rev === 2")
+    field.fill("")
+    field.press("Tab")
+    expect(field).to_have_value("Mommy")
+    mom.locator('[type="file"]').set_input_files({"name": "blocks.jpg", "mimeType": "image/jpeg",
+                                                  "buffer": _photo(page, 640, 480)})
+    expect(mom.locator('[data-act="clear-picture"]')).to_be_visible()
+    word_id = mom.get_attribute("data-word")
+    page.locator('[data-act="done"]').click()
+    words.click()
+    expect(page).to_have_url(re.compile(r"#/make/" + word_id + "$"))
+    expect(page.locator('.make [data-act="back"]')).to_have_count(0)
+    page.wait_for_function("document.querySelector('.make-picture')?.style.backgroundImage.includes('blob:')")
+    page.locator('[data-act="home"]').click()
+    _open_parent(page)
+    _add_word_row(page, "Bo")
+    page.locator('[data-role="name"]').fill("Kiki")
+    page.locator('[data-act="done"]').click()
+    words.click()
+    picker = page.locator(".word-tile")
+    expect(picker).to_have_count(3)
+    assert picker.evaluate_all("bs => bs.map(b => b.ariaLabel)") == ["Kiki", "Mommy", "Bo"]
+    assert all(picker.nth(i).locator("svg.name-word path").count() for i in range(3))
+    page.wait_for_function("document.querySelector('.word-thumb')?.style.backgroundImage.includes('blob:')")
+    picker.nth(1).click()
+    page.locator('[data-act="back"]').click()
+    _screen_is(page, "words")
+    page.locator('[data-act="home"]').click()
+    _open_parent(page)
+    page.locator('[data-setting="wordpics"] [data-value="hide"]').click()
+    page.locator('[data-act="done"]').click()
+    words.click()
+    expect(picker).to_have_count(3)
+    expect(page.locator(".word-thumb")).to_have_count(0)
+    picker.nth(1).click()
+    page.wait_for_function("document.querySelector('.make-picture')?.style.backgroundImage.includes('blob:')")
+    page.locator('[data-act="home"]').click()
+    _open_parent(page)
+    mom = page.locator(f'.word-row[data-word="{word_id}"]')
+    mom.locator('[data-act="clear-picture"]').click()
+    expect(mom.locator('[data-act="clear-picture"]')).to_be_hidden()
+    mom.locator('[data-act="remove-word"]').click()
+    expect(mom).to_have_count(0)
+    page.locator('[data-role="name"]').fill("")
+    page.locator('[data-act="done"]').click()
+    for gone in [word_id, "name"]:
+        page.evaluate("id => location.hash = '#/make/' + id", gone)
+        expect(page).to_have_url(re.compile(r"#/words$"))
+        expect(picker).to_have_count(1)
+    assert page.evaluate("window.__plays") == []
+    page.locator('[data-act="home"]').click()
+    _open_parent(page)
+    page.locator('[data-act="remove-word"]').click()
+    page.locator('[data-act="done"]').click()
+    _screen_is(page, "home")
+    page.evaluate("location.hash = '#/make/name'")
+    expect(page).to_have_url(re.compile(r"#/$"))
+    expect(words).to_have_count(0)
+
+
+def _place_letter(page, hand, index):
+    tile = f'.make-letter[data-index="{index}"]'
+    slot = page.locator(".make-place").nth(index).bounding_box()
+    hand.drag([(_centre(page, tile), (slot["x"] + slot["width"] / 2 + 5, slot["y"] + slot["height"] / 2))])
+    expect(page.locator(tile)).to_have_class(re.compile(r"\bplaced\b"))
+
+
+@static_host
+def test_make_word_by_touch_and_turn_with_one_letter_placed(server, page):
+    page.add_init_script("window.__plays = []; window.__clicks = []")
+    _home(page, server)
+    _open_parent(page)
+    _add_word_row(page, "Mommy")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    _screen_is(page, "make")
+    assert page.evaluate("window.__plays") == []
+    page.reload()
+    _ready(page)
+    hand = _Hand(page)
+    restart = page.locator('[data-act="restart"]')
+    expect(restart).to_be_hidden()
+    first = '.make-letter[data-index="0"]'
+    hand.tap(*_centre(page, first))
+    expect(restart).to_be_hidden()
+    assert page.evaluate("window.__plays") == [["en-jenny/letter.m.en"]]
+    _place_letter(page, hand, 0)
+    expect(restart).to_be_visible()
+    page.set_viewport_size(PORTRAIT)
+    page.wait_for_function("""() => {
+        const s = document.querySelector('.make-stage').getBoundingClientRect();
+        const block = el => el.getBoundingClientRect();
+        const ts = [...document.querySelectorAll('.make-letter')].map(block);
+        const p = block(document.querySelector('.make-place'));
+        return innerWidth < innerHeight && Math.abs(p.x - ts[0].x) < 1 && Math.abs(p.y - ts[0].y) < 1
+            && ts.every(t => t.left >= s.left && t.right <= s.right + .1 && t.bottom <= s.bottom + .1);
+    }""")
+    for index in range(1, 5):
+        _place_letter(page, hand, index)
+    expect(page.locator(".make.done")).to_be_visible()
+    page.wait_for_function("window.__clicks.length === 5")
+    assert page.evaluate("window.__plays") == [["en-jenny/letter.m.en"]]
+    hand.tap(*_centre(page, '.make-letter[data-index="4"]'))
+    assert page.evaluate("window.__plays.at(-1)") == ["en-jenny/letter.y.en"]
+    restart.click()
+    expect(page.locator(".make-letter.placed")).to_have_count(0)
+    expect(restart).to_be_hidden()
+
+
+def test_make_the_name_in_first_mode_and_end_last_one(server, page):
+    page.add_init_script("window.__plays = []; window.__clicks = []")
+    _home(page, server)
+    _open_parent(page)
+    _add_word_row(page, "Bo")
+    page.locator('[data-role="name"]').fill("Kiki")
+    page.locator('[data-setting="place"] [data-value="first"]').click()
+    page.locator('[data-setting="click"] [data-value="off"]').click()
+    page.locator('[data-act="lastone"]').click()
+    page.locator('[data-area="words"]').click()
+    page.locator('.word-tile[data-word="name"]').click()
+    expect(page).to_have_url(re.compile(r"#/make/name$"))
+    expect(page.locator(".make-letter.placed")).to_have_count(3)
+    expect(page.locator('[data-act="back"]')).to_be_visible()
+    hand = _Hand(page)
+    # A letter already in its place says its name on a tap, like the name screen, and a drag leaves it there.
+    placed = '.make-letter[data-index="1"]'
+    before = page.locator(placed).bounding_box()
+    hand.tap(*_centre(page, placed))
+    page.wait_for_function("window.__plays.length === 1")
+    assert page.evaluate("window.__plays") == [["letter.i.en"]]
+    x, y = _centre(page, placed)
+    hand.drag([((x, y), (x + 150, y + 150))])
+    assert page.locator(placed).bounding_box() == before
+    expect(page.locator('[data-act="restart"]')).to_be_hidden()
+    assert page.evaluate("window.__plays") == [["letter.i.en"]]               # the drag said nothing
+    page.evaluate("window.__plays = []")
+    _place_letter(page, hand, 0)
+    expect(page.locator(".make.last-done")).to_be_visible()
+    controls = page.locator(".make button:visible:enabled")
+    expect(controls).to_have_count(1)
+    expect(controls).to_have_attribute("aria-label", "Goodnight")
+    controls.click()
+    _screen_is(page, "goodnight")
+    assert page.evaluate("[window.__plays, window.__clicks]") == [[], []]
+
+
+def test_word_storage_limit_revisions_and_related_bytes(server, page):
+    """The limit holds across competing writes. Renaming preserves the picture and invalidates its take."""
+    _home(page, server)
+    _open_parent(page)
+    row = _add_word_row(page, "Bo")
+    file = row.locator('[type="file"]')
+    file.set_input_files({"name": "bad.heic", "mimeType": "image/heic", "buffer": b"unreadable"})
+    expect(page.locator('[data-role="word-status"]')).to_contain_text("couldn't be saved")
+    assert not _word_list(page)[0]["pic"]
+    file.set_input_files({"name": "blocks.jpg", "mimeType": "image/jpeg", "buffer": _photo(page, 960, 720)})
+    expect(row.locator('[data-act="clear-picture"]')).to_be_visible()
+    record = _word_list(page)[0]
+    schema = page.evaluate("""async id => {
+        const name = 'quiet-lines-words:' + new URL('./', location.href).pathname;
+        const db = await new Promise(resolve => {
+            const req = indexedDB.open(name);
+            req.onsuccess = () => resolve(req.result);
+        });
+        const snapshot = async seed => {
+            const tx = db.transaction(['words', 'pictures', 'takes'], 'readwrite');
+            const thumb = tx.objectStore('pictures').get(id + ':thumb');
+            const image = tx.objectStore('pictures').get(id + ':image'), take = tx.objectStore('takes').count();
+            if (seed) tx.objectStore('takes').put({id, rev: 1});
+            await new Promise((resolve, reject) => {tx.oncomplete = resolve; tx.onabort = reject;});
+            return [thumb.result?.data instanceof ArrayBuffer, image.result?.data instanceof ArrayBuffer, take.result];
+        };
+        window.readWordStores = snapshot;
+        return [db.version, [...db.objectStoreNames], await snapshot(true)];
+    }""", record["id"])
+    assert schema == [1, ["pictures", "takes", "words"], [True, True, 0]]
+    row.locator(".name-input").fill("Boo")
+    row.locator(".name-input").press("Enter")
+    page.wait_for_function("async () => (await import('./js/words.js')).wordList()[0].rev === 2")
+    assert page.evaluate("readWordStores(true)") == [True, True, 0]
+    row.locator('[data-act="remove-word"]').click()
+    expect(row).to_have_count(0)
+    assert page.evaluate("readWordStores(false)") == [False, False, 0]
+
+    page.locator('[data-act="done"]').click()
+    results = page.evaluate("""async () => {
+        const m = await import('./js/words.js');
+        const adds = await Promise.allSettled(Array.from({length: 12}, () => m.addWord('Kiki')));
+        return [adds.filter(a => a.status === 'fulfilled').length, (await m.loadWords()).length];
+    }""")
+    assert results == [11, 11]
+    _open_parent(page)
+    expect(page.locator(".word-row")).to_have_count(11)
+    expect(page.locator('[data-act="add-word"]')).to_be_hidden()
+    page.locator('[data-role="name"]').fill("Bo")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    expect(page.locator(".word-tile")).to_have_count(12)
+
+
+def test_word_address_waits_for_storage_before_redirecting(server, page):
+    page.add_init_script("""window.__plays = [];
+        const open = indexedDB.open.bind(indexedDB);
+        indexedDB.open = (...args) => args[0].startsWith('quiet-lines-words:') && !window.readWords
+            ? {} : open(...args);
+    """)
+    _home(page, server)
+    page.evaluate("""() => {
+        sessionStorage.setItem('toddler.lastone.v1', 'armed');
+        location.hash = '#/make/missing';
+    }""")
+    _screen_is(page, "make")
+    retry = page.locator('[data-act="retry"]')
+    expect(retry).to_be_visible(timeout=10000)
+    assert page.evaluate("location.hash") == "#/make/missing"
+    page.evaluate("window.readWords = true")
+    retry.click()
+    _screen_is(page, "home")
+    assert page.evaluate("[location.hash, sessionStorage.getItem('toddler.lastone.v1'), window.__plays]") == [
+        "#/", "armed", []]
+
+
+def test_name_only_word_accepts_two_fingers_and_puts_a_palm_back(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    _open_parent(page)
+    page.locator('[data-role="name"]').fill("Bo")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    expect(page).to_have_url(re.compile(r"#/make/name$"))
+    expect(page.locator('[data-act="back"]')).to_have_count(0)
+    page.go_back()
+    _screen_is(page, "home")
+    page.go_forward()
+    _screen_is(page, "make")
+    hand = _Hand(page)
+    first = '.make-letter[data-index="0"]'
+    start = _centre(page, first)
+    end = (start[0], start[1] - 70)
+    hand.touch("touchStart", *start)
+    hand.touch("touchMove", *end)
+    expect(page.locator('[data-act="restart"]')).to_be_visible()
+    hand.pen("mousePressed", 8, 8)
+    hand.pen("mouseReleased", 8, 8)
+    hand.touch("touchEnd")
+    assert _centre(page, first) == pytest.approx(start, abs=1)
+    expect(page.locator('[data-act="restart"]')).to_be_hidden()
+    page.wait_for_timeout(1600)  # past the palm guard's quiet period
+    # An off-target drag beyond the stage stops whole at its edge and stays there.
+    hand.drag([(start, (1, start[1]))])
+    stage = page.locator(".make-stage").bounding_box()
+    assert page.locator(first).bounding_box()["x"] == pytest.approx(stage["x"], abs=1)
+    expect(page.locator(".make-letter.placed")).to_have_count(0)
+    second = '.make-letter[data-index="1"]'
+    hand.drag([(_centre(page, first), _centre(page, '.make-place[data-letter="B"]')),
+               (_centre(page, second), _centre(page, '.make-place[data-letter="o"]'))])
+    expect(page.locator(".make.done")).to_be_visible()
+    assert page.evaluate("window.__plays") == []
+
+
+def test_done_after_a_word_that_could_not_be_saved_warns_once_then_leaves(server, page):
+    _home(page, server)
+    _open_parent(page)
+    row = _add_word_row(page, "Mom")
+    # From here every storage open fails, as when iPadOS has dropped the database.
+    page.evaluate("""() => { indexedDB.open = () => { const req = {};
+        setTimeout(() => req.onerror?.(new Event('error'))); return req; }; }""")
+    row.locator(".name-input").fill("Mommy")
+    page.locator('[data-act="done"]').click()                 # commits the field first, then waits
+    expect(page.locator('[data-role="word-status"]')).to_contain_text("tap Done again")
+    expect(page.locator(".parent")).to_be_visible()           # the first Done stays and says so
+    expect(page.locator('[data-role="word-status"]')).to_contain_text("tap Done again")
+    row.locator(".name-input").fill("Mama")                    # a later change fails too:
+    row.locator(".name-input").press("Enter")
+    page.locator('[data-act="done"]').click()
+    expect(page.locator('[data-role="word-status"]')).to_contain_text("tap Done again")
+    page.wait_for_timeout(300)
+    expect(page.locator(".parent")).to_be_visible()           # it is told about afresh
+    page.locator('[data-act="done"]').click()
+    expect(page.locator(".parent")).to_have_count(0)          # and the next Done leaves without them
+
+
+def test_a_letter_held_as_the_app_goes_to_the_background_is_let_go(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({name: 'Bo'}))")
+    page.evaluate("location.hash = '#/make/name'")
+    tile = '.make-letter[data-index="0"]'
+    page.wait_for_selector(tile)
+    start = page.locator(tile).bounding_box()
+    hand = _Hand(page)
+    x, y = _centre(page, tile)
+    hand.fingers("touchStart", [(x, y)])
+    hand.fingers("touchMove", [(x + 60, y - 40)])
+    hand.fingers("touchMove", [(x + 120, y - 80)])
+    # iPadOS can drop the lift of a touch that was down when the app went into the background.
+    page.evaluate("""() => { Object.defineProperty(document, 'hidden', {value: true, configurable: true});
+        document.dispatchEvent(new Event('visibilitychange'));
+        Object.defineProperty(document, 'hidden', {value: false, configurable: true}); }""")
+    assert page.locator(tile).bounding_box() == start          # the drag went back where it began
+    expect(page.locator('[data-act="restart"]')).to_be_hidden() # and it doesn't count as a move
+    hand.fingers("touchEnd", [])                               # its late lift does nothing
+    assert page.locator(tile).bounding_box() == start
+    assert page.evaluate("window.__plays") == []
+    _place_letter(page, hand, 0)                               # and the letter can be picked up again
