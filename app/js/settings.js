@@ -6,10 +6,11 @@ const KEY = 'toddler.settings.v1';
 // classic knobs or wavy; turn: off or on (tap to rotate a loose piece); join: into the frame or free (pieces join each other); under: the faint photo
 // in the frame; lines: the pieces' shapes drawn in the frame; click: a light click when a piece goes in
 // or joins another. bowl: the largest number Bear asks for in Number play (3, 5 or 10); berries: whether a
-// strawberry going in or out of his bowl says the running count (count) or nothing (quiet). name: the child's
+// strawberry going in or out of his bowl says the running count (count) or nothing (quiet); bowlnext: whether
+// › gives a new request any time (any) or only once Bear has counted the right number (match). name: the child's
 // name as typed (name.js; empty: no Home tile). press: how the Pencil's pressure shapes the tracing ink
 // (even, gentle or firm: trace/ink.js); gate: when a Pencil trace counts (any press, or bold line only).
-const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, berries: 'count', pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '' };
+const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, berries: 'count', bowlnext: 'any', pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '' };
 
 export function getSettings() {
   try {

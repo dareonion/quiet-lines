@@ -83,12 +83,14 @@ export function unlock() {
     src.connect(ctx.destination);
     src.start(0);
   } catch { /* nothing to unlock with */ }
-  if (held && performance.now() - held.at < 6000) {
-    const { ids, onClip, onNext } = held;
-    held = null;
-    playSequence(ids, { onClip, onNext });
-  }
+  const waiting = held;
   held = null;
+  if (waiting && performance.now() - waiting.at < 6000) {
+    playSequence(waiting.ids, { onClip: waiting.onClip, onNext: waiting.onNext });
+    // Still not running (the resume hasn't taken yet): playSequence held it again, synchronously. Keep
+    // that for the next lift, within the first request's 6 s, instead of dropping it.
+    if (held) held.at = waiting.at;
+  }
 }
 
 async function bufferFor(id) {

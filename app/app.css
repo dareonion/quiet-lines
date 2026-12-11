@@ -498,7 +498,7 @@ button {
 .frames { display: grid; gap: 16px; }
 .ten-frame { transition: border-color 200ms ease-out; }
 .ten-frame.group-of-ten { border-color: var(--done); }
-.count-obj:disabled, .duck-control:disabled { opacity: 0.35; cursor: default; }
+.count-obj:disabled, .duck-control:disabled, .bowl .round:disabled { opacity: 0.35; cursor: default; }
 @media (min-width: 1760px) and (orientation: landscape) {
   .two-frames { grid-auto-flow: column; }
 }

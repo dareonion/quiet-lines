@@ -2900,6 +2900,111 @@ def test_bears_bowl_quiet_says_nothing_as_strawberries_go_in(server, page):
 
 
 @static_host
+@pytest.mark.parametrize("berries", ["count", "quiet"])
+def test_bears_bowl_after_a_match_waits_for_bears_check(server, page, berries):
+    """After a match (asked for on 2026-12-11): › waits until Bear has counted the right number."""
+    page.add_init_script(_HOLD_AUDIO)
+    _home(page, server)
+    page.evaluate(f"localStorage.setItem('toddler.settings.v1', JSON.stringify({{lang: 'en', bowl: 3, berries: '{berries}'}}))")
+    page.reload()
+    _ready(page)
+    _open_parent(page)                                            # Any time is the default
+    after = page.locator('.seg[data-setting="bowlnext"] button[data-value="match"]')
+    expect(page.locator('.seg[data-setting="bowlnext"] button[data-value="any"]')).to_have_attribute("aria-pressed", "true")
+    after.click()
+    expect(after).to_have_attribute("aria-pressed", "true")
+    page.locator('[data-act="done"]').click()
+    page.locator('.tile[data-area="play"]').click()
+    page.locator('.tile[data-activity="bowl"]').click()
+    page.wait_for_selector(".berry-supply .berry")
+    n = int(page.locator('[data-act="sign"]').text_content())
+    nxt = page.locator('[data-act="next"]')
+    assert nxt.is_disabled()
+    assert page.evaluate("getComputedStyle(document.querySelector('[data-act=\"next\"]')).opacity") == "0.35"
+    for _ in range(n):
+        page.locator(".berry-supply .berry").first.click()
+    assert nxt.is_disabled()                                      # the right number, but not yet checked
+
+    def bear_held_on_one():
+        page.evaluate("window.__looping = true")
+        page.locator('[data-act="bear"]').click()
+        page.wait_for_function("document.querySelectorAll('.berry.counted').length === 1")
+
+    # Bear's count stopped by a change, at the right number or not: › still waits.
+    bear_held_on_one()
+    assert nxt.is_disabled()
+    page.evaluate("window.__looping = false")
+    page.locator(".berry-supply .berry").first.click()            # n + 1
+    page.evaluate("window.__release()")
+    assert nxt.is_disabled()
+    page.locator(".berry-bowl .berry").last.click()               # back to n, unchecked
+    assert nxt.is_disabled()
+    # Held on "one", › waits; it comes on as he says the matching total.
+    bear_held_on_one()
+    assert nxt.is_disabled()
+    page.evaluate("window.__release()")
+    page.wait_for_function(f"window.__started.at(-1).endsWith('bowl.has.{n}.en')")
+    assert nxt.is_enabled() and page.locator(".berry-bowl.found").count() == 1
+    # The same bowl again: › stays on all through his count.
+    bear_held_on_one()
+    assert nxt.is_enabled()
+    page.evaluate("window.__release()")
+    page.wait_for_function(f"window.__started.at(-1).endsWith('bowl.has.{n}.en')")
+    assert nxt.is_enabled()
+    # Too few: he counts and asks again, and › waits; putting the last one back isn't enough.
+    page.locator(".berry-bowl .berry").last.click()
+    assert nxt.is_disabled()
+    page.locator('[data-act="bear"]').click()
+    page.wait_for_function(f"window.__started.at(-1).endsWith('bowl.ask.{n}.en')")
+    assert nxt.is_disabled()
+    page.locator(".berry-supply .berry").first.click()
+    assert nxt.is_disabled()
+    page.locator('[data-act="bear"]').click()
+    expect(nxt).to_be_enabled()
+    nxt.click()                                                   # a new request, and › waits for it
+    m = int(page.locator('[data-act="sign"]').text_content())
+    assert m != n and _plays_en(page)[-1] == [f"bowl.ask.{m}.en"]
+    assert nxt.is_disabled()
+    expect(page.locator('[data-act="back"]')).to_be_enabled()     # leaving is always open
+    expect(page.locator('[data-act="home"]')).to_be_enabled()
+
+
+@static_host
+def test_a_held_sequence_waits_for_a_lift_that_can_play_it(server, page):
+    """A tap whose audio can't start yet holds Bear's count for the next lift (within 6 s). If that lift
+    still can't start audio, it stays held for the one after, instead of being dropped."""
+    page.add_init_script("""
+      window.__plays = []; window.__started = []; window.__stuck = false;
+      const AC = window.AudioContext;
+      const state = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'state').get;
+      Object.defineProperty(BaseAudioContext.prototype, 'state', {
+        configurable: true, get() { return window.__stuck ? 'suspended' : state.call(this); } });
+      const resume = AC.prototype.resume;
+      AC.prototype.resume = function () { return window.__stuck ? Promise.resolve() : resume.call(this); };
+    """)
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en', bowl: 3}))")
+    page.goto(server["base"] + "/#/play/bowl")
+    _ready(page)
+    page.wait_for_selector(".berry-supply .berry")
+    page.locator(".berry-supply .berry").first.click()            # audio running: "one"
+    page.wait_for_function("window.__started.length === 1")
+    page.evaluate("window.__stuck = true")                        # as after backgrounding on the iPad
+    page.locator('[data-act="bear"]').click()                     # held: nothing starts
+    page.wait_for_timeout(1100)                                   # the resume counts as failed after 1 s
+    sign = page.locator('[data-act="sign"]').bounding_box()
+    gap = (sign["x"] + sign["width"] / 2, sign["y"] + sign["height"] + 6)   # bare paper under the sign
+    page.mouse.click(*gap)                                        # a lift that still can't start audio
+    assert page.evaluate("window.__started.length") == 1
+    page.evaluate("window.__stuck = false")
+    page.mouse.click(*gap)                                        # this one can: Bear counts
+    n = int(page.locator('[data-act="sign"]').text_content())
+    expected = ["num.1.en", "bowl.has.1.en"] + ([] if n == 1 else [f"bowl.ask.{n}.en"])
+    page.wait_for_function(f"window.__started.length === {1 + len(expected)}")
+    assert [c.split("/")[-1] for c in page.evaluate("window.__started")][1:] == expected
+
+
+@static_host
 def test_which_has_more_asks_after_a_tap_and_the_larger_row_fills(server, page):
     page.add_init_script("window.__plays = []")
     _home(page, server)

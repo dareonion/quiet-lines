@@ -32,9 +32,10 @@ children of about 2 to 4. It runs two ways from one codebase:
    can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
    over without an adult, except at the end of Last one, which a parent sets (Content decisions).
 6. No fail states. Ink always appears, and ink off the path fades out. There is no "wrong" sound,
-   and the child can make marks freely whether or not a trace completes. The one exception is a
-   parent's choice: with Trace counts set to Bold line only, a light Pencil stretch doesn't count
-   toward the trace (Content decisions, Pencil line).
+   and the child can make marks freely whether or not a trace completes. The exceptions are parents'
+   choices: with Trace counts set to Bold line only, a light Pencil stretch doesn't count toward the
+   trace (Content decisions, Pencil line), and with Bear's bowl set to After a match, › waits for
+   Bear's match (Home and Back still leave; Content decisions, Bear's bowl).
 7. No network calls during lessons, and no ads, external links, accounts or analytics. The only
    network use is installing and checking for updates.
 8. The parent area sits behind a 3-second press-and-hold on a small corner icon. Use iPadOS Guided
@@ -249,6 +250,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     2026-11-29 Bear only said the total, and the owner couldn't tell how to hand over the bowl or
     whether it was right; the parent screen now says how.) A parent setting caps the request at 3, 5 (default) or 10; the supply is two
     more than the cap (up to 12 strawberries: like a frame's counters, one activity, not 12 choices).
+    With After a match (a parent setting, asked for on 2026-12-11 after Quiet; default Any time), › is
+    faded, like the pond's control that can't act, until Bear has counted the right number, and fades
+    again if the bowl changes. It unlocks on Bear's check, not on the bowl alone, so a lit › never
+    gives the answer away before he is handed the bowl. Home and Back still leave, and a return brings
+    a new request.
   - **More and fewer:** a pond of 0–10 ducks in two rows of five. One control brings a duck in, one
     takes one out ("One more… four ducks"; at zero "no ducks"); the one that can't act is faded.
   - **Which has more?** (asked for on 2026-12-10, from the later strands below; the session had advised

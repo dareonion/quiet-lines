@@ -15,6 +15,9 @@ export function renderBowl(root, { go, sayNow }) {
   // Quiet (a parent setting, asked for on 2026-12-11): a strawberry going in or out says nothing, so
   // stopping at the number is all the child's. Bear's check is the same either way.
   const quiet = settings.berries === 'quiet';
+  // After a match (a parent setting, asked for on 2026-12-11): › waits until Bear has counted the right
+  // number. A change to the bowl makes it wait again; handing Bear the same bowl again doesn't.
+  const waitForMatch = settings.bowlnext === 'match';
   const supply = supplySize(limit);
   const columns = supply <= 5 ? supply : Math.ceil(supply / 2);
   const el = playScreen(root, go, 'bowl', `
@@ -33,7 +36,10 @@ export function renderBowl(root, { go, sayNow }) {
   const bowl = el.querySelector('.berry-bowl');
   const tray = el.querySelector('.berry-supply');
   const sign = el.querySelector('[data-act="sign"]');
+  const next = el.querySelector('[data-act="next"]');
   let request;
+  let matched = false;   // Bear has counted the right number, and the bowl hasn't changed since
+  const lockNext = () => { next.disabled = waitForMatch && !matched; };
   let checking = null;   // Bear's count while it plays: a change to the bowl stops it
   const say = (stem) => playSequence(playClips(stem, langs));
   const ask = () => { checking = null; say(`bowl.ask.${request}`); };
@@ -54,6 +60,8 @@ export function renderBowl(root, { go, sayNow }) {
     ], { duration: 180, easing: 'ease-out' });
     unmark();
     bowl.classList.remove('found');
+    matched = false;
+    lockNext();
     if (!quiet) {
       if (bowl.childElementCount) say(`num.${bowl.childElementCount}`);
       else silence();
@@ -86,7 +94,11 @@ export function renderBowl(root, { go, sayNow }) {
       onClip(id) {
         const number = /^num\.(\d+)\./.exec(id);
         if (number) berries[number[1] - 1]?.classList.add('counted');
-        else if (right && id.startsWith('bowl.has.')) bowl.classList.add('found');
+        else if (right && id.startsWith('bowl.has.')) {
+          bowl.classList.add('found');
+          matched = true;
+          lockNext();
+        }
       },
     });
   }
@@ -96,6 +108,8 @@ export function renderBowl(root, { go, sayNow }) {
     lastLimit = limit;
     request = deck.shift();
     checking = null;
+    matched = false;
+    lockNext();
     lastRequest = request;
     sign.textContent = request;
     bowl.replaceChildren();
@@ -115,7 +129,7 @@ export function renderBowl(root, { go, sayNow }) {
   el.querySelector('[data-act="ask"]').onclick = ask;
   sign.onclick = ask;
   el.querySelector('[data-act="bear"]').onclick = give;
-  el.querySelector('[data-act="next"]').onclick = () => { newRound(); ask(); };
+  next.onclick = () => { newRound(); ask(); };
   newRound();
   if (sayNow) ask();
   return silence;

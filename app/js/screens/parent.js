@@ -72,11 +72,17 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             <div class="seg" data-setting="berries" role="group" aria-labelledby="p-berries">
               <button data-value="count">Count aloud</button><button data-value="quiet">Quiet</button>
             </div>
+            <h3 id="p-bowlnext">A new request</h3>
+            <div class="seg" data-setting="bowlnext" role="group" aria-labelledby="p-bowlnext">
+              <button data-value="any">Any time</button><button data-value="match">After a match</button>
+            </div>
             <p class="voice-note">In Bear's bowl, tap a strawberry to put it in the bowl (or back). With Count
               aloud, each move says how many are in the bowl (nothing once it's empty); with Quiet, moving
               strawberries makes no sound. Tap Bear to give him the bowl: he counts the strawberries aloud and
               says how many he has. When it's what he asked for, the bowl turns green; if not, he asks again.
-              Only Bear checks: › starts a new request without checking. In Which has more?, tapping the row
+              Only Bear checks. With Any time, › starts a new request without checking; with After a match, ›
+              stays faded until Bear has counted the right number, and moving any strawberry fades it again
+              until he counts a match (Home and Back still leave, and coming back brings a new request). In Which has more?, tapping the row
               with more says so ("Four is more.") and turns it green; the other row says its number.</p>
           </section>
           <section class="pcard" data-role="voices" hidden>
