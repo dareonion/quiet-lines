@@ -1,4 +1,4 @@
-import { click, playSequence, silence } from '../audio.js';
+import { click, playSequence, sayWord, silence, wordVoice } from '../audio.js';
 import { icons } from '../icons.js';
 import { finished } from '../lastone.js';
 import { deal, makeLayout, placeMode, snapPlace } from '../make.js';
@@ -17,12 +17,21 @@ export function renderMake(root, { go, word, entries, glyphs, catalog }) {
   el.innerHTML = `<div class="bar"><div class="bar-group">
     <button class="round" data-act="home" aria-label="Home">${icons.home}</button>
     ${entries.length > 1 ? `<button class="round" data-act="back" aria-label="Back to the words">${icons.back}</button>` : ''}
-    </div><button class="round" data-act="restart" aria-label="Start over" hidden>${icons.restart}</button></div>
+    </div><div class="bar-group">
+    <button class="round" data-act="say" aria-label="Say the word" hidden>${icons.speaker}</button>
+    <button class="round" data-act="restart" aria-label="Start over" hidden>${icons.restart}</button></div></div>
     <div class="make-body"><div class="make-stage"></div></div>`;
   el.querySelector('[data-act="home"]').onclick = () => go('#/');
   const back = el.querySelector('[data-act="back"]');
   if (back) back.onclick = () => go('#/words');
   const restart = el.querySelector('[data-act="restart"]');
+  // The speaker says the word in the iPad's own voice, at any time (a click is a gesture, as iPadOS needs);
+  // it shows only while there's a voice to say it in, which can arrive after the screen does.
+  const speaker = el.querySelector('[data-act="say"]');
+  speaker.onclick = () => sayWord(word.text);
+  const voiced = () => { speaker.hidden = !wordVoice(); };
+  voiced();
+  window.speechSynthesis?.addEventListener?.('voiceschanged', voiced);
   const body = el.querySelector('.make-body'), stage = el.querySelector('.make-stage');
   const letters = nameLetters(word.text, catalog), n = letters.length;
   const boxes = letters.map(({ ch }) => letterBox(ch, glyphs)), range = wordRange(boxes);
@@ -53,7 +62,18 @@ export function renderMake(root, { go, word, entries, glyphs, catalog }) {
   root.append(el);
   const size = () => ({ w: body.clientWidth, h: body.clientHeight });
   const now = size();
-  const turned = { w: innerHeight - (innerWidth - now.w), h: innerWidth - (innerHeight - now.h) };
+  // The other way up, the bar may take one row where it now takes two (or the reverse): its buttons wrap
+  // in a narrow window (app.css), so its height is worked out for the turned width, not carried over.
+  const bar = el.querySelector('.bar'), groups = [...bar.children];
+  const barStyle = getComputedStyle(bar), rowGap = parseFloat(barStyle.rowGap) || 0;
+  const rowH = Math.max(...groups.map((g) => g.offsetHeight));
+  const wrapped = groups.at(-1).offsetTop > groups[0].offsetTop;
+  const oneRow = bar.offsetHeight - (wrapped ? rowH + rowGap : 0);
+  const need = groups.reduce((w, g) => w + g.offsetWidth, 0) + (parseFloat(barStyle.columnGap) || 0)
+    + parseFloat(barStyle.paddingLeft) + parseFloat(barStyle.paddingRight);
+  const turnedW = innerHeight - (innerWidth - now.w);
+  const turnedBar = oneRow + (need > innerHeight ? rowH + rowGap : 0);
+  const turned = { w: turnedW, h: innerWidth - (innerHeight - now.h) - (turnedBar - bar.offsetHeight) };
   const mode = placeMode(n, [now, turned], word.pic, settings.place);
   const touches = new Map(), clicks = new Set();
   let order, layout, done = false, keptMove = false, z = 2;
@@ -64,7 +84,7 @@ export function renderMake(root, { go, word, entries, glyphs, catalog }) {
   // Going into the background can lose a finger's lift: let go of every held letter now (a dragged one goes
   // back to where it was picked up), so none is left refusing new touches, and its late lift does nothing.
   function hidden() {
-    if (!document.hidden) return;
+    if (!document.hidden) { voiced(); return; }   // back from Settings, perhaps with a new voice
     hush();
     for (const hold of touches.values()) {
       const t = tiles[hold.i];
@@ -161,6 +181,7 @@ export function renderMake(root, { go, word, entries, glyphs, catalog }) {
     if (hold) move(e, hold);
   });
   stage.addEventListener('pointerup', (e) => {
+    voiced();
     const hold = touches.get(e.pointerId);
     if (!hold) return;
     touches.delete(e.pointerId);
@@ -183,8 +204,8 @@ export function renderMake(root, { go, word, entries, glyphs, catalog }) {
     if (done) {
       el.classList.add('done');
       finished(el);
-      // Phase 2: play this spelling's recorded word once, on this completing drop.
       tiles.forEach(draw);
+      sayWord(word.text);   // once, inside this drop's gesture (the click lands as it starts)
     } else draw(tile);
   });
   // Keyboard/assistive activation. Pointer taps are handled at lift, before any generated click.
@@ -212,5 +233,6 @@ export function renderMake(root, { go, word, entries, glyphs, catalog }) {
   return () => {
     unwatch(); unPalm(); releasePicture(); hush(); silence();
     document.removeEventListener('visibilitychange', hidden);
+    window.speechSynthesis?.removeEventListener?.('voiceschanged', voiced);
   };
 }

@@ -671,6 +671,14 @@ button {
 .make.done .make-letter { background: #dfe8dc; transition: background-color 250ms ease-out; }
 .make.done .make-letter.gliding { transition: transform 200ms ease-out, background-color 250ms ease-out; }
 .make .round[hidden], .round[data-act="retry"][hidden] { display: none; }
+/* Start over and the speaker keep their room while hidden, so neither appearing (the first drag; a voice
+   arriving late) resizes the tray under a finger. Four bar buttons (Home, Back, the speaker, Start over)
+   need 464 px with 24 px between the groups: a narrower window (Split View) puts the right-hand pair on a
+   second row rather than shrink them under 88 pt or let the groups touch. */
+.make .round[data-act="restart"][hidden], .make .round[data-act="say"][hidden] { display: grid; visibility: hidden; }
+.make .bar { flex-wrap: wrap; row-gap: 12px; column-gap: 24px; }
+.make .bar .round { flex: none; }
+.make .bar > .bar-group:last-child { margin-left: auto; }
 
 .parent .word-list { display: grid; gap: 16px; }
 .parent .word-row { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--tile-edge); }

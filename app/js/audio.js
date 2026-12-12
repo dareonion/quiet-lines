@@ -1,5 +1,6 @@
 // Voice clips via Web Audio. Calm rules: sound only on his action; a new clip stops the previous
-// one (never overlapping); a missing clip plays nothing (there is no TTS fallback).
+// one (never overlapping); a missing clip plays nothing (there is no TTS fallback). The one thing said
+// by the device's own voice is a made word (sayWord, below), which no clip can say.
 //
 // iPad Safari specifics:
 // - Audio can only start inside a user gesture (pointerup/touchend). main.js calls unlock() on
@@ -10,6 +11,7 @@
 //   clip is held and played by the lift (pointerup) that follows, if that comes within 6 s.
 
 import { getSettings } from './settings.js';
+import { pickVoice } from './speak.js';
 
 let ctx = null;
 let resumeFailed = false;
@@ -101,6 +103,7 @@ async function bufferFor(id) {
     if (!r.ok) return null;
     const buf = await decode(await r.arrayBuffer());
     if (buf) buffers.set(key, buf);   // a failure is retried on the next tap
+    window.__loaded?.push(id);        // test hook: a download and decode that finished
     return buf;
   } catch {
     return null;
@@ -153,6 +156,7 @@ export async function playSequence(ids, { onClip, onNext } = {}) {
   const mine = ++token;
   held = null;                     // any newer request replaces a held one, even a silent one
   stopCurrent();
+  cancelSpeech();                  // even when no clip is there to play: a letter tap cuts the word
   const wanted = resolved.filter((id) => available[id]);
   if (!wanted.length) return;
   if (!running()) {
@@ -195,11 +199,70 @@ export function click() {
   window.__clicks?.push(Date.now());   // test hook: a click that actually started
 }
 
-/** Cancel any sequence, held clip and the clip that's playing. */
+/** Cancel any sequence, held clip, the clip that's playing and a word being said. */
 export function silence() {
   token++;
   held = null;
   stopCurrent();
+  cancelSpeech();
+}
+
+// A made word, said by the device's own speech synthesis (asked for on 2026-12-12: a word a parent types
+// on the iPad has no clip; the owner chose the iPad's voice over pre-made clips of set words, and before
+// recording a parent's own). It takes its turn like a clip: it stops the clip playing, and any clip stops
+// it. iPadOS lets speech start only during a gesture, so sayWord is called inside the child's pointerup
+// or click, never from a timer. Only a voice the browser marks as on the device is used (speak.js).
+let utterance = null;   // the app's own outstanding speech (kept referenced: some browsers drop the events
+                        // of one that isn't)
+
+function synth() {
+  try { return window.speechSynthesis || null; } catch { return null; }
+}
+
+/** The voice made words are said in, or null (then they aren't said). The list can fill in late. */
+export function wordVoice() {
+  try { return pickVoice(synth()?.getVoices()); } catch { return null; }
+}
+
+function cancelSpeech() {
+  const u = utterance, s = synth();
+  utterance = null;
+  if (!u) return;
+  u.onend = u.onerror = null;   // a late event from it can't touch a newer word
+  // Cancel only when something is outstanding: an idle cancel just before speak() is a known way to
+  // lose the new utterance on some WebKit builds.
+  try { if (s && (s.speaking || s.pending)) s.cancel(); } catch { /* nothing to cancel */ }
+  window.__unspoken?.push(u.text);   // test hook: a word cut short (or ended before it was replaced)
+}
+
+/** Say a word (A–Z letters) once, now. Call it inside a pointerup or click. True if it was asked for.
+ *  With nothing to say it in, it leaves whatever is playing alone (a letter's name runs on). */
+export function sayWord(text) {
+  const s = synth(), voice = wordVoice();
+  if (!s || !voice || typeof window.SpeechSynthesisUtterance !== 'function') return false;
+  let u;
+  try {
+    u = new window.SpeechSynthesisUtterance(text);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = 0.9;
+  } catch {
+    return false;
+  }
+  token++;
+  held = null;
+  stopCurrent();
+  cancelSpeech();
+  u.onend = u.onerror = () => { if (utterance === u) utterance = null; };
+  utterance = u;
+  try {
+    s.speak(u);
+  } catch {
+    if (utterance === u) utterance = null;
+    return false;
+  }
+  window.__spoken?.push(text);   // test hook: a word asked to be said
+  return true;
 }
 
 document.addEventListener('visibilitychange', () => {

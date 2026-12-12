@@ -97,7 +97,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   tile and the name screen (Content decisions).
 - Words to make (`app/js/words.js`, the words and their pictures; `app/js/make.js`, pure and tested;
   `app/js/screens/words.js`, `make.js` and `parent-words.js`): the parent area's card, the Home tile, the picker
-  and the make screen (Content decisions). Their IndexedDB database is `quiet-lines-words:<app folder>`, apart
+  and the make screen (Content decisions). `app/js/speak.js` (pure and tested) picks the iPad voice that says a
+  made word; `sayWord` in `app/js/audio.js` says it. Their IndexedDB database is `quiet-lines-words:<app folder>`, apart
   from the photos' so neither needs a schema upgrade for the other: stores `words`, `pictures` and `takes` (empty
   until a word can be recorded).
 - Last one (`app/js/lastone.js`, `app/js/screens/goodnight.js`, `app/js/hold.js` for the parent hold that
@@ -397,10 +398,20 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       with the puzzle's click (the same parent switch) and stays; repeated letters fit either place.
       Anywhere else it stays where dropped, inside the play area. No wrong sound and no mark. A word's loose
       letters are one activity (calm rule 5), like a puzzle's pieces.
-    - The drop that completes the word fills its blocks in softly. Nothing is said: no clip says a family
-      word. The word in the family's own voice, recorded on the iPad, is the planned next step, after a
-      check that the microphone works in the Home Screen app. Start over appears after the first move. With
-      Last one, a finished word leaves only the moon.
+    - The drop that completes the word fills its blocks in softly and says the word once, in the iPad's
+      own voice (below). Start over appears after the first move. With Last one, a finished word is still
+      said, and leaves only the moon.
+    - **The iPad's voice** (asked for on 2026-12-12, "for now", over pre-made clips of set words, which
+      couldn't include the name or a newly typed word, and before recording the family's own voice): no clip
+      can say a word typed on the iPad, so the browser's speech synthesis says it. The voice is the best
+      English one the browser marks as on the device (Premium, then Enhanced, en-US first; `speak.js`), never
+      Apple's novelty or Eloquence voices, and never a remote one, which would send the word (or the name)
+      away and need the network. With none, the word isn't said and there's no speaker. It takes its turn
+      like a clip: a letter tap cuts it, and leaving, Start over and going to the background stop it. It
+      starts only inside the child's lift or click, as iPadOS requires (Codex's plan critique: no timer, no
+      priming). A speaker beside Start over says the word at any time (a bar button rather than the picture,
+      which can be 35 px tall in Split View). The parent area names the voice in use and where to download
+      a better one.
     - **Letters to place** (a parent setting): All (default) or First letter, the rest already in place.
       All is offered only where the places and the loose letters fit at 88 px on this iPad both ways up
       (`placeMode`), so turning never changes it; otherwise that word gets First letter. A turn keeps
@@ -412,7 +423,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     picker if entries remain, else Home, as does `#/make/name` with no name.
   - Not built: harder making (copying from a model, from the picture alone, a spare letter, "Where's
     Mommy?"), and Chinese words (their characters' stroke data isn't vendored). Free spelling from a whole
-    alphabet was set aside: 26 letters break calm rule 5, and the app can't say an arbitrary string.
+    alphabet was set aside: 26 letters break calm rule 5.
 - Last one (asked for on 2026-12-01: the owner's child gets angry when the iPad is taken away). The
   basis is one diary study (Hiniker et al., CHI 2016; parent-rated): endings went easier as a routine
   and when the technology ended things rather than a parent.
@@ -491,6 +502,10 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   the stroke.
 - The Pencil line's pressures (0.25 and 0.5 for a full line) are guesses, untried on the iPad: tested in
   Chromium with emulated Pencil pressure. The parent area's readout is there to tune them.
+- A made word's iPad voice is tested in Chromium with a stand-in for speech synthesis, not on the iPad: how
+  it sounds, which voices a Home Screen app is offered, and whether speech and the app's Web Audio clips
+  and click cut each other off there need a check on the iPad (Safari and the Home Screen app, after
+  going to the background, then a letter tap and a landing click).
 - If a release handover takes over 4 s and a lesson is opened meanwhile, that lesson keeps its old
   code. A clip it hasn't loaded yet may come from the new release (the newer recording of the same
   word, or silence). It reloads cleanly on the next visit to Home.

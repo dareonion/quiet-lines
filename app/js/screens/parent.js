@@ -1,4 +1,4 @@
-import { playSequence, selectedVoice, silence } from '../audio.js';
+import { playSequence, selectedVoice, silence, wordVoice } from '../audio.js';
 import { getSettings, saveSettings } from '../settings.js';
 import { mountParentPhotos } from './parent-photos.js';
 import { mountParentWords } from './parent-words.js';
@@ -56,6 +56,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             </div>
             <p class="voice-note">Words and pictures stay on this iPad. A word's picture still shows
               while your child makes it.</p>
+            <p class="voice-note" data-role="word-voice"></p>
           </section>
           <section class="pcard">
             <h2>Tracing</h2>
@@ -288,6 +289,21 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
   });
   const done = el.querySelector('[data-act="done"]');
   const words = mountParentWords(el.querySelector('[data-role="words"]'));
+  // Which voice says a finished word (audio.js sayWord). The list can fill in late, or change while the
+  // parent is in Settings downloading a voice.
+  const wordVoiceNote = el.querySelector('[data-role="word-voice"]');
+  function noteWordVoice() {
+    const v = wordVoice();
+    wordVoiceNote.textContent = v
+      ? `A finished word, and a tap on the speaker beside Start over, is said in this iPad's own voice: ${v.name}, `
+        + 'the best English voice this browser offers. For a clearer one, download an Enhanced or Premium '
+        + 'English voice in Settings › Accessibility › Spoken Content › Voices.'
+      : "This browser offers no English voice on the device, so finished words aren't said.";
+  }
+  noteWordVoice();
+  const onVisible = () => { if (!document.hidden) noteWordVoice(); };
+  window.speechSynthesis?.addEventListener?.('voiceschanged', noteWordVoice);
+  document.addEventListener('visibilitychange', onVisible);
   // Last one (lastone.js): set it and go straight back to Home, where the child picks.
   const lastBtn = el.querySelector('[data-act="lastone"]');
   // A word change that couldn't be saved stops the next Done (or Last one), which says so; the one after
@@ -310,5 +326,9 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
     busy: (on) => { done.disabled = on; lastBtn.disabled = on; },
   });
   root.append(el);
-  return () => { off(); unPhotos(); words.close(); silence(); };
+  return () => {
+    off(); unPhotos(); words.close(); silence();
+    window.speechSynthesis?.removeEventListener?.('voiceschanged', noteWordVoice);
+    document.removeEventListener('visibilitychange', onVisible);
+  };
 }

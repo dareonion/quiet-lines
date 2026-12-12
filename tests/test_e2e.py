@@ -3438,6 +3438,7 @@ def test_make_word_by_touch_and_turn_with_one_letter_placed(server, page):
 
 
 def test_make_the_name_in_first_mode_and_end_last_one(server, page):
+    page.add_init_script(_SPEECH)
     page.add_init_script("window.__plays = []; window.__clicks = []")
     _home(page, server)
     _open_parent(page)
@@ -3464,8 +3465,10 @@ def test_make_the_name_in_first_mode_and_end_last_one(server, page):
     expect(page.locator('[data-act="restart"]')).to_be_hidden()
     assert page.evaluate("window.__plays") == [["letter.i.en"]]               # the drag said nothing
     page.evaluate("window.__plays = []")
+    expect(page.locator('[data-act="say"]')).to_be_visible()
     _place_letter(page, hand, 0)
     expect(page.locator(".make.last-done")).to_be_visible()
+    assert page.evaluate("window.__spoken") == ["Kiki"]                     # said once, even in Last one
     controls = page.locator(".make button:visible:enabled")
     expect(controls).to_have_count(1)
     expect(controls).to_have_attribute("aria-label", "Goodnight")
@@ -3610,6 +3613,39 @@ def test_done_after_a_word_that_could_not_be_saved_warns_once_then_leaves(server
     expect(page.locator(".parent")).to_have_count(0)          # and the next Done leaves without them
 
 
+def _background_and_back(page):
+    """The app goes into the background and comes back: both properties the app reads, as iPadOS sets them."""
+    page.evaluate("""() => {
+        const set = (hidden) => {
+            Object.defineProperty(document, 'hidden', {value: hidden, configurable: true});
+            Object.defineProperty(document, 'visibilityState', {value: hidden ? 'hidden' : 'visible', configurable: true});
+            document.dispatchEvent(new Event('visibilitychange'));
+        };
+        set(true); set(false); }""")
+
+
+# A stand-in for the device's speech synthesis (Chromium's has no voices here): it keeps what was asked to
+# be said, with which voice, and counts cancels. window.__voices, if set first, replaces its one voice.
+_SPEECH = """(() => {
+    window.__said = []; window.__spoken = []; window.__cancels = 0;
+    class Synth extends EventTarget {
+        constructor() { super(); this.current = null; this.pending = false; }
+        get speaking() { return !!this.current; }
+        getVoices() {
+            return window.__voices ?? [{name: 'Samantha', lang: 'en-US', localService: true, default: true,
+                                         voiceURI: 'com.apple.voice.compact.en-US.Samantha'}];
+        }
+        speak(u) {
+            this.current = u; (window.__utterances ||= []).push(u);
+            window.__said.push({text: u.text, voice: u.voice?.name, lang: u.lang});
+        }
+        cancel() { window.__cancels++; this.current = null; }
+    }
+    Object.defineProperty(window, 'speechSynthesis', {value: new Synth(), configurable: true});
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+})()"""
+
+
 def test_a_letter_held_as_the_app_goes_to_the_background_is_let_go(server, page):
     page.add_init_script("window.__plays = []")
     _home(page, server)
@@ -3624,12 +3660,180 @@ def test_a_letter_held_as_the_app_goes_to_the_background_is_let_go(server, page)
     hand.fingers("touchMove", [(x + 60, y - 40)])
     hand.fingers("touchMove", [(x + 120, y - 80)])
     # iPadOS can drop the lift of a touch that was down when the app went into the background.
-    page.evaluate("""() => { Object.defineProperty(document, 'hidden', {value: true, configurable: true});
-        document.dispatchEvent(new Event('visibilitychange'));
-        Object.defineProperty(document, 'hidden', {value: false, configurable: true}); }""")
+    _background_and_back(page)
     assert page.locator(tile).bounding_box() == start          # the drag went back where it began
     expect(page.locator('[data-act="restart"]')).to_be_hidden() # and it doesn't count as a move
     hand.fingers("touchEnd", [])                               # its late lift does nothing
     assert page.locator(tile).bounding_box() == start
     assert page.evaluate("window.__plays") == []
     _place_letter(page, hand, 0)                               # and the letter can be picked up again
+
+
+@static_host
+def test_a_finished_word_is_said_once_in_the_ipads_own_voice(server, page):
+    page.add_init_script(_SPEECH)
+    page.add_init_script("window.__plays = []; window.__clicks = []")
+    _home(page, server)
+    _open_parent(page)
+    expect(page.locator('[data-role="word-voice"]')).to_contain_text("own voice: Samantha")
+    _add_word_row(page, "Mommy")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    _screen_is(page, "make")
+    page.reload()                                              # nothing is said on arriving or a reload
+    _ready(page)
+    assert page.evaluate("[window.__spoken, window.__said]") == [[], []]
+    hand = _Hand(page)
+    speaker = '[data-act="say"]'
+    expect(page.locator(speaker)).to_be_visible()
+    hand.tap(*_centre(page, speaker))                          # the speaker says the word, at any time
+    assert page.evaluate("window.__said") == [{"text": "Mommy", "voice": "Samantha", "lang": "en-US"}]
+    hand.tap(*_centre(page, '.make-letter[data-index="0"]'))   # a letter's name cuts it short
+    assert page.evaluate("[window.__cancels, window.__plays]") == [1, [["en-jenny/letter.m.en"]]]
+    for index in range(4):
+        _place_letter(page, hand, index)
+    assert page.evaluate("window.__spoken") == ["Mommy"]       # placing a letter says nothing
+    _place_letter(page, hand, 4)
+    expect(page.locator(".make.done")).to_be_visible()
+    assert page.evaluate("window.__spoken") == ["Mommy", "Mommy"]   # the finishing drop, once
+    page.wait_for_function("window.__clicks.length === 5")      # its click still lands
+    _background_and_back(page)                                  # going away stops the word
+    assert page.evaluate("window.__cancels") == 2
+    # Chromium's emulated touch drops every second tap's click on one button, so a click from here on.
+    page.locator(speaker).click()
+    page.locator('[data-act="restart"]').click()               # so does Start over
+    assert page.evaluate("[window.__spoken.length, window.__cancels]") == [3, 3]
+    page.locator(speaker).click()
+    page.locator('[data-act="home"]').click()                  # and leaving
+    _screen_is(page, "home")
+    assert page.evaluate("[window.__spoken.length, window.__cancels]") == [4, 4]
+
+
+def test_with_no_voice_on_the_device_a_word_is_made_in_silence(server, page):
+    page.add_init_script("window.__voices = []")               # as an iPad can report before voiceschanged
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    _open_parent(page)
+    note = page.locator('[data-role="word-voice"]')
+    expect(note).to_contain_text("no English voice on the device")
+    page.evaluate("""() => { window.__voices = [{name: 'Daniel', lang: 'en-GB', localService: true}];
+        speechSynthesis.dispatchEvent(new Event('voiceschanged')); }""")
+    expect(note).to_contain_text("own voice: Daniel")            # the list filled in late
+    page.evaluate("window.__voices = []")
+    page.locator('[data-role="name"]').fill("Bo")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    _screen_is(page, "make")
+    speaker = page.locator('[data-act="say"]')
+    expect(speaker).to_be_hidden()
+    hand = _Hand(page)
+    _place_letter(page, hand, 0)
+    _place_letter(page, hand, 1)
+    expect(page.locator(".make.done")).to_be_visible()
+    assert page.evaluate("[window.__spoken, window.__said]") == [[], []]
+    # Remote voices only (desktop Chrome's): still none, as they would send the word away.
+    page.evaluate("""() => { window.__voices = [{name: 'Google US English', lang: 'en-US', localService: false}];
+        speechSynthesis.dispatchEvent(new Event('voiceschanged')); }""")
+    expect(speaker).to_be_hidden()
+    # A local voice arriving without an event shows the speaker at the next touch.
+    page.evaluate("window.__voices = [{name: 'Daniel', lang: 'en-GB', localService: true}]")
+    hand.tap(*_centre(page, '.make-letter[data-index="0"]'))
+    expect(speaker).to_be_visible()
+    # No speech synthesis at all: no speaker, and finishing says nothing and breaks nothing.
+    page.evaluate("Object.defineProperty(window, 'speechSynthesis', {value: undefined, configurable: true})")
+    page.locator('[data-act="restart"]').click()
+    hand.tap(*_centre(page, '.make-letter[data-index="0"]'))
+    expect(speaker).to_be_hidden()
+    _place_letter(page, hand, 0)
+    _place_letter(page, hand, 1)
+    expect(page.locator(".make.done")).to_be_visible()
+    assert page.evaluate("window.__spoken") == []
+
+
+def _make_name(page, server, name):
+    _home(page, server)
+    page.evaluate(f"localStorage.setItem('toddler.settings.v1', JSON.stringify({{name: '{name}'}}))")
+    page.evaluate("location.hash = '#/make/name'")
+    page.wait_for_selector('.make-letter[data-index="0"]')
+
+
+@static_host
+def test_a_new_word_or_letter_replaces_the_word_being_said(server, page):
+    page.add_init_script(_SPEECH)
+    page.add_init_script(_HOLD_AUDIO)
+    _make_name(page, server, "Bo")
+    speaker = page.locator('[data-act="say"]')
+    speaker.click()
+    speaker.click()                                            # the second replaces the first
+    assert page.evaluate("[window.__spoken, window.__cancels]") == [["Bo", "Bo"], 1]
+    # The first one's late end can't touch the second: its handlers are gone.
+    assert page.evaluate("window.__utterances[0].onend === null && window.__utterances[0].onerror === null")
+    hand = _Hand(page)
+    hand.tap(*_centre(page, '.make-letter[data-index="1"]'))  # a letter's name cuts the word
+    assert page.evaluate("window.__cancels") == 2
+    page.wait_for_function("window.__started.length === 1")
+    # A letter still loading when the word is asked for never starts.
+    page.evaluate("window.__gate = {part: 'letter.b.en'}")
+    hand.tap(*_centre(page, '.make-letter[data-index="0"]'))
+    page.wait_for_function("window.__gate.waiting")
+    speaker.click()
+    page.evaluate("window.__loaded = []; window.__gate.open()")
+    page.wait_for_function("window.__loaded.includes('en-jenny/letter.b.en')")   # its turn has come and gone
+    page.wait_for_timeout(100)
+    assert page.evaluate("window.__started") == ["en-jenny/letter.o.en"]
+    assert page.evaluate("window.__spoken") == ["Bo", "Bo", "Bo"]
+
+
+@static_host
+def test_with_no_voice_a_finished_word_leaves_a_letter_playing(server, page):
+    page.add_init_script("window.__voices = []")
+    page.add_init_script(_SPEECH)
+    page.add_init_script(_HOLD_AUDIO)
+    _make_name(page, server, "Bo")
+    page.evaluate("window.__looping = true")                   # the letter's name keeps playing
+    hand = _Hand(page)
+    hand.tap(*_centre(page, '.make-letter[data-index="0"]'))
+    page.wait_for_function("window.__started.length === 1")
+    _place_letter(page, hand, 0)
+    _place_letter(page, hand, 1)
+    expect(page.locator(".make.done")).to_be_visible()
+    assert page.evaluate("[window.__cut, window.__spoken]") == [[], []]   # nothing to say: nothing cut
+    page.evaluate("window.__release()")
+
+
+def test_the_make_bar_keeps_88_pt_buttons_in_a_narrow_window(server, page):
+    page.add_init_script("window.__voices = []")               # the voice list arrives late, below
+    page.add_init_script(_SPEECH)
+    page.set_viewport_size({"width": 375, "height": 800})
+    _home(page, server)
+    page.evaluate("import('./js/words.js').then(m => m.addWord('Mo'))")
+    _make_name(page, server, "Bo")
+    expect(page.locator('[data-act="back"]')).to_be_visible()
+    # Two letters fit both ways up (the turned window's bar is one row), so both are loose, as set.
+    expect(page.locator(".make-letter.placed")).to_have_count(0)
+    stage = page.locator(".make-stage").bounding_box()
+    page.evaluate("""() => { window.__voices = [{name: 'Daniel', lang: 'en-GB', localService: true}];
+        speechSynthesis.dispatchEvent(new Event('voiceschanged')); }""")
+    expect(page.locator('[data-act="say"]')).to_be_visible()
+    assert page.locator(".make-stage").bounding_box() == stage # the speaker had its room already
+    hand = _Hand(page)
+    x, y = _centre(page, '.make-letter[data-index="0"]')
+    hand.drag([((x, y), (x + 30, y - 40))])                    # a move, not a placing
+    expect(page.locator('[data-act="restart"]')).to_be_visible()
+    assert page.locator(".make-stage").bounding_box() == stage # Start over had its room already
+    for width in (375, 440, 464):                              # the groups never touch
+        page.set_viewport_size({"width": width, "height": 800})
+        page.wait_for_timeout(100)
+        _bar_buttons_apart(page, width)
+
+
+def _bar_buttons_apart(page, width):
+    boxes = [page.locator(f'[data-act="{a}"]').bounding_box() for a in ("home", "back", "say", "restart")]
+    left, right = boxes[1], boxes[2]
+    if abs(left["y"] - right["y"]) < 1:                        # one row: a real gap between Back and the speaker
+        assert right["x"] - (left["x"] + left["width"]) >= 24, boxes
+    for i, a in enumerate(boxes):
+        assert a["width"] >= 88 and a["height"] >= 88 and a["x"] >= 0 and a["x"] + a["width"] <= width, boxes
+        for b in boxes[i + 1:]:
+            assert a["x"] + a["width"] <= b["x"] or b["x"] + b["width"] <= a["x"] \
+                or a["y"] + a["height"] <= b["y"] or b["y"] + b["height"] <= a["y"], boxes

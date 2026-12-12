@@ -23,8 +23,9 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **Words to make:** a parent adds up to 11 words (letters A–Z, up to 10 each), such as Mommy, each with
   a picture from the iPad's Photos if they like. The child picks one (or their name), sees its letters
   faintly where they go, and drags the loose letters into place; a letter dropped anywhere else just
-  stays there. Tapping a letter says its name. A finished word fills in softly. An easier setting leaves
-  only the first letter to place.
+  stays there. Tapping a letter says its name. A finished word fills in softly and is said once in the
+  iPad's own voice (its speech synthesis, on the device; a speaker button says it again). An easier
+  setting leaves only the first letter to place.
 - **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Three pictures with no emoji, an
@@ -101,7 +102,8 @@ or an earlier take that the shipped file matches almost exactly.
 See [voices/CREDITS.md](voices/CREDITS.md). These audio files are not under the code's MIT licence.
 
 To use your own family's voices, self-host it (below) and record the built-in clips listed on its `/record` page
-from a phone or computer. A self-hosted copy plays only your recordings.
+from a phone or computer. A self-hosted copy plays only your recordings of the built-in clips; a finished word to
+make is still said by the iPad's own speech synthesis, as on the hosted copy.
 
 ## Privacy
 
@@ -112,7 +114,8 @@ switches over), and to check for and download updates: when it opens or comes ba
 "Check for an update". Settings stay in the iPad's browser storage. Puzzle photos and the
 pictures of words to make stay there too (as do the words): they are shrunk and saved as new pictures without their camera details (such as
 location), and never uploaded. Add them in the Home Screen app, since a Safari tab keeps a separate
-copy; deleting the app deletes them, and the originals stay in Photos. Nothing about the child is
+copy; deleting the app deletes them, and the originals stay in Photos. A finished word is said by
+the iPad's own speech synthesis, using only a voice the browser marks as on the device. Nothing about the child is
 collected or sent anywhere. GitHub Pages hosts the files and, like any web host, sees
 the requests for them.
 
