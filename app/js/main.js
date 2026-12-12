@@ -26,7 +26,6 @@ import { AREAS } from './areas.js';
 import { installPalmGuard } from './pen.js';
 import { act, installLastOne, lastOne, markScreen } from './lastone.js';
 import { renderGoodnight } from './screens/goodnight.js';
-import { renderName } from './screens/name.js';
 import { nameLetters } from './name.js';
 import { getSettings } from './settings.js';
 
@@ -247,8 +246,9 @@ function route() {
     if (!availableActivities(hasClip).includes(id)) { location.replace('#/play'); return; }
     cleanup = { dots: renderDots, bowl: renderBowl, pond: renderPond, compare: renderCompare }[id](root, args);
   } else if (screen === 'name') {
-    if (!nameLetters(getSettings().name, ctx.catalog).length) { location.replace('#/'); return; }
-    cleanup = renderName(root, args);
+    // The name screen (9 to 13 Dec) is gone: his name is made in Words to make. A saved address goes there.
+    location.replace(nameLetters(getSettings().name, ctx.catalog).length ? '#/make/name' : '#/');
+    return;
   } else if (screen === 'words' || screen === 'make' || screen === 'find') {
     const list = wordList();
     if (!list) waitForWords();

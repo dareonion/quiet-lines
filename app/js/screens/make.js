@@ -109,7 +109,7 @@ export function renderMake(root, { go, word, entries, glyphs, catalog }) {
     if (home) { tile.x = home.x; tile.y = home.y; }
     position(tile.b, { x: tile.x, y: tile.y, w: layout.side, h: layout.side });
     tile.b.classList.toggle('placed', !!home);
-    // A placed letter stays put but still says its name on a tap, as on the name screen; once a word is
+    // A placed letter stays put but still says its name on a tap; once a word is
     // finished during Last one, only the moon is left.
     tile.b.disabled = el.classList.contains('last-done');
     if (home) tile.b.style.zIndex = '1';

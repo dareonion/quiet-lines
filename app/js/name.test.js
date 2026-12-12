@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { cleanName, fitName, letterBox, MAX_NAME, nameLetters, nameRows, wordRange, wordSVG } from './name.js';
+import { cleanName, letterBox, MAX_NAME, nameLetters, nameRows, wordRange, wordSVG } from './name.js';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../content/catalog.json', import.meta.url)));
 const latin = JSON.parse(fs.readFileSync(new URL('../content/glyphs/latin.json', import.meta.url)));
@@ -80,37 +80,6 @@ test('the tile word: each letter starts after the last one ends', () => {
     const left = dx[i] + boxes[i].x0;
     assert.ok(Math.abs(left - prevRight - 9) < 0.05, `${name[i]} starts ${left - prevRight} after ${name[i - 1]}`);
   }
-});
-
-const fitOf = (name, width, height) => {
-  const boxes = [...name].map((ch) => letterBox(ch, glyphs));
-  const H = wordRange(boxes).y1 - wordRange(boxes).y0;
-  const widths = boxes.map((b) => b.x1 - b.x0);
-  const fit = fitName(widths, H, { width, height });
-  // every row, at that letter height, really fits across (narrow letters at 88)
-  for (const row of fit.rows) {
-    const span = row.reduce((s, i) => s + Math.max(88, fit.g * widths[i] / H + 2 * fit.px + 4), 0) + (row.length - 1) * 12;
-    assert.ok(span <= width + 0.01, `${name}: ${span} > ${width}`);
-  }
-  return fit;
-};
-
-test('a name fits its screen: one row while it reads well, else two', () => {
-  // 744 × 1133 held upright, less the screen's padding and bar: about 696 × 930
-  assert.equal(fitOf('Sam', 696, 930).rows.length, 1);
-  assert.ok(fitOf('Sam', 696, 930).g > 200);
-  assert.equal(fitOf('Jonah', 724, 930).rows.length, 1);
-  const william = fitOf('William', 696, 930);         // i and l stay 88 wide: one row would be tiny
-  assert.equal(william.rows.length, 2);
-  assert.ok(william.g >= 110, william.g);
-  assert.equal(fitOf('William', 1132, 650).rows.length, 1);    // landscape: one row
-  const wide = fitOf('MMMMMMWWWWWW', 672, 800);
-  assert.equal(wide.rows.length, 2);
-  assert.deepEqual(wide.rows.map((r) => r.length), [6, 6]);
-  assert.equal(fitOf('Al', 696, 930).rows.length, 1);  // too short to split
-  // Split View, about 459 px wide: more rows rather than letters with no room (6 × 88 is already 528)
-  const narrow = fitOf('MaryjaneRose', 459, 620);
-  assert.ok(narrow.rows.length >= 3 && narrow.g > 30, JSON.stringify(narrow));
 });
 
 test('a copy model uses the supplied rows even for a word over seven letters', () => {

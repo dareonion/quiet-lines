@@ -109,6 +109,9 @@ button {
 .tile:active { transform: scale(0.97); }
 .tile .glyph { font-size: 120px; line-height: 1; color: var(--ink); }
 .tile .area-text { font-size: 72px; font-weight: 600; letter-spacing: 0.02em; }
+/* Home's tiles shrink in a narrow window (Split View, about 120 px): "ABC" and 中文 shrink with them. */
+.home-grid .tile { container-type: inline-size; }
+.home-grid .tile .area-text { font-size: min(72px, 7vw); font-size: min(72px, 34cqi); }   /* vw: Safari before 16 */
 .tile svg { width: 60%; height: 60%; }
 
 /* the parent corner: small and quiet on purpose */
@@ -453,42 +456,18 @@ button {
 
 /* With the optional areas (seven or eight tiles), keep every Home tile clear of the parent corner. */
 .home-grid.many-tiles { padding: 32px; gap: 24px; max-width: 1150px; width: 100%; margin: auto; }
-.home-grid.many-tiles .tile { width: min(21vw, 31vh, 220px); }
+.home-grid.many-tiles .tile { width: max(88px, min(21vw, 31vh, 220px)); }
 @media (orientation: portrait) {
-  .home-grid.many-tiles .tile { width: min(27vw, 22vh, 215px); }
+  .home-grid.many-tiles .tile { width: max(88px, min(27vw, 22vh, 215px)); }
+}
+/* A narrow window (Split View, down to 320 px): the tiles keep 88 pt and the spacing gives way instead,
+   so two columns fit with any number of tiles. */
+@media (max-width: 420px) {
+  .home-grid, .home-grid.many-tiles { gap: 12px; padding: 12px; }
 }
 
-/* ---------- his name: a Home tile, and a screen with a block per letter (name.js) ---------- */
+/* ---------- his name, drawn in the glyphs' strokes (name.js wordSVG): the Words tile and word tiles ---------- */
 .tile svg.name-word { width: 80%; height: auto; max-height: 56%; color: var(--ink); }
-.name-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 16px 24px 40px;
-  min-height: 0;
-  /* --g (the letter height) and --px (a block's side padding) come from name.js fitName, measured */
-  --g: 120px;
-  --px: 24px;
-}
-.name-row { display: flex; justify-content: center; gap: 12px; }
-.name-letter {
-  min-width: var(--tap);
-  height: calc(var(--g) + 48px);
-  min-height: var(--tap);
-  padding: 22px var(--px);
-  border-radius: 28px;
-  background: var(--tile);
-  border: 2px solid var(--tile-edge);
-  box-shadow: var(--shadow);
-  display: grid;
-  place-items: center;
-  transition: background-color 250ms ease-out;
-}
-.name-letter svg { height: var(--g); width: calc(var(--g) * var(--w) / var(--H)); color: var(--ink); }
-.name-letter.speaking { background: var(--paper-deep); }
 .parent .name-input {
   font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; width: min(100%, 320px);
   border: 2px solid var(--tile-edge); background: var(--paper); color: var(--ink);
@@ -642,16 +621,6 @@ button {
 .duck-control svg { width: 38px; fill: none; stroke: var(--ink-soft); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .duck-control .water { stroke: var(--trace); }
 
-/* Three rows, including the short side of a landscape iPad and space around the parent corner. */
-.home-grid.nine-tiles {
-  display: grid; place-content: center;
-  grid-template-columns: repeat(3, max(88px, min(25vmin, 215px)));
-}
-/* A narrow window (Split View): the tiles keep 88 pt and the spacing gives way instead. */
-@media (max-width: 420px) {
-  .home-grid.nine-tiles { gap: 10px; padding: 12px; }
-}
-.home-grid.nine-tiles .tile { width: 100%; }
 .words .picker-body { display: flex; }
 .word-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; }
 .tile.word-tile .name-word { height: 42%; }

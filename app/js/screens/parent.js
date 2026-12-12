@@ -32,9 +32,9 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             <h3>Name</h3>
             <input class="name-input" data-role="name" type="text" autocomplete="off" autocapitalize="words"
               autocorrect="off" spellcheck="false" aria-label="Your child's name">
-            <p class="voice-note">Home shows it as a tile, spelled the way you type it (Sam or SAM). On its
-              screen, tapping a letter says that letter's name. Letters A–Z only, up to ${MAX_NAME}. It stays on
-              this iPad; leave it empty for no tile.</p>
+            <p class="voice-note">Your child builds it in Words to make, spelled the way you type it (Sam or
+              SAM); while it's the only word there, that Home tile shows it. Letters A–Z only, up to ${MAX_NAME}.
+              It stays on this iPad.</p>
             <h3 id="p-lang">Say numbers and shapes in</h3>
             <div class="seg" data-setting="lang" role="group" aria-labelledby="p-lang">
               <button data-value="en">English</button><button data-value="zh">中文</button><button data-value="both">Both</button>

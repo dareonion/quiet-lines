@@ -93,8 +93,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (`app/js/resized.js`), not on the window's resize event. Turning the iPad can fire that event before the
   page has its new size, with none once it settles (2026-11-30: a puzzle turned back to landscape was dealt
   for the portrait height, some pieces out of sight).
-- The child's name (`app/js/name.js`, pure and tested; `app/js/screens/name.js`): the parent area's field, the Home
-  tile and the name screen (Content decisions).
+- The child's name (`app/js/name.js`, pure and tested: cleaning it, its letters, and drawing a word in the glyphs'
+  strokes): the parent area's field; the name is made in Words to make (Content decisions).
 - Words to make stores the words and pictures in `app/js/words.js`. The layout and placement rules in
   `app/js/make.js` and the listening deck in `app/js/find.js` are pure and tested. The screens live in
   `app/js/screens/words.js`, `make.js`, `find.js` and `parent-words.js`. The iPad voice picked by
@@ -361,20 +361,13 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     to 12 (`app/js/name.js`). It's kept in the settings (localStorage), so it stays on the iPad and the name
     itself is never sent anywhere. Like all of this app's storage it's readable by other pages of the same
     web address, and a Safari tab and the Home Screen app each keep their own. Before the offline copy is
-    saved, a tapped letter's clip comes from the site, as every clip does. Empty: no tile.
-  - **Home:** a tile after the others, so their order stays the same (the grid can reflow, as when
-    Puzzles appears), drawing the name in the glyphs' strokes (never a font; 8 letters or more take two
-    lines). Only Words to make comes after it, and a name brings that tile too, so with a name Home has up to 8
-    tiles, 9 with Puzzles.
-  - **Its screen** (`#/name`): a block per letter, on one baseline (capitals scaled by 0.9 onto the
-    lowercase baseline, as tall as an ascender). One row while its letters can be at least 110 px tall,
-    else the taller of one row and two, and more rows only where that leaves letters under 60 px, as in a
-    narrow window such as Split View; a name of under 4 letters keeps one row wherever it fits, else takes
-    the tallest layout (`fitName`, measured: a narrow letter's block
-    is still 88 pt wide; refitted when the iPad turns). A tap says that letter's
-    name and shades its block while it speaks. Letter names only, never sounds: a name's letters often
-    don't make their usual sound. No clip says the whole name (none exists, and the iPad makes none).
-    Nothing finishes here: with Last one, the moon is its end.
+    saved, a tapped letter's clip comes from the site, as every clip does.
+  - **Where it's used:** it's the first entry in Words to make (below), made like any word. From 9 to 13
+    Dec it also had its own Home tile and screen (`#/name`: a block per letter, a tap saying that letter's
+    name). On 13 Dec the owner found that "too simple" (the child already read his name and knew his
+    letters; the tile's real result was that he asked to make "Mommy"), and it was removed: `#/name` now
+    goes to `#/make/name`, or Home with no name. While the name is the only entry, the Words tile shows it
+    in the glyphs' strokes (never a font; 8 letters or more take two lines), so it stays on Home.
 - Words to make (asked for on 2026-12-11: seeing his name tile, the owner's child wanted to make "Mommy";
   the owner asked for a general way for parents to put words in and for the child to build them):
   - **Adding them:** a card in the parent area. Up to 11 words (with the name, one picker page of 12), A–Z
@@ -385,8 +378,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     and stored with the word; it doesn't become a puzzle. Like the photos, words stay on the iPad (their own
     database, Layout), never uploaded or in a release, and a Safari tab and the Home Screen app keep
     separate copies.
-  - **Home:** a last tile (letter blocks), shown once there's a name or a word. With one entry it opens
-    that entry; with more, a picker (`#/words`): the child's name first, then the words in the order added,
+  - **Home:** a last tile, shown once there's a name or a word: the name drawn on it while the name is the
+    only entry (the words read at launch, up to 1.5 s, none added, and no other window's change unread),
+    else letter blocks. Home has up to 8 tiles; in a narrow window (Split View, down to 320 px) they keep
+    88 pt and "ABC" and 中文 shrink with them. With one entry it opens that entry (once the list is current);
+    with more, a picker (`#/words`): the child's name first, then the words in the order added,
     each drawn in the glyphs' strokes with its picture under it, unless "Pictures on word tiles" is set to
     Hide (for once the child reads them; the picture still shows while making the word). A tile tap says
     nothing. An ear button opens Find the word when the parent enables it (below).
@@ -473,7 +469,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     child to pick. The parent gear is only on Home (and the goodnight screen), so mid-activity the parent goes Home first.
   - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle,
     trace or made word hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
-    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, the name, Find the word): the moon is their end.
+    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, Find the word): the moon is their end.
   - **Goodnight:** the moon shows a still crescent on the paper, with no sound and nothing to tap.
     Nothing moves on by itself: the child taps the tile and the moon. Only the parent hold leaves it
     (opening the parent area turns Last one off), or closing the app.
@@ -559,7 +555,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   added in the Home Screen app, and iOS may still clear them when the iPad is short of space
   (`navigator.storage.persist()` is asked for, not relied on).
 - The update hand-over assumes one window (the Home Screen app). With two Safari tabs, a lesson in one
-  can keep old code after Home in the other takes over.
+  can keep old code after Home in the other takes over. Likewise a words picker opened in one tab just as
+  the other adds a word shows the list it had until it's opened again (Home and Find wait for the reread).
 - The release gate trusts the tier that the credentials file declares (`AZURE_SPEECH_TIER`);
   checking it would need Azure's management API. `check_tones.py` doesn't confirm that a reference
   folder is the same voice: it screens, and a listen decides.

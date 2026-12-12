@@ -1,6 +1,7 @@
-// The child's name (asked for on 2026-12-09): a parent types it in the parent area, Home shows it as a
-// tile, and its screen has a block per letter that says the letter's name. Pure (no DOM), so node:test
-// covers it. The name stays on the iPad, in the settings (localStorage); nothing sends it anywhere.
+// The child's name (asked for on 2026-12-09): a parent types it in the parent area, and the child makes it
+// in Words to make. Here: cleaning it, its letters, and drawing a word in the glyphs' strokes (word tiles,
+// the Words tile, a copy model, a made word's blocks). Pure (no DOM), so node:test covers it. The name
+// stays on the iPad, in the settings (localStorage); nothing sends it anywhere.
 
 import { samplePath } from './trace/path.js';
 
@@ -26,7 +27,7 @@ const STROKE = 8.5;          // glyphSVG's stroke width (box * 0.085)
 const CAP_SCALE = 0.9;
 const CAP_DY = 80 - 88 * CAP_SCALE;
 const GAP = 9;               // between letters in a word, in glyph units
-const LINE_GAP = 12;         // between a long name's two lines on the Home tile
+const LINE_GAP = 12;         // between a long word's two lines on a tile
 
 const isCap = (ch) => ch >= 'A' && ch <= 'Z';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -60,7 +61,7 @@ function letterPaths(b, dx, color) {
     '</g>';
 }
 
-/** One SVG of the whole name (the Home tile), letters spaced as a word; a name of 8 or more letters
+/** One SVG of a whole word (a word tile, or the Words tile showing the name), letters spaced as a word; a name of 8 or more letters
  *  takes two lines (nameRows), so it stays readable on a tile. A copy model uses its places' rows. */
 export function wordSVG(name, glyphs, { color = 'currentColor', rows = null } = {}) {
   const boxes = [...cleanName(name)].map((ch) => letterBox(ch, glyphs)).filter(Boolean);
@@ -87,68 +88,18 @@ export function wordSVG(name, glyphs, { color = 'currentColor', rows = null } = 
   return `<svg class="glyph-svg name-word" viewBox="0 ${y0.toFixed(2)} ${width.toFixed(2)} ${height.toFixed(2)}" aria-hidden="true">${paths.join('')}</svg>`;
 }
 
-/** One letter of the name (a block on its screen), on the word's shared top and bottom. */
+/** One letter of a word (a block on the make screen), on the word's shared top and bottom. */
 export function letterSVG(box, range, { color = 'currentColor' } = {}) {
   const w = box.x1 - box.x0;
   return `<svg class="glyph-svg" viewBox="${box.x0.toFixed(2)} ${range.y0.toFixed(2)} ${w.toFixed(2)} ${(range.y1 - range.y0).toFixed(2)}" aria-hidden="true">${letterPaths(box, 0, color)}</svg>`;
 }
 
 /**
- * Lines for the Home tile's word: one for up to 7 letters, else two, the first taking the extra letter.
+ * Lines for a tile's word: one for up to 7 letters, else two, the first taking the extra letter.
  * Returns arrays of indexes.
  */
 export function nameRows(n) {
   if (n <= 7) return [Array.from({ length: n }, (_, i) => i)];
   const first = Math.ceil(n / 2);
   return [Array.from({ length: first }, (_, i) => i), Array.from({ length: n - first }, (_, i) => first + i)];
-}
-
-/**
- * The name screen's blocks: one row, or two for a name that would be small on one, and the letter height
- * `g` (px) that fits `width` × `height`. Each block is its glyph plus padding and border, and at least
- * `min` px wide (calm rule 5), so narrow letters (i, l) count at that width. `widths` are the letters'
- * glyph widths and `H` their shared height, in word units. One row while its letters are at least
- * `comfy` px tall, so a name reads as one word where it can; else two rows; more only where two would
- * leave letters under `floor` px (a narrow window, such as Split View), then whichever is tallest.
- */
-export function fitName(widths, H, { width, height, max = 260, min = 88, gap = 12, rowGap = 20,
-  padX = 24, padXTwo = 18, padY = 22, border = 2, comfy = 110, floor = 60 }) {
-  const n = widths.length;
-  const fitRow = (row, px) => {
-    const span = (g) => row.reduce((s, i) => s + Math.max(min, g * widths[i] / H + 2 * px + 2 * border), 0)
-      + (row.length - 1) * gap;
-    if (span(max) <= width) return max;
-    let lo = 0, hi = max;
-    for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (span(mid) <= width) lo = mid; else hi = mid; }
-    return lo;
-  };
-  const layout = (rows) => {
-    const px = rows.length > 1 ? padXTwo : padX;
-    const tall = (height - (rows.length - 1) * rowGap) / rows.length - 2 * padY - 2 * border;
-    return { rows, px, g: Math.max(0, Math.min(max, tall, ...rows.map((r) => fitRow(r, px)))) };
-  };
-  const split = (r) => {
-    const rows = [];
-    for (let i = 0, k = 0; k < r; k++) {
-      const size = Math.ceil((n - i) / (r - k));
-      rows.push(Array.from({ length: size }, (_, j) => i + j));
-      i += size;
-    }
-    return rows;
-  };
-  const one = layout(split(1));
-  if (n < 4 || one.g >= comfy) return one.g > 0 || n < 2 ? one : tallest(one);
-  const two = layout(split(2));
-  let best = two.g > one.g ? two : one;
-  if (best.g >= floor) return best;
-  return tallest(best);
-
-  function tallest(start) {
-    let best = start;
-    for (let r = 2; r <= n; r++) {
-      const fit = layout(split(r));
-      if (fit.g > best.g) best = fit;
-    }
-    return best;
-  }
 }

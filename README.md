@@ -10,16 +10,15 @@ Home screen's corner shows ✓, it works with no connection at all.
 
 ## What it is like
 
-- **Up to nine areas:** Draw, Shapes, 123, Number play, ABC, 中文, Puzzles (once a parent adds a
-  photo), the child's name (once a parent types it) and Words to make (once there is a name or a word).
+- **Up to eight areas:** Draw, Shapes, 123, Number play, ABC, 中文, Puzzles (once a parent adds a
+  photo) and Words to make (once there is a name or a word; with only the name, its tile shows it).
   Each screen offers at most twelve big choices.
 - **Item cards:** every item has a card. Tapping the glyph says its name, and tapping the picture
   says its word. Letter cards show both cases ("Aa") and up to five pictures of words that start
   with the letter (X's end with its sound: box, socks). A consonant's letter says its name and then its
   sound ("B… b"); a vowel says its name.
-- **Your child's name:** typed in the parent area (letters A–Z, up to 12), it becomes a tile on Home.
-  Its screen shows the name a letter at a time; tapping a letter says that letter's name. The name stays
-  on the iPad.
+- **Your child's name:** typed in the parent area (letters A–Z, up to 12), it is the first word in
+  Words to make, built like the others. The name stays on the iPad.
 - **Words to make:** a parent adds up to 11 words (letters A–Z, up to 10 each), such as Mommy, each with
   a picture from the iPad's Photos if they like. The child picks one (or their name), sees its letters
   faintly where they go, and drags the loose letters into place; a letter dropped anywhere else just
