@@ -501,7 +501,10 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   (Jenny and HsiaoChen, the owner's choice): the other four packs list them as `skip` in
   `recipes.json`, so they play in the default voice. They were released unheard, also the owner's
   choice that day (`--direct … --unheard`: each note says "approved unheard", and README and
-  CREDITS say so). Which has more?'s 12 clips (2026-12-10) and 21–40's 120 (2026-12-11; approved after the owner's listening page, `--direct`) are default-voice only the same way. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
+  CREDITS say so). Which has more?'s 12 clips (2026-12-10) and 21–40's 120 (2026-12-11; approved after the owner's listening page, `--direct`) are default-voice only the same way. On 2026-12-12, after the owner heard the 中文 voice switch to
+  HsiaoChen at 11, all 131 of these 中文 clips (11–40 and Number play) were made in YunJhe and Yunfan
+  HD too (one take each; their skips removed; approved after the owner's listening page, `--direct`):
+  only Guy and Andrew still skip them. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
   cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
   and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said

@@ -212,7 +212,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
       row.append(button);
     }
     // A voice without some words (YunJhe) plays those in the default voice: say which. The number
-    // work (11–40 and Number play, made in the default voices only) is named as one thing.
+    // work (11–40 and Number play, which Guy and Andrew lack) is named as one thing.
     const [defaultId, defaultPack] = packs[0];
     const numberWork = (clip) => /^(teen|bowl|pond|ducks|more)\./.test(clip) || /^(num|count)\.(1[1-9]|[23][0-9]|40)\./.test(clip);
     const gaps = packs.slice(1).map(([id, pack]) => {

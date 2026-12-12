@@ -100,13 +100,14 @@ or an earlier take that the shipped file matches almost exactly.
 - **Taiwan Mandarin:** HsiaoChen (the default), Yunfan or YunJhe. YunJhe can't say three of the words
   (一, 魚, 人) cleanly on their own, so those play in HsiaoChen's voice (the parent screen says so).
   Yunfan is an HD voice, which says a clip differently each time it is made. For one-syllable clips
-  (the numbers, the characters and 線), the kept take passed a pitch check of its tone, then a
+  (the numbers to 10, the characters and 線), the kept take passed a pitch check of its tone, then a
   listen; longer words and phrases had the listen only.
-- The clips added for the numbers 11–40 and Number play are in the two default voices only, for
-  now: with another voice chosen, those clips play in Jenny's or HsiaoChen's voice (the parent
-  screen says so). The 130 for 11–20 and Number play, added on 29 November 2026, were released
-  without anyone listening to them first, by the owner's choice; their approval notes say so. The
-  120 for 21–40 (11 December 2026) were approved after a listen.
+- The clips added for the numbers 11–40 and Number play are in every 中文 voice, and in Jenny's
+  only for English: with Guy or Andrew chosen, those clips play in Jenny's voice (the parent screen
+  says so). The 130 for 11–20 and Number play, added to Jenny and HsiaoChen on 29 November 2026, were
+  released without anyone listening to them first, by the owner's choice; their approval notes say so.
+  The 120 for 21–40 (11 December 2026), and YunJhe's and Yunfan's 131 each (12 December 2026, one take
+  each), were approved after a listen.
 
 See [voices/CREDITS.md](voices/CREDITS.md). These audio files are not under the code's MIT licence.
 

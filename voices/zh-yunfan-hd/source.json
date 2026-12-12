@@ -1,4 +1,234 @@
 {
+ "bowl.ask.1.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.409,
+  "generated_at": "2026-12-11T15:46:01+00:00",
+  "sha256": "56c491a6bb0197f313837ec679a587e85107fc57918e9a38359b221db880fc7d",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊一顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊一顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.10.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.507,
+  "generated_at": "2026-12-11T15:46:03+00:00",
+  "sha256": "e42b4af9accbaacc14d305d20f2ce0328276678c9cd95b9485cdc1a672bf91a7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊十顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊十顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.2.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.477,
+  "generated_at": "2026-12-11T15:46:05+00:00",
+  "sha256": "d2c4e24c094b49d01c46c9e8dde4c3ad53420a9eaee3b6e09818edd0e1717d12",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊兩顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊兩顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.3.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.587,
+  "generated_at": "2026-12-11T15:46:07+00:00",
+  "sha256": "a6683670a98a52a1ff88e5ec34a7aff5382ceff563ac664166bbb865c8980b34",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊三顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊三顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.4.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.463,
+  "generated_at": "2026-12-11T15:46:10+00:00",
+  "sha256": "8906458737da0ba8c7a19ab327f777c414b753730ebfcba8fe679a47c7dc60ef",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊四顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊四顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.5.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.371,
+  "generated_at": "2026-12-11T15:46:12+00:00",
+  "sha256": "7bcf54635f302d93eb7c288277370ed2c3317125ab9e7d369b9e8a5e0d436aef",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊五顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊五顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.6.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.644,
+  "generated_at": "2026-12-11T15:46:14+00:00",
+  "sha256": "d74f8548464da97b975e45ed7fa52346e122ef56178a59ddac94de20ba047ed1",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊六顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊六顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.7.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.282,
+  "generated_at": "2026-12-11T15:46:16+00:00",
+  "sha256": "be375814a49e4fd81be7b29b5590398f3920159bf4f9c05f9268be502713af6f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊七顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊七顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.8.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.305,
+  "generated_at": "2026-12-11T15:46:19+00:00",
+  "sha256": "bbad4f4da63707ec5b10362fdd2e28e0ecf146e75a07f8c55ab7a5e81ce24f19",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊八顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊八顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.ask.9.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.576,
+  "generated_at": "2026-12-11T15:46:21+00:00",
+  "sha256": "46bd3bc0b4f1322533d46d9a01ac17cdc31d1f7b9d91043a07bffd76c96a2f27",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>可以給小熊九顆草莓嗎？</prosody></lang></voice></speak>",
+  "text": "可以給小熊九顆草莓嗎？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.0.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.745,
+  "generated_at": "2026-12-11T15:46:23+00:00",
+  "sha256": "f79429ad9bd8ad2781b3d8b6fb4066d228b7e0ce0f32608c45b325f4f9e2c0c4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊沒有草莓。</prosody></lang></voice></speak>",
+  "text": "小熊沒有草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.1.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.72,
+  "generated_at": "2026-12-11T15:46:26+00:00",
+  "sha256": "6f5a1e9a6be8303623d98c693b7ab80c19c9708247c1c293b9afc7a10f8fa57a",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有一顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有一顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.10.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.002,
+  "generated_at": "2026-12-11T15:46:29+00:00",
+  "sha256": "4f184ca5ab2377923fbe58461ef938c44167a6f7566b81031dee42ff8ceef83c",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有十顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有十顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.11.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.948,
+  "generated_at": "2026-12-11T15:46:30+00:00",
+  "sha256": "d109c08842eee7e6daf717176f781e8917523c885a7d4e177dc6082ae367bb69",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有十一顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有十一顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.12.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.138,
+  "generated_at": "2026-12-11T15:46:32+00:00",
+  "sha256": "56ee82b27fefce71e9aea3b5500338b9c16f23f03b274034ce4bc02f6050a8b4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有十二顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有十二顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.2.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.823,
+  "generated_at": "2026-12-11T15:46:34+00:00",
+  "sha256": "ae632f33feaee73a3160edb87619ef7bf36e10061acb3334e95412aad8ec15b2",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有兩顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有兩顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.3.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.787,
+  "generated_at": "2026-12-11T15:46:36+00:00",
+  "sha256": "23c399ad7235a6c3d2f39faa012f761039fea69c391c781e7b8484293e5683d1",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有三顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有三顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.4.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.029,
+  "generated_at": "2026-12-11T15:46:39+00:00",
+  "sha256": "41c8eccc0550f9dce8be2b95818b705f428c1ae676da5c730d71e6b07b2f75d2",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有四顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有四顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.5.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.743,
+  "generated_at": "2026-12-11T15:46:42+00:00",
+  "sha256": "5f1afbaeb2eaf95c7ffdc8d849eeed0215ec9d46c6bc95c61e839a0dcdb06ed5",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有五顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有五顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.6.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.013,
+  "generated_at": "2026-12-11T15:46:44+00:00",
+  "sha256": "491e16e78b00f8c40e5a50d9ae2eb7582588f4f3fbc578d5dc1ac1cff1401e50",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有六顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有六顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.7.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.084,
+  "generated_at": "2026-12-11T15:46:46+00:00",
+  "sha256": "a17b2713b11baebfbba20f78d3e1cf1715dad9a744f56b695166ad3aa116123d",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有七顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有七顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.8.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.909,
+  "generated_at": "2026-12-11T15:46:48+00:00",
+  "sha256": "4cca88de3e6c6ddf84fac7ca48a419d8579e2b940505a99587da68e6216c4a39",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有八顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有八顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bowl.has.9.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.956,
+  "generated_at": "2026-12-11T15:46:50+00:00",
+  "sha256": "d6439ef356688cfd79b8f33b83a94f888c43214fc08681faef205f0e1c3933c5",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>小熊有九顆草莓。</prosody></lang></voice></speak>",
+  "text": "小熊有九顆草莓。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "char.da4.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.408,
@@ -250,6 +480,96 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "count.11.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.335,
+  "generated_at": "2026-12-11T15:46:52+00:00",
+  "sha256": "f29f3883add0e596d4a4e16fa36d1e1ef280da40e8069130256eea9269de1184",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十一隻瓢蟲</prosody></lang></voice></speak>",
+  "text": "十一隻瓢蟲",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.12.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.913,
+  "generated_at": "2026-12-11T15:46:54+00:00",
+  "sha256": "4ac78922059808370cad0019e6471654e5ec68d99f16bff442de80710b31490a",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十二朵花</prosody></lang></voice></speak>",
+  "text": "十二朵花",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.13.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.351,
+  "generated_at": "2026-12-11T15:46:57+00:00",
+  "sha256": "3cc656ebd4e29a19706663b7eb140e3fb4957d0513d1cd40218fdfcc16a394b1",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十三隻青蛙</prosody></lang></voice></speak>",
+  "text": "十三隻青蛙",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.14.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.421,
+  "generated_at": "2026-12-11T15:46:59+00:00",
+  "sha256": "d4af7a0ee7964fbdb5507bc14c38e970671c9428295a2e00dff52ee7d16bcd07",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十四片餅乾</prosody></lang></voice></speak>",
+  "text": "十四片餅乾",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.15.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.431,
+  "generated_at": "2026-12-11T15:47:00+00:00",
+  "sha256": "b3ebc3e6175ca24b563ec6d252ff045d6e2de82131c52bfeff13b152d90d2520",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十五隻蜜蜂</prosody></lang></voice></speak>",
+  "text": "十五隻蜜蜂",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.16.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.997,
+  "generated_at": "2026-12-11T15:47:02+00:00",
+  "sha256": "cfb65a531822d0a20505abd2abed2acc170bd36eb3e80053422612fea23a275b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十六顆蛋</prosody></lang></voice></speak>",
+  "text": "十六顆蛋",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.17.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.415,
+  "generated_at": "2026-12-11T15:47:04+00:00",
+  "sha256": "a37ba0756b34c583891ae5c5de87fce62aef2f64382db7909048dc47c749370b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十七隻企鵝</prosody></lang></voice></speak>",
+  "text": "十七隻企鵝",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.18.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.308,
+  "generated_at": "2026-12-11T15:47:06+00:00",
+  "sha256": "5c95f7502d198eaf43c0a55b5a37ec538898706910fd3169fd65c425500130fd",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十八顆星星</prosody></lang></voice></speak>",
+  "text": "十八顆星星",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.19.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.345,
+  "generated_at": "2026-12-11T15:47:09+00:00",
+  "sha256": "044abf27790d375f8a8f4a941d60e79c99cb1b59dd15713d6bb8750a8134af6d",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十九隻蝴蝶</prosody></lang></voice></speak>",
+  "text": "十九隻蝴蝶",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "count.2.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 1.013,
@@ -257,6 +577,106 @@
   "sha256": "8329fbeacb4980e3b439f033c6d7e70ed2b49b5ca4df5fa9f453bcd2103949e0",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>兩條魚</prosody></lang></voice></speak>",
   "text": "兩條魚",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.20.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.306,
+  "generated_at": "2026-12-11T15:47:11+00:00",
+  "sha256": "412b8aba44a80037574a06cbbf5fd746df873350c15cabcdb76e6a2e07dab699",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十隻小雞</prosody></lang></voice></speak>",
+  "text": "二十隻小雞",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.21.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.467,
+  "generated_at": "2026-12-11T15:47:14+00:00",
+  "sha256": "950fe04c454622dbdf907866866525bdc4f56d17a9d9b3cf94707b77dc18f76d",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十一輛汽車</prosody></lang></voice></speak>",
+  "text": "二十一輛汽車",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.22.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.35,
+  "generated_at": "2026-12-11T15:47:16+00:00",
+  "sha256": "6f6f0902418abcd66730fe44b14aa79f0b668e658288192e11bdd36b2f0b58fb",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十二隻蝸牛</prosody></lang></voice></speak>",
+  "text": "二十二隻蝸牛",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.23.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.353,
+  "generated_at": "2026-12-11T15:47:18+00:00",
+  "sha256": "1e2a81f6e8bae9fb990c493bf49a8999a6fde61ace3ccca283468d2c2729469c",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十三顆鳳梨</prosody></lang></voice></speak>",
+  "text": "二十三顆鳳梨",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.24.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.169,
+  "generated_at": "2026-12-11T15:47:20+00:00",
+  "sha256": "31c5e1d2a029be254aedcd8a811c4bd89f957bd7ba11299b20a1f260d497992a",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十四隻豬</prosody></lang></voice></speak>",
+  "text": "二十四隻豬",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.25.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.126,
+  "generated_at": "2026-12-11T15:47:22+00:00",
+  "sha256": "af41f4c8e78b7bed1225133c1285ef099930a3287ccd2a421bcf4e53e9e728a1",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十五棵樹</prosody></lang></voice></speak>",
+  "text": "二十五棵樹",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.26.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.406,
+  "generated_at": "2026-12-11T15:47:24+00:00",
+  "sha256": "4502d25a7747a28da1a3810cab51a6ed1eaaa76e9148d04db11b195b0dfe9c16",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十六隻螃蟹</prosody></lang></voice></speak>",
+  "text": "二十六隻螃蟹",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.27.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.244,
+  "generated_at": "2026-12-11T15:47:26+00:00",
+  "sha256": "ec64ecc58209d7b1016509876217b6bb9149bcf93684dc0f3cf17212488b97c7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十七顆球</prosody></lang></voice></speak>",
+  "text": "二十七顆球",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.28.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.149,
+  "generated_at": "2026-12-11T15:47:28+00:00",
+  "sha256": "d83332970c9114b636fd3831bb3731ebde04174a8ce9aa6d37e9e9d98d2e2453",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十八隻貓</prosody></lang></voice></speak>",
+  "text": "二十八隻貓",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.29.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.917,
+  "generated_at": "2026-12-11T15:47:31+00:00",
+  "sha256": "10e66ce9be7d70c16a136b4e7a4fdccce9852adf693dc91d8c4ae0440ab19f69",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十九個甜甜圈</prosody></lang></voice></speak>",
+  "text": "二十九個甜甜圈",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -270,6 +690,106 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "count.30.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.459,
+  "generated_at": "2026-12-11T15:47:33+00:00",
+  "sha256": "05d652b5bdf85d876edda3b9c2d2d8970167724d2e3e6635fcfe85cc02f172ce",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十隻章魚</prosody></lang></voice></speak>",
+  "text": "三十隻章魚",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.31.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.553,
+  "generated_at": "2026-12-11T15:47:35+00:00",
+  "sha256": "00dfc292c56c911c5410fd1691bc4b65d9798abf688c52ad357300f46eb4c312",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十一輛公車</prosody></lang></voice></speak>",
+  "text": "三十一輛公車",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.32.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.264,
+  "generated_at": "2026-12-11T15:47:37+00:00",
+  "sha256": "590a95f777485a244d2ea060e69b5d7dfbc9711d35aaf1866b74424c5512f26f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十二隻狗</prosody></lang></voice></speak>",
+  "text": "三十二隻狗",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.33.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.667,
+  "generated_at": "2026-12-11T15:47:40+00:00",
+  "sha256": "adb5118758514cfefeccd5c0fdcc43785216e3f390ae624f10e3f9d01b209722",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十三顆番茄</prosody></lang></voice></speak>",
+  "text": "三十三顆番茄",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.34.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.502,
+  "generated_at": "2026-12-11T15:47:42+00:00",
+  "sha256": "e59feb2a788ebcdfe27a5cd923ddda61476734697f5d74db9b92811c4979f8a9",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十四艘船</prosody></lang></voice></speak>",
+  "text": "三十四艘船",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.35.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.655,
+  "generated_at": "2026-12-11T15:47:44+00:00",
+  "sha256": "bd6c16343e9df5911cd1ca4707aaba9964870f17b4971d81c28a0f8219b2c147",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十五隻老鼠</prosody></lang></voice></speak>",
+  "text": "三十五隻老鼠",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.36.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.047,
+  "generated_at": "2026-12-11T15:47:46+00:00",
+  "sha256": "4fe155c686696187ba2dfbe00addcdd5ca43b70991b0274b77649baf0dbc1026",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十六朵向日葵</prosody></lang></voice></speak>",
+  "text": "三十六朵向日葵",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.37.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.786,
+  "generated_at": "2026-12-11T15:47:49+00:00",
+  "sha256": "0e0a5f542d3504e3c45a8e5c3d9860a838fbe016b1ebbb26c36b77607cc57237",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十七隻貓頭鷹</prosody></lang></voice></speak>",
+  "text": "三十七隻貓頭鷹",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.38.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.641,
+  "generated_at": "2026-12-11T15:47:51+00:00",
+  "sha256": "aa8d67675a209d4457e6f21801c35574eae9c4de2ef4e3afb0fbdb0b7abffb7c",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十八顆草莓</prosody></lang></voice></speak>",
+  "text": "三十八顆草莓",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.39.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.984,
+  "generated_at": "2026-12-11T15:47:53+00:00",
+  "sha256": "0bf2797e0a57873a84e6845f67581f28a2fe3fa80c39ff9ffffb0091e7dd1ce1",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十九隻長頸鹿</prosody></lang></voice></speak>",
+  "text": "三十九隻長頸鹿",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "count.4.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 1.324,
@@ -277,6 +797,16 @@
   "sha256": "760ff037e26fb3da363cdf5cb4e872025be9f99aebdf37eaf808c6331dc1f2d5",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>四顆梨子</prosody></lang></voice></speak>",
   "text": "四顆梨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "count.40.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.361,
+  "generated_at": "2026-12-11T15:47:55+00:00",
+  "sha256": "b3102372efa58f9a9febc27797c6076352e34488ed9b202d105727689ff012a7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>四十片葉子</prosody></lang></voice></speak>",
+  "text": "四十片葉子",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -330,6 +860,166 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "ducks.0.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.086,
+  "generated_at": "2026-12-11T15:47:57+00:00",
+  "sha256": "7ae2ef8b980f85c597fbc5cc9287ca9ceeaaafe058d1185a04d76e00de1d01f6",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>沒有鴨子</prosody></lang></voice></speak>",
+  "text": "沒有鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.1.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.969,
+  "generated_at": "2026-12-11T15:47:59+00:00",
+  "sha256": "4c525455452d58ec9e333cf54fd48db2c4ecda8da2b1b2be254a7cb60e17cf09",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>一隻鴨子</prosody></lang></voice></speak>",
+  "text": "一隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.10.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.082,
+  "generated_at": "2026-12-11T15:48:01+00:00",
+  "sha256": "ef5d39b4a6c4414752e170c2781284311f7760f140b9d315a0d694cf4633edad",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十隻鴨子</prosody></lang></voice></speak>",
+  "text": "十隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.2.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.201,
+  "generated_at": "2026-12-11T15:48:02+00:00",
+  "sha256": "551b132954c71c2337e7831d8ecb6c3a951cea67010e3b26be4309a5052b2b2f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>兩隻鴨子</prosody></lang></voice></speak>",
+  "text": "兩隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.4.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.235,
+  "generated_at": "2026-12-11T15:48:04+00:00",
+  "sha256": "08d801c37710012b683665ae7be617734ddc6998950cb83a988b292bf7921fed",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>四隻鴨子</prosody></lang></voice></speak>",
+  "text": "四隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.5.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.063,
+  "generated_at": "2026-12-11T15:48:06+00:00",
+  "sha256": "2516418b8e12b9117af6de350fd8c5464a74a405dd10b8fc0910233e65425d7f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>五隻鴨子</prosody></lang></voice></speak>",
+  "text": "五隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.6.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.173,
+  "generated_at": "2026-12-11T15:48:09+00:00",
+  "sha256": "65dce975d400f6b4118b7dc32a2d4fdc90dd4f119450ede86045751c4ad18a63",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六隻鴨子</prosody></lang></voice></speak>",
+  "text": "六隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.7.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.241,
+  "generated_at": "2026-12-11T15:48:11+00:00",
+  "sha256": "82323c01eb294856f24d7a3a735be71c7c88d76b28b58dde690ccb2cada7cdc4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>七隻鴨子</prosody></lang></voice></speak>",
+  "text": "七隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.8.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.228,
+  "generated_at": "2026-12-11T15:48:13+00:00",
+  "sha256": "1bb0cf902a69f340aadc1b6672cbb6168ed1c1751b6cd022bf3371a7b0be5141",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>八隻鴨子</prosody></lang></voice></speak>",
+  "text": "八隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "ducks.9.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.027,
+  "generated_at": "2026-12-11T15:48:14+00:00",
+  "sha256": "ed979a8b80c0bf41ad7523d837761ba5249a8fa11faad87ce8c93ac4fcd3b48e",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>九隻鴨子</prosody></lang></voice></speak>",
+  "text": "九隻鴨子",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "more.ask.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.386,
+  "generated_at": "2026-12-11T15:48:16+00:00",
+  "sha256": "fb2c2f001eb916eac487c6b8141a85f71a1f063f66073a65110fbc87535a22ca",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一排比較多？</prosody></lang></voice></speak>",
+  "text": "哪一排比較多？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "more.is.2.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.262,
+  "generated_at": "2026-12-11T15:48:18+00:00",
+  "sha256": "b562d9e9909d8e9b3d76a980e249a72f3caf30e670aa7b758ba06276312b22fd",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>兩個比較多。</prosody></lang></voice></speak>",
+  "text": "兩個比較多。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "more.is.3.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.242,
+  "generated_at": "2026-12-11T15:48:20+00:00",
+  "sha256": "0b70fce8f82c990805774be1d18fc4a516e63cb6908a44a7be6a36e316188446",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三個比較多。</prosody></lang></voice></speak>",
+  "text": "三個比較多。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "more.is.4.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.38,
+  "generated_at": "2026-12-11T15:48:22+00:00",
+  "sha256": "8888908c597efc74179c8a86026e419e039d4469fcb97dd09a8059bec52b7d25",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>四個比較多。</prosody></lang></voice></speak>",
+  "text": "四個比較多。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "more.is.5.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.081,
+  "generated_at": "2026-12-11T15:48:24+00:00",
+  "sha256": "84884fe28bd002d1aa967cf94090ae9ae630c55f2d28bfdf88d9e6ca098a9ad3",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>五個比較多。</prosody></lang></voice></speak>",
+  "text": "五個比較多。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "more.is.6.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.202,
+  "generated_at": "2026-12-11T15:48:27+00:00",
+  "sha256": "a45339e1eb5b21aa16019794b890f00a48bf2bef936fc223386b20ffd2f4347d",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六個比較多。</prosody></lang></voice></speak>",
+  "text": "六個比較多。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "num.0.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.662,
@@ -363,6 +1053,96 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "num.11.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.753,
+  "generated_at": "2026-12-11T15:48:29+00:00",
+  "sha256": "98bbf8eec5606eeaec48c40e10ec9ecb3b27215d7671fa90efe8472f96f18d48",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十一</prosody></lang></voice></speak>",
+  "text": "十一",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.12.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.647,
+  "generated_at": "2026-12-11T15:48:30+00:00",
+  "sha256": "f6294723fd47f0dd7f30c46cd463e857f573e275ede7094f6f0be81e87675444",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十二</prosody></lang></voice></speak>",
+  "text": "十二",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.13.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.714,
+  "generated_at": "2026-12-11T15:48:31+00:00",
+  "sha256": "b7e3a903ab455130aa8bf2f7ae666b64b88eebfebebcf6363efee8cb69016656",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十三</prosody></lang></voice></speak>",
+  "text": "十三",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.14.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.734,
+  "generated_at": "2026-12-11T15:48:33+00:00",
+  "sha256": "7516b3816537159236326a722896e3d94ee7d9702b16c762c16682911178d296",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十四</prosody></lang></voice></speak>",
+  "text": "十四",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.15.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.064,
+  "generated_at": "2026-12-11T15:48:35+00:00",
+  "sha256": "e7a5156a0656f7938cb37b5b16878f0d954d9df9c45cf4eb58db562d99c153cd",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十五</prosody></lang></voice></speak>",
+  "text": "十五",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.16.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.517,
+  "generated_at": "2026-12-11T15:48:37+00:00",
+  "sha256": "40ed1c22ffcfd1523f17ffceaeec9ac8894d6537a9883da89b5c1dac891be5ca",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十六</prosody></lang></voice></speak>",
+  "text": "十六",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.17.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.718,
+  "generated_at": "2026-12-11T15:48:39+00:00",
+  "sha256": "5c6f1a7a1806fb32051c606d3429cf5e4a4aa98bde1bd1ae7bd851a0d2fd17ca",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十七</prosody></lang></voice></speak>",
+  "text": "十七",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.18.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.75,
+  "generated_at": "2026-12-11T15:48:40+00:00",
+  "sha256": "5d96a4051a68f92e7b477b1d0198cb57beea0c199cc43d29c12ae7c659408a28",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十八</prosody></lang></voice></speak>",
+  "text": "十八",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.19.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.846,
+  "generated_at": "2026-12-11T15:48:42+00:00",
+  "sha256": "c639fab7c6a6065764e1675a01083b6e09a5e4a2dad868fdd6322a8ae0dfef63",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十九</prosody></lang></voice></speak>",
+  "text": "十九",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "num.2.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.402,
@@ -371,6 +1151,106 @@
   "sha256": "422ce903045e75f81d07f9505788ce15113a857f1bc7d69916c3955bc74f9dc7",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二</prosody></lang></voice></speak>",
   "text": "二",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.20.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.753,
+  "generated_at": "2026-12-11T15:48:44+00:00",
+  "sha256": "902815093102638e21a0912dfa739bef2f9d0de004d9fe68cab9ce27eb290e2b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十</prosody></lang></voice></speak>",
+  "text": "二十",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.21.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.726,
+  "generated_at": "2026-12-11T15:48:45+00:00",
+  "sha256": "5f793f4cc98336ea3687a57f68b3737cd478a4d97ea1c536a4694e6302b194b9",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十一</prosody></lang></voice></speak>",
+  "text": "二十一",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.22.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.689,
+  "generated_at": "2026-12-11T15:48:47+00:00",
+  "sha256": "b36319213c00d47f64a4412fd9d03783634cee6392f91c70a28355f26553566f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十二</prosody></lang></voice></speak>",
+  "text": "二十二",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.23.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.712,
+  "generated_at": "2026-12-11T15:48:49+00:00",
+  "sha256": "eb41f6dbfa522b0c66fc08e82837cecc49079b86482104b7154111e4c6269433",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十三</prosody></lang></voice></speak>",
+  "text": "二十三",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.24.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.732,
+  "generated_at": "2026-12-11T15:48:50+00:00",
+  "sha256": "e28947b8d8eb438ec085938d922b812cb32dca5d4b643bbed0c2d6a3645007a4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十四</prosody></lang></voice></speak>",
+  "text": "二十四",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.25.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.775,
+  "generated_at": "2026-12-11T15:48:53+00:00",
+  "sha256": "2e10be9a6830e0cbc565e1c12b294a12ce65ef51f2b7c1542ec6a5b42bf192c4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十五</prosody></lang></voice></speak>",
+  "text": "二十五",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.26.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.597,
+  "generated_at": "2026-12-11T15:48:55+00:00",
+  "sha256": "f97ecbd294c0fdf100da8b8a06f1257859b006c980981e58eb40cd3222a63c0d",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十六</prosody></lang></voice></speak>",
+  "text": "二十六",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.27.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.804,
+  "generated_at": "2026-12-11T15:48:57+00:00",
+  "sha256": "89797ee7a4f26adbed5dbed916e7ca2f68a12d3aa0f662aba1fee9ee780b8cc4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十七</prosody></lang></voice></speak>",
+  "text": "二十七",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.28.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.669,
+  "generated_at": "2026-12-11T15:48:59+00:00",
+  "sha256": "0530311f6eaae68d5bb013ed2ccb9483a9ddbbd2742f9f5f125ef09a9a20334b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十八</prosody></lang></voice></speak>",
+  "text": "二十八",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.29.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.697,
+  "generated_at": "2026-12-11T15:49:00+00:00",
+  "sha256": "210cb8f3031379aa475a15369a6f6804c777fa6de8b7ef963dc2d8be423aa05c",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十九</prosody></lang></voice></speak>",
+  "text": "二十九",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -385,6 +1265,106 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "num.30.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.921,
+  "generated_at": "2026-12-11T15:49:02+00:00",
+  "sha256": "b23d37e3e7873f8f5d49f5c52c83e07ef4863af29029bba2910f607b7f2f4dc7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十</prosody></lang></voice></speak>",
+  "text": "三十",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.31.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.812,
+  "generated_at": "2026-12-11T15:49:03+00:00",
+  "sha256": "fd804a7e43f3522e49d82b060345b2860967e0acf511442a8186b037f333721e",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十一</prosody></lang></voice></speak>",
+  "text": "三十一",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.32.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.32,
+  "generated_at": "2026-12-11T15:49:05+00:00",
+  "sha256": "3f28b8689a944cbec2b2b3a8df6aebc54d533bfdc8a0ef48872926dd35a29996",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十二</prosody></lang></voice></speak>",
+  "text": "三十二",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.33.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.886,
+  "generated_at": "2026-12-11T15:49:08+00:00",
+  "sha256": "eacd63d288043bb4dbab248e7767a961d6116d7b46de00635c0bcfbce93b2752",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十三</prosody></lang></voice></speak>",
+  "text": "三十三",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.34.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.771,
+  "generated_at": "2026-12-11T15:49:10+00:00",
+  "sha256": "4e94b716d6f5c8209818e77ed5b18ee410ef423eea2590654174398140f42ab1",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十四</prosody></lang></voice></speak>",
+  "text": "三十四",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.35.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.914,
+  "generated_at": "2026-12-11T15:49:12+00:00",
+  "sha256": "bc6fed8c83109b0ed2788da7c973da99d1c2fae4c003464d473255c85405e897",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十五</prosody></lang></voice></speak>",
+  "text": "三十五",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.36.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.776,
+  "generated_at": "2026-12-11T15:49:14+00:00",
+  "sha256": "0157cbee26760d81917b4ba2d4fd128df257953ab17b144261a95c45dd0fd8ea",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十六</prosody></lang></voice></speak>",
+  "text": "三十六",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.37.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.242,
+  "generated_at": "2026-12-11T15:49:16+00:00",
+  "sha256": "e3e93357f7b0fec7b4ffdd6814733f06e12b743f97c1a936034ae560092befe5",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十七</prosody></lang></voice></speak>",
+  "text": "三十七",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.38.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.875,
+  "generated_at": "2026-12-11T15:49:18+00:00",
+  "sha256": "105b4e7debb3c2e1e9bbdc44b48f0389abee39a2345440544de614cc526ee904",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十八</prosody></lang></voice></speak>",
+  "text": "三十八",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.39.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.93,
+  "generated_at": "2026-12-11T15:49:20+00:00",
+  "sha256": "64258e175be2d1da8c6cdd8d4e3285a68b34206b4a37d7be884f7e918a03d54c",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十九</prosody></lang></voice></speak>",
+  "text": "三十九",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "num.4.zh": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.48,
@@ -393,6 +1373,16 @@
   "sha256": "c8e9705f5c6af27374a85ba9e8bf647ee80675f451fdeb9909edbaad94f3f838",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>四</prosody></lang></voice></speak>",
   "text": "四",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "num.40.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.868,
+  "generated_at": "2026-12-11T15:49:22+00:00",
+  "sha256": "a683e80a3f17b8575748a7c5b35421fc329197643d16aeca822be7e5fc9d8cc7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>四十</prosody></lang></voice></speak>",
+  "text": "四十",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -448,6 +1438,26 @@
   "sha256": "c4e0d299d94732e641ff52ced53f7260cebb557c6523780aabc269a58394b8d4",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>九</prosody></lang></voice></speak>",
   "text": "九",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "pond.fewer.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.923,
+  "generated_at": "2026-12-11T15:49:24+00:00",
+  "sha256": "1ff0ce141ac7f1520775476648168cba31e7b61804dd275183326ba7d0a847ce",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>少一隻。</prosody></lang></voice></speak>",
+  "text": "少一隻。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "pond.more.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 0.809,
+  "generated_at": "2026-12-11T15:49:26+00:00",
+  "sha256": "f521b96c5793a2c36784ee54f1639f4b363229205037eae0b94094eded93072f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>多一隻。</prosody></lang></voice></speak>",
+  "text": "多一隻。",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -567,6 +1577,306 @@
   "sha256": "eca55016b393ce82e2ce40ba9afae89ec8196399d6da8593068b1274918025a6",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>鋸齒線</prosody></lang></voice></speak>",
   "text": "鋸齒線",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.11.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.92,
+  "generated_at": "2026-12-11T15:49:29+00:00",
+  "sha256": "871c68a0634156f14149cf23f89b4c7eebcc6c944f932f3e2a4eedc31aef1f41",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十隻，再加一隻</prosody></lang></voice></speak>",
+  "text": "十隻，再加一隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.12.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.048,
+  "generated_at": "2026-12-11T15:49:31+00:00",
+  "sha256": "f64781ab2ce67de3a34e0ac5714238ca00c995d8afbbfa4a33f4501ef3b1f390",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十朵，再加兩朵</prosody></lang></voice></speak>",
+  "text": "十朵，再加兩朵",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.13.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.988,
+  "generated_at": "2026-12-11T15:49:33+00:00",
+  "sha256": "05ac154a54b80697ecc2bb22e165a8a619cee98a18e7caf6b30e7b007935df23",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十隻，再加三隻</prosody></lang></voice></speak>",
+  "text": "十隻，再加三隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.14.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.762,
+  "generated_at": "2026-12-11T15:49:35+00:00",
+  "sha256": "8e83b320b1918303946c12e37b7139f484c2549bd645980cf562f231912b201b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十片，再加四片</prosody></lang></voice></speak>",
+  "text": "十片，再加四片",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.15.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.136,
+  "generated_at": "2026-12-11T15:49:37+00:00",
+  "sha256": "ef0683bd766392c3cddacb76ffc5453b62f3417536d9eaa19fc5311434b04434",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十隻，再加五隻</prosody></lang></voice></speak>",
+  "text": "十隻，再加五隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.16.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.292,
+  "generated_at": "2026-12-11T15:49:40+00:00",
+  "sha256": "9add18ab3b9a37c5d8319bce5c3321a5c287569eaa1e023668f98883d0d1147f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十顆，再加六顆</prosody></lang></voice></speak>",
+  "text": "十顆，再加六顆",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.17.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.046,
+  "generated_at": "2026-12-11T15:49:42+00:00",
+  "sha256": "42d28a859aef84786263ad8f87175a9e6f464b73268d4886d94068005547cbe4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十隻，再加七隻</prosody></lang></voice></speak>",
+  "text": "十隻，再加七隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.18.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.283,
+  "generated_at": "2026-12-11T15:49:44+00:00",
+  "sha256": "943c134da67d5ba661343a0b050222c34e7b4bf87b68d9aa468508f5c6e1512f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十顆，再加八顆</prosody></lang></voice></speak>",
+  "text": "十顆，再加八顆",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.19.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.911,
+  "generated_at": "2026-12-11T15:49:46+00:00",
+  "sha256": "55f420b9f6a4491390d3946fe47163f7849f8b775be4376318da361bd2d848c4",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十隻，再加九隻</prosody></lang></voice></speak>",
+  "text": "十隻，再加九隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.20.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.104,
+  "generated_at": "2026-12-11T15:49:48+00:00",
+  "sha256": "5c271db1b8bea452e1c33bd8dfdb6585e05f123a3fa62ccf5c9722ee23c0e451",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>十隻，再加十隻</prosody></lang></voice></speak>",
+  "text": "十隻，再加十隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.21.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.631,
+  "generated_at": "2026-12-11T15:49:50+00:00",
+  "sha256": "aaff7c06d9f2e2447a52770a96069da512a8d7e643764774d36d5c7760aa446c",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十輛，再加一輛</prosody></lang></voice></speak>",
+  "text": "二十輛，再加一輛",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.22.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.865,
+  "generated_at": "2026-12-11T15:49:52+00:00",
+  "sha256": "e2847a04a35e9da8962372fed6607830121aaf003829dda13d699bc9b4826f85",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十隻，再加兩隻</prosody></lang></voice></speak>",
+  "text": "二十隻，再加兩隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.23.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.057,
+  "generated_at": "2026-12-11T15:49:55+00:00",
+  "sha256": "6f40cb883fb5fe82eb787bedb9486e2df7eda7ce2dbe26ea978bc076793559df",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十顆，再加三顆</prosody></lang></voice></speak>",
+  "text": "二十顆，再加三顆",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.24.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.948,
+  "generated_at": "2026-12-11T15:49:58+00:00",
+  "sha256": "457bf1a5ee87738aa63aa6793b2f885f0d716ba282ce68cac8a2e967429418c0",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十隻，再加四隻</prosody></lang></voice></speak>",
+  "text": "二十隻，再加四隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.25.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.952,
+  "generated_at": "2026-12-11T15:50:00+00:00",
+  "sha256": "75f49ea2a418bbdcc5cea34b954b66ef1a08fa9da0b56d2f5115f9b89004c0dc",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十棵，再加五棵</prosody></lang></voice></speak>",
+  "text": "二十棵，再加五棵",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.26.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.897,
+  "generated_at": "2026-12-11T15:50:02+00:00",
+  "sha256": "156eb3836cbdba9525472c1411bceae3632209bf96d0106f2cd67ba676bf5bb6",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十隻，再加六隻</prosody></lang></voice></speak>",
+  "text": "二十隻，再加六隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.27.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.163,
+  "generated_at": "2026-12-11T15:50:04+00:00",
+  "sha256": "80890149099c63b9b460544c1df7dc31e189960ec97e24553d9a7ccfbbf186cb",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十顆，再加七顆</prosody></lang></voice></speak>",
+  "text": "二十顆，再加七顆",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.28.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.149,
+  "generated_at": "2026-12-11T15:50:06+00:00",
+  "sha256": "eac3d5afe0e75d0218a55bccf8f5e10a0579d3d5bf53044d465464538e73f24b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十隻，再加八隻</prosody></lang></voice></speak>",
+  "text": "二十隻，再加八隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.29.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.055,
+  "generated_at": "2026-12-11T15:50:09+00:00",
+  "sha256": "98bcd62408437d8cfeb29f75014389199f296a3bc4acb2c769c9a82f068045eb",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十個，再加九個</prosody></lang></voice></speak>",
+  "text": "二十個，再加九個",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.30.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 1.956,
+  "generated_at": "2026-12-11T15:50:11+00:00",
+  "sha256": "449efa3ce1d3e06b69c62e3a994fb4931955536019daf222715a9f33b775af6a",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二十隻，再加十隻</prosody></lang></voice></speak>",
+  "text": "二十隻，再加十隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.31.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.208,
+  "generated_at": "2026-12-11T15:50:14+00:00",
+  "sha256": "b2bd94524429c22e788c3431957c0cbaa21b3965bcc565ae1420815007b9f439",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十輛，再加一輛</prosody></lang></voice></speak>",
+  "text": "三十輛，再加一輛",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.32.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.448,
+  "generated_at": "2026-12-11T15:50:16+00:00",
+  "sha256": "5faa29832f89a69af17a583894d6a11c39b6422233e57823baebaba99e89c23b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十隻，再加兩隻</prosody></lang></voice></speak>",
+  "text": "三十隻，再加兩隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.33.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.351,
+  "generated_at": "2026-12-11T15:50:18+00:00",
+  "sha256": "4e6ee1eb08e89532b7d1026567597bad536988c63404bdffbeeb52cda65730c8",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十顆，再加三顆</prosody></lang></voice></speak>",
+  "text": "三十顆，再加三顆",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.34.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.138,
+  "generated_at": "2026-12-11T15:50:20+00:00",
+  "sha256": "cf7db35bc0dd0824310a9685d1cef2b28993196feb52a6ab9f5fa117ebd531cc",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十艘，再加四艘</prosody></lang></voice></speak>",
+  "text": "三十艘，再加四艘",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.35.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.108,
+  "generated_at": "2026-12-11T15:50:22+00:00",
+  "sha256": "a55a7893fa3a97c654cf4e0320a5ae9ddcbe3434ba309a583659b27d5edc071d",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十隻，再加五隻</prosody></lang></voice></speak>",
+  "text": "三十隻，再加五隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.36.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.038,
+  "generated_at": "2026-12-11T15:50:24+00:00",
+  "sha256": "12a68c6a0452dca80f2f5a3ad14698164cc5dcb6aee2671b59ed40b521c700d3",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十朵，再加六朵</prosody></lang></voice></speak>",
+  "text": "三十朵，再加六朵",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.37.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.39,
+  "generated_at": "2026-12-11T15:50:26+00:00",
+  "sha256": "8f9110ebb31ebb5a6b43609be5ea52253e7fc9b9df2910d72892da1dc6f9c3d7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十隻，再加七隻</prosody></lang></voice></speak>",
+  "text": "三十隻，再加七隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.38.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.396,
+  "generated_at": "2026-12-11T15:50:28+00:00",
+  "sha256": "7b2365c5094e79660763fa14c3e3d258d9be91fe646fa5bcb517b3ea8c78b85f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十顆，再加八顆</prosody></lang></voice></speak>",
+  "text": "三十顆，再加八顆",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.39.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.084,
+  "generated_at": "2026-12-11T15:50:31+00:00",
+  "sha256": "21ff96c94238f9b9533590b66db1bdb93fb93824d1cbd4c5bf2efba80154135f",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十隻，再加九隻</prosody></lang></voice></speak>",
+  "text": "三十隻，再加九隻",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "teen.40.zh": {
+  "approval": "direct listening 2026-12-12",
+  "duration": 2.306,
+  "generated_at": "2026-12-11T15:50:33+00:00",
+  "sha256": "2e034b3b9fba61ed6e0d31835491fa87ddde4b1886c6855aa735939dcc38d1ab",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三十片，再加十片</prosody></lang></voice></speak>",
+  "text": "三十片，再加十片",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  }
