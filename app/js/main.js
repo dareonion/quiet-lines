@@ -1,4 +1,4 @@
-import { hasClip, setAvailable, unlock } from './audio.js';
+import { hasClip, silence, setAvailable, unlock } from './audio.js';
 import { renderHome } from './screens/home.js';
 import { renderCard } from './screens/card.js';
 import { renderTrace } from './screens/trace.js';
@@ -17,6 +17,7 @@ import { renderPond } from './screens/pond.js';
 import { renderCompare } from './screens/compare.js';
 import { loadPhotos } from './photos.js';
 import { loadWords, wordEntries, wordList } from './words.js';
+import { renderFind } from './screens/find.js';
 import { renderWords } from './screens/words.js';
 import { renderMake } from './screens/make.js';
 import { icons } from './icons.js';
@@ -162,10 +163,11 @@ installPalmGuard();
 // Last one watches for his tile and moon taps; after the palm guard, so a hand's tap doesn't count.
 installLastOne();
 // Safari's back-forward cache can bring back an earlier page of this tab, with its screen drawn for an
-// older Last one (a house where there should be a moon, or a lesson after goodnight): draw it again.
+// older Last one (a house where there should be a moon, or a lesson after goodnight). A restored Find
+// page, like a hash history visit, also needs a fresh, silent round from the current list.
 let shownLastOne = null;   // Last one's state when the current screen was drawn (route)
 window.addEventListener('pageshow', (e) => {
-  if (e.persisted && ctx && lastOne() !== shownLastOne) route();
+  if (e.persisted && ctx && (lastOne() !== shownLastOne || location.hash === '#/find')) route();
 });
 
 // ---------- routing ----------
@@ -210,7 +212,17 @@ function waitForWords() {
   });
 }
 
+let pendingFind = null;
+
+function openFind(round) {
+  pendingFind = round;
+  go('#/find');
+}
+
 function route() {
+  const firstRound = location.hash === '#/find' && lastOne() !== 'asleep' ? pendingFind : null;
+  if (pendingFind && !firstRound) silence();
+  pendingFind = null;
   const [, screen, id, page] = (location.hash || '#/').split('/');
   if (screen === 'parent' && !parentUnlocked) { location.replace('#/'); return; }
   parentUnlocked = false;
@@ -237,13 +249,14 @@ function route() {
   } else if (screen === 'name') {
     if (!nameLetters(getSettings().name, ctx.catalog).length) { location.replace('#/'); return; }
     cleanup = renderName(root, args);
-  } else if (screen === 'words' || screen === 'make') {
+  } else if (screen === 'words' || screen === 'make' || screen === 'find') {
     const list = wordList();
     if (!list) waitForWords();
     else {
       const entries = wordEntries(getSettings().name, list);
-      if (!entries.length) { location.replace('#/'); return; }
-      if (screen === 'words') cleanup = renderWords(root, { ...args, entries });
+      if (screen === 'find') cleanup = renderFind(root, { ...args, firstRound });
+      else if (!entries.length) { location.replace('#/'); return; }
+      else if (screen === 'words') cleanup = renderWords(root, { ...args, entries, openFind });
       else {
         const word = entries.find((entry) => entry.id === decoded(id));
         if (!word) { location.replace('#/words'); return; }

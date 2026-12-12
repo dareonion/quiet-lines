@@ -271,7 +271,7 @@ def _open_trace(page, item: str = "shape.vline"):
 def _offline_ready(page):
     """Controlled by a worker with nothing left installing (what the ✓ means in the Home Screen app)."""
     _controlled(page)
-    page.wait_for_function("navigator.serviceWorker.getRegistration().then(r => !r.installing)")
+    _until(page, "navigator.serviceWorker.getRegistration().then(r => !r.installing)")
     assert page.evaluate("navigator.serviceWorker.getRegistration().then(r => !r.installing && !!r.active)")
 
 
@@ -2476,7 +2476,7 @@ def test_fresh_mixed_install_marks_only_verified_page(server, page):
         Object.defineProperty(navigator, 'standalone', {value: true});""")
     page.goto(server["base"] + "/")
     _ready(page)
-    page.wait_for_function("""async () => (await import('./js/main.js')).swStatus().lastCheck === 'failed'""")
+    _until(page, """async () => (await import('./js/main.js')).swStatus().lastCheck === 'failed'""")
     assert not page.evaluate("!!navigator.serviceWorker.controller")
     assert "✓" not in page.locator(".release-tag").inner_text()
     page.wait_for_function("document.querySelector('.release-tag').textContent.endsWith('!')")   # stopped, not "…"
@@ -2532,7 +2532,7 @@ def test_first_install_away_from_home_waits_for_home(server, page):
     finally:
         server["allow_audio"].set()
     page.wait_for_function("!!navigator.serviceWorker.controller", timeout=15000)
-    page.wait_for_function("import('./js/main.js').then(m => m.swStatus().switching)")
+    _until(page, "import('./js/main.js').then(m => m.swStatus().switching)")
     assert page.evaluate("window.firstPage === document")          # the drawing wasn't interrupted
     page.locator('[data-act="home"]').click()
     _controlled(page)
@@ -3328,7 +3328,7 @@ def test_word_editor_picker_pictures_and_stale_links(server, page):
     expect(field).to_have_value("Mommy")
     assert _word_list(page)[0]["text"] == "Mom"
     field.press("Tab")
-    page.wait_for_function("async () => (await import('./js/words.js')).wordList()[0].rev === 2")
+    _until(page, "async () => (await import('./js/words.js')).wordList()[0].rev === 2")
     field.fill("")
     field.press("Tab")
     expect(field).to_have_value("Mommy")
@@ -3509,7 +3509,7 @@ def test_word_storage_limit_revisions_and_related_bytes(server, page):
     assert schema == [1, ["pictures", "takes", "words"], [True, True, 0]]
     row.locator(".name-input").fill("Boo")
     row.locator(".name-input").press("Enter")
-    page.wait_for_function("async () => (await import('./js/words.js')).wordList()[0].rev === 2")
+    _until(page, "async () => (await import('./js/words.js')).wordList()[0].rev === 2")
     assert page.evaluate("readWordStores(true)") == [True, True, 0]
     row.locator('[data-act="remove-word"]').click()
     expect(row).to_have_count(0)
@@ -3638,6 +3638,8 @@ _SPEECH = """(() => {
         speak(u) {
             this.current = u; (window.__utterances ||= []).push(u);
             window.__said.push({text: u.text, voice: u.voice?.name, lang: u.lang});
+            // window.__speechFails: the synthesizer reports it couldn't say this one
+            if (window.__speechFails) setTimeout(() => { this.current = null; u.onerror?.({error: 'synthesis-failed'}); });
         }
         cancel() { window.__cancels++; this.current = null; }
     }
@@ -3827,6 +3829,15 @@ def test_the_make_bar_keeps_88_pt_buttons_in_a_narrow_window(server, page):
         _bar_buttons_apart(page, width)
 
 
+def _until(page, js, timeout=10000):
+    """Poll a page expression, awaiting it, until it's true. wait_for_function counts a returned promise as
+    true at once, so an import(...) or async check there doesn't wait at all."""
+    deadline = time.monotonic() + timeout / 1000
+    while not page.evaluate(js):
+        assert time.monotonic() < deadline, js
+        page.wait_for_timeout(50)
+
+
 def _bar_buttons_apart(page, width):
     boxes = [page.locator(f'[data-act="{a}"]').bounding_box() for a in ("home", "back", "say", "restart")]
     left, right = boxes[1], boxes[2]
@@ -3837,3 +3848,498 @@ def _bar_buttons_apart(page, width):
         for b in boxes[i + 1:]:
             assert a["x"] + a["width"] <= b["x"] or b["x"] + b["width"] <= a["x"] \
                 or a["y"] + a["height"] <= b["y"] or b["y"] + b["height"] <= a["y"], boxes
+
+
+
+@pytest.mark.parametrize("vp", [*VIEWPORTS, {"width": 459, "height": 752}],
+                         ids=lambda v: f"{v['width']}x{v['height']}")
+def test_copy_the_model_and_drag_with_spares(server, page, vp):
+    page.set_viewport_size(vp)
+    page.add_init_script(_SPEECH)
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("""async () => {
+        const {saveSettings} = await import('./js/settings.js');
+        saveSettings({name: 'Watermelon', guide: 'above', spare: 2});
+        location.hash = '#/make/name';
+    }""")
+    _screen_is(page, "make")
+    # Each outer SVG group is one model line. Its letters must break at the same places as the boxes.
+    rows = page.evaluate("""() => {
+        const places = [...document.querySelectorAll('.make-place')];
+        const ys = places.map(p => p.getBoundingClientRect().top);
+        return [[...new Set(ys)].map(y => ys.filter(top => top === y).length),
+            [...document.querySelectorAll('.make-model svg > g')].map(line => line.children.length)];
+    }""")
+    split = vp["width"] == 459
+    if split:   # the model doesn't fit this window both ways up beside 88-pt letters: faint letters instead
+        assert rows[1] == [] and sum(rows[0]) == 10
+        expect(page.locator(".make-place svg").first).to_be_visible()
+    else:
+        assert rows[0] == rows[1] and sum(rows[0]) == 10
+        expect(page.locator(".make-place svg").first).to_be_hidden()
+    expect(page.locator(".make-letter.spare")).to_have_count(2)
+    for box in page.locator(".make-letter").all():
+        r = box.bounding_box()
+        assert r["width"] >= 88 and r["height"] >= 88
+        assert 0 <= r["x"] and r["x"] + r["width"] <= vp["width"] + .1
+        assert 0 <= r["y"] and r["y"] + r["height"] <= vp["height"] + .1
+    hand = _Hand(page)
+    spare = '.make-letter[data-index="10"]'
+    origin = _centre(page, spare)
+    empty = _centre(page, '.make-place[data-letter="W"]')
+    hand.drag([(origin, empty)])
+    assert _centre(page, spare) == pytest.approx(empty, abs=1)
+    expect(page.locator(spare)).not_to_have_class(re.compile(r"\bplaced\b"))
+    hand.drag([(empty, origin)])
+    loose = page.locator(".make-letter:not(.placed):not(.spare)")
+    indexes = loose.evaluate_all("bs => bs.map(b => +b.dataset.index)")
+    assert len(indexes) == (1 if split else 10)
+    for index in indexes:
+        _place_letter(page, hand, index)
+    expect(page.locator(".make.done .placed")).to_have_count(10)
+    expect(page.locator(".make-letter.spare.placed")).to_have_count(0)
+    page.wait_for_function("""getComputedStyle(document.querySelector('.make.done .placed')).backgroundColor
+        === 'rgb(223, 232, 220)'""")
+    assert page.locator(spare).evaluate("b => getComputedStyle(b).backgroundColor") != "rgb(223, 232, 220)"
+    assert page.evaluate("window.__spoken") == ["Watermelon"]
+    hand.tap(*_centre(page, spare))
+    ch = page.locator(spare).get_attribute("data-letter")
+    assert page.evaluate("window.__plays") == [[f"letter.{ch}.en"]]
+
+
+def test_hidden_word_restores_faint_letters_when_its_last_cue_goes(server, page):
+    page.add_init_script(_SPEECH)
+    _make_name(page, server, "Bo")
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({guide: 'hidden', spare: 1}))")
+    # A setting changes only on a fresh deal, including Start over.
+    expect(page.locator(".make-place svg").first).to_be_visible()
+    _place_letter(page, _Hand(page), 0)
+    page.locator('[data-act="restart"]').click()
+    expect(page.locator(".make-letter.spare")).to_have_count(1)
+    faint = page.locator(".make-place svg").first
+    expect(faint).to_be_hidden()
+    expect(page.locator(".make-model")).to_have_count(0)
+    tile = page.locator('.make-letter[data-index="0"]')
+    before = tile.bounding_box()
+    page.evaluate("window.__voices = []; speechSynthesis.dispatchEvent(new Event('voiceschanged'))")
+    expect(faint).to_be_visible()
+    assert tile.bounding_box() == before
+    page.evaluate("delete window.__voices")
+    _background_and_back(page)
+    expect(faint).to_be_hidden()
+    assert tile.bounding_box() == before
+    assert page.evaluate("window.__spoken") == []
+
+
+@pytest.mark.parametrize("broken", [False, True], ids=["photo", "unreadable-photo"])
+def test_hidden_word_uses_a_decoded_picture_as_its_cue(server, page, broken):
+    page.add_init_script("window.__voices = []")
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    _open_parent(page)
+    row = _add_word_row(page, "Mommy")
+    row.locator('[type="file"]').set_input_files({"name": "blocks.jpg", "mimeType": "image/jpeg",
+                                                 "buffer": _photo(page, 640, 480)})
+    expect(row.locator('[data-act="clear-picture"]')).to_be_visible()
+    page.locator('[data-setting="guide"] [data-value="hidden"]').click()
+    if broken:
+        # The stored picture exists but its bytes can't be displayed.
+        page.evaluate("""() => {
+            const makeURL = URL.createObjectURL.bind(URL);
+            URL.createObjectURL = b => makeURL(b.type === 'image/jpeg' ? new Blob(['broken'], {type: b.type}) : b);
+            const NativeImage = window.Image;
+            window.Image = function () {
+                const image = new NativeImage();
+                image.addEventListener('error', () => { window.pictureFailed = true; });
+                return image;
+            };
+        }""")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    _screen_is(page, "make")
+    expect(page.locator('[data-act="say"]')).to_be_hidden()
+    if broken:
+        page.wait_for_function("window.pictureFailed")
+        expect(page.locator(".make-place svg").first).to_be_visible()
+    else:
+        expect(page.locator(".make-place svg").first).to_be_hidden()
+    assert page.evaluate("window.__spoken") == []
+
+
+@static_host
+def test_last_one_disables_even_a_spare_held_during_the_finishing_drop(server, page):
+    page.add_init_script(_SPEECH)
+    page.add_init_script(_HOLD_AUDIO)
+    _home(page, server)
+    _open_parent(page)
+    page.locator('[data-role="name"]').fill("Bo")
+    page.locator('[data-setting="place"] [data-value="first"]').click()
+    page.locator('[data-setting="spare"] [data-value="2"]').click()
+    page.locator('[data-act="lastone"]').click()
+    page.locator('[data-area="words"]').click()
+    _screen_is(page, "make")
+    expect(page.locator(".make-letter.placed")).to_have_count(1)
+    hand = _Hand(page)
+    spare = '.make-letter[data-index="2"]'
+    ch = page.locator(spare).get_attribute("data-letter")
+    hand.tap(*_centre(page, spare))
+    page.wait_for_function("window.__started.length === 1")
+    assert page.evaluate("window.__started") == [f"en-jenny/letter.{ch}.en"]
+    # CDP touchEnd lifts every finger. Use a second pointer for the drop so the real touch
+    # on the spare can stay down until after the word has been said.
+    hand.touch("touchStart", *_centre(page, spare))
+    page.mouse.move(*_centre(page, '.make-letter[data-index="0"]'))
+    page.mouse.down()
+    page.mouse.move(*_centre(page, '.make-place[data-letter="B"]'), steps=8)
+    page.mouse.up()
+    expect(page.locator(".make.last-done .make-letter:disabled")).to_have_count(4)
+    hand.touch("touchEnd")
+    assert page.evaluate("window.__spoken") == ["Bo"]
+    assert page.evaluate("window.__plays") == [[f"en-jenny/letter.{ch}.en"]]
+    expect(page.get_by_role("button", name="Goodnight")).to_be_visible()
+    expect(page.locator('[data-act="say"]')).to_be_hidden()
+
+
+def test_find_ear_needs_room_distinct_words_a_voice_and_the_parent_setting(server, page):
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    _open_parent(page)
+    _add_word_row(page, "Mo")
+    page.locator('[data-role="name"]').fill("Bo")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    ear = page.locator('[data-act="find"]')
+    expect(page.locator(".word-tile")).to_have_count(2)
+    expect(ear).to_be_hidden()
+    page.locator('[data-act="home"]').click()
+    _open_parent(page)
+    page.locator('[data-setting="find"] [data-value="2"]').click()
+    page.locator('[data-role="name"]').fill("MO")
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    expect(page.locator(".word-tile")).to_have_count(2)
+    expect(ear).to_be_hidden()
+    page.evaluate("import('./js/words.js').then(m => m.addWord('Mommy'))")
+    expect(ear).to_be_visible()
+    page.evaluate("window.__voices = []; speechSynthesis.dispatchEvent(new Event('voiceschanged'))")
+    expect(ear).to_be_hidden()
+    page.evaluate("delete window.__voices; speechSynthesis.dispatchEvent(new Event('voiceschanged'))")
+    expect(ear).to_be_visible()
+    page.evaluate("""async () => {
+        const m = await import('./js/words.js');
+        for (let i = 0; i < 9; i++) await m.addWord('Mo');
+    }""")
+    expect(ear).to_be_hidden()
+    page.reload()
+    _ready(page)
+    expect(page.locator(".word-tile")).to_have_count(12)
+    expect(ear).to_be_hidden()
+    page.evaluate("import('./js/words.js').then(m => m.removeWord(m.wordList().at(-1).id))")
+    expect(ear).to_be_hidden()   # the open page still has twelve tiles
+    page.reload()
+    _ready(page)
+    expect(page.locator(".word-tile")).to_have_count(11)
+    expect(ear).to_be_visible()
+    assert page.evaluate("window.__spoken") == []
+
+
+@static_host
+def test_find_question_survives_navigation_with_a_waiting_update(server, page):
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    _open_parent(page)
+    for text in ["Mommy", "Mo"]:
+        _add_word_row(page, text)
+    page.locator('[data-role="name"]').fill("Bo")
+    page.locator('[data-setting="find"] [data-value="3"]').click()
+    page.locator('[data-act="done"]').click()
+    page.locator('[data-area="words"]').click()
+    _screen_is(page, "words")
+    css = server["app_dir"] / "app.css"
+    css.write_text(css.read_text() + "\n/* Find update */\n")
+    build_site(server["out"], server["pack"], app_dir=server["app_dir"])
+    page.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
+    assert _wait_for_waiting_worker(page)
+    # Record the actual event and screen at speak(), so deferred speech cannot pass this check.
+    page.evaluate("""() => {
+        const speak = speechSynthesis.speak.bind(speechSynthesis);
+        speechSynthesis.speak = u => {
+            window.spokeDuring = [window.event?.type, document.querySelector('#app').dataset.screen];
+            speak(u);
+        };
+    }""")
+    hand = _Hand(page)
+    hand.tap(*_centre(page, '[data-act="find"]'))
+    _screen_is(page, "find")
+    assert page.evaluate("window.spokeDuring") == ["click", "words"]
+    question = page.evaluate("speechSynthesis.current.text")
+    assert page.evaluate("window.__spoken") == [question]
+    target = re.fullmatch(r"Where's (Mommy|Mo|Bo)\?", question).group(1)
+    buttons = page.locator(".find .word-tile")
+    expect(buttons).to_have_count(3)
+    expect(page.locator(".find .word-thumb")).to_have_count(0)
+    labels = buttons.evaluate_all("bs => bs.map(b => b.ariaLabel)")
+    other = next(text for text in labels if text != target)
+    page.get_by_role("button", name=other, exact=True).click()
+    assert page.evaluate("speechSynthesis.current.text") == other
+    expect(page.locator(".found")).to_have_count(0)
+    page.get_by_role("button", name=target, exact=True).click()
+    assert page.evaluate("speechSynthesis.current.text") == target
+    expect(page.locator(".found")).to_have_attribute("aria-label", target)
+    page.locator('[data-act="say"]').click()
+    assert page.evaluate("speechSynthesis.current.text") == question
+    expect(page.locator(".found")).to_have_count(1)
+    page.locator('[data-act="next"]').click()
+    expect(page.locator(".found")).to_have_count(0)
+    next_question = page.evaluate("speechSynthesis.current.text")
+    assert next_question.startswith("Where's ") and next_question != question
+    page.locator('[data-act="back"]').click()
+    _screen_is(page, "words")
+    assert page.evaluate("speechSynthesis.current") is None
+    page.go_back()
+    _screen_is(page, "find")
+    assert page.evaluate("window.__spoken") == [question, other, target, question, next_question]
+    assert page.evaluate("speechSynthesis.current") is None
+    page.reload()
+    _ready(page)
+    _screen_is(page, "find")
+    assert page.evaluate("window.__spoken") == []
+
+
+def test_find_direct_visit_and_stale_round_after_another_window_edits(server, page):
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    page.evaluate("""async () => {
+        const {saveSettings} = await import('./js/settings.js');
+        const m = await import('./js/words.js');
+        saveSettings({name: 'Bo', find: 3});
+        await m.addWord('Mo');
+    }""")
+    page.goto(server["base"] + "/index.html#/find")
+    _ready(page)
+    _screen_is(page, "find")
+    expect(page.locator(".find .word-tile")).to_have_count(2)
+    assert page.evaluate("window.__spoken") == []
+    other = page.context.new_page()
+    other.goto(server["base"] + "/#/words")
+    _ready(other)
+    other.evaluate("import('./js/words.js').then(m => m.renameWord(m.wordList()[0].id, 'Mommy'))")
+    _until(page, "async () => (await import('./js/words.js')).wordList()[0].text === 'Mommy'")
+    page.get_by_role("button", name="Mo", exact=True).click()
+    expect(page.get_by_role("button", name="Mommy", exact=True)).to_be_visible()
+    assert re.fullmatch(r"Where's (Mommy|Bo)\?", page.evaluate("speechSynthesis.current.text"))
+    expect(page.locator(".found")).to_have_count(0)
+    other.evaluate("import('./js/settings.js').then(m => m.saveSettings({name: ''}))")
+    page.locator('[data-act="say"]').click()
+    _screen_is(page, "words")
+    expect(page.locator(".word-tile")).to_have_count(1)
+    assert page.evaluate("speechSynthesis.current") is None
+    other.close()
+    page.evaluate("import('./js/words.js').then(m => m.removeWord(m.wordList()[0].id))")
+    page.evaluate("location.hash = '#/find'")
+    expect(page).to_have_url(re.compile(r"#/$"))
+    assert page.evaluate("window.__spoken.length") == 1
+
+
+def test_find_losing_the_voice_leaves_silently_and_the_moon_cuts_a_question(server, page):
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    _open_parent(page)
+    _add_word_row(page, "Mo")
+    page.locator('[data-role="name"]').fill("Bo")
+    page.locator('[data-setting="find"] [data-value="2"]').click()
+    page.locator('[data-act="lastone"]').click()
+    page.locator('[data-area="words"]').click()
+    page.locator('[data-act="find"]').click()
+    _screen_is(page, "find")
+    page.evaluate("window.__voices = []")
+    page.locator('[data-act="next"]').click()
+    _screen_is(page, "words")
+    assert page.evaluate("speechSynthesis.current") is None
+    page.evaluate("delete window.__voices; speechSynthesis.dispatchEvent(new Event('voiceschanged'))")
+    page.locator('[data-act="find"]').click()
+    _screen_is(page, "find")
+    target = re.fullmatch(r"Where's (Mo|Bo)\?", page.evaluate("speechSynthesis.current.text")).group(1)
+    page.get_by_role("button", name=target, exact=True).click()
+    expect(page.locator(".found")).to_be_visible()
+    expect(page.locator('[data-act="next"]')).to_be_visible()
+    page.locator('[data-act="say"]').click()
+    page.get_by_role("button", name="Goodnight").click()
+    _screen_is(page, "goodnight")
+    assert page.evaluate("speechSynthesis.current") is None
+
+
+def test_long_name_keeps_twelve_choices_and_still_says_the_finish(server, page):
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    page.evaluate("""async () => {
+        const {saveSettings} = await import('./js/settings.js');
+        saveSettings({name: 'MMMMMMWWWWWW', place: 'first', spare: 2, guide: 'hidden'});
+        location.hash = '#/make/name';
+    }""")
+    _screen_is(page, "make")
+    expect(page.locator(".make-letter.placed")).to_have_count(11)
+    expect(page.locator(".make-letter.spare")).to_have_count(0)
+    expect(page.locator('[data-act="say"]')).to_be_hidden()
+    expect(page.locator(".make-place svg").first).to_be_visible()  # no picture or tappable speaker
+    _place_letter(page, _Hand(page), 0)
+    expect(page.locator(".make.done .placed")).to_have_count(12)
+    assert page.evaluate("window.__spoken") == ["MMMMMMWWWWWW"]
+
+
+def test_a_finished_word_shows_whole_above_a_spare_left_on_it(server, page):
+    page.add_init_script(_SPEECH)
+    page.add_init_script("window.__plays = []")
+    _make_name(page, server, "Bo")
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({name: 'Bo', place: 'first', spare: 1}))")
+    page.locator('[data-act="restart"]').evaluate("b => b.click()")   # a fresh deal reads the settings
+    expect(page.locator(".make-letter.spare")).to_have_count(1)
+    hand = _Hand(page)
+    o = _centre(page, '.make-place[data-letter="o"]')
+    hand.drag([(_centre(page, ".make-letter.spare"), (o[0] + 10, o[1] + 10))])   # over the placed o
+    _place_letter(page, hand, 0)
+    expect(page.locator(".make.done")).to_be_visible()
+    top = page.evaluate("([x, y]) => document.elementFromPoint(x, y).closest('.make-letter')?.dataset.letter", list(o))
+    assert top == "o"
+    # The spare glided back to the tray, clear of the word, and both still answer a tap.
+    page.wait_for_timeout(300)
+    spare, places = page.locator(".make-letter.spare").bounding_box(), page.locator(".make-place").all()
+    for p in (q.bounding_box() for q in places):
+        assert spare["y"] >= p["y"] + p["height"] or spare["x"] >= p["x"] + p["width"] or spare["x"] + spare["width"] <= p["x"]
+    page.evaluate("window.__plays = []")
+    hand.tap(*o)
+    page.locator(".make-letter.spare").click()
+    ch = page.locator(".make-letter.spare").get_attribute("data-letter")
+    assert [p[-1] for p in page.evaluate("window.__plays")] == ["letter.o.en", f"letter.{ch}.en"]
+
+
+def test_not_shown_gets_its_faint_letters_back_when_the_voice_fails(server, page):
+    page.add_init_script(_SPEECH)
+    _make_name(page, server, "Bo")
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({name: 'Bo', guide: 'hidden'}))")
+    page.locator('[data-act="restart"]').evaluate("b => b.click()")
+    expect(page.locator(".make-place svg").first).to_be_hidden()      # the speaker is the only cue
+    page.evaluate("window.__speechFails = true")
+    page.locator('[data-act="say"]').click()
+    expect(page.locator(".make-place svg").first).to_be_visible()     # it couldn't say it: letters back
+    page.evaluate("window.__speechFails = false")
+    page.locator('[data-act="restart"]').evaluate("b => b.click()")  # a new deal tries the voice again
+    expect(page.locator(".make-place svg").first).to_be_hidden()
+
+
+def _find_setup(page, server, words, find=2, name=""):
+    _home(page, server)
+    page.evaluate("""async ([words, find, name]) => {
+        const {saveSettings} = await import('./js/settings.js');
+        const m = await import('./js/words.js');
+        saveSettings({name, find});
+        for (const w of words) await m.addWord(w);
+    }""", [words, find, name])
+
+
+def test_find_answers_nothing_while_another_windows_change_is_read(server, page):
+    page.add_init_script(_SPEECH)
+    _find_setup(page, server, ["Mo", "Bo"])
+    page.evaluate("location.hash = '#/find'")
+    _screen_is(page, "find")
+    # This window's database reads hang (each times out after 3 s); another window renames Mo.
+    page.evaluate("async () => { window.__words = await import('./js/words.js'); indexedDB.open = () => ({}); }")
+    other = page.context.new_page()
+    other.goto(server["base"] + "/#/words")
+    _ready(other)
+    other.evaluate("import('./js/words.js').then(m => m.renameWord(m.wordList()[0].id, 'Mommy'))")
+    other.close()
+    page.wait_for_function("!window.__words.wordsFresh()")   # (a promise would count as true at once)
+    page.get_by_role("button", name="Mo", exact=True).click()
+    page.locator('[data-act="next"]').click()
+    assert page.evaluate("window.__spoken") == []                    # nothing said, nothing marked
+    expect(page.locator(".found")).to_have_count(0)
+    page.wait_for_timeout(3500)                                      # the reread timed out: still stale
+    page.get_by_role("button", name="Mo", exact=True).click()
+    assert page.evaluate("[window.__spoken, window.__words.wordsFresh()]") == [[], False]
+    page.evaluate("delete indexedDB.open")                           # the database answers again
+    page.locator('[data-act="say"]').click()                         # this tap starts a new reread, silently
+    assert page.evaluate("window.__spoken") == []
+    page.wait_for_function("window.__words.wordsFresh()")
+    assert page.evaluate("window.__words.wordList().map(w => w.text)") == ["Mommy", "Bo"]
+    page.locator('[data-act="say"]').click()                         # the round had Mo: a fresh one is asked
+    expect(page.get_by_role("button", name="Mommy", exact=True)).to_be_visible()
+    assert re.fullmatch(r"Where's (Mommy|Bo)\?", page.evaluate("window.__spoken[0]"))
+
+
+def test_find_waits_for_voices_that_come_late_on_a_cold_load(server, page):
+    page.add_init_script("window.__voices = []")
+    page.add_init_script(_SPEECH)
+    _find_setup(page, server, ["Mo", "Bo"])
+    page.goto(server["base"] + "/index.html#/find")
+    _ready(page)
+    page.wait_for_timeout(300)
+    expect(page).to_have_url(re.compile(r"#/find$"))                 # not sent away yet
+    expect(page.locator('[data-act="home"]')).to_be_visible()
+    expect(page.locator(".find .word-tile")).to_have_count(0)
+    page.evaluate("""() => { window.__voices = [{name: 'Daniel', lang: 'en-GB', localService: true}];
+        speechSynthesis.dispatchEvent(new Event('voiceschanged')); }""")
+    expect(page.locator(".find .word-tile")).to_have_count(2)
+    expect(page.locator('[data-act="say"]')).to_be_visible()
+    assert page.evaluate("window.__spoken") == []                    # dealt silently
+    # With no voice ever, it goes back to the words.
+    page.evaluate("window.__voices = []")
+    page.reload()
+    _ready(page)
+    expect(page).to_have_url(re.compile(r"#/words$"), timeout=4000)
+    # Voices listed without a voiceschanged event: the wait's end finds them and deals silently.
+    page.evaluate("location.hash = '#/find'")
+    page.evaluate("window.__voices = [{name: 'Daniel', lang: 'en-GB', localService: true}]")
+    expect(page.locator(".find .word-tile")).to_have_count(2, timeout=4000)
+    expect(page).to_have_url(re.compile(r"#/find$"))
+    # Home tapped while it waits: the wait's end leaves the child there.
+    page.evaluate("window.__voices = []")
+    page.reload()
+    _ready(page)
+    page.locator('[data-act="home"]').click()
+    _screen_is(page, "home")
+    page.wait_for_timeout(1800)
+    expect(page).to_have_url(re.compile(r"#/$"))
+    assert page.evaluate("window.__spoken") == []
+
+
+def test_find_draws_every_choice_at_one_letter_size(server, page):
+    page.add_init_script(_SPEECH)
+    _find_setup(page, server, ["a", "at"])
+    page.evaluate("location.hash = '#/find'")
+    _screen_is(page, "find")
+    heights = page.evaluate("""() => [...document.querySelectorAll('.find .word-tile')]
+        .map(t => t.querySelector('path').getBoundingClientRect().height)""")
+    assert len(heights) == 2 and abs(heights[0] - heights[1]) < 1, heights
+
+
+
+def test_split_view_with_back_and_a_picture_fits_every_letter_without_scrolling(server, page):
+    """459 × 752 with Back and the speaker: the bar wraps to two rows. Whatever the word's settings are cut
+    back to, every letter starts on screen and the word can be made by touch."""
+    page.set_viewport_size({"width": 459, "height": 752})
+    page.add_init_script(_SPEECH)
+    _home(page, server)
+    page.evaluate("import('./js/settings.js').then(m => m.saveSettings({name: 'Bo', guide: 'above', spare: 2}))")
+    _open_parent(page)
+    row = _add_word_row(page, "Watermelon")
+    row.locator('[type="file"]').set_input_files({"name": "melon.jpg", "mimeType": "image/jpeg",
+                                                  "buffer": _photo(page, 640, 480)})
+    expect(row.locator('[data-act="clear-picture"]')).to_be_visible()
+    word_id = row.get_attribute("data-word")
+    page.locator('[data-act="done"]').click()
+    page.evaluate(f"location.hash = '#/make/{word_id}'")
+    _screen_is(page, "make")
+    page.wait_for_function("document.querySelector('.make-picture')?.style.backgroundImage.includes('blob:')")
+    expect(page.locator('.make [data-act="back"]')).to_be_visible()
+    assert page.evaluate("document.querySelector('.make-body').scrollHeight <= document.querySelector('.make-body').clientHeight + 1")
+    for box in page.locator(".make-letter, .make-place").all():
+        r = box.bounding_box()
+        assert r["width"] >= 88 and 0 <= r["x"] and r["x"] + r["width"] <= 459.1
+        assert 0 <= r["y"] and r["y"] + r["height"] <= 752.1
+    hand = _Hand(page)
+    for index in page.locator(".make-letter:not(.placed):not(.spare)").evaluate_all("bs => bs.map(b => +b.dataset.index)"):
+        _place_letter(page, hand, index)
+    expect(page.locator(".make.done")).to_be_visible()
+    assert page.evaluate("window.__spoken") == ["Watermelon"]

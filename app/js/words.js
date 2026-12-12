@@ -7,12 +7,45 @@ export const cleanWord = (s) => cleanName(s).slice(0, 10);
 const stores = ['words', 'pictures', 'takes'];
 const SIZES = ['thumb', 'image'];   // a picture's records in `pictures`: `<id>:thumb`, `<id>:image`
 let cache = null;
+const listeners = new Set();
+
+export function onWordList(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function setList(list) {
+  cache = list;
+  for (const listener of listeners) listener();
+}
 
 // Another window of the app (a second Safari tab) hears of each change and rereads the list, so a picker
 // left open there doesn't open a word that's gone. One Home Screen app window is the usual case.
+// Until a reread started after the latest notice succeeds, the cached list may be out of date:
+// wordsFresh() says so, and Find the word answers nothing meanwhile rather than accept a word that was
+// just renamed or removed. A reread that fails or times out leaves it stale; refreshWords() (a tap in
+// Find, or the app coming back on screen) tries again.
 const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('quiet-lines-words') : null;
+let notices = 0, settled = 0, rereading = false;
+export function wordsFresh() { return settled === notices; }
+export function refreshWords() {
+  if (wordsFresh() || rereading) return;
+  rereading = true;
+  const upTo = notices;
+  readWords().then((ok) => {
+    rereading = false;
+    if (ok) settled = Math.max(settled, upTo);
+    if (!wordsFresh()) refreshWords();   // another notice came while it read
+  });
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshWords(); });
+}
 if (channel) {
-  channel.onmessage = () => { loadWords(); };
+  channel.onmessage = () => {
+    notices++;
+    refreshWords();
+  };
   channel.unref?.();   // Node (the unit tests) would otherwise never exit; browsers have no unref
 }
 
@@ -86,24 +119,30 @@ function readList(tx, done) {
 }
 
 export async function loadWords(timeoutMs = 3000) {
+  await readWords(timeoutMs);
+  return wordList();
+}
+
+// True if the list was read; on a failure or timeout the last known list stays (null on a slow launch).
+async function readWords(timeoutMs = 3000) {
   let timer;
   try {
     const deadline = new Promise((_, reject) => { timer = setTimeout(reject, timeoutMs); });
-    cache = await Promise.race([run(['words'], 'readonly', readList, timeoutMs), deadline]);
-  } catch { /* keep the last known list, or null on a slow launch */ }
+    setList(await Promise.race([run(['words'], 'readonly', readList, timeoutMs), deadline]));
+    return true;
+  } catch { return false; }
   finally { clearTimeout(timer); }
-  return wordList();
 }
 
 // Reading the list, checking limits, updating related stores and taking the new snapshot are atomic.
 async function change(names, edit) {
   try {
-    cache = await run(['words', ...names], 'readwrite', (tx, done) => {
+    setList(await run(['words', ...names], 'readwrite', (tx, done) => {
       readList(tx, (words) => {
         if (!edit(tx, words)) { tx.abort(); return; }
         readList(tx, done);
       });
-    });
+    }));
   } finally {
     channel?.postMessage('changed');   // even after a failure: it may have committed after all
   }
@@ -185,14 +224,22 @@ export async function wordPictureURL(id, size = 'image') {
 }
 
 // CSS backgrounds avoid iPadOS's native image drag. The caller releases even a late read on exit.
-export function showWordPicture(el, id, size) {
+export function showWordPicture(el, id, size, onAvailable) {
   let alive = true, url;
+  const available = (ok) => { if (alive) onAvailable?.(ok); };
   wordPictureURL(id, size).then((value) => {
-    if (!value) return;
+    if (!value) { available(false); return; }
     if (!alive) { URL.revokeObjectURL(value); return; }
     url = value;
+    if (onAvailable) {
+      // A stored blob URL can still contain an unreadable JPEG. Count the cue only once decoded.
+      const image = new Image();
+      image.onload = () => available(true);
+      image.onerror = () => available(false);
+      image.src = url;
+    }
     el.style.backgroundImage = `url("${url}")`;
-  }, () => { /* the word still works */ });
+  }, () => available(false));
   return () => {
     alive = false;
     if (url) URL.revokeObjectURL(url);

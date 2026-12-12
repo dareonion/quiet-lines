@@ -659,26 +659,36 @@ button {
 .word-thumb { width: 72%; height: 38%; }
 .make-body { flex: 1; min-height: 0; margin: 12px; overflow: auto; }
 .make-stage { position: relative; width: 100%; background: var(--paper-deep); border-radius: 26px; }
-.make-picture, .make-place, .make-letter { position: absolute; top: 0; left: 0; }
+.make-model, .make-picture, .make-place, .make-letter { position: absolute; top: 0; left: 0; }
 .make-place, .make-letter {
   display: grid; place-items: center; border-radius: 22px; border: 2px solid var(--tile-edge);
 }
 .make-place { color: #c7bbab; background: var(--paper); pointer-events: none; }
+.make-model { pointer-events: none; color: var(--ink); }
+.make-model svg { width: 100%; height: 100%; }
+.empty-places .make-place svg { visibility: hidden; }
 .make-letter { background: var(--tile); box-shadow: var(--shadow); touch-action: none; }
 .make-letter svg { pointer-events: none; }
 .make-letter.placed { background: var(--paper); box-shadow: none; color: var(--ink); opacity: 1; }
 .make-letter.gliding { transition: transform 200ms ease-out; }
-.make.done .make-letter { background: #dfe8dc; transition: background-color 250ms ease-out; }
-.make.done .make-letter.gliding { transition: transform 200ms ease-out, background-color 250ms ease-out; }
-.make .round[hidden], .round[data-act="retry"][hidden] { display: none; }
+.make.done .make-letter.placed { background: #dfe8dc; transition: background-color 250ms ease-out; }
+/* A finished word shows whole: above a spare that was left over one of its letters. */
+.make.done .make-letter.placed { z-index: 100000 !important; }
+.make.done .make-letter.placed.gliding { transition: transform 200ms ease-out, background-color 250ms ease-out; }
+.words .round[hidden], .make .round[hidden], .round[data-act="retry"][hidden] { display: none; }
+.find .round[hidden] { visibility: hidden; }   /* waiting for a voice: room kept, nothing moves when it comes */
 /* Start over and the speaker keep their room while hidden, so neither appearing (the first drag; a voice
    arriving late) resizes the tray under a finger. Four bar buttons (Home, Back, the speaker, Start over)
    need 464 px with 24 px between the groups: a narrower window (Split View) puts the right-hand pair on a
    second row rather than shrink them under 88 pt or let the groups touch. */
 .make .round[data-act="restart"][hidden], .make .round[data-act="say"][hidden] { display: grid; visibility: hidden; }
-.make .bar { flex-wrap: wrap; row-gap: 12px; column-gap: 24px; }
-.make .bar .round { flex: none; }
-.make .bar > .bar-group:last-child { margin-left: auto; }
+.find .bar, .make .bar { flex-wrap: wrap; row-gap: 12px; column-gap: 24px; }
+.find .bar .round, .make .bar .round { flex: none; }
+.find .bar > .bar-group:last-child, .make .bar > .bar-group:last-child { margin-left: auto; }
+
+.find-words { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 16px; }
+.find-words .tile { width: clamp(88px, 28vmin, 240px); transition: background-color 200ms ease-out; }
+.find-words .found { background: #dfe8dc; }
 
 .parent .word-list { display: grid; gap: 16px; }
 .parent .word-row { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--tile-edge); }

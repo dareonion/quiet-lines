@@ -112,3 +112,14 @@ test('a name fits its screen: one row while it reads well, else two', () => {
   const narrow = fitOf('MaryjaneRose', 459, 620);
   assert.ok(narrow.rows.length >= 3 && narrow.g > 30, JSON.stringify(narrow));
 });
+
+test('a copy model uses the supplied rows even for a word over seven letters', () => {
+  const text = 'Watermelon';
+  const indexes = [...text].map((_, i) => i);
+  const single = wordSVG(text, glyphs, { rows: [indexes] });
+  const three = wordSVG(text, glyphs, { rows: [indexes.slice(0, 4), indexes.slice(4, 7), indexes.slice(7)] });
+  const groups = (svg) => svg.split(/<g transform="translate\([^)]+\)">/).slice(1)
+    .map((row) => (row.match(/scale\(/g) || []).length);
+  assert.deepEqual(groups(single), [10]);
+  assert.deepEqual(groups(three), [4, 3, 3]);
+});

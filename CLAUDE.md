@@ -95,10 +95,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   for the portrait height, some pieces out of sight).
 - The child's name (`app/js/name.js`, pure and tested; `app/js/screens/name.js`): the parent area's field, the Home
   tile and the name screen (Content decisions).
-- Words to make (`app/js/words.js`, the words and their pictures; `app/js/make.js`, pure and tested;
-  `app/js/screens/words.js`, `make.js` and `parent-words.js`): the parent area's card, the Home tile, the picker
-  and the make screen (Content decisions). `app/js/speak.js` (pure and tested) picks the iPad voice that says a
-  made word; `sayWord` in `app/js/audio.js` says it. Their IndexedDB database is `quiet-lines-words:<app folder>`, apart
+- Words to make stores the words and pictures in `app/js/words.js`. The layout and placement rules in
+  `app/js/make.js` and the listening deck in `app/js/find.js` are pure and tested. The screens live in
+  `app/js/screens/words.js`, `make.js`, `find.js` and `parent-words.js`. The iPad voice picked by
+  `app/js/speak.js` says the word and asks the Find question through `sayWord` in `app/js/audio.js`.
+  The words' IndexedDB database is `quiet-lines-words:<app folder>`, apart
   from the photos' so neither needs a schema upgrade for the other: stores `words`, `pictures` and `takes` (empty
   until a word can be recorded).
 - Last one (`app/js/lastone.js`, `app/js/screens/goodnight.js`, `app/js/hold.js` for the parent hold that
@@ -388,9 +389,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     that entry; with more, a picker (`#/words`): the child's name first, then the words in the order added,
     each drawn in the glyphs' strokes with its picture under it, unless "Pictures on word tiles" is set to
     Hide (for once the child reads them; the picture still shows while making the word). A tile tap says
-    nothing.
+    nothing. An ear button opens Find the word when the parent enables it (below).
   - **Making a word** (`#/make/<id>`, `#/make/name`): its picture at the top, if any; the word's places,
-    each letter faint; its letters loose below in a mixed-up order (never the word's own, unless all its
+    each letter faint by default; its letters loose below in a mixed-up order (never the word's own, unless all its
     letters are the same) and never within snapping distance of a matching place. Square blocks of 88 to
     184 px in balanced rows, 16 px in from the play area's edge where that fits (`makeLayout`).
     - A tap on a letter, loose or placed, says its name; a drag says nothing. A letter dropped within half
@@ -398,7 +399,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       with the puzzle's click (the same parent switch) and stays; repeated letters fit either place.
       Anywhere else it stays where dropped, inside the play area. No wrong sound and no mark. A word's loose
       letters are one activity (calm rule 5), like a puzzle's pieces.
-    - The drop that completes the word fills its blocks in softly and says the word once, in the iPad's
+    - When the last letter lands, the made word fills in softly and the iPad says it once in its
       own voice (below). Start over appears after the first move. With Last one, a finished word is still
       said, and leaves only the moon.
     - **The iPad's voice** (asked for on 2026-12-12, "for now", over pre-made clips of set words, which
@@ -409,21 +410,62 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       away and need the network. With none, the word isn't said and there's no speaker. It takes its turn
       like a clip: a letter tap cuts it, and leaving, Start over and going to the background stop it. It
       starts only inside the child's lift or click, as iPadOS requires (Codex's plan critique: no timer, no
-      priming). A speaker beside Start over says the word at any time (a bar button rather than the picture,
-      which can be 35 px tall in Split View). The parent area names the voice in use and where to download
+      priming). A speaker beside Start over says the word while there is room under the 12-choice limit
+      (the picture can be just 35 px tall in Split View). The parent area names the voice in use and where to download
       a better one.
     - **Letters to place** (a parent setting): All (default) or First letter, the rest already in place.
-      All is offered only where the places and the loose letters fit at 88 px on this iPad both ways up
-      (`placeMode`), so turning never changes it; otherwise that word gets First letter. A turn keeps
-      placed letters placed. It re-deals the loose letters if none has been moved yet, or if any would
-      fall outside the new space or overlap another; otherwise they keep their places. A window too small even for First letter (a narrow Split View) scrolls rather than shrink
-      the blocks under 88 px.
+      The parent's choices must fit at 88 px both ways up, spares and model included; where they don't,
+      `makeFit` cuts them back in this order: All becomes First letter, the spares go, the model goes with
+      the spares kept (faint letters instead), then both. So turning never changes them. In Split View
+      (459 × 752, the bar on two rows with Back and the speaker) a 10-letter word with a picture, the model
+      and two spares gets First letter, two spares and faint letters (before 2026-12-12 it kept the model
+      and needed scrolling, Codex's review). A turn keeps placed letters placed. It re-deals the loose
+      letters if none has been moved yet, or if any would fall outside the new space or overlap another;
+      otherwise they keep their places. A window too small even for First letter alone (a narrower Split
+      View) scrolls rather than shrink the blocks under 88 px.
+    - **The word** (asked for on 2026-12-12 with spares and Find, "Also yes do phase 3"; defaults keep the
+      first version) offers Faint in place (default), Shown above (a full-ink model between the picture and
+      the empty boxes, broken into lines exactly as the places are, and as large as the room left over allows,
+      up to about half a block tall; the blocks are sized first), or Not shown (the picture and speaker give
+      the clue). When neither a readable picture nor the speaker is available, Not shown restores the faint
+      letters. Where the speaker was the only cue (no decoded picture), a speaker tap the synthesizer reports
+      it couldn't say brings them back too, until the next deal (a word cut short by the next sound doesn't
+      count). A picture finishing its load or failing, a changed voice list or returning from the
+      background can change the cue in place. First letter keeps its other letters in full ink.
+    - **Spare letters** adds none (default), one or two to the tray, up to 12 loose letters altogether.
+      Spares come from outside the word, ignoring case, and are lowercase unless the word is all capitals.
+      They drag and say their names like other letters and stay loose at the finish. One left lying on the
+      word's letters glides back to a free tray slot as the word finishes (or when dropped there after),
+      so the made word shows whole and every block can still be tapped; one held by another finger then is
+      drawn under the word. At 12 letters,
+      even First uses only the name's letters, since all 12 places become tappable. Each placed letter is
+      a choice (a tap says its name) and the loose letters one, so a word of 11 or 12 letters (11 with
+      spares) has no speaker, decided once per word so it never comes or goes mid-game; its finishing drop
+      still says the word. During Last one
+      every tile stops responding then, including a spare held by another finger. Start over reads the
+      making settings again and deals fresh letters.
+  - **Find the word** (`#/find`, "Where's Mommy?") is off by default. Choose Two words or Three words in the parent card.
+    The picker shows an ear when an on-device English voice and two different spellings are available,
+    the child's name counting. Capitals and lowercase count as the same spelling. A full 12-tile picker
+    has no room for the ear. The ear's click asks “Where's Mommy?” and carries its round through navigation.
+    Two or three words appear in glyph strokes, without pictures, their letters all one size (fitting each
+    word to its own tile drew a short word bigger than a long one). Each tap says the touched word.
+    The requested word fills softly and stays filled. The speaker repeats the question and › deals and asks
+    another. Each spelling is asked once per deck, with no immediate repeat across decks. If another
+    window changes a word in the round, the next answer, speaker or › tap asks a fresh round, or leaves
+    for the picker (Home if empty) if Find is unavailable. Until a reread started after that window's
+    latest change succeeds (`wordsFresh` in `words.js`), taps say and mark nothing; a reread that fails
+    or times out (3 s) leaves it so, and the next tap or the app's return to the screen tries again
+    (`refreshWords`). Opening the address, reloading and history visits deal silently. On a cold load
+    iPadOS can list no voices at first: Find then waits up to 1.5 s (Home and Back there, the speaker's
+    and ›'s room kept) and deals silently when a voice comes or is listed by then, else goes to the
+    picker, unless the child has already left. With Last one, the moon ends the activity and cuts speech.
   - **Addresses:** a word address waits for the words database before deciding (boot waits up to 1.5 s, as
     for photos; then Home and a Retry). A word that's gone goes silently (the address replaced) to the
     picker if entries remain, else Home, as does `#/make/name` with no name.
-  - Not built: harder making (copying from a model, from the picture alone, a spare letter, "Where's
-    Mommy?"), and Chinese words (their characters' stroke data isn't vendored). Free spelling from a whole
-    alphabet was set aside: 26 letters break calm rule 5.
+  - Not built: recording the family's own word audio, built-in words to make, or Chinese words
+    (their characters' stroke data isn't vendored). Free spelling from a whole alphabet was set aside:
+    26 letters break calm rule 5.
 - Last one (asked for on 2026-12-01: the owner's child gets angry when the iPad is taken away). The
   basis is one diary study (Hiniker et al., CHI 2016; parent-rated): endings went easier as a routine
   and when the technology ended things rather than a parent.
@@ -431,7 +473,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     child to pick. The parent gear is only on Home (and the goodnight screen), so mid-activity the parent goes Home first.
   - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle,
     trace or made word hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
-    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, the name): the moon is their end.
+    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, the name, Find the word): the moon is their end.
   - **Goodnight:** the moon shows a still crescent on the paper, with no sound and nothing to tap.
     Nothing moves on by itself: the child taps the tile and the moon. Only the parent hold leaves it
     (opening the parent area turns Last one off), or closing the app.

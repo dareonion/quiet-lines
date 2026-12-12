@@ -25,7 +25,16 @@ Home screen's corner shows ✓, it works with no connection at all.
   faintly where they go, and drags the loose letters into place; a letter dropped anywhere else just
   stays there. Tapping a letter says its name. A finished word fills in softly and is said once in the
   iPad's own voice (its speech synthesis, on the device; a speaker button says it again). An easier
-  setting leaves only the first letter to place.
+  setting leaves only the first letter to place. For a next step, show the whole word above empty
+  boxes for copying, then try one spare with faint letters. You can add up to two spares or hide the
+  written clue. If neither a picture nor a speaker is available, the faint letters return. A
+  12-letter name uses its own letters, and the speaker gives way when the letters fill all 12 choices.
+- **Find the word:** turn this on in the Words to make parent card. Start with two familiar words
+  that look different. Tap the ear on the words page to hear “Where's Mommy?” and choose from two
+  or three written words. Each tile says its word, and the requested one fills in softly. Tap the
+  speaker to hear the question again or › for another. The ear needs an English voice on the iPad,
+  two different spellings (your child's name counts), and room beside the word tiles. With 12 tiles,
+  remove one to make room.
 - **Letter sounds:** the ear button on a letter card asks "Which one starts with /b/?" (X: "ends
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Three pictures with no emoji, an

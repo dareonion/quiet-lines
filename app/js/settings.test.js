@@ -33,7 +33,7 @@ test('above ten: the total, then the tens and the rest, each language before the
   }
 });
 
-test('old settings start with turned pieces off and remember a parent’s choice', (t) => {
+test('old settings keep their choices and get the defaults for turned pieces and word activities', (t) => {
   let stored = '{"edges":"wavy"}';
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
@@ -47,6 +47,10 @@ test('old settings start with turned pieces off and remember a parent’s choice
   saveSettings({ turn: 'on' });
   assert.equal(getSettings().turn, 'on');
   assert.equal(getSettings().edges, 'wavy');
+  const { guide, spare, find } = getSettings();
+  assert.deepEqual([guide, spare, find], ['faint', 0, 0]);
+  saveSettings({ guide: 'above', spare: 2, find: 3 });
+  assert.deepEqual([getSettings().guide, getSettings().spare, getSettings().find], ['above', 2, 3]);
 });
 
 // A letter card's big letter (letterClips): its name, then a consonant's sound when that can play.

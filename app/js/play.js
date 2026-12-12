@@ -1,4 +1,5 @@
 // Pure rules shared by the activities and by their recording availability checks.
+import { shuffle } from './random.js';
 import { getSettings, langsFor } from './settings.js';
 
 function numbers(first, last) {
@@ -36,14 +37,6 @@ export function availableActivities(has, settings = getSettings()) {
       ...new Set(comparePairs.map(([small]) => `num.${small}`))],
   };
   return Object.keys(stems).filter((id) => stems[id].every((stem) => playClips(stem, langs).every(has)));
-}
-
-function shuffle(values, random) {
-  for (let i = values.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [values[i], values[j]] = [values[j], values[i]];
-  }
-  return values;
 }
 
 /** Deal each request once before refilling. At a refill, keep the last request out of first place. */

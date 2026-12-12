@@ -61,13 +61,13 @@ function letterPaths(b, dx, color) {
 }
 
 /** One SVG of the whole name (the Home tile), letters spaced as a word; a name of 8 or more letters
- *  takes two lines (nameRows), so it stays readable on a tile. */
-export function wordSVG(name, glyphs, { color = 'currentColor' } = {}) {
+ *  takes two lines (nameRows), so it stays readable on a tile. A copy model uses its places' rows. */
+export function wordSVG(name, glyphs, { color = 'currentColor', rows = null } = {}) {
   const boxes = [...cleanName(name)].map((ch) => letterBox(ch, glyphs)).filter(Boolean);
   if (!boxes.length) return '';
   const { y0, y1 } = wordRange(boxes);
   const lineHeight = y1 - y0;
-  const lines = nameRows(boxes.length).map((row) => {
+  const lines = (rows || nameRows(boxes.length)).map((row) => {
     let pen = 0;
     const parts = row.map((i) => {
       const dx = pen - boxes[i].x0;

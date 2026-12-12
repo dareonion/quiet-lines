@@ -50,6 +50,28 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             </div>
             <p class="voice-note">Your child's name is offered too. First letter fills in the rest.
               A word uses just its first letter if all its loose letters need more room.</p>
+            <h3 id="p-guide">The word</h3>
+            <div class="seg" data-setting="guide" role="group" aria-labelledby="p-guide">
+              <button data-value="faint">Faint in place</button><button data-value="above">Shown above</button><button data-value="hidden">Not shown</button>
+            </div>
+            <p class="voice-note">Shown above: your child copies the word, a good next step after faint
+              letters. Not shown: the picture and the speaker are the clue. A word with neither keeps its
+              faint letters.</p>
+            <h3 id="p-spare">Spare letters</h3>
+            <div class="seg" data-setting="spare" data-number role="group" aria-labelledby="p-spare">
+              <button data-value="0">None</button><button data-value="1">One</button><button data-value="2">Two</button>
+            </div>
+            <p class="voice-note">Extra loose letters that aren't in the word. Try one with the faint letters
+              first. A long name gets fewer, as 12 loose letters is the most. A word of 12 letters (or 11 with
+              spares) has no speaker, though the finished word is still said.</p>
+            <h3 id="p-find">Find the word</h3>
+            <div class="seg" data-setting="find" data-number role="group" aria-labelledby="p-find">
+              <button data-value="0">Off</button><button data-value="2">Two words</button><button data-value="3">Three words</button>
+            </div>
+            <p class="voice-note">With two or more different words (the name counts), the words page gets an
+              ear button: the iPad's voice asks "Where's Mommy?" and your child taps that word. Start with
+              two familiar words that look different. With 12 word tiles there's no room for the ear: remove
+              one.</p>
             <h3 id="p-wordpics">Pictures on word tiles</h3>
             <div class="seg" data-setting="wordpics" role="group" aria-labelledby="p-wordpics">
               <button data-value="show">Show</button><button data-value="hide">Hide</button>

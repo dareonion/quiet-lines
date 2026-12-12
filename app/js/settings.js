@@ -11,8 +11,10 @@ const KEY = 'toddler.settings.v1';
 // name as typed (name.js; empty: no Home tile). press: how the Pencil's pressure shapes the tracing ink
 // (even, gentle or firm: trace/ink.js); gate: when a Pencil trace counts (any press, or bold line only).
 // place: Words to make's letters to place (all, or first: the rest already in place; make.js); wordpics:
-// pictures on the word tiles (show or hide). The words themselves are in IndexedDB (words.js).
-const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, berries: 'count', bowlnext: 'any', pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '', place: 'all', wordpics: 'show' };
+// pictures on the word tiles (show or hide). guide: faint in place, above or hidden; spare: number of
+// extra loose letters; find: number of word choices (0 turns Find off). Words live in IndexedDB (words.js).
+const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, berries: 'count', bowlnext: 'any', pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '', place: 'all', wordpics: 'show',
+  guide: 'faint', spare: 0, find: 0 };
 
 export function getSettings() {
   try {

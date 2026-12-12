@@ -236,8 +236,9 @@ function cancelSpeech() {
 }
 
 /** Say a word (A–Z letters) once, now. Call it inside a pointerup or click. True if it was asked for.
- *  With nothing to say it in, it leaves whatever is playing alone (a letter's name runs on). */
-export function sayWord(text) {
+ *  With nothing to say it in, it leaves whatever is playing alone (a letter's name runs on). `onFail`
+ *  hears of an utterance the synthesizer couldn't say (not one cut short by the next sound). */
+export function sayWord(text, { onFail } = {}) {
   const s = synth(), voice = wordVoice();
   if (!s || !voice || typeof window.SpeechSynthesisUtterance !== 'function') return false;
   let u;
@@ -253,7 +254,11 @@ export function sayWord(text) {
   held = null;
   stopCurrent();
   cancelSpeech();
-  u.onend = u.onerror = () => { if (utterance === u) utterance = null; };
+  u.onend = () => { if (utterance === u) utterance = null; };
+  u.onerror = (e) => {
+    if (utterance === u) utterance = null;
+    if (!['canceled', 'interrupted'].includes(e?.error)) onFail?.();
+  };
   utterance = u;
   try {
     s.speak(u);
