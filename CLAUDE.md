@@ -84,9 +84,10 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   by side, and moves pieces (into the frame, or in free mode joined into groups that move as one). Both are pure
   and tested with `node --test`.
 - Number play (`app/js/play.js`, pure and tested; `app/js/screens/play.js`, `dots.js`, `bowl.js`,
-  `pond.js`, `compare.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
-  spoken question on the next screen (the letters quiz, Bear's bowl and Which has more?), so a direct load, reload or
-  history visit says nothing.
+  `pond.js`, `compare.js`, `bus.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
+  spoken question on the next screen (the letters quiz, Bear's bowl, Which has more? and Bus stop), so a direct load,
+  reload or history visit says nothing. Bus stop's stops, routes and bus sequence are in `app/js/bus.js` (pure and
+  tested), its drawings in `app/js/bus-art.js`.
 - Tracing ink (`app/js/trace/ink.js`, pure and tested): how Pencil pressure sets the child's ink width, and
   the parent area's pressure readout (Content decisions, Pencil line).
 - Fitting the screen: the puzzle, tracing and drawing re-fit when their own element changes size
@@ -130,13 +131,13 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 111 items and 527 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+- 111 items and 573 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
   English reuses the letter I's "ice cream"), 0–40, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
   questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
   quilt, iguana and ladybug, less insect, three more (2026-11-28). The 2026-11-29 number work
   added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond), Which has more? 12
-  (2026-12-10), and 21–40 120 (2026-12-11; 60 per language). Every item is
+  (2026-12-10), 21–40 120 (2026-12-11; 60 per language), and Bus stop 46 (2026-12-16; 23 per language). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -279,6 +280,32 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     (counting six in both languages took about 7 s; Codex's plan critique). In a narrow window (Split View)
     the pictures shrink to fit a row of six; the row stays at least 88 pt tall. Scattered rows, rows whose
     spread misleads, and "fewer" wait until the child has tried this.
+  - **Bus stop** (asked for on 2026-12-16: a bus to wait for at a Taipei stop, and a signal to the driver when it
+    comes; getting on and tapping a fare card wait for a later version). Real routes at two real Taipei stops the
+    owner chose, with no stop name anywhere in the app or the repo (the owner's choice: each stop's route list
+    could still identify it). One stop is a curbside pole sign, the other an island shelter in a centre bus lane.
+    - **The round:** a card shows the bus to wait for (262, 299, 204 or 忠孝幹線 at one stop, 262 or 254 at the
+      other; each once per deck, never the same twice running at a stop). The question ("Wait for bus two six
+      two, then wave!" / 我們等二六二公車，來了就招手！) is said only after a tap (the tile, the card, the ear,
+      ›). Route numbers are said digit by digit, as Taipei says them (二六二), in English too.
+    - **The buses:** one at a time stands short of the stop. The next-bus button sends it on (a 60 px slide and
+      fade) as the next comes in, 300 ms, silent. An arrival board, a picture rather than a target, shows the
+      next four: 即將進站 for the bus there, then minutes. It changes only on that tap: the rows move up, their
+      minutes count down, a new bus joins at the bottom. Its minutes are steps, not a clock. Other buses that
+      really stop there pass too (the owner: "It's ok for other similar buses to pass"); a missed wanted bus
+      comes again one or two buses later, so the board can show it twice, as real boards do. In a visit's
+      first round the wanted bus is the first or second.
+    - **Waving:** a tap on a bus says its number. The hand waves to the driver, as riders in Taipei signal the
+      bus: at another bus it only says that bus's number; at the wanted bus the bus pulls up to the stop and
+      opens its front door (300 ms), says "Bus two six two is here!" / 二六二來了！, and the card fills in
+      softly. Next bus is then faded, so the caught bus can't be sent away; the hand and the bus say the line
+      again, and › starts a round at the other stop.
+    - **Motion:** a tap during a motion finishes it at once, then acts. A turn of the iPad moves nothing.
+    - **Signs:** route digits are the glyphs' strokes; Chinese on the signs (忠孝幹線, 分, 即將進站) is the iPad's
+      Taiwan font, a display-only exception to "never a font" (nothing there is traced).
+    - **Layout:** card and stop above, the road below, the hand and next-bus buttons beside them in landscape
+      and under the road in portrait; a third of the screen (400 px or less) stacks into one column.
+    - 600 was left out (六零零 or 六百 unsettled), as were routes that stop at neither stop.
   - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)
     (a self-hosted copy offers them once they're recorded, as the quiz does).
   - Later strands (patterns, length, five as two parts, a number path) wait until the child has tried
@@ -500,7 +527,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   CREDITS say so). Which has more?'s 12 clips (2026-12-10) and 21–40's 120 (2026-12-11; approved after the owner's listening page, `--direct`) are default-voice only the same way. On 2026-12-12, after the owner heard the 中文 voice switch to
   HsiaoChen at 11, all 131 of these 中文 clips (11–40 and Number play) were made in YunJhe and Yunfan
   HD too (one take each; their skips removed; approved after the owner's listening page, `--direct`):
-  only Guy and Andrew still skip them. The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
+  only Guy and Andrew still skip them. Bus stop's 46 (2026-12-16) are in Jenny and every 中文 voice, one take each (approved
+  after the owner's listening page, `--direct`); Guy and Andrew skip them, and Jenny says 忠孝 and 敦化 by IPA (the `phonemes` recipe). The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
   cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
   and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said
@@ -567,7 +595,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 uv run toddler-ipad            # serves on $PORT (8019, from .envrc); set TODDLER_APP_DIR=app for dev
 uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): about
     # 1.5 min, in parallel (pytest-xdist, a worker per core up to 8); `-n 0` runs serially (about 9 min)
-node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one, name, words to make),
+node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one, name, words to make, Bus stop),
     # plus every traceable glyph traced 3 ways
 scripts/deploy.sh              # tests, then snapshot and switch the self-hosted server (scripts/rollback.sh undoes)
 uv run toddler-ipad-build site --voices voices [--preview]   # the static site for GitHub Pages

@@ -22,6 +22,8 @@ Per-clip recipes, in OUT/recipes.json (optional), fix a voice's weak words (see 
   {"ipa": "bə"}          for a letter sound (sound.b.en) or quiz question (quiz.b.en): say the sound
                        with this IPA instead of the catalog's (the catalog's `ipa` is the default).
   {"rate": "-50%"}      a different speaking rate (default -10%), e.g. a held /m/.
+  {"phonemes": {"Zhongxiao": "dʒʊŋˈʃaʊ"}}  say these words of an English sentence by IPA: a Taipei
+                       bus name that an English voice would otherwise read as English spelling.
 Carrier cuts need the `voices` dependency group: uv run --group voices python scripts/...
 
 Release terms (checked 2026-11-22): Microsoft grants use of prebuilt-voice output to customers of
@@ -34,6 +36,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -81,7 +84,20 @@ def ssml_for(clip_id: str, clip: dict, voices: dict = VOICES, recipe: dict | Non
     lang, voice = voices[clip["lang"]]
     recipe = recipe or {}
     text = escape(recipe.get("carrier") or RESPELL.get(clip_id, clip["text"]))
-    if clip_id.startswith("letter."):
+    if phonemes := recipe.get("phonemes"):
+        # Whole words of a plain sentence said by IPA (a Taipei bus name in English), found in the text itself in
+        # one pass, so no word can match inside another word or inside markup made for an earlier one.
+        if clip_id.startswith("letter.") or "ipa" in clip or recipe.get("carrier"):
+            raise ValueError(f"{clip_id}: phonemes apply only to a plain sentence")
+        raw = RESPELL.get(clip_id, clip["text"])
+        found = re.compile(r"\b(" + "|".join(map(re.escape, sorted(phonemes, key=len, reverse=True))) + r")\b")
+        missing = sorted(set(phonemes) - set(found.findall(raw)))
+        if missing:
+            raise ValueError(f"{clip_id}: the recipe's words {missing} aren't in the text")
+        text = "".join(escape(part) if i % 2 == 0 else
+                       f"<phoneme alphabet='ipa' ph='{escape(phonemes[part], {chr(39): '&apos;'})}'>{escape(part)}</phoneme>"
+                       for i, part in enumerate(found.split(raw)))
+    elif clip_id.startswith("letter."):
         # A lone "A" can be read as the article; spell it as a letter name.
         text = f"<say-as interpret-as='characters'>{text}</say-as>"
     elif "ipa" in clip:

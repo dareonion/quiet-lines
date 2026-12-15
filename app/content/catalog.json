@@ -2713,6 +2713,236 @@
       "lang": "zh",
       "text": "六個比較多。",
       "prompt": "請說：六個比較多。（liù ge bǐjiào duō）"
+    },
+    "bus.ask.262.en": {
+      "lang": "en",
+      "text": "Wait for bus two six two, then wave!",
+      "prompt": "Say: Wait for bus two six two, then wave!"
+    },
+    "bus.ask.262.zh": {
+      "lang": "zh",
+      "text": "我們等二六二公車，來了就招手！",
+      "prompt": "請說：我們等二六二公車，來了就招手！（wǒmen děng èr liù èr gōngchē, lái le jiù zhāoshǒu）"
+    },
+    "bus.ask.299.en": {
+      "lang": "en",
+      "text": "Wait for bus two nine nine, then wave!",
+      "prompt": "Say: Wait for bus two nine nine, then wave!"
+    },
+    "bus.ask.299.zh": {
+      "lang": "zh",
+      "text": "我們等二九九公車，來了就招手！",
+      "prompt": "請說：我們等二九九公車，來了就招手！（wǒmen děng èr jiǔ jiǔ gōngchē, lái le jiù zhāoshǒu）"
+    },
+    "bus.ask.204.en": {
+      "lang": "en",
+      "text": "Wait for bus two zero four, then wave!",
+      "prompt": "Say: Wait for bus two zero four, then wave!"
+    },
+    "bus.ask.204.zh": {
+      "lang": "zh",
+      "text": "我們等二零四公車，來了就招手！",
+      "prompt": "請說：我們等二零四公車，來了就招手！（wǒmen děng èr líng sì gōngchē, lái le jiù zhāoshǒu）"
+    },
+    "bus.ask.zhongxiao.en": {
+      "lang": "en",
+      "text": "Wait for the Zhongxiao bus, then wave!",
+      "prompt": "Say: Wait for the Zhongxiao bus, then wave!"
+    },
+    "bus.ask.zhongxiao.zh": {
+      "lang": "zh",
+      "text": "我們等忠孝幹線，來了就招手！",
+      "prompt": "請說：我們等忠孝幹線，來了就招手！（wǒmen děng zhōngxiào gànxiàn, lái le jiù zhāoshǒu）"
+    },
+    "bus.ask.254.en": {
+      "lang": "en",
+      "text": "Wait for bus two five four, then wave!",
+      "prompt": "Say: Wait for bus two five four, then wave!"
+    },
+    "bus.ask.254.zh": {
+      "lang": "zh",
+      "text": "我們等二五四公車，來了就招手！",
+      "prompt": "請說：我們等二五四公車，來了就招手！（wǒmen děng èr wǔ sì gōngchē, lái le jiù zhāoshǒu）"
+    },
+    "bus.here.262.en": {
+      "lang": "en",
+      "text": "Bus two six two is here!",
+      "prompt": "Say: Bus two six two is here!"
+    },
+    "bus.here.262.zh": {
+      "lang": "zh",
+      "text": "二六二來了！",
+      "prompt": "請說：二六二來了！（èr liù èr lái le）"
+    },
+    "bus.here.299.en": {
+      "lang": "en",
+      "text": "Bus two nine nine is here!",
+      "prompt": "Say: Bus two nine nine is here!"
+    },
+    "bus.here.299.zh": {
+      "lang": "zh",
+      "text": "二九九來了！",
+      "prompt": "請說：二九九來了！（èr jiǔ jiǔ lái le）"
+    },
+    "bus.here.204.en": {
+      "lang": "en",
+      "text": "Bus two zero four is here!",
+      "prompt": "Say: Bus two zero four is here!"
+    },
+    "bus.here.204.zh": {
+      "lang": "zh",
+      "text": "二零四來了！",
+      "prompt": "請說：二零四來了！（èr líng sì lái le）"
+    },
+    "bus.here.zhongxiao.en": {
+      "lang": "en",
+      "text": "The Zhongxiao bus is here!",
+      "prompt": "Say: The Zhongxiao bus is here!"
+    },
+    "bus.here.zhongxiao.zh": {
+      "lang": "zh",
+      "text": "忠孝幹線來了！",
+      "prompt": "請說：忠孝幹線來了！（zhōngxiào gànxiàn lái le）"
+    },
+    "bus.here.254.en": {
+      "lang": "en",
+      "text": "Bus two five four is here!",
+      "prompt": "Say: Bus two five four is here!"
+    },
+    "bus.here.254.zh": {
+      "lang": "zh",
+      "text": "二五四來了！",
+      "prompt": "請說：二五四來了！（èr wǔ sì lái le）"
+    },
+    "bus.num.262.en": {
+      "lang": "en",
+      "text": "Two six two.",
+      "prompt": "Say: Two six two."
+    },
+    "bus.num.262.zh": {
+      "lang": "zh",
+      "text": "二六二。",
+      "prompt": "請說：二六二。（èr liù èr）"
+    },
+    "bus.num.299.en": {
+      "lang": "en",
+      "text": "Two nine nine.",
+      "prompt": "Say: Two nine nine."
+    },
+    "bus.num.299.zh": {
+      "lang": "zh",
+      "text": "二九九。",
+      "prompt": "請說：二九九。（èr jiǔ jiǔ）"
+    },
+    "bus.num.204.en": {
+      "lang": "en",
+      "text": "Two zero four.",
+      "prompt": "Say: Two zero four."
+    },
+    "bus.num.204.zh": {
+      "lang": "zh",
+      "text": "二零四。",
+      "prompt": "請說：二零四。（èr líng sì）"
+    },
+    "bus.num.zhongxiao.en": {
+      "lang": "en",
+      "text": "Zhongxiao.",
+      "prompt": "Say: Zhongxiao."
+    },
+    "bus.num.zhongxiao.zh": {
+      "lang": "zh",
+      "text": "忠孝幹線。",
+      "prompt": "請說：忠孝幹線。（zhōngxiào gànxiàn）"
+    },
+    "bus.num.212.en": {
+      "lang": "en",
+      "text": "Two one two.",
+      "prompt": "Say: Two one two."
+    },
+    "bus.num.212.zh": {
+      "lang": "zh",
+      "text": "二一二。",
+      "prompt": "請說：二一二。（èr yī èr）"
+    },
+    "bus.num.605.en": {
+      "lang": "en",
+      "text": "Six zero five.",
+      "prompt": "Say: Six zero five."
+    },
+    "bus.num.605.zh": {
+      "lang": "zh",
+      "text": "六零五。",
+      "prompt": "請說：六零五。（liù líng wǔ）"
+    },
+    "bus.num.254.en": {
+      "lang": "en",
+      "text": "Two five four.",
+      "prompt": "Say: Two five four."
+    },
+    "bus.num.254.zh": {
+      "lang": "zh",
+      "text": "二五四。",
+      "prompt": "請說：二五四。（èr wǔ sì）"
+    },
+    "bus.num.630.en": {
+      "lang": "en",
+      "text": "Six three zero.",
+      "prompt": "Say: Six three zero."
+    },
+    "bus.num.630.zh": {
+      "lang": "zh",
+      "text": "六三零。",
+      "prompt": "請說：六三零。（liù sān líng）"
+    },
+    "bus.num.688.en": {
+      "lang": "en",
+      "text": "Six eight eight.",
+      "prompt": "Say: Six eight eight."
+    },
+    "bus.num.688.zh": {
+      "lang": "zh",
+      "text": "六八八。",
+      "prompt": "請說：六八八。（liù bā bā）"
+    },
+    "bus.num.707.en": {
+      "lang": "en",
+      "text": "Seven zero seven.",
+      "prompt": "Say: Seven zero seven."
+    },
+    "bus.num.707.zh": {
+      "lang": "zh",
+      "text": "七零七。",
+      "prompt": "請說：七零七。（qī líng qī）"
+    },
+    "bus.num.905.en": {
+      "lang": "en",
+      "text": "Nine zero five.",
+      "prompt": "Say: Nine zero five."
+    },
+    "bus.num.905.zh": {
+      "lang": "zh",
+      "text": "九零五。",
+      "prompt": "請說：九零五。（jiǔ líng wǔ）"
+    },
+    "bus.num.913.en": {
+      "lang": "en",
+      "text": "Nine one three.",
+      "prompt": "Say: Nine one three."
+    },
+    "bus.num.913.zh": {
+      "lang": "zh",
+      "text": "九一三。",
+      "prompt": "請說：九一三。（jiǔ yī sān）"
+    },
+    "bus.num.dunhua.en": {
+      "lang": "en",
+      "text": "Dunhua.",
+      "prompt": "Say: Dunhua."
+    },
+    "bus.num.dunhua.zh": {
+      "lang": "zh",
+      "text": "敦化幹線。",
+      "prompt": "請說：敦化幹線。（dūnhuà gànxiàn）"
     }
   },
   "items": [

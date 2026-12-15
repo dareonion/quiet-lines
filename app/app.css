@@ -477,7 +477,7 @@ button {
 .frames { display: grid; gap: 16px; }
 .ten-frame { transition: border-color 200ms ease-out; }
 .ten-frame.group-of-ten { border-color: var(--done); }
-.count-obj:disabled, .duck-control:disabled, .bowl .round:disabled { opacity: 0.35; cursor: default; }
+.count-obj:disabled, .duck-control:disabled, .bowl .round:disabled, .bus-next:disabled { opacity: 0.35; cursor: default; }
 @media (min-width: 1760px) and (orientation: landscape) {
   .two-frames { grid-auto-flow: column; }
 }
@@ -531,9 +531,18 @@ button {
 }
 .activity-tiles { grid-auto-flow: column; }
 .activity-tiles .tile { width: min(28vw, 32vh, 230px); font-size: min(13vw, 16vh, 118px); }
-/* Four activities: one row in landscape, two by two in portrait. */
+/* Up to three activities in a row. Four: one row in landscape, two by two in portrait. Five: three and two in
+   landscape, two, two and one in portrait. */
+/* Five: a centred row of three over two in landscape (each tile spans two half-columns); two, two and one in
+   portrait. */
+.activity-tiles[data-count="5"] { --t: min(26vw, 30vh, 220px); grid-auto-flow: row; grid-template-columns: repeat(6, calc(var(--t) / 2 - 12px)); }
+.activity-tiles[data-count="5"] .tile { width: var(--t); grid-column: span 2; }
+.activity-tiles[data-count="5"] .tile:nth-child(4) { grid-column: 2 / span 2; }
 @media (orientation: portrait) {
-  .activity-tiles.four { grid-auto-flow: row; grid-template-columns: repeat(2, auto); }
+  .activity-tiles[data-count="4"] { grid-auto-flow: row; grid-template-columns: repeat(2, auto); }
+  .activity-tiles[data-count="5"] { --t: min(36vw, 24vh, 230px); grid-template-columns: repeat(4, calc(var(--t) / 2 - 12px)); }
+  .activity-tiles[data-count="5"] .tile:nth-child(4) { grid-column: auto / span 2; }
+  .activity-tiles[data-count="5"] .tile:nth-child(5) { grid-column: 2 / span 2; }
 }
 
 /* Which has more: two rows lined up from the left, the larger filling in softly once chosen. */
@@ -665,3 +674,71 @@ button {
 .parent .word-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .parent .word-actions .pbtn { font-size: 14px; padding: 8px 12px; }
 .parent .word-actions .has-picture { padding-left: 58px; background-position: 5px center; background-size: 44px auto; background-repeat: no-repeat; }
+
+/* ---------- Bus stop ---------- */
+/* Four bar buttons need 464 px: a narrower window (Split View) puts the right-hand pair on a second row. */
+.bus .bar { flex-wrap: wrap; row-gap: 12px; column-gap: 24px; }
+.bus .bar .round { flex: none; }
+.bus .bar > .bar-group:last-child { margin-left: auto; }
+/* Landscape: the card and the stop above, the road below, the two buttons beside them by the stop. Portrait and
+   narrow windows: the buttons go in a row under the road. The board is a picture, not a target. */
+.bus-body {
+  --bus-w: min(54vw, 62vh);
+  --act: clamp(88px, 15vmin, 128px);
+  flex: 1; min-height: 0; overflow: auto;
+  display: grid; gap: 16px 24px; padding: 12px 24px 20px;
+  grid-template-columns: auto minmax(0, 1fr) var(--act);
+  grid-template-rows: minmax(150px, 1fr) auto;
+  grid-template-areas: "card stop act" "road road act";
+}
+.bus-card {
+  grid-area: card; align-self: start; width: min(28vw, 260px); padding: 10px;
+  border-radius: 24px; border: 3px solid var(--tile-edge); background: var(--tile); box-shadow: var(--shadow);
+}
+.bus-card svg { display: block; width: 100%; height: auto; }
+/* Transitions only into the caught state: a new round's card, or a turn of the iPad, moves nothing. */
+.bus-card.found { border-color: var(--done); background: #dfe8dc; transition: background-color 250ms ease-out, border-color 250ms ease-out; }
+.bus-stop { grid-area: stop; position: relative; min-height: 0; }
+.bus-stop svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bus-road { grid-area: road; position: relative; height: calc(var(--bus-w) * 176 / 420 + 40px); }
+/* The kerb's paving at the top, then the road. The island stop's lane has yellow lines. */
+.bus-lane {
+  position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(#ddd3c4 0 14%, #c9bfb0 14% 16%, #b3ada4 16% 100%);
+}
+.bus-body[data-stop="island"] .bus-lane {
+  background: linear-gradient(#d3cfc8 0 14%, #b9b4ac 14% 16%, #d3b766 16% 18%, #b3ada4 18% 96%, #d3b766 96% 98%, #b3ada4 98%);
+}
+.bus-vehicle {
+  --approach: min(96px, 10vw);
+  position: absolute; bottom: 8px; right: calc(12px + var(--approach)); width: var(--bus-w);
+}
+.bus-vehicle.at-stop { right: 12px; transition: right 300ms ease-out; }
+.bus-vehicle svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.bus-vehicle.leaving { pointer-events: none; }
+.bus-vehicle.open :is(.door-l, .door-r) { transition: transform 300ms ease-out; }
+.bus-vehicle.open .door-l { transform: translateX(-11px); }
+.bus-vehicle.open .door-r { transform: translateX(11px); }
+.bus-actions { grid-area: act; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; }
+.bus-wave, .bus-next {
+  width: var(--act); height: var(--act); display: grid; place-items: center;
+  border-radius: 28px; border: 3px solid var(--tile-edge); background: var(--tile); box-shadow: var(--shadow);
+}
+.bus-wave span { display: block; font-size: calc(var(--act) * 0.58); line-height: 1; pointer-events: none; }
+.bus-next svg { width: 82%; pointer-events: none; }
+@media (orientation: portrait) {
+  .bus-body {
+    --bus-w: min(80vw, 44vh, calc(100vw - 72px - min(96px, 10vw)));   /* never wider than the road */
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(140px, 1fr) auto auto;
+    grid-template-areas: "card stop" "road road" "act act";
+  }
+  .bus-card { width: clamp(190px, 36vw, 240px); }   /* 190: the card stays 88 pt tall */
+  .bus-actions { flex-direction: row; justify-content: flex-end; }
+}
+/* A third of the screen (Split View): one column, the stop under the card; the body scrolls under the bar
+   if it must. */
+@media (orientation: portrait) and (max-width: 400px) {
+  .bus-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(120px, 1fr) auto auto;
+    grid-template-areas: "card" "stop" "road" "act"; }
+}

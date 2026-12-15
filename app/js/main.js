@@ -15,6 +15,7 @@ import { renderDots } from './screens/dots.js';
 import { renderBowl } from './screens/bowl.js';
 import { renderPond } from './screens/pond.js';
 import { renderCompare } from './screens/compare.js';
+import { renderBus } from './screens/bus.js';
 import { loadPhotos } from './photos.js';
 import { loadWords, wordEntries, wordList } from './words.js';
 import { renderFind } from './screens/find.js';
@@ -244,7 +245,7 @@ function route() {
   else if (screen === 'play' && !id) cleanup = renderPlay(root, args);
   else if (screen === 'play') {
     if (!availableActivities(hasClip).includes(id)) { location.replace('#/play'); return; }
-    cleanup = { dots: renderDots, bowl: renderBowl, pond: renderPond, compare: renderCompare }[id](root, args);
+    cleanup = { dots: renderDots, bowl: renderBowl, pond: renderPond, compare: renderCompare, bus: renderBus }[id](root, args);
   } else if (screen === 'name') {
     // The name screen (9 to 13 Dec) is gone: his name is made in Words to make. A saved address goes there.
     location.replace(nameLetters(getSettings().name, ctx.catalog).length ? '#/make/name' : '#/');

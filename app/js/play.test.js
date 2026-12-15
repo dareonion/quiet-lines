@@ -54,14 +54,17 @@ test('activities require all reachable clips in each selected language, includin
   const en = { lang: 'en', bowl: 5 };
   const both = { ...en, lang: 'both' };
   const onlyEnglish = (id) => id.endsWith('.en');
-  assert.deepEqual(availableActivities(onlyEnglish, en), ['dots', 'bowl', 'pond', 'compare']);
+  assert.deepEqual(availableActivities(onlyEnglish, en), ['dots', 'bowl', 'pond', 'compare', 'bus']);
   assert.deepEqual(availableActivities(onlyEnglish, both), []);
   for (const missing of ['bowl.ask.5.zh', 'bowl.has.0.en', 'bowl.has.7.en', 'num.7.zh']) {
-    assert.deepEqual(availableActivities((id) => id !== missing, both), ['dots', 'pond', 'compare']);
+    assert.deepEqual(availableActivities((id) => id !== missing, both), ['dots', 'pond', 'compare', 'bus']);
   }
-  assert.deepEqual(availableActivities((id) => id !== 'num.5.en', en), ['pond', 'compare']);   // 5 is never the smaller row
-  assert.deepEqual(availableActivities((id) => id !== 'count.3.zh', both), ['dots', 'bowl', 'compare']);
-  assert.deepEqual(availableActivities((id) => id !== 'num.12.en', { ...en, bowl: 10 }), ['dots', 'pond', 'compare']);
+  assert.deepEqual(availableActivities((id) => id !== 'num.5.en', en), ['pond', 'compare', 'bus']);   // 5 is never the smaller row
+  assert.deepEqual(availableActivities((id) => id !== 'count.3.zh', both), ['dots', 'bowl', 'compare', 'bus']);
+  assert.deepEqual(availableActivities((id) => id !== 'num.12.en', { ...en, bowl: 10 }), ['dots', 'pond', 'compare', 'bus']);
+  const missingBus = (id) => id !== 'bus.num.dunhua.zh';
+  assert.deepEqual(availableActivities(missingBus, both), ['dots', 'bowl', 'pond', 'compare']);
+  assert.ok(availableActivities(missingBus, en).includes('bus'));
 });
 
 test('only the tapped destination speaks, and a history visit stays quiet', () => {

@@ -1,4 +1,5 @@
 // Pure rules shared by the activities and by their recording availability checks.
+import { busStems } from './bus.js';
 import { shuffle } from './random.js';
 import { getSettings, langsFor } from './settings.js';
 
@@ -35,6 +36,7 @@ export function availableActivities(has, settings = getSettings()) {
     // The larger row says "N is more"; only the smaller says its bare number.
     compare: ['more.ask', ...new Set(comparePairs.map(([, big]) => `more.is.${big}`)),
       ...new Set(comparePairs.map(([small]) => `num.${small}`))],
+    bus: busStems(),
   };
   return Object.keys(stems).filter((id) => stems[id].every((stem) => playClips(stem, langs).every(has)));
 }

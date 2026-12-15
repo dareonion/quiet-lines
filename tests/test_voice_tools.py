@@ -179,6 +179,20 @@ def test_letter_sounds_and_questions_say_the_sound():
         "-10%", "Which one ends with <phoneme alphabet='ipa' ph='ks'>x</phoneme>?")
     assert gv.ssml_for("sound.m.en", clips["sound.m.en"], recipe={"ipa": "mː", "rate": "-50%"})[1] == speak.format(
         "-50%", "<phoneme alphabet='ipa' ph='mː'>m</phoneme>")
+    # A Taipei bus name inside an English sentence, by IPA (Jenny's recipes.json); a word not in the text is refused.
+    recipe = {"phonemes": {"Zhongxiao": "dʒʊŋˈʃaʊ"}}
+    assert gv.ssml_for("bus.here.zhongxiao.en", clips["bus.here.zhongxiao.en"], recipe=recipe)[1] == speak.format(
+        "-10%", "The <phoneme alphabet='ipa' ph='dʒʊŋˈʃaʊ'>Zhongxiao</phoneme> bus is here!")
+    with pytest.raises(ValueError):
+        gv.ssml_for("bus.num.dunhua.en", clips["bus.num.dunhua.en"], recipe=recipe)
+    # Whole words only, every match, and a quote in the IPA can't end the attribute.
+    clip = {"lang": "en", "text": "Bus buses bus."}
+    ssml = gv.ssml_for("x.en", clip, recipe={"phonemes": {"bus": "b'ʌs"}})[1]
+    assert ssml == speak.format("-10%", "Bus buses <phoneme alphabet='ipa' ph='b&apos;ʌs'>bus</phoneme>.")
+    with pytest.raises(ValueError):
+        gv.ssml_for("x.en", {"lang": "en", "text": "Buses."}, recipe={"phonemes": {"bus": "bʌs"}})
+    with pytest.raises(ValueError):   # a letter's sound has its own phoneme
+        gv.ssml_for("sound.m.en", clips["sound.m.en"], recipe={"phonemes": {"m": "m"}})
 
 
 def test_a_short_letter_sound_is_kept(tmp_path, recording):

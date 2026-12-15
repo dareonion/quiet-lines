@@ -2,6 +2,7 @@ import { icons } from '../icons.js';
 import { hasClip } from '../audio.js';
 import { availableActivities } from '../play.js';
 import { armPrompt } from '../prompt.js';
+import { busTile } from '../bus-art.js';
 
 const tiles = {
   dots: ['Dots', icons.play],
@@ -12,6 +13,7 @@ const tiles = {
     <rect x="6" y="18" width="88" height="28" rx="8" fill="none" stroke="#d8ccb8" stroke-width="3"/>
     <rect x="6" y="54" width="88" height="28" rx="8" fill="none" stroke="#d8ccb8" stroke-width="3"/>
     <g fill="#6f8fad">${[[22, 32], [42, 32], [62, 32], [22, 68]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g></svg>`],
+  bus: ['Bus stop', busTile],
 };
 
 export function roundButton(action, label, icon) {
@@ -37,7 +39,7 @@ export function renderPlay(root, { go }) {
   if (!choices.length) { location.replace('#/'); return () => {}; }
   const el = playScreen(root, go, 'play', '<div class="activity-tiles"></div>');
   const grid = el.querySelector('.activity-tiles');
-  grid.classList.toggle('four', choices.length === 4);
+  grid.dataset.count = choices.length;
   for (const id of choices) {
     const [label, picture] = tiles[id];
     const tile = document.createElement('button');
@@ -47,7 +49,7 @@ export function renderPlay(root, { go }) {
     tile.innerHTML = picture;
     tile.onclick = () => {
       const hash = `#/play/${id}`;
-      if (id === 'bowl' || id === 'compare') armPrompt(hash);   // their question, said once on arrival
+      if (['bowl', 'compare', 'bus'].includes(id)) armPrompt(hash);   // their question, said once on arrival
       go(hash);
     };
     grid.append(tile);

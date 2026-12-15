@@ -229,6 +229,256 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "bus.ask.204.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 3.07,
+  "generated_at": "2026-12-15T18:39:31+00:00",
+  "sha256": "2b0d6e9ba1a32b181987c52350c6eb76aa8bd5781af82bc152d759eef917cd6b",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Wait for bus two zero four, then wave!</prosody></voice></speak>",
+  "text": "Wait for bus two zero four, then wave!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.ask.254.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.993,
+  "generated_at": "2026-12-15T18:39:44+00:00",
+  "sha256": "03e9f0131a47b415563efe2862eec2c43857d02b35b7f3fa9c8bdcb7c3acab1a",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Wait for bus two five four, then wave!</prosody></voice></speak>",
+  "text": "Wait for bus two five four, then wave!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.ask.262.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.847,
+  "generated_at": "2026-12-15T18:39:19+00:00",
+  "sha256": "d6e50dc1455efc24afe99033ba3d14e26eebbd54a6510a7f93ae9e3e59c8cec1",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Wait for bus two six two, then wave!</prosody></voice></speak>",
+  "text": "Wait for bus two six two, then wave!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.ask.299.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.796,
+  "generated_at": "2026-12-15T18:39:25+00:00",
+  "sha256": "25cf5ebb5a4bfc6dd2febd608f20eacee2f08c84ae63d6e28ea2a9a23893e889",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Wait for bus two nine nine, then wave!</prosody></voice></speak>",
+  "text": "Wait for bus two nine nine, then wave!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.ask.zhongxiao.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.6,
+  "generated_at": "2026-12-15T18:39:37+00:00",
+  "recipe": {
+   "phonemes": {
+    "Zhongxiao": "dʒʊŋˈʃaʊ"
+   }
+  },
+  "sha256": "b7476da75d3a2e7986939a064d8c999677567511ffb667d3cd91a81d0fe75598",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Wait for the <phoneme alphabet='ipa' ph='dʒʊŋˈʃaʊ'>Zhongxiao</phoneme> bus, then wave!</prosody></voice></speak>",
+  "text": "Wait for the Zhongxiao bus, then wave!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.here.204.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.886,
+  "generated_at": "2026-12-15T18:39:34+00:00",
+  "sha256": "31fd1a03523d8c2e9cc26c5b49f2b6ff34f928ce641ff5f3a0f365fc5f068a25",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bus two zero four is here!</prosody></voice></speak>",
+  "text": "Bus two zero four is here!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.here.254.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.8,
+  "generated_at": "2026-12-15T18:39:47+00:00",
+  "sha256": "f79ff6c25116b2e0dab591f5e54ec22633b7e810648cfadd512da739a7fd4de5",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bus two five four is here!</prosody></voice></speak>",
+  "text": "Bus two five four is here!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.here.262.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.753,
+  "generated_at": "2026-12-15T18:39:22+00:00",
+  "sha256": "e717316d5d67ce1134288b495a932ef5c37b1878bc91c97477e51fbb17ddf9a9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bus two six two is here!</prosody></voice></speak>",
+  "text": "Bus two six two is here!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.here.299.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.778,
+  "generated_at": "2026-12-15T18:39:28+00:00",
+  "sha256": "131699dabfb86f2e4e3a53561de8df9ce46916e03b12f5a51afbff836098c7ff",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bus two nine nine is here!</prosody></voice></speak>",
+  "text": "Bus two nine nine is here!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.here.zhongxiao.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.62,
+  "generated_at": "2026-12-15T18:39:40+00:00",
+  "recipe": {
+   "phonemes": {
+    "Zhongxiao": "dʒʊŋˈʃaʊ"
+   }
+  },
+  "sha256": "68b10641c1e50ca528e59776b4ba9579304e1b1de10f06d7ba75036fd3c0d0de",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>The <phoneme alphabet='ipa' ph='dʒʊŋˈʃaʊ'>Zhongxiao</phoneme> bus is here!</prosody></voice></speak>",
+  "text": "The Zhongxiao bus is here!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.204.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.332,
+  "generated_at": "2026-12-15T18:39:56+00:00",
+  "sha256": "9233d0c9a393e90e68c17bc9b1ad0f3915bc107d6cf806877531f77a4bc1fb42",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two zero four.</prosody></voice></speak>",
+  "text": "Two zero four.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.212.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.135,
+  "generated_at": "2026-12-15T18:40:02+00:00",
+  "sha256": "dcc10072ee04c02be084bf891181ca3f18057c54164b888e02f60fe78358533d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two one two.</prosody></voice></speak>",
+  "text": "Two one two.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.254.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.275,
+  "generated_at": "2026-12-15T18:40:09+00:00",
+  "sha256": "5bc9930662b6e502c1b58a007488751dcb801ea4c869bc3b93991f778bb9380f",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two five four.</prosody></voice></speak>",
+  "text": "Two five four.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.262.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.219,
+  "generated_at": "2026-12-15T18:39:50+00:00",
+  "sha256": "4341fca3c003cd0cf34d9e6ee3ac10bb578e98a61a9613be96aab0730210c903",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two six two.</prosody></voice></speak>",
+  "text": "Two six two.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.299.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.197,
+  "generated_at": "2026-12-15T18:39:53+00:00",
+  "sha256": "b809678540df6f9eb9e9a8abff33f45c9d00b5b2dee6a470e7efe6e1d88059dd",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two nine nine.</prosody></voice></speak>",
+  "text": "Two nine nine.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.605.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.582,
+  "generated_at": "2026-12-15T18:40:05+00:00",
+  "sha256": "a7bb095534ea8b9d8bb2b546d97f854b35cec4f46d878de620df3b293483047d",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Six zero five.</prosody></voice></speak>",
+  "text": "Six zero five.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.630.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.384,
+  "generated_at": "2026-12-15T18:40:11+00:00",
+  "sha256": "8b5aab0ba4b30a74ce189a3156d7efff6230d574340056f9ef0f52b3c8e689bc",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Six three zero.</prosody></voice></speak>",
+  "text": "Six three zero.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.688.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.181,
+  "generated_at": "2026-12-15T18:40:15+00:00",
+  "sha256": "5d7b32d217061660d48a29c31cddc9ba218ae39a7b4d108c378269e334144424",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Six eight eight.</prosody></voice></speak>",
+  "text": "Six eight eight.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.707.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.517,
+  "generated_at": "2026-12-15T18:40:18+00:00",
+  "sha256": "da471d91063e8f71f27d6cf5074ea13f1f14844ff5aa22138d8189c60f901d5c",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Seven zero seven.</prosody></voice></speak>",
+  "text": "Seven zero seven.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.905.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.532,
+  "generated_at": "2026-12-15T18:40:22+00:00",
+  "sha256": "48576675329a6cce4474048ca88298fd9f18b6e2233ab1782005e0139cfd59d7",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Nine zero five.</prosody></voice></speak>",
+  "text": "Nine zero five.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.913.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.204,
+  "generated_at": "2026-12-15T18:40:24+00:00",
+  "sha256": "b0d4d097b87a11c7e76f8038a8266e6edf68a20423aa1cff13d3214ff8c246fa",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Nine one three.</prosody></voice></speak>",
+  "text": "Nine one three.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.dunhua.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.766,
+  "generated_at": "2026-12-15T18:40:27+00:00",
+  "recipe": {
+   "phonemes": {
+    "Dunhua": "dʊnˈhwɑ"
+   }
+  },
+  "sha256": "e8000fe8f8a3975c43d56629edc180c3d14f43335ed2d79e89543b8f1fc40be9",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='dʊnˈhwɑ'>Dunhua</phoneme>.</prosody></voice></speak>",
+  "text": "Dunhua.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.zhongxiao.en": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.858,
+  "generated_at": "2026-12-15T18:39:59+00:00",
+  "recipe": {
+   "phonemes": {
+    "Zhongxiao": "dʒʊŋˈʃaʊ"
+   }
+  },
+  "sha256": "9ce845684223211b76f5810f62992b27825e011d326e67f320e13eb6f3d6a486",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'><phoneme alphabet='ipa' ph='dʒʊŋˈʃaʊ'>Zhongxiao</phoneme>.</prosody></voice></speak>",
+  "text": "Zhongxiao.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "count.1.en": {
   "approval": "direct listening 2026-11-23",
   "duration": 0.9,

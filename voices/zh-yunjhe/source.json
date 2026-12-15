@@ -229,6 +229,236 @@
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
+ "bus.ask.204.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.632,
+  "generated_at": "2026-12-15T18:41:51+00:00",
+  "sha256": "a76690733ea765702a411ae4261c703da356ec8c906ad515a247ab1e2eead25b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等二零四公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等二零四公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.ask.254.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.604,
+  "generated_at": "2026-12-15T18:42:04+00:00",
+  "sha256": "cb45349a2167e546ed646f9451b4efa1ee49bd4996bdccb9193faefcafc3ce68",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等二五四公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等二五四公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.ask.262.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.677,
+  "generated_at": "2026-12-15T18:41:39+00:00",
+  "sha256": "b81f9cb6d7cea02cfacd5bf509ad08ddfc406a8784530072b2bf1b91ccc03df0",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等二六二公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等二六二公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.ask.299.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.664,
+  "generated_at": "2026-12-15T18:41:45+00:00",
+  "sha256": "cbebd9765d332a3fbf97295c15a848610c8f473784f39a17fdca5bf06d18d2bd",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等二九九公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等二九九公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.ask.zhongxiao.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 2.742,
+  "generated_at": "2026-12-15T18:41:57+00:00",
+  "sha256": "f0c5fe7a92a91911c33b8bd405af43190a118b47185b5cdbde1a0ff208cd1302",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等忠孝幹線，來了就招手！</prosody></voice></speak>",
+  "text": "我們等忠孝幹線，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.204.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.097,
+  "generated_at": "2026-12-15T18:41:54+00:00",
+  "sha256": "f27ae172f3ade352ff3052bc2e3712dd48c82d71b0f091ebc93b18295116079d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二零四來了！</prosody></voice></speak>",
+  "text": "二零四來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.254.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.05,
+  "generated_at": "2026-12-15T18:42:07+00:00",
+  "sha256": "66c72533f0ad99ac981100723f58a5173b9dd58d886335c25ea481f176468c28",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二五四來了！</prosody></voice></speak>",
+  "text": "二五四來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.262.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.03,
+  "generated_at": "2026-12-15T18:41:41+00:00",
+  "sha256": "daaf824eebf9d294c07227ae4be574a34a8d901892b5c09f1ceafa91079bc812",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二六二來了！</prosody></voice></speak>",
+  "text": "二六二來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.299.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.09,
+  "generated_at": "2026-12-15T18:41:48+00:00",
+  "sha256": "e3bdbe94fae927389d3ce182233d07a7b0c8cfac90666ef2a146ab0b745a4c71",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二九九來了！</prosody></voice></speak>",
+  "text": "二九九來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.zhongxiao.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.337,
+  "generated_at": "2026-12-15T18:42:00+00:00",
+  "sha256": "fc61c5242c50fd22c6f195486800102a4378cbb1c1f902202cb58cb17f0924af",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>忠孝幹線來了！</prosody></voice></speak>",
+  "text": "忠孝幹線來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.204.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.919,
+  "generated_at": "2026-12-15T18:42:16+00:00",
+  "sha256": "d446857a255f7d57e1dc59efad8a6965b1475c8119561bd29fdc6cd3e495a0b2",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二零四。</prosody></voice></speak>",
+  "text": "二零四。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.212.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.958,
+  "generated_at": "2026-12-15T18:42:22+00:00",
+  "sha256": "cf3e33e0e95327c9ed3edf092759e4e094a96fe9d272a12b37feacf2dfe3fb08",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二一二。</prosody></voice></speak>",
+  "text": "二一二。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.254.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.883,
+  "generated_at": "2026-12-15T18:42:28+00:00",
+  "sha256": "84f340aaf3da8926d0f4c4f34eb98c45e99f0e400af7ba9273232bb8c1451d19",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二五四。</prosody></voice></speak>",
+  "text": "二五四。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.262.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.91,
+  "generated_at": "2026-12-15T18:42:09+00:00",
+  "sha256": "4c02c2226010f9b371d3f6ae0eecf70385e7deadbb9fd0cf1ecf55cefb566192",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二六二。</prosody></voice></speak>",
+  "text": "二六二。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.299.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.888,
+  "generated_at": "2026-12-15T18:42:13+00:00",
+  "sha256": "8a18de24e0e191c02e71f89d9a81f827a386f96331b6f1a62324964d4522e98a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二九九。</prosody></voice></speak>",
+  "text": "二九九。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.605.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.903,
+  "generated_at": "2026-12-15T18:42:25+00:00",
+  "sha256": "af9f34caabd12fc2568930098a49a3f542441617c35fcfb7dab88733e917a263",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六零五。</prosody></voice></speak>",
+  "text": "六零五。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.630.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.025,
+  "generated_at": "2026-12-15T18:42:31+00:00",
+  "sha256": "116a6337f2a2671ced0a7d5043b3b4f296ad90cab56b85a9c3347157fbb41230",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六三零。</prosody></voice></speak>",
+  "text": "六三零。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.688.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.899,
+  "generated_at": "2026-12-15T18:42:34+00:00",
+  "sha256": "d454faed10d190efe3a2b49d634fa3d26927c17b8f7c4f4f63eddbdd4c63d3b5",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六八八。</prosody></voice></speak>",
+  "text": "六八八。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.707.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.933,
+  "generated_at": "2026-12-15T18:42:37+00:00",
+  "sha256": "59b3075e30302f99f21ef7394fe7853cfb6fcbbc65b71c21a644176902c220ca",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>七零七。</prosody></voice></speak>",
+  "text": "七零七。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.905.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.926,
+  "generated_at": "2026-12-15T18:42:40+00:00",
+  "sha256": "ed8afa75580ceb9e7e0da01130784e13db834f86de9d8dacb95a7eadbf3fe6ed",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>九零五。</prosody></voice></speak>",
+  "text": "九零五。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.913.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.929,
+  "generated_at": "2026-12-15T18:42:44+00:00",
+  "sha256": "e1445de763a91142463ac20e7d96e8c2ffd4fb5c7703b31e544f4fc8ca4d7d00",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>九一三。</prosody></voice></speak>",
+  "text": "九一三。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.dunhua.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.11,
+  "generated_at": "2026-12-15T18:42:47+00:00",
+  "sha256": "9cab4e944b284ac86ba696335c13a9a11af4ba4e28dd5bded70f2cc6f6cccea3",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>敦化幹線。</prosody></voice></speak>",
+  "text": "敦化幹線。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.zhongxiao.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.14,
+  "generated_at": "2026-12-15T18:42:19+00:00",
+  "sha256": "e7be650cb15e00d6e8e8cd0c8bf3b60aa55440efdb47cb7b707cf748ac38ca1b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>忠孝幹線。</prosody></voice></speak>",
+  "text": "忠孝幹線。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
  "char.da4.zh": {
   "approval": "carried from the heard file 833c765c7d96 (length diff 0.0 ms, corr 1.0000)",
   "duration": 0.581,

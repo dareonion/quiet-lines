@@ -125,6 +125,11 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
               stays faded until Bear has counted the right number, and moving any strawberry fades it again
               until he counts a match (Home and Back still leave, and coming back brings a new request). In Which has more?, tapping the row
               with more says so ("Four is more.") and turns it green; the other row says its number.</p>
+            <p class="voice-note">In Bus stop, your child waits for the bus on the card, at two stops modelled on
+              real Taipei ones, with their real routes. The bus button brings the next bus, and the board's minutes
+              count down only then. Tapping a bus says its number; the hand waves to the driver (in Taipei you
+              wave to stop a bus). The right bus pulls in and opens its door; waving at another just says its
+              number. › starts a new round.</p>
           </section>
           <section class="pcard" data-role="voices" hidden>
             <h2>Voices</h2>
@@ -214,7 +219,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
     // A voice without some words (YunJhe) plays those in the default voice: say which. The number
     // work (11–40 and Number play, which Guy and Andrew lack) is named as one thing.
     const [defaultId, defaultPack] = packs[0];
-    const numberWork = (clip) => /^(teen|bowl|pond|ducks|more)\./.test(clip) || /^(num|count)\.(1[1-9]|[23][0-9]|40)\./.test(clip);
+    const numberWork = (clip) => /^(teen|bowl|pond|ducks|more|bus)\./.test(clip) || /^(num|count)\.(1[1-9]|[23][0-9]|40)\./.test(clip);
     const gaps = packs.slice(1).map(([id, pack]) => {
       const missing = Object.keys(release.clips).filter((key) => key.startsWith(defaultId + '/'))
         .map((key) => key.slice(defaultId.length + 1)).filter((clip) => !release.clips[`${id}/${clip}`]);

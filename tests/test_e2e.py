@@ -1850,7 +1850,8 @@ def test_a_puzzle_opens_offline(server, page):
 VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
 CHILD_TARGETS = (".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic, .berry, "
-                 ".bear-and-sign button, .duck-control, .duck-pond, .compare-row, .make-letter")
+                 ".bear-and-sign button, .duck-control, .duck-pond, .compare-row, .make-letter, .bus-card, .bus-wave, "
+                 ".bus-next, .bus-vehicle")
 
 
 @static_host   # the hosted voices: the quiz button and pictures appear only when they can be heard
@@ -1872,7 +1873,7 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
               "#/quiz/letter.b", "#/trace/letter.i/lower", "#/card/num.7", "#/card/letter.a", "#/card/char.shan1",
               "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
               "#/area/numbers/1", "#/card/num.21", "#/card/num.30", "#/card/num.40", "#/area/numbers/3",
-              "#/trace/num.38", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare",
+              "#/trace/num.38", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare", "#/play/bus",
               "#/words", f"#/make/{word}", "#/make/name"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
@@ -1920,7 +1921,10 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         if h == "#/play/dots":
             assert sum("dot-card" in b["c"].split() for b in boxes) == 6, boxes
         if h == "#/play":
-            assert sum("tile" in b["c"].split() for b in boxes) == 4, boxes
+            assert sum("tile" in b["c"].split() for b in boxes) == 5, boxes
+        if h == "#/play/bus":
+            assert [sum(c in b["c"].split() for b in boxes) for c in ("bus-card", "bus-wave", "bus-next", "bus-vehicle")] \
+                == [1, 1, 1, 1], boxes
         if h == "#/play/compare":
             assert sum("compare-row" in b["c"].split() for b in boxes) == 2, boxes
             # a row of six would fit too: every column is reserved, so the widest row is this wide
@@ -3107,6 +3111,129 @@ def test_the_pond_says_one_more_and_one_fewer_down_to_zero(server, page):
     k = page.locator(".duck-pond .present").count()
     page.locator('[data-act="fewer"]').click()                    # each language whole in turn
     assert _plays_en(page)[-1] == ["pond.fewer.en", amount(k - 1), "pond.fewer.zh", amount(k - 1)[:-3] + ".zh"]
+
+
+def _bus(page):
+    """The round as drawn: the card's route, the bus at the stop, the board (route, minutes), and the stop."""
+    return page.evaluate("""() => ({
+        wanted: document.querySelector('.bus-card').dataset.route,
+        bus: document.querySelector('.bus-vehicle:not(.leaving)').dataset.route,
+        buses: document.querySelectorAll('.bus-vehicle').length,
+        board: document.querySelector('.bus-stop').dataset.board.split(' ').map((r) => r.split(':')),
+        stop: document.querySelector('.bus-body').dataset.stop })""")
+
+
+@static_host
+def test_bus_stop_asks_after_a_tap_and_the_wanted_bus_stops_for_a_wave(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.goto(server["base"] + "/#/play/bus")                     # straight to the address: silent
+    _ready(page)
+    page.wait_for_selector(".bus-vehicle")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []
+    page.goto(server["base"] + "/#/")
+    _ready(page)
+    page.locator('.tile[data-area="play"]').click()
+    page.locator('.tile[data-activity="bus"]').click()            # from the tile: the question
+    page.wait_for_selector(".bus-vehicle")
+    r = _bus(page)
+    assert _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"]
+    assert len(r["board"]) == 4 and r["board"][0] == [r["bus"], "0"]   # the bus at the stop is 即將進站
+    minutes = [int(m) for _, m in r["board"]]
+    assert all(2 <= b - a <= 4 for a, b in zip(minutes, minutes[1:])), r
+    assert r["wanted"] in [route for route, _ in r["board"][:2]]   # a visit's first round: first or second
+    wave, nxt = page.locator(".bus-wave"), page.locator(".bus-next")
+    seen_wanted = 0
+    for _ in range(12):                                           # wave at every other bus, and let the wanted one go
+        r = _bus(page)
+        n = page.evaluate("window.__plays.length")
+        page.locator(".bus-vehicle").click()                      # a tap on the bus says its number
+        assert page.evaluate("window.__plays.length") == n + 1 and _plays_en(page)[-1] == [f"bus.num.{r['bus']}.en"]
+        if r["bus"] != r["wanted"]:
+            wave.click()                                          # the wrong bus: its number, nothing else
+            assert page.evaluate("window.__plays.length") == n + 2 and _plays_en(page)[-1] == [f"bus.num.{r['bus']}.en"]
+            assert "found" not in page.locator(".bus-card").get_attribute("class")
+            assert "at-stop" not in page.locator(".bus-vehicle").get_attribute("class")
+            expect(nxt).to_be_enabled()
+        else:
+            seen_wanted += 1
+        before = page.evaluate("window.__plays.length")
+        nxt.click()                                               # silent; the board steps on
+        page.wait_for_function("document.querySelectorAll('.bus-vehicle').length === 1")
+        after = _bus(page)
+        assert page.evaluate("window.__plays.length") == before and after["buses"] == 1
+        assert after["bus"] == r["board"][1][0] and after["board"][0] == [after["bus"], "0"]
+        gap = int(r["board"][1][1])                               # the rest move up, their minutes counting down
+        assert [[a, str(int(m) - gap)] for a, m in r["board"][1:]] == after["board"][:3], (r, after)
+    assert seen_wanted >= 3                                       # a missed bus comes back, one or two buses later
+    for _ in range(4):
+        if _bus(page)["bus"] == _bus(page)["wanted"]:
+            break
+        nxt.click()
+        page.wait_for_function("document.querySelectorAll('.bus-vehicle').length === 1")
+    r = _bus(page)
+    assert r["bus"] == r["wanted"]
+    # The wanted bus pulls in and opens its door; a tap during that motion (the ear, in the same task, so the
+    # 300 ms can't have run out) ends it at once, the bus at the stop and the doors open.
+    catch = page.evaluate("""() => {
+        const body = document.querySelector('.bus-body');
+        document.querySelector('.bus-wave').click();
+        const during = body.getAnimations({subtree: true}).map((a) => a.transitionProperty ?? 'scripted');
+        document.querySelector('[data-act="ask"]').click();
+        const bus = document.querySelector('.bus-vehicle');
+        return { during, after: body.getAnimations({subtree: true}).length,
+                 gap: document.querySelector('.bus-lane').getBoundingClientRect().right - bus.getBoundingClientRect().right,
+                 doors: [...bus.querySelectorAll('.door-l, .door-r')].map((d) => new DOMMatrix(getComputedStyle(d).transform).e) };
+    }""")
+    assert {"right", "transform"} <= set(catch["during"]) and catch["after"] == 0, catch
+    assert catch["gap"] == pytest.approx(12, abs=0.5) and catch["doors"] == [-11, 11], catch
+    assert _plays_en(page)[-2:] == [[f"bus.here.{r['wanted']}.en"], [f"bus.ask.{r['wanted']}.en"]]
+    moving = "document.querySelector('.bus-body').getAnimations({subtree: true}).length"
+    expect(page.locator(".bus-card")).to_have_class(re.compile(r"\bfound\b"))
+    expect(page.locator(".bus-vehicle")).to_have_class(re.compile(r"\bat-stop\b.*\bopen\b|\bopen\b.*\bat-stop\b"))
+    expect(nxt).to_be_disabled()                                  # the caught bus can't be sent away
+    for target in (".bus-vehicle", ".bus-wave"):                  # both replay the line, the bus not moving again
+        n = page.evaluate("window.__plays.length")
+        page.locator(target).click()
+        assert page.evaluate("window.__plays.length") == n + 1 and _plays_en(page)[-1] == [f"bus.here.{r['wanted']}.en"]
+    page.locator('[data-act="ask"]').click()
+    assert _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"]
+    stop = r["stop"]
+    before = page.evaluate("window.__plays.length")
+    page.locator('[data-act="next"]').click()                     # a new round at the other stop, and its question
+    r = _bus(page)
+    assert page.evaluate("window.__plays.length") == before + 1 and _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"]
+    assert r["stop"] != stop and "found" not in page.locator(".bus-card").get_attribute("class")
+    expect(nxt).to_be_enabled()
+    for _ in range(5):                                            # quick taps: one bus at a time, no queue
+        nxt.click()
+        assert page.locator(".bus-vehicle.leaving").count() <= 1  # each tap ends the last one's motion
+    page.wait_for_function("document.querySelectorAll('.bus-vehicle').length === 1")
+    r = _bus(page)
+    assert r["board"][0] == [r["bus"], "0"]
+    # Split View: every target 88 pt or more, and on screen (a third of the screen stacks into one column).
+    for vp in ({"width": 459, "height": 752}, {"width": 320, "height": 768}):
+        page.set_viewport_size(vp)
+        assert page.evaluate(moving) == 0                         # a new size moves nothing by itself
+        page.wait_for_timeout(100)
+        boxes = page.evaluate("""() => [...document.querySelectorAll('.bus .round, .bus-card, .bus-wave, .bus-next, .bus-vehicle')]
+            .map((e) => { const b = e.getBoundingClientRect(); return [e.className, b.left, b.top, b.right, b.bottom]; })""")
+        assert len(boxes) == 8, boxes
+        for c, left, top, right, bottom in boxes:
+            assert right - left >= 87.5 and bottom - top >= 87.5 and left >= 0 and top >= 0, (vp, c, left, top, right, bottom)
+            assert right <= vp["width"] + 0.5 and bottom <= vp["height"] + 0.5, (vp, c, left, top, right, bottom)
+    page.set_viewport_size({"width": 1024, "height": 768})
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'both'}))")
+    page.reload()
+    _ready(page)
+    page.wait_for_selector(".bus-vehicle")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []                  # a reload is silent
+    page.locator(".bus-vehicle").click()
+    bus = _bus(page)["bus"]
+    assert [c.split("/")[-1] for c in page.evaluate("window.__plays.at(-1)")] == [f"bus.num.{bus}.en", f"bus.num.{bus}.zh"]
 
 
 @static_host

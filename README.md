@@ -46,8 +46,10 @@ Home screen's corner shows ✓, it works with no connection at all.
   Dot cards for seeing 1–5 at a glance; Bear's bowl ("Can you give Bear three strawberries?"), for
   making a set of a given size (tap Bear to give him the bowl: he counts it aloud and says how many,
   the bowl turns green when it's what he asked for, and otherwise he asks again); a pond where
-  one duck comes in or goes out ("One more… four ducks"); and Which has more?, two rows of pictures
-  lined up, where tapping the row with more says so ("Four is more.") and turns it green. Each says
+  one duck comes in or goes out ("One more… four ducks"); Which has more?, two rows of pictures
+  lined up, where tapping the row with more says so ("Four is more.") and turns it green; and Bus stop,
+  waiting at a Taipei bus stop for the bus asked for ("Wait for bus two six two, then wave!") as other
+  buses come and go and an arrival board counts down, then waving to the driver when it comes. Each says
   what happened. Nothing is scored.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
   a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
@@ -106,7 +108,8 @@ or an earlier take that the shipped file matches almost exactly.
   says so). The 130 for 11–20 and Number play, added to Jenny and HsiaoChen on 29 November 2026, were
   released without anyone listening to them first, by the owner's choice; their approval notes say so.
   The 120 for 21–40 (11 December 2026), and YunJhe's and Yunfan's 131 each (12 December 2026, one take
-  each), were approved after a listen.
+  each), were approved after a listen. Bus stop's (16 December 2026) are in Jenny for English and every
+  中文 voice, one take each, approved after a listen.
 
 See [voices/CREDITS.md](voices/CREDITS.md). These audio files are not under the code's MIT licence.
 
