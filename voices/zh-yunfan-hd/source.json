@@ -1190,6 +1190,236 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "gloss.shu4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.571,
+  "generated_at": "2026-12-15T18:41:51+00:00",
+  "sha256": "4ddfba5dd0fa21734eae0a2bddde87a9d1b5c4e83753fe01f78b50d7aa7fee48",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>樹</prosody></lang></voice></speak>",
+  "text": "樹",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "gloss.tai4yang2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.696,
+  "generated_at": "2026-12-15T18:41:52+00:00",
+  "sha256": "87d54b046d451319b56d4ae26ec17e3b0a1ca30bb49849aa3c5c998c7ffc1149",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>太陽</prosody></lang></voice></speak>",
+  "text": "太陽",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "gloss.yue4liang4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.565,
+  "generated_at": "2026-12-15T18:41:53+00:00",
+  "sha256": "bb9cf94ac03f8c24b408ef2504f3617e318e6730684e37f97e6fb4c2a5130799",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>月亮</prosody></lang></voice></speak>",
+  "text": "月亮",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "gloss.zui3ba1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.719,
+  "generated_at": "2026-12-15T18:41:55+00:00",
+  "sha256": "b5b103f7617b416b6d83186ef2f3e9542fb50d0f8b2d26490b28e35f0e6111ed",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>嘴巴</prosody></lang></voice></speak>",
+  "text": "嘴巴",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.er4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.112,
+  "generated_at": "2026-12-15T18:41:57+00:00",
+  "sha256": "890f51b4466953399480aae6ed360cbddef310e678d2009e1c8d2b600d54c591",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是二？</prosody></lang></voice></speak>",
+  "text": "哪一個是二？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.huo3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.14,
+  "generated_at": "2026-12-15T18:41:58+00:00",
+  "sha256": "7f05530f7e3e88e6f5612890aff04e60425456a4cac19d322e03a864e12715c3",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是火？</prosody></lang></voice></speak>",
+  "text": "哪一個是火？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.kou3.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.112,
+  "generated_at": "2026-12-15T18:42:00+00:00",
+  "sha256": "5ba89c11513b21c82b7924c696eaf30322fa82505e12b75013b82cf70d34de1e",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是嘴巴？</prosody></lang></voice></speak>",
+  "text": "哪一個是嘴巴？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.kou3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.297,
+  "generated_at": "2026-12-15T18:42:02+00:00",
+  "sha256": "1fe59e1f0bac042a61e46ffd25d896dc24522c1d35bccb64265c5bc72899be59",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是口？</prosody></lang></voice></speak>",
+  "text": "哪一個是口？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.mu4.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.13,
+  "generated_at": "2026-12-15T18:42:04+00:00",
+  "sha256": "580d9aa64bf0a3eee92ae7fd75a12a49aff4261046b634eed361f2dff69d455b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是樹？</prosody></lang></voice></speak>",
+  "text": "哪一個是樹？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.mu4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.086,
+  "generated_at": "2026-12-15T18:42:05+00:00",
+  "sha256": "d804dcc05fbc88c90cc109735aae7eed3ef6dbb3833c7345b4d868193c68c211",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是木？</prosody></lang></voice></speak>",
+  "text": "哪一個是木？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.niao3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.208,
+  "generated_at": "2026-12-15T18:42:07+00:00",
+  "sha256": "bd17170bfe6d276c9ac466c399fd7dcf2f6f2aeb50bdb8874209689a51d98b43",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是鳥？</prosody></lang></voice></speak>",
+  "text": "哪一個是鳥？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.ren2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.081,
+  "generated_at": "2026-12-15T18:42:09+00:00",
+  "sha256": "c341b7b6f37278f52f55f1c3880f2f4cd1ff9b760b986d33772743216cceee3e",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是人？</prosody></lang></voice></speak>",
+  "text": "哪一個是人？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.ri4.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.257,
+  "generated_at": "2026-12-15T18:42:10+00:00",
+  "sha256": "9ffff6cc60439bc460db6e64e2aa4f40ba0969c81ccfa6764f8f2aad5f5dbae7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是太陽？</prosody></lang></voice></speak>",
+  "text": "哪一個是太陽？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.ri4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.225,
+  "generated_at": "2026-12-15T18:42:12+00:00",
+  "sha256": "61000911bc90a67a4a7bcedf0bfe1705a366c4fd7bc929be3deba4bbd7b65bca",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是日？</prosody></lang></voice></speak>",
+  "text": "哪一個是日？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.san1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.037,
+  "generated_at": "2026-12-15T18:42:14+00:00",
+  "sha256": "5fd79e903823bc99e1e2a9ae11a0c1bddc7856e6f60b8f0d5c67fd9b9d31646b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是三？</prosody></lang></voice></speak>",
+  "text": "哪一個是三？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.shan1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.083,
+  "generated_at": "2026-12-15T18:42:15+00:00",
+  "sha256": "4f40c69a912ceb06204853fb26cef4cc192f098a49265827a775574b21afe6dc",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是山？</prosody></lang></voice></speak>",
+  "text": "哪一個是山？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.shui3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.091,
+  "generated_at": "2026-12-15T18:42:17+00:00",
+  "sha256": "6641241cba4dffcbc9c5290602bbb10a66882a4637ed9a38f842806a1317221c",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是水？</prosody></lang></voice></speak>",
+  "text": "哪一個是水？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.yang2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.127,
+  "generated_at": "2026-12-15T18:42:18+00:00",
+  "sha256": "beecd9fd7b32289eac087b31937be6e32f9ffc1304ed908a984b5eb6c8e25251",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是羊？</prosody></lang></voice></speak>",
+  "text": "哪一個是羊？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.yi1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.127,
+  "generated_at": "2026-12-15T18:42:20+00:00",
+  "sha256": "638b463c1db4455c16ab208b7fa344b36d33392262e878deb32a7faff772b4ed",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是一？</prosody></lang></voice></speak>",
+  "text": "哪一個是一？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.yu2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.206,
+  "generated_at": "2026-12-15T18:42:22+00:00",
+  "sha256": "8222b9834bdcc31a438bd30037c55aea3b7fbce8bbc96a22286d77d74d9fd784",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是魚？</prosody></lang></voice></speak>",
+  "text": "哪一個是魚？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.yu3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.261,
+  "generated_at": "2026-12-15T18:42:24+00:00",
+  "sha256": "46cb5d3edfe513d7cfee0b42441f5ba8cd4999b738cae6228dbd31d01ac479ad",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是雨？</prosody></lang></voice></speak>",
+  "text": "哪一個是雨？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.yue4.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.293,
+  "generated_at": "2026-12-15T18:42:25+00:00",
+  "sha256": "7db8e6b6d4a9bf1e3d29f093f69a62a2f8e8a9f0763ae4b988c29c79c6e758b5",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是月亮？</prosody></lang></voice></speak>",
+  "text": "哪一個是月亮？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "match.yue4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.088,
+  "generated_at": "2026-12-15T18:42:27+00:00",
+  "sha256": "59d9971853949502e681c4da915294f4d791fe5ef7ee8ad3714fc6aebdf6bc53",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>哪一個是月？</prosody></lang></voice></speak>",
+  "text": "哪一個是月？",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "more.ask.zh": {
   "approval": "direct listening 2026-12-12",
   "duration": 1.386,

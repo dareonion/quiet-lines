@@ -1,8 +1,11 @@
 import { icons } from '../icons.js';
 import { AREAS, columns, itemsOf, itemHash, pageCount, pageRange } from '../areas.js';
 import { glyphSVG } from '../glyph.js';
+import { mnemonicSVG } from '../mnemonics.js';
+import { matchModes, openMatch } from './match.js';
 
-/** A page of up to 12 items, with big prev/next arrows where there's more. Nothing to read. */
+/** A page of up to 12 items, with big prev/next arrows where there's more. Nothing to read. 中文's pages also
+ *  have the matching games' button (screens/match.js), once a game can be played: a mountain with 山 in it. */
 export function renderPicker(root, { catalog, glyphs, go, areaId, page }) {
   const area = AREAS.find((a) => a.id === areaId);
   const items = itemsOf(catalog, area.kind);
@@ -13,7 +16,9 @@ export function renderPicker(root, { catalog, glyphs, go, areaId, page }) {
   el.innerHTML = `
     <div class="bar">
       <button class="round" data-act="home" aria-label="Home">${icons.home}</button>
-      <span></span>
+      ${area.id === 'hanzi' && matchModes(catalog).length
+        ? `<button class="round match-btn" data-act="match" aria-label="Matching games" data-ink="shown">${mnemonicSVG('山', glyphs)}</button>`
+        : '<span></span>'}
     </div>
     <div class="picker-body">
       <button class="round arrow" data-act="prev" aria-label="Back a page" ${p === 0 ? 'hidden' : ''}>${icons.prev}</button>
@@ -34,6 +39,7 @@ export function renderPicker(root, { catalog, glyphs, go, areaId, page }) {
     grid.append(b);
   }
   el.querySelector('[data-act="home"]').addEventListener('click', () => go('#/'));
+  el.querySelector('[data-act="match"]')?.addEventListener('click', () => openMatch(go, p));
   el.querySelector('[data-act="prev"]').addEventListener('click', () => go(`#/area/${area.id}/${p - 1}`));
   el.querySelector('[data-act="next"]').addEventListener('click', () => go(`#/area/${area.id}/${p + 1}`));
   root.append(el);

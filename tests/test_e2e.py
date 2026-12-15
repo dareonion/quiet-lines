@@ -1851,7 +1851,7 @@ VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"w
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
 CHILD_TARGETS = (".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic, .berry, "
                  ".bear-and-sign button, .duck-control, .duck-pond, .compare-row, .make-letter, .bus-card, .bus-wave, "
-                 ".bus-next, .bus-vehicle")
+                 ".bus-next, .bus-vehicle, .match-choice")
 
 
 @static_host   # the hosted voices: the quiz button and pictures appear only when they can be heard
@@ -1874,7 +1874,8 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
               "#/trace/char.shan1", "#/draw", "#/photos/0", f"#/puzzle/{photo}", "#/card/num.20",
               "#/area/numbers/1", "#/card/num.21", "#/card/num.30", "#/card/num.40", "#/area/numbers/3",
               "#/trace/num.38", "#/play", "#/play/dots", "#/play/bowl", "#/play/pond", "#/play/compare", "#/play/bus",
-              "#/words", f"#/make/{word}", "#/make/name"]:
+              "#/words", f"#/make/{word}", "#/make/name", "#/match", "#/match/hear-pic",
+              "#/match/char-pic", "#/match/hear-char"]:
         page.evaluate(f"location.hash = '{h}'")
         page.wait_for_timeout(150)
         if h.startswith("#/puzzle/"):
@@ -1925,6 +1926,12 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         if h == "#/play/bus":
             assert [sum(c in b["c"].split() for b in boxes) for c in ("bus-card", "bus-wave", "bus-next", "bus-vehicle")] \
                 == [1, 1, 1, 1], boxes
+        if h.startswith("#/match"):
+            assert page.evaluate("location.hash") == h                         # not sent elsewhere
+            assert sum(("match-choice" if h != "#/match" else "tile") in b["c"].split() for b in boxes) == \
+                (3 if h == "#/match" else 2), boxes
+        if h == "#/area/hanzi/0":
+            assert sum("item-tile" in b["c"].split() for b in boxes) + page.locator('[data-act="match"]').count() <= 12
         if h == "#/play/compare":
             assert sum("compare-row" in b["c"].split() for b in boxes) == 2, boxes
             # a row of six would fit too: every column is reserved, so the widest row is this wide
@@ -4462,3 +4469,235 @@ def test_split_view_with_back_and_a_picture_fits_every_letter_without_scrolling(
         _place_letter(page, hand, index)
     expect(page.locator(".make.done")).to_be_visible()
     assert page.evaluate("window.__spoken") == ["Watermelon"]
+
+
+# ---------- 中文 matching (app/js/match.js, app/js/screens/match.js) ----------
+
+def _match_catalog():
+    catalog = json.loads((REPO / "app/content/catalog.json").read_bytes())
+    hanzi = [i for i in catalog["items"] if i["kind"] == "hanzi" and "ask" in i["clips"]]
+    asked = {}
+    for item in hanzi:
+        asked[f"zh-hsiaochen/{item['clips']['ask']}"] = item
+        if "askword" in item["clips"]:
+            asked[f"zh-hsiaochen/{item['clips']['askword']}"] = item
+    return hanzi, asked
+
+
+def _shown(page, selector):
+    """Each matching choice's computed opacity of its picture, halo and character (what the child sees)."""
+    return page.locator(selector).evaluate_all("""cs => cs.map(c => ['.mn-pic', '.mn-halo', '.mn-ink']
+        .map(g => Math.round(Number(getComputedStyle(c.querySelector(g)).opacity) * 100) / 100))""")
+
+
+def _names(item):
+    return [f"zh-hsiaochen/{item['clips'][k]}" for k in ("zh", "gloss") if k in item["clips"]]
+
+
+@static_host
+def test_matching_asks_only_after_a_tap_and_marks_only_the_right_choice(server, page):
+    page.add_init_script("window.__plays = []")
+    hanzi, asked = _match_catalog()
+    _home(page, server)
+    page.goto(server["base"] + "/#/match/hear-pic")                       # straight to the address: silent
+    page.wait_for_selector(".match-choice")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []
+    page.reload()                                                         # a cold load of it: silent too
+    _ready(page)
+    page.wait_for_selector(".match-choice")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays") == []
+
+    page.goto(server["base"] + "/#/area/hanzi/1")                         # the button, from the second page
+    page.locator('[data-act="match"]').click()
+    page.wait_for_selector(".match-tile")
+    assert page.locator(".match-tile").evaluate_all("ts => ts.map(t => t.dataset.mode)") == \
+        ["hear-pic", "char-pic", "hear-char"]                             # easiest first
+    assert page.evaluate("window.__plays") == []                          # opening the games says nothing
+    assert page.evaluate("location.hash") == "#/match/1"                  # the page rides in the address
+    page.reload()                                                         # so Back still knows it after a reload
+    _ready(page)
+    page.wait_for_selector(".match-tile")
+    page.locator('[data-act="back"]').click()                             # back to the page it came from
+    page.wait_for_function("location.hash === '#/area/hanzi/1'")
+    page.locator('[data-act="match"]').click()
+
+    # Hear → picture: asked on arrival; pictures with their characters drawn in.
+    page.locator('.match-tile[data-mode="hear-pic"]').click()
+    page.wait_for_selector(".match-choice")
+    plays = page.evaluate("window.__plays")
+    assert len(plays) == 1 and len(plays[0]) == 1 and plays[0][0] in asked, plays
+    target = asked[plays[0][0]]
+    if "askword" in target["clips"]:                                      # 木 日 月 口: in the toddler's word
+        assert plays[0][0].endswith(target["clips"]["askword"])
+    choices = page.locator(".match-choice")
+    expect(choices).to_have_count(2)                                      # two by default
+    assert choices.evaluate_all("cs => cs.map(c => [c.dataset.pic, c.dataset.ink])") == [["on", "shown"]] * 2
+    assert _shown(page, ".match-choice") == [[1, 0.7, 1]] * 2              # picture, halo, character
+    right = page.locator(f'.match-choice[data-char="{target["text"]}"]')
+    wrong = page.locator(f'.match-choice:not([data-char="{target["text"]}"])')
+    other = next(i for i in hanzi if i["text"] == wrong.get_attribute("data-char"))
+    wrong.click()
+    assert page.evaluate("window.__plays.at(-1)") == _names(other)        # its name; no mark, no wrong sound
+    assert page.locator(".match-choice.found").count() == 0
+    right.click()
+    expect(right).to_have_class(re.compile(r"\bfound\b"))
+    assert page.evaluate("window.__plays.at(-1)") == _names(target)
+    page.locator('[data-act="ask"]').click()                              # the speaker asks again
+    assert page.evaluate("window.__plays.at(-1)") == plays[0]
+    page.locator('[data-act="next"]').click()                             # a new round, asked; same address
+    page.wait_for_function("window.__plays.length === 5")        # question, wrong, right, again, ›
+    assert asked[page.evaluate("window.__plays.at(-1)[0]")]["text"] != target["text"]
+    assert page.evaluate("location.hash") == "#/match/hear-pic/1"
+    expect(page.locator(".match-choice.found")).to_have_count(0)
+    count = page.evaluate("window.__plays.length")
+    page.locator('[data-act="back"]').click()
+    page.wait_for_function("location.hash === '#/match/1'")
+    page.wait_for_selector(".match-tile")
+    page.go_back()                                                        # history: silent
+    page.wait_for_function("location.hash === '#/match/hear-pic/1'")
+    page.wait_for_selector(".match-choice")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays.length") == count
+
+    # Character → picture: nothing said; the character at the top is a clue, not a button.
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({matchink: 'hidden', match: 3}))")
+    page.goto(server["base"] + "/#/match")
+    page.wait_for_selector(".match-tile")
+    page.locator('.match-tile[data-mode="char-pic"]').click()
+    page.wait_for_selector(".match-choice")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__plays.length") == count                # no question in the looking game
+    expect(page.locator(".match-choice")).to_have_count(3)
+    assert page.locator(".match-prompt button").count() == 0
+    char = page.locator(".match-prompt").get_attribute("aria-label")
+    assert page.locator(".match-choice").evaluate_all("cs => cs.map(c => c.dataset.ink)") == ["hidden"] * 3
+    assert _shown(page, ".match-choice") == [[1, 0, 0]] * 3               # pictures only
+    page.locator(".match-prompt").click()
+    assert page.evaluate("window.__plays.length") == count
+    right = page.locator(f'.match-choice[data-char="{char}"]')
+    right.click()
+    expect(right).to_have_class(re.compile(r"\bfound\b"))
+    expect(right).to_have_attribute("data-ink", "shown")                  # its character darkens in
+    page.wait_for_timeout(350)
+    assert _shown(page, f'.match-choice[data-char="{char}"]') == [[1, 0.7, 1]]
+    assert _shown(page, f'.match-choice:not([data-char="{char}"])') == [[1, 0, 0]] * 2
+    item = next(i for i in hanzi if i["text"] == char)
+    assert page.evaluate("window.__plays.at(-1)") == _names(item)
+    page.locator('[data-act="next"]').click()                             # a new round, silently
+    page.wait_for_timeout(200)
+    assert page.evaluate("window.__plays.at(-1)") == _names(item)
+    assert page.locator('[data-act="ask"]').count() == 0
+
+    # Hear → character: the characters alone; the right one's picture comes with the answer.
+    page.goto(server["base"] + "/#/match")
+    page.wait_for_selector(".match-tile")
+    page.locator('.match-tile[data-mode="hear-char"]').click()
+    page.wait_for_selector(".match-choice")
+    question = page.evaluate("window.__plays.at(-1)")
+    target = asked[question[0]]
+    assert question == [f"zh-hsiaochen/{target['clips']['ask']}"]       # by the character's own name
+    assert page.locator(".match-choice").evaluate_all("cs => cs.map(c => c.dataset.pic)") == ["off"] * 3
+    assert _shown(page, ".match-choice") == [[0, 0, 1]] * 3               # the characters alone
+    right = page.locator(f'.match-choice[data-char="{target["text"]}"]')
+    right.click()
+    expect(right).to_have_attribute("data-pic", "on")
+    expect(right).to_have_class(re.compile(r"\bfound\b"))
+    page.wait_for_timeout(350)                                            # the picture fades in around it
+    assert _shown(page, f'.match-choice[data-char="{target["text"]}"]') == [[1, 0.7, 1]]
+    assert _shown(page, f'.match-choice:not([data-char="{target["text"]}"])') == [[0, 0, 1]] * 2
+
+
+@static_host
+def test_matching_rounds_keep_confusable_characters_apart(server, page):
+    """Sound-alikes never share a spoken round; look-alikes and pictures that show the same thing never share any."""
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({match: 3}))")
+    bad = {frozenset(p) for p in ["雨魚", "山三", "口日", "日月", "一二", "二三", "一三", "木水", "魚鳥", "水雨", "水魚"]}
+    for mode in ("hear-pic", "char-pic", "hear-char"):
+        page.goto(server["base"] + f"/#/match/{mode}")
+        page.wait_for_selector(".match-choice")
+        for _ in range(16):
+            chars = page.locator(".match-choice").evaluate_all("cs => cs.map(c => c.dataset.char)")
+            assert len(chars) == 3
+            pairs = {frozenset((a, b)) for a in chars for b in chars if a != b}
+            spoken_only = {frozenset("雨魚"), frozenset("山三")}
+            assert not (pairs & (bad - (spoken_only if mode == "char-pic" else set()))), (mode, chars)
+            page.locator('[data-act="next"]').click()
+
+
+@pytest.mark.parametrize("server", ["fastapi"], indirect=True)
+def test_matching_waits_for_its_recordings(server, page):
+    """A self-hosted copy plays only what was recorded: with nothing recorded, no games to open."""
+    _home(page, server)
+    page.goto(server["base"] + "/#/area/hanzi/0")
+    page.wait_for_selector(".picker-hanzi .item-tile")
+    assert page.locator('[data-act="match"]').count() == 0
+    page.goto(server["base"] + "/#/match/hear-pic")                       # a saved link: the characters instead
+    page.wait_for_function("location.hash === '#/area/hanzi/0'")
+    page.wait_for_selector(".picker-hanzi .item-tile")
+
+
+@static_host
+def test_matching_two_clip_answers_stop_when_the_round_or_screen_changes(server, page):
+    """"木… 樹": a new round or leaving cuts the name, and the everyday word never follows it."""
+    page.add_init_script(_HOLD_AUDIO)
+    _home(page, server)
+    page.goto(server["base"] + "/#/match/char-pic")                       # the looking game: rounds are silent
+    page.wait_for_selector(".match-choice")
+    hanzi, _ = _match_catalog()
+    glossed = {i["text"]: i for i in hanzi if "gloss" in i["clips"]}
+    for leave in ("next", "home"):
+        for _ in range(20):                                               # a round with 木 日 月 or 口 in it
+            chars = page.locator(".match-choice").evaluate_all("cs => cs.map(c => c.dataset.char)")
+            if set(chars) & set(glossed):
+                break
+            page.locator('[data-act="next"]').click()
+        item = glossed[next(c for c in chars if c in glossed)]
+        name, gloss = (f"zh-hsiaochen/{item['clips'][k]}" for k in ("zh", "gloss"))
+        choice = page.locator(f'.match-choice[data-char="{item["text"]}"]')
+        if leave == "next":                                               # left alone, the everyday word follows
+            choice.click()
+            page.wait_for_function(f"window.__started.at(-1) === '{gloss}'")
+            page.evaluate("window.__started = []; window.__cut = []")
+        page.evaluate("window.__looping = true")                          # the name held playing
+        choice.click()
+        page.wait_for_function(f"window.__started.at(-1) === '{name}'")
+        page.locator(f'[data-act="{leave}"]').click()
+        page.wait_for_function(f"window.__cut.at(-1) === '{name}'")
+        page.evaluate("window.__release()")
+        page.wait_for_timeout(600)
+        assert gloss not in page.evaluate("window.__started"), leave
+        if leave == "next":
+            assert page.evaluate("location.hash") == "#/match/char-pic"
+        else:
+            page.wait_for_selector(".home .tile")
+
+
+@static_host
+@pytest.mark.parametrize("vp", [{"width": 320, "height": 700}, {"width": 459, "height": 752}, {"width": 1180, "height": 600}],
+                         ids=lambda v: f"{v['width']}x{v['height']}")
+def test_matching_three_choices_keep_88pt_in_narrow_and_short_windows(server, page, vp):
+    page.set_viewport_size(vp)
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({match: 3}))")
+    for h in ["#/area/hanzi/0", "#/match", "#/match/hear-pic", "#/match/char-pic", "#/match/hear-char"]:
+        page.evaluate(f"location.hash = '{h}'")
+        page.wait_for_timeout(200)
+        assert page.evaluate("location.hash") == h
+        boxes = page.evaluate("""() => [...document.querySelectorAll('.item-tile, .tile, .round, .match-choice')]
+            .filter(e => e.offsetParent !== null).map(e => { const r = e.getBoundingClientRect();
+              return {c: e.className, w: r.width, h: r.height, l: r.left, r: r.right}; })""")
+        if h.startswith("#/match/"):
+            assert sum("match-choice" in b["c"].split() for b in boxes) == 3, (h, boxes)
+        small = [b for b in boxes if b["w"] < 87.5 or b["h"] < 87.5]
+        assert not small, f"{h}: under 88 pt: {small}"
+        wide = [b for b in boxes if b["l"] < -0.5 or b["r"] > vp["width"] + 0.5]
+        assert not wide, f"{h}: off the side: {wide}"
+        # A short window scrolls the round (under the bar) rather than shrink it: the last choice can be reached.
+        if h.startswith("#/match/"):
+            page.locator(".match-choice").last.scroll_into_view_if_needed()
+            box = page.locator(".match-choice").last.bounding_box()
+            assert box["y"] + box["height"] <= vp["height"] + 0.5, (h, box)

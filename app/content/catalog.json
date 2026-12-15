@@ -2943,6 +2943,121 @@
       "lang": "zh",
       "text": "敦化幹線。",
       "prompt": "請說：敦化幹線。（dūnhuà gànxiàn）"
+    },
+    "match.yi1.zh": {
+      "lang": "zh",
+      "text": "哪一個是一？",
+      "prompt": "請說：哪一個是一？（nǎ yí ge shì yī）"
+    },
+    "match.er4.zh": {
+      "lang": "zh",
+      "text": "哪一個是二？",
+      "prompt": "請說：哪一個是二？（nǎ yí ge shì èr）"
+    },
+    "match.san1.zh": {
+      "lang": "zh",
+      "text": "哪一個是三？",
+      "prompt": "請說：哪一個是三？（nǎ yí ge shì sān）"
+    },
+    "match.ren2.zh": {
+      "lang": "zh",
+      "text": "哪一個是人？",
+      "prompt": "請說：哪一個是人？（nǎ yí ge shì rén）"
+    },
+    "match.kou3.zh": {
+      "lang": "zh",
+      "text": "哪一個是口？",
+      "prompt": "請說：哪一個是口？（nǎ yí ge shì kǒu）"
+    },
+    "gloss.zui3ba1.zh": {
+      "lang": "zh",
+      "text": "嘴巴",
+      "prompt": "請說：嘴巴（zuǐba）"
+    },
+    "match.shan1.zh": {
+      "lang": "zh",
+      "text": "哪一個是山？",
+      "prompt": "請說：哪一個是山？（nǎ yí ge shì shān）"
+    },
+    "match.shui3.zh": {
+      "lang": "zh",
+      "text": "哪一個是水？",
+      "prompt": "請說：哪一個是水？（nǎ yí ge shì shuǐ）"
+    },
+    "match.huo3.zh": {
+      "lang": "zh",
+      "text": "哪一個是火？",
+      "prompt": "請說：哪一個是火？（nǎ yí ge shì huǒ）"
+    },
+    "match.ri4.zh": {
+      "lang": "zh",
+      "text": "哪一個是日？",
+      "prompt": "請說：哪一個是日？（nǎ yí ge shì rì）"
+    },
+    "gloss.tai4yang2.zh": {
+      "lang": "zh",
+      "text": "太陽",
+      "prompt": "請說：太陽（tàiyáng）"
+    },
+    "match.yue4.zh": {
+      "lang": "zh",
+      "text": "哪一個是月？",
+      "prompt": "請說：哪一個是月？（nǎ yí ge shì yuè）"
+    },
+    "gloss.yue4liang4.zh": {
+      "lang": "zh",
+      "text": "月亮",
+      "prompt": "請說：月亮（yuèliàng）"
+    },
+    "match.mu4.zh": {
+      "lang": "zh",
+      "text": "哪一個是木？",
+      "prompt": "請說：哪一個是木？（nǎ yí ge shì mù）"
+    },
+    "gloss.shu4.zh": {
+      "lang": "zh",
+      "text": "樹",
+      "prompt": "請說：樹（shù）"
+    },
+    "match.yu2.zh": {
+      "lang": "zh",
+      "text": "哪一個是魚？",
+      "prompt": "請說：哪一個是魚？（nǎ yí ge shì yú）"
+    },
+    "match.niao3.zh": {
+      "lang": "zh",
+      "text": "哪一個是鳥？",
+      "prompt": "請說：哪一個是鳥？（nǎ yí ge shì niǎo）"
+    },
+    "match.yang2.zh": {
+      "lang": "zh",
+      "text": "哪一個是羊？",
+      "prompt": "請說：哪一個是羊？（nǎ yí ge shì yáng）"
+    },
+    "match.yu3.zh": {
+      "lang": "zh",
+      "text": "哪一個是雨？",
+      "prompt": "請說：哪一個是雨？（nǎ yí ge shì yǔ）"
+    },
+    "match.kou3.word.zh": {
+      "lang": "zh",
+      "text": "哪一個是嘴巴？",
+      "prompt": "請說：哪一個是嘴巴？（nǎ yí ge shì zuǐba）"
+    },
+    "match.ri4.word.zh": {
+      "lang": "zh",
+      "text": "哪一個是太陽？",
+      "prompt": "請說：哪一個是太陽？（nǎ yí ge shì tàiyáng）"
+    },
+    "match.yue4.word.zh": {
+      "lang": "zh",
+      "text": "哪一個是月亮？",
+      "prompt": "請說：哪一個是月亮？（nǎ yí ge shì yuèliàng）"
+    },
+    "match.mu4.word.zh": {
+      "lang": "zh",
+      "text": "哪一個是樹？",
+      "prompt": "請說：哪一個是樹？（nǎ yí ge shì shù）"
     }
   },
   "items": [
@@ -5779,7 +5894,8 @@
         "en": "one"
       },
       "clips": {
-        "zh": "num.1.zh"
+        "zh": "num.1.zh",
+        "ask": "match.yi1.zh"
       },
       "strokes": 1,
       "trace": true
@@ -5795,7 +5911,8 @@
         "en": "two"
       },
       "clips": {
-        "zh": "num.2.zh"
+        "zh": "num.2.zh",
+        "ask": "match.er4.zh"
       },
       "strokes": 2,
       "trace": true
@@ -5811,7 +5928,8 @@
         "en": "three"
       },
       "clips": {
-        "zh": "num.3.zh"
+        "zh": "num.3.zh",
+        "ask": "match.san1.zh"
       },
       "strokes": 3,
       "trace": true
@@ -5939,7 +6057,8 @@
         "en": "person"
       },
       "clips": {
-        "zh": "char.ren2.zh"
+        "zh": "char.ren2.zh",
+        "ask": "match.ren2.zh"
       },
       "strokes": 2,
       "trace": true
@@ -5955,7 +6074,10 @@
         "en": "mouth"
       },
       "clips": {
-        "zh": "char.kou3.zh"
+        "zh": "char.kou3.zh",
+        "ask": "match.kou3.zh",
+        "gloss": "gloss.zui3ba1.zh",
+        "askword": "match.kou3.word.zh"
       },
       "strokes": 3,
       "trace": true
@@ -6003,7 +6125,8 @@
         "en": "mountain"
       },
       "clips": {
-        "zh": "char.shan1.zh"
+        "zh": "char.shan1.zh",
+        "ask": "match.shan1.zh"
       },
       "strokes": 3,
       "trace": true
@@ -6019,7 +6142,8 @@
         "en": "water"
       },
       "clips": {
-        "zh": "char.shui3.zh"
+        "zh": "char.shui3.zh",
+        "ask": "match.shui3.zh"
       },
       "strokes": 4,
       "trace": true
@@ -6035,7 +6159,8 @@
         "en": "fire"
       },
       "clips": {
-        "zh": "char.huo3.zh"
+        "zh": "char.huo3.zh",
+        "ask": "match.huo3.zh"
       },
       "strokes": 4,
       "trace": true
@@ -6051,7 +6176,10 @@
         "en": "sun"
       },
       "clips": {
-        "zh": "char.ri4.zh"
+        "zh": "char.ri4.zh",
+        "ask": "match.ri4.zh",
+        "gloss": "gloss.tai4yang2.zh",
+        "askword": "match.ri4.word.zh"
       },
       "strokes": 4,
       "trace": true
@@ -6067,7 +6195,10 @@
         "en": "moon"
       },
       "clips": {
-        "zh": "char.yue4.zh"
+        "zh": "char.yue4.zh",
+        "ask": "match.yue4.zh",
+        "gloss": "gloss.yue4liang4.zh",
+        "askword": "match.yue4.word.zh"
       },
       "strokes": 4,
       "trace": true
@@ -6083,7 +6214,10 @@
         "en": "tree"
       },
       "clips": {
-        "zh": "char.mu4.zh"
+        "zh": "char.mu4.zh",
+        "ask": "match.mu4.zh",
+        "gloss": "gloss.shu4.zh",
+        "askword": "match.mu4.word.zh"
       },
       "strokes": 4,
       "trace": true
@@ -6131,7 +6265,8 @@
         "en": "fish"
       },
       "clips": {
-        "zh": "char.yu2.zh"
+        "zh": "char.yu2.zh",
+        "ask": "match.yu2.zh"
       },
       "strokes": 11,
       "trace": true
@@ -6147,7 +6282,8 @@
         "en": "bird"
       },
       "clips": {
-        "zh": "char.niao3.zh"
+        "zh": "char.niao3.zh",
+        "ask": "match.niao3.zh"
       },
       "strokes": 11,
       "trace": true
@@ -6195,7 +6331,8 @@
         "en": "sheep"
       },
       "clips": {
-        "zh": "char.yang2.zh"
+        "zh": "char.yang2.zh",
+        "ask": "match.yang2.zh"
       },
       "strokes": 6,
       "trace": true
@@ -6227,7 +6364,8 @@
         "en": "rain"
       },
       "clips": {
-        "zh": "char.yu3.zh"
+        "zh": "char.yu3.zh",
+        "ask": "match.yu3.zh"
       },
       "strokes": 8,
       "trace": true

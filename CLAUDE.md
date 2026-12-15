@@ -21,7 +21,7 @@ children of about 2 to 4. It runs two ways from one codebase:
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
    clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
    short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
-   b") and a consonant card's letter ("B… b").
+   b"), a consonant card's letter ("B… b") and 中文 matching's 木 日 月 口 ("木… 樹").
 4. No rewards economy: no stars, points, streaks, stickers, scores, timers or unlocks. When a trace is
    finished, the glyph fills in softly and the voice says its name once. Then the app waits.
 5. Nothing autoplays or auto-advances. A screen offers at most 12 content choices (6 until
@@ -83,6 +83,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   a big puzzle's grid for the iPad (`chooseGrid`), fans the pieces out overlapping when they don't fit side
   by side, and moves pieces (into the frame, or in free mode joined into groups that move as one). Both are pure
   and tested with `node --test`.
+- 中文 matching (`app/js/match.js`, pure and tested: the sets, decks and what may share a round;
+  `app/js/mnemonics.js`, the drawings; `app/js/screens/match.js`): opened from a button on the 中文 picker's
+  bar. `app/debug/mnemonics.html` is the drawings' contact sheet (not in the offline release).
 - Number play (`app/js/play.js`, pure and tested; `app/js/screens/play.js`, `dots.js`, `bowl.js`,
   `pond.js`, `compare.js`, `bus.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
   spoken question on the next screen (the letters quiz, Bear's bowl, Which has more? and Bus stop), so a direct load,
@@ -131,13 +134,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 111 items and 573 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+- 111 items and 596 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
   English reuses the letter I's "ice cream"), 0–40, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
   questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
   quilt, iguana and ladybug, less insect, three more (2026-11-28). The 2026-11-29 number work
   added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond), Which has more? 12
-  (2026-12-10), 21–40 120 (2026-12-11; 60 per language), and Bus stop 46 (2026-12-16; 23 per language). Every item is
+  (2026-12-10), 21–40 120 (2026-12-11; 60 per language), Bus stop 46 (2026-12-16; 23 per language), and 中文 matching 23
+  (2026-12-16; 中文 only). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -310,6 +314,46 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     (a self-hosted copy offers them once they're recorded, as the quiz does).
   - Later strands (patterns, length, five as two parts, a number path) wait until the child has tried
     these on the iPad.
+- 中文 matching (asked for on 2026-12-16: match Chinese words spoken aloud to written ones, written words to
+  visual mnemonics, and the spoken words to the mnemonics; plan Codex- and agy-critiqued, research by Codex):
+  - **Where:** a button on the right of the 中文 picker's bar (a little 山 mountain) opens `#/match`, three game
+    tiles, easiest first: hear → picture, character → picture, hear → character. Back returns to the 中文 page it
+    came from, which rides in the address (`#/match/1`, `#/match/hear-pic/1`; page 0 is left out) so a reload or
+    history visit keeps it. No Home tile (Home is full). The button, tiles and routes show only games that can
+    play. A self-hosted copy offers a character once its name, its everyday word (木 日 月 口) and the game's
+    question are recorded (the picture game's is the everyday one: without "哪一個是樹？" 木 sits out rather than
+    be asked for as 木). Every picker and the games menu keep 88 pt at the six iPad sizes and in Split View down to
+    320 px wide (the picker's columns were 86 px there until 2026-12-16; Codex's review). A smaller window, such as
+    a Stage Manager one under about 400 px tall, still shrinks them (Codex measured 86 px at 900 × 390).
+  - **The drawings** (`mnemonics.js`): 15 characters, each a flat picture in the glyph's own 1024 box whose parts
+    follow its strokes (山's three uprights are peaks; 人's strokes a walker's legs; 木's trunk and roots; 一 二 三
+    counting sticks; 鳥's four dots its toes, as in the early forms; 魚's its splash, never fire). Each must read
+    as its meaning with the character hidden. The character is drawn over it from the same outline data, on a
+    pale halo so it reads over the colours. Left out: 大 上 下 (relational: alone, the pictures read as "a
+    person", "a balloon", "a spider"; both reviews), 小 目 手 耳 牛 馬 and 四–十 (no honest picture in the modern
+    form; the research's ratings). 一 二 三 and 魚 鳥 羊 were kept over agy's doubts (the owner's choice, 2026-12-16,
+    when he approved the drawings). Original drawings; the links are the characters' traditional origins.
+  - **The games:** two choices (default) or three, a parent setting (three whenever three that may share a round
+    exist; the dealer searches rather than take the first fit). Each character is the answer once per deck,
+    never twice running, and the answer's place comes from shuffled runs of every place (with two, at most twice
+    in a row). Never in one round: look-alikes (口 日, 日 月, 人 大, 一 二 三, 上 下, 木 水, 魚 鳥), pictures of the same
+    thing (水 雨, 水 魚), and in the spoken games sound-alikes (雨 魚 differ only by tone; 山 三, as Taiwan Mandarin
+    often says shān; 木 目). The question ("哪一個是山？") is said only after a tap (the game's tile, the speaker,
+    ›). Any choice says its name (tinted while it speaks, as in the quiz); the right one fills in softly and
+    stays so until ›; no mark on the others. › and leaving cut a name mid-way, its everyday word with it.
+    - Hear → picture: the pictures with their characters drawn in. It asks for 木 日 月 口 by the word a toddler
+      uses ("哪一個是樹？"; the research: a child who says 太陽 meets 日 through it).
+    - Character → picture: the character above, a clue to look at (not a button; no question), and the pictures
+      with their characters as the parent sets: Shown (default; a shape match), Faint or Hidden. The right
+      picture's character darkens in. A parent shows the first round.
+    - Hear → character: the characters alone; the right one's picture fades in around it (250 ms), so the picture
+      follows the answer and is never the cue (the research on pictures blocking print).
+  - **The everyday word:** 木 日 月 口 say their name, then the word a toddler uses ("木… 樹"), on every tap: a
+    two-clip sequence (calm rule 3), approved by the owner on 2026-12-16.
+  - **Voices:** 23 clips (15 questions, 4 in the everyday word, 4 everyday words) in all three 中文 packs. YunJhe
+    has no lone 一 人 魚, so with YunJhe those answers come in HsiaoChen's voice.
+  - Not built: two-character words and the family's own words (車, 媽媽: stroke data, clips and a drawing each),
+    ancient forms (Academia Sinica's are CC0), drag-to-match, the drawings on the character cards.
 - Shapes have no handwriting order (asked for on 2026-11-23: the diagonal and heart either way, the cross
   either line first, the star from any corner). In both tracing modes a shape's strokes go in any
   order and from either end, and a closed one starts wherever it's picked up (`free` in
@@ -528,7 +572,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   HsiaoChen at 11, all 131 of these 中文 clips (11–40 and Number play) were made in YunJhe and Yunfan
   HD too (one take each; their skips removed; approved after the owner's listening page, `--direct`):
   only Guy and Andrew still skip them. Bus stop's 46 (2026-12-16) are in Jenny and every 中文 voice, one take each (approved
-  after the owner's listening page, `--direct`); Guy and Andrew skip them, and Jenny says 忠孝 and 敦化 by IPA (the `phonemes` recipe). The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
+  after the owner's listening page, `--direct`); Guy and Andrew skip them, and Jenny says 忠孝 and 敦化 by IPA (the `phonemes` recipe). 中文 matching's 23 (2026-12-16) are in the three
+  中文 voices only, one take each (approved after the owner's listening page, `--direct`). The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
   cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,
   and the first release's 8 multi-syllable shape names such as 圓形 (their `selection` notes said
@@ -571,6 +616,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   the stroke.
 - The Pencil line's pressures (0.25 and 0.5 for a full line) are guesses, untried on the iPad: tested in
   Chromium with emulated Pencil pressure. The parent area's readout is there to tune them.
+- 中文 matching's drawings were judged from screenshots by Claude, two reviewing models and the owner, not yet by a
+  child: whether each reads as its meaning to a 3-year-old is untested.
 - A made word's iPad voice is tested in Chromium with a stand-in for speech synthesis, not on the iPad: how
   it sounds, which voices a Home Screen app is offered, and whether speech and the app's Web Audio clips
   and click cut each other off there need a check on the iPad (Safari and the Home Screen app, after
@@ -595,7 +642,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 uv run toddler-ipad            # serves on $PORT (8019, from .envrc); set TODDLER_APP_DIR=app for dev
 uv run pytest                  # server, catalog, and Playwright e2e (Chromium, iPad viewport): about
     # 1.5 min, in parallel (pytest-xdist, a worker per core up to 8); `-n 0` runs serially (about 9 min)
-node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one, name, words to make, Bus stop),
+node --test 'app/js/**/*.test.js'   # unit tests (tracing engine and paths, pen, settings, picker pages, quiz, jigsaw, Last one, name, words to make, Bus stop, 中文 matching),
     # plus every traceable glyph traced 3 ways
 scripts/deploy.sh              # tests, then snapshot and switch the self-hosted server (scripts/rollback.sh undoes)
 uv run toddler-ipad-build site --voices voices [--preview]   # the static site for GitHub Pages

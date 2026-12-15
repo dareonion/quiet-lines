@@ -1194,6 +1194,236 @@
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
+ "gloss.shu4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.681,
+  "generated_at": "2026-12-15T18:41:11+00:00",
+  "sha256": "af2e249bf24a99c5f9f28a6a19e6eeaa29f6bcbb392eb5f9a755f1b8f2f7ede7",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>樹</prosody></voice></speak>",
+  "text": "樹",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "gloss.tai4yang2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.836,
+  "generated_at": "2026-12-15T18:41:13+00:00",
+  "sha256": "a153466e003ea553867da71d3658a65f1f44e28a40610242f9587c915b28d44b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>太陽</prosody></voice></speak>",
+  "text": "太陽",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "gloss.yue4liang4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.77,
+  "generated_at": "2026-12-15T18:41:14+00:00",
+  "sha256": "d336bbb01dfb36d66074966c574ca669c61ff288dd63d0b88e300cc1fbbd81be",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>月亮</prosody></voice></speak>",
+  "text": "月亮",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "gloss.zui3ba1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.749,
+  "generated_at": "2026-12-15T18:41:16+00:00",
+  "sha256": "55ccd2fa3097d27eb03ab39baf7044a0f52ef5fae3e3b15811505fe7ef4510b3",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>嘴巴</prosody></voice></speak>",
+  "text": "嘴巴",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.er4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.084,
+  "generated_at": "2026-12-15T18:41:18+00:00",
+  "sha256": "9dd9b065342e4add79f1054708ca8456fdcb005bab57e891619567c76b8238e1",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是二？</prosody></voice></speak>",
+  "text": "哪一個是二？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.huo3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.068,
+  "generated_at": "2026-12-15T18:41:20+00:00",
+  "sha256": "a22aeb187e5e3f5e37fcb18d06c5e56f8a46decd778ca677f08d9607d4b11f4a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是火？</prosody></voice></speak>",
+  "text": "哪一個是火？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.kou3.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.188,
+  "generated_at": "2026-12-15T18:41:22+00:00",
+  "sha256": "a7fc19589aedad9490612682837ada208261dd8577e73027a6b87db0d4cdf507",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是嘴巴？</prosody></voice></speak>",
+  "text": "哪一個是嘴巴？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.kou3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.063,
+  "generated_at": "2026-12-15T18:41:24+00:00",
+  "sha256": "7deca9175d31fc7d82bb7629f175373dc78e5aac142ca5d2ef9e94d062f1a58e",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是口？</prosody></voice></speak>",
+  "text": "哪一個是口？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.mu4.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.126,
+  "generated_at": "2026-12-15T18:41:25+00:00",
+  "sha256": "2218161ae437472e1529c704b5d31261f0d74c670e2c48c9c1f3cfbf33bce80b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是樹？</prosody></voice></speak>",
+  "text": "哪一個是樹？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.mu4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.035,
+  "generated_at": "2026-12-15T18:41:27+00:00",
+  "sha256": "c69402b16bcf4a745872ddbd9e9a1b636c1182c3329bbc3a4ccbda9212f3056d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是木？</prosody></voice></speak>",
+  "text": "哪一個是木？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.niao3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.017,
+  "generated_at": "2026-12-15T18:41:29+00:00",
+  "sha256": "62bcc602f57694a6f1b492836000a6e51e48f08c672b885c759614b5a4510b9e",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是鳥？</prosody></voice></speak>",
+  "text": "哪一個是鳥？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.ren2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.1,
+  "generated_at": "2026-12-15T18:41:31+00:00",
+  "sha256": "c24669ca700a58b47d4c83179aba165b419d77f507d5b8d8134097dc78c5e913",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是人？</prosody></voice></speak>",
+  "text": "哪一個是人？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.ri4.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.311,
+  "generated_at": "2026-12-15T18:41:32+00:00",
+  "sha256": "76a3245444b9a77d69f8ea89b201a542bfa625d239d5b87946ee6184cdd3dc0f",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是太陽？</prosody></voice></speak>",
+  "text": "哪一個是太陽？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.ri4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.088,
+  "generated_at": "2026-12-15T18:41:34+00:00",
+  "sha256": "ac1a266455714fcf4eaecd09956f16a426efcc55f1745fc323b10d9fcfcbd626",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是日？</prosody></voice></speak>",
+  "text": "哪一個是日？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.san1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.085,
+  "generated_at": "2026-12-15T18:41:36+00:00",
+  "sha256": "ce07fac6cf62fa21f052f0adb30a103886986f51dba4cf130426dbaf948248a7",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是三？</prosody></voice></speak>",
+  "text": "哪一個是三？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.shan1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.053,
+  "generated_at": "2026-12-15T18:41:38+00:00",
+  "sha256": "926c169411677628292727d269515c029127d756fe1f946e677507d40eeccf8d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是山？</prosody></voice></speak>",
+  "text": "哪一個是山？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.shui3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.113,
+  "generated_at": "2026-12-15T18:41:39+00:00",
+  "sha256": "8c71ef3476232cfe55080714b5ae26aa4eb4aae45c372c2a8d01331d04b95a45",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是水？</prosody></voice></speak>",
+  "text": "哪一個是水？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.yang2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.13,
+  "generated_at": "2026-12-15T18:41:41+00:00",
+  "sha256": "bfaadfc412142df426247b12ec0e2b957aeb92f1b307e7f67c56f99a51b7e221",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是羊？</prosody></voice></speak>",
+  "text": "哪一個是羊？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.yi1.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 0.962,
+  "generated_at": "2026-12-15T18:41:43+00:00",
+  "sha256": "a10ba0c9b8c8fe732e843892392d97cbc10bde87a851de545352e4761f813558",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是一？</prosody></voice></speak>",
+  "text": "哪一個是一？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.yu2.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.127,
+  "generated_at": "2026-12-15T18:41:44+00:00",
+  "sha256": "5bdf30eb4f5516158a7616b81ccc6787a1c510eaea4528cbfb496bcc7687ac1d",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是魚？</prosody></voice></speak>",
+  "text": "哪一個是魚？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.yu3.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.056,
+  "generated_at": "2026-12-15T18:41:46+00:00",
+  "sha256": "6e337bfd8df279eef01a105f0ea02acad1eaa61d8616d5ee4beb76d46606c064",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是雨？</prosody></voice></speak>",
+  "text": "哪一個是雨？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.yue4.word.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.194,
+  "generated_at": "2026-12-15T18:41:48+00:00",
+  "sha256": "869619cc673e510750cae75c868b83be9c36437a14b6d2b730f6c7cd0246d393",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是月亮？</prosody></voice></speak>",
+  "text": "哪一個是月亮？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "match.yue4.zh": {
+  "approval": "direct listening 2026-12-16",
+  "duration": 1.08,
+  "generated_at": "2026-12-15T18:41:49+00:00",
+  "sha256": "4af16f385ff627e1b6f00c4658dd1f075ded36c4325d44cb8f887e751aeffff6",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>哪一個是月？</prosody></voice></speak>",
+  "text": "哪一個是月？",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
  "more.ask.zh": {
   "approval": "direct listening 2026-12-12",
   "duration": 1.229,

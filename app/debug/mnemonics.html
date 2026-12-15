@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mnemonic contact sheet</title>
+  <style>
+    :root { color: #4a4036; background: #f6f1e7; font-family: system-ui, sans-serif; }
+    body { margin: 1.25rem; }
+    h1 { font-size: 1.4rem; margin: 0 0 .4rem; }
+    p { margin: 0 0 .8rem; }
+    .row { display: grid; grid-template-columns: 4rem repeat(4, minmax(0, 170px)); gap: .6rem; align-items: center; margin-bottom: .6rem; }
+    .row > b { font-size: 2.2rem; font-weight: 400; text-align: center; }
+    figure { margin: 0; padding: .4rem; border: 2px solid #e6dccb; border-radius: 1rem; background: #fbf8f2; }
+    figcaption { font-size: .8rem; text-align: center; color: #8a7f72; }
+    svg { display: block; width: 100%; }
+    .mn-halo { opacity: .7; }
+    [data-ink="faint"] .mn-ink { opacity: .35; }
+    [data-ink="faint"] .mn-halo { opacity: .35; }
+    [data-ink="hidden"] .mn-ink, [data-ink="hidden"] .mn-halo { opacity: 0; }
+    [data-pic="off"] .mn-pic, [data-pic="off"] .mn-halo { opacity: 0; }
+  </style>
+</head>
+<body>
+  <h1>Mnemonic contact sheet</h1>
+  <p>Each drawing with the character Shown, Faint and Hidden (Shown in the picture game; the parent chooses for the character → picture game), and the
+    character alone (the "hear it, find the character" game, before the right tap reveals the picture).</p>
+  <p id="status" role="status">Loading…</p>
+  <main></main>
+  <script type="module" src="./mnemonics.js"></script>
+</body>
+</html>

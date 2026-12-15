@@ -137,6 +137,29 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
         </div>
         <div class="pcol">
           <section class="pcard">
+            <h2>中文 matching</h2>
+            <p class="voice-note">The mountain button on the 中文 pages opens three games, easiest first: hear a
+              word and find its picture; find the picture for a character; hear a word and find the character
+              (its picture appears once it's found). Any choice says its name; the right one turns green. 木 日 月
+              口 also say the word a toddler uses (樹, 太陽, 月亮, 嘴巴), and the picture game asks for them by it.
+              In the middle game the character at the top is the clue and never speaks (a picture says its
+              name when tapped): show your child the first round.</p>
+            <h3 id="p-match">Choices</h3>
+            <div class="seg" data-setting="match" data-number role="group" aria-labelledby="p-match">
+              <button data-value="2">Two</button><button data-value="3">Three</button>
+            </div>
+            <p class="voice-note">Start with two. With two, a guess is right half the time.</p>
+            <h3 id="p-matchink">Character in the middle game's pictures</h3>
+            <div class="seg" data-setting="matchink" role="group" aria-labelledby="p-matchink">
+              <button data-value="shown">Shown</button><button data-value="faint">Faint</button><button data-value="hidden">Hidden</button>
+            </div>
+            <p class="voice-note">For finding the picture for a character. Shown: each picture has its character
+              drawn in, so it can be solved by matching shapes. Faint, then Hidden, take that help away; the right
+              picture's character darkens in once it's found. The pictures still follow the characters' shapes
+              (the sticks of 一 二 三), so Hidden is a harder game, not proof of meaning. The hear-it picture game
+              always shows the characters.</p>
+          </section>
+          <section class="pcard">
             <h2>Puzzles</h2>
             <div data-role="photos"></div>
             <p class="voice-note">Photos stay on this iPad, in this app's own storage, and are never uploaded.

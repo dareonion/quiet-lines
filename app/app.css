@@ -166,7 +166,8 @@ button {
     align-content: center;
     gap: 28px 0;
   }
-  .picker-grid { grid-area: grid; grid-template-columns: repeat(var(--cols-tall, 3), min(27vw, 16vh, 210px)); gap: 18px; }
+  /* At least 88 pt: a 320 px Split View gives 27vw only 86 px, so the gaps narrow there instead. */
+  .picker-grid { grid-area: grid; grid-template-columns: repeat(var(--cols-tall, 3), max(88px, min(27vw, 16vh, 210px))); gap: min(18px, 3vw); }
   .picker-body [data-act="prev"] { grid-area: prev; justify-self: start; }
   .picker-body [data-act="next"] { grid-area: next; justify-self: end; }
 }
@@ -530,12 +531,12 @@ button {
   padding: 20px;
 }
 .activity-tiles { grid-auto-flow: column; }
-.activity-tiles .tile { width: min(28vw, 32vh, 230px); font-size: min(13vw, 16vh, 118px); }
+.activity-tiles .tile { width: max(88px, min(28vw, 32vh, 230px)); font-size: min(13vw, 16vh, 118px); }
 /* Up to three activities in a row. Four: one row in landscape, two by two in portrait. Five: three and two in
    landscape, two, two and one in portrait. */
 /* Five: a centred row of three over two in landscape (each tile spans two half-columns); two, two and one in
    portrait. */
-.activity-tiles[data-count="5"] { --t: min(26vw, 30vh, 220px); grid-auto-flow: row; grid-template-columns: repeat(6, calc(var(--t) / 2 - 12px)); }
+.activity-tiles[data-count="5"] { --t: max(88px, min(26vw, 30vh, 220px)); grid-auto-flow: row; grid-template-columns: repeat(6, calc(var(--t) / 2 - 12px)); }
 .activity-tiles[data-count="5"] .tile { width: var(--t); grid-column: span 2; }
 .activity-tiles[data-count="5"] .tile:nth-child(4) { grid-column: 2 / span 2; }
 @media (orientation: portrait) {
@@ -741,4 +742,54 @@ button {
 @media (orientation: portrait) and (max-width: 400px) {
   .bus-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(120px, 1fr) auto auto;
     grid-template-areas: "card" "stop" "road" "act"; }
+}
+
+/* ---------- 中文 matching (screens/match.js) ---------- */
+/* A mnemonic (mnemonics.js) draws its own colours: none of the icon strokes that .round and .tile give an svg. */
+svg.mnemonic, .round svg.mnemonic, .tile svg.mnemonic { stroke: none; fill: none; width: 100%; height: 100%; display: block; }
+.mnemonic g { transition: opacity 250ms ease-out; }
+.mn-halo { opacity: 0.7; }
+[data-ink="faint"] .mn-ink, [data-ink="faint"] .mn-halo { opacity: 0.35; }
+[data-ink="hidden"] .mn-ink, [data-ink="hidden"] .mn-halo { opacity: 0; }
+[data-pic="off"] .mn-pic, [data-pic="off"] .mn-halo { opacity: 0; }
+.round.match-btn { color: var(--ink); padding: 10px; }
+
+/* The games: what's given, an arrow, what's found (an ear, 山, or the mountain). */
+.match-tile { display: flex; align-items: center; justify-content: center; gap: 2%; padding: 10px; color: var(--ink); }
+.match-tile .mt-part { width: 40%; aspect-ratio: 1; display: grid; place-items: center; }
+.match-tile .mt-part svg { width: 100%; height: 100%; }
+.match-tile .mt-arrow { width: 14%; display: grid; place-items: center; }
+.match-tile .mt-arrow svg { width: 100%; height: auto; }
+.match-tile .mt-ear svg, .match-tile .mt-arrow svg { stroke: var(--ink-soft); fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A round: the clue (the middle game's character: a picture to look at, not a button), then the choices.
+   A short window (a Safari tab, Split View) scrolls rather than shrink a choice under 88 pt. */
+.match .bar { flex-wrap: wrap; row-gap: 12px; column-gap: 24px; }
+.match .bar .round { flex: none; }
+.match .bar > .bar-group:last-child { margin-left: auto; }
+.match-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center;
+  justify-content: safe center; gap: 28px; padding: 16px 20px 32px; }
+.match-prompt { flex: none; width: clamp(88px, min(30vw, 26vh), 220px); aspect-ratio: 1; color: var(--ink); }
+.match-prompt svg { width: 100%; height: 100%; display: block; }
+.match-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.match-choice {
+  flex: none;
+  width: clamp(88px, min(26vw, 40vh), 280px);
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: 40px;
+  background: var(--tile);
+  border: 2px solid var(--tile-edge);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: background-color 250ms ease-out, box-shadow 250ms ease-out;
+}
+.match-char-pic .match-choice { width: clamp(88px, min(26vw, 30vh), 240px); }
+.match-choice.speaking { background: var(--paper-deep); }   /* any tapped choice while it speaks, as in the quiz */
+.match-choice.found { background: #dfe8dc; box-shadow: inset 0 0 0 4px var(--done), var(--shadow); }
+@media (max-width: 600px) {
+  .match-choices { gap: 16px; }
+  .match-body { gap: 16px; padding: 12px 12px 24px; }
 }

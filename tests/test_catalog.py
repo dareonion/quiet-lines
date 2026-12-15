@@ -37,6 +37,12 @@ ZH += [tens + "十" + (c if c != "零" else "") for tens in "二三" for c in ZH
 assert len(COUNTED) == 40 and len(EN) == len(ZH) == 41 and (EN[24], ZH[24], ZH[30]) == ("twenty-four", "二十四", "三十")
 
 
+# 中文 matching (app/js/match.js): a character's question, the question in a toddler's own word, and that word.
+MATCH_ROLES = {"ask", "askword", "gloss"}
+MATCHED = "一二三人口山水火日月木雨羊魚鳥"
+EVERYDAY = {"木": "樹", "日": "太陽", "月": "月亮", "口": "嘴巴"}
+
+
 def quantity(n):
     return "兩" if n == 2 else ZH[n]
 
@@ -92,7 +98,7 @@ def test_catalog_ids_and_recordings(catalog):
                  *(("en", item["phonics"][k]) for k in ("sound", "prompt") if "phonics" in item)]
         for role, key in roles:
             assert key in clips, (item["id"], key)
-            assert clips[key]["lang"] == ("en" if role == "word" else role)
+            assert clips[key]["lang"] == ("en" if role == "word" else "zh" if role in MATCH_ROLES else role)
             used.add(key)
     assert used == clips.keys()
     for key, clip in clips.items():
@@ -181,7 +187,7 @@ def test_counting_and_picture_words(catalog):
             assert type(item["strokes"]) is int and item["strokes"] > 0
             assert item["trace"] is True   # all 31; 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23
             if glyph in HANZI[:10]:
-                assert item["clips"] == {"zh": f"num.{HANZI.index(glyph) + 1}.zh"}
+                assert item["clips"]["zh"] == f"num.{HANZI.index(glyph) + 1}.zh"
             if glyph in HANZI[:10] + "上下":
                 assert item["emoji"] is None
             else:
@@ -347,3 +353,21 @@ def test_vendor_round_trip_and_failures(tmp_path, monkeypatch):
     assert "Arphic Public License SHA-256 mismatch" in str(failed.value)
     assert "一 (4e00.json)" in str(failed.value)
     assert "山 (5c71.json): 2 medians, catalog expects 3" in str(failed.value)
+
+
+def test_matching_questions_and_everyday_words(catalog):
+    clips = catalog["clips"]
+    hanzi = {item["text"]: item for item in catalog["items"] if item["kind"] == "hanzi"}
+    assert {ch for ch, item in hanzi.items() if "ask" in item["clips"]} == set(MATCHED)
+    for ch in MATCHED:
+        roles = hanzi[ch]["clips"]
+        assert clips[roles["ask"]]["text"] == f"哪一個是{ch}？"
+        assert roles["ask"] == "match." + hanzi[ch]["id"].removeprefix("char.") + ".zh"
+        word = EVERYDAY.get(ch)
+        assert set(roles) == {"zh", "ask"} | ({"askword", "gloss"} if word else set())
+        if word:
+            assert clips[roles["gloss"]]["text"] == word
+            assert clips[roles["askword"]]["text"] == f"哪一個是{word}？"
+    # The mnemonic drawings (app/js/mnemonics.js) are exactly the matched characters.
+    drawn = re.findall(r"^  (\S)\s*:\s*\(", (ROOT / "app/js/mnemonics.js").read_text(encoding="utf-8"), re.M)
+    assert sorted(drawn) == sorted(MATCHED)

@@ -21,6 +21,7 @@ import { loadWords, wordEntries, wordList } from './words.js';
 import { renderFind } from './screens/find.js';
 import { renderWords } from './screens/words.js';
 import { renderMake } from './screens/make.js';
+import { renderMatch, renderMatchGames } from './screens/match.js';
 import { icons } from './icons.js';
 import { loadGlyphs } from './glyph.js';
 import { AREAS } from './areas.js';
@@ -264,6 +265,10 @@ function route() {
         cleanup = renderMake(root, { ...args, entries, word });
       }
     }
+  } else if (screen === 'match') {
+    // #/match[/<page>] is the games, #/match/<game>[/<page>] a game; <page> is the 中文 page Back returns to.
+    if (!id || /^\d+$/.test(id)) cleanup = renderMatchGames(root, { ...args, page: Number(id) || 0 });
+    else cleanup = renderMatch(root, { ...args, mode: decoded(id), page: Number(page) || 0 });
   } else if (screen === 'draw') cleanup = renderDraw(root, args);
   else if (screen === 'photos') cleanup = renderPhotos(root, { go, page: Number(id) || 0 });
   else if (screen === 'puzzle' && id) cleanup = renderPuzzle(root, { go, id: decoded(id) });

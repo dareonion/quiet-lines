@@ -38,6 +38,15 @@ Home screen's corner shows ✓, it works with no connection at all.
   with") and shows three pictures. Each picture says its word when tapped; the one that fits fills
   in and says the sound. There is no score and no wrong sound. Three pictures with no emoji, an
   igloo, a quilt and a zipper, are drawn.
+- **中文 matching:** the mountain button on the 中文 pages opens three games, easiest first: hear a word and
+  find its picture ("哪一個是山？"); find the picture for a character; hear a word and find the character. Each
+  of 15 characters (一 二 三 人 口 山 水 火 日 月 木 雨 羊 魚 鳥) has a drawing whose parts follow its strokes: 山's
+  three strokes are three peaks, 人's two strokes a walker's legs. In the picture games each picture has its
+  character drawn in; in the middle game a parent can show it faintly or hide it. In the character game the
+  picture appears around the right character only after it's found. Any choice says its name, and the right
+  one turns green; 木 日 月 口 also say the word a toddler uses (樹, 太陽, 月亮, 嘴巴), and the picture game asks
+  for them by it. Choices that could be confused never share a round: look-alikes (日 月), pictures of the same
+  thing (水 雨), and in the spoken games sound-alikes (雨 魚, 山 三). Two choices, or three.
 - **Counting:** number cards from 0 to 40 have a ten-frame (two for 11–20, three for 21–30, four for
   31–40) that counts out loud as the child taps. The last one says what was counted: "five turtles",
   or 五隻烏龜. From 11, each ten is counted before the next, and the end says "fourteen cookies… ten
@@ -110,6 +119,8 @@ or an earlier take that the shipped file matches almost exactly.
   The 120 for 21–40 (11 December 2026), and YunJhe's and Yunfan's 131 each (12 December 2026, one take
   each), were approved after a listen. Bus stop's (16 December 2026) are in Jenny for English and every
   中文 voice, one take each, approved after a listen.
+- 中文 matching's 23 clips (16 December 2026: its questions and four everyday words) are in all three 中文
+  voices, one take each, approved after a listen; the one single syllable, 樹, passed the pitch check in each.
 
 See [voices/CREDITS.md](voices/CREDITS.md). These audio files are not under the code's MIT licence.
 
