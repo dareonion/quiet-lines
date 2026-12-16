@@ -8,7 +8,29 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# The tests run as four parallel jobs (asked for on 2026-12-16 to shorten the wait from push to live: about 6.5 min
+# with one job, the browser tests 5.4 min of it), each a quarter of pytest by PYTEST_SHARD (tests/conftest.py).
+# The site builds alongside them; it deploys only once every shard and the build have passed.
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2   # v10.3.3: setup-uv publishes no major tags
+      - uses: actions/setup-node@v7   # tests/test_catalog.py runs node
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg ripgrep   # a fresh package list: the image's can be stale (404s); ripgrep: scripts/privacy_check.py
+      - run: uv sync --frozen --group voices
+      - run: uv run playwright install --with-deps chromium
+      - run: TODDLER_REQUIRE_ALL=1 TODDLER_RELEASE=1 PYTEST_SHARD=${{ matrix.shard }}/4 uv run pytest
+
   build:
     runs-on: ubuntu-latest
     permissions:
@@ -19,11 +41,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg ripgrep   # a fresh package list: the image's can be stale (404s); ripgrep: scripts/privacy_check.py
       - run: uv sync --frozen --group voices
-      - run: uv run playwright install --with-deps chromium
       - run: node --test 'app/js/**/*.test.js'
-      - run: TODDLER_REQUIRE_ALL=1 TODDLER_RELEASE=1 uv run pytest
       - run: uv run toddler-ipad-build site --voices voices
       - name: Verify the Pages artifact
         run: |
@@ -51,7 +70,7 @@ jobs:
           include-hidden-files: true   # .nojekyll (v4 and later leave dotfiles out by default)
 
   deploy:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write

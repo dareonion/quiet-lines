@@ -730,7 +730,9 @@ scripts/privacy_check.sh [HEAD [site]]   # before any push: private patterns, da
 The hosted build fails unless every clip in each pack matches that pack's `approved.json`. `--preview`
 skips that check and adds `voices.html` (every pack, every clip, with its hash), for review only. The
 Pages workflow also runs the release gate (`TODDLER_RELEASE=1`): every shipped clip must be approved and
-come from the paid tier.
+come from the paid tier. It runs pytest as four parallel jobs, each a quarter of the tests in collection order
+(`PYTEST_SHARD=k/4`, `tests/conftest.py`), beside a job that runs the unit tests and builds the site; it deploys
+once all five pass (asked for on 2026-12-16: one job took about 6.5 min from push to live).
 
 Playwright is pinned to 1.63.0, whose Chromium build is 1243.
 

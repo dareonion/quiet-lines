@@ -20,6 +20,26 @@ def pytest_xdist_auto_num_workers(config):
     return min(8, os.cpu_count() or 1)
 
 
+def pytest_collection_modifyitems(config, items):
+    """PYTEST_SHARD=k/n (1-based, set by the Pages workflow) keeps every nth test from the kth, in collection order,
+    so parallel CI jobs each run a fair share of the slow browser tests (measured 2026-12-16: four shards within about
+    10% of each other). Every worker collects in the same order, so each makes the same choice. Unset, all run."""
+    spec = os.environ.get("PYTEST_SHARD")
+    if not spec:
+        return
+    try:
+        k, n = (int(x) for x in spec.split("/"))
+    except ValueError:
+        raise pytest.UsageError(f"PYTEST_SHARD must be k/n, not {spec!r}") from None
+    if not 1 <= k <= n:
+        raise pytest.UsageError(f"PYTEST_SHARD {spec!r}: k must be 1 to n")
+    keep = [item for i, item in enumerate(items) if i % n == k - 1]
+    drop = [item for i, item in enumerate(items) if i % n != k - 1]
+    if drop:
+        config.hook.pytest_deselected(items=drop)
+    items[:] = keep
+
+
 @pytest.fixture
 def app_dir(tmp_path):
     app = tmp_path / "app"
