@@ -109,9 +109,10 @@ function boardRows(rows, glyphs, x, y, w, rowH) {
 }
 
 /** The stop with its board: 'curb', a grey box-pole sign with a blue top and route cards; 'island', a glass shelter
- *  with a shallow curved roof, a bench and the board hanging under the roof. No stop name (kept off the public app). */
-export function stopSVG(kind, rows, glyphs) {
-  const n = rows.length;
+ *  with a shallow curved roof, a bench and the board hanging under the roof. No stop name (kept off the public app).
+ *  The board always has room for four rows, so a short last page leaves rows dark rather than resizing the sign. */
+export function stopSVG(kind, rows, glyphs, slots = 4) {
+  const n = slots;
   const svg = (w, h, inner) => `<svg class="stop-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${inner}</svg>`;
   // Street trees behind the stop: still, soft canopies.
   const trees = (spots) => spots.map(([x, y, r]) => `<rect x="${x - 5}" y="${y}" width="10" height="${r * 2.2}" rx="4" fill="#b9a993"/>` +

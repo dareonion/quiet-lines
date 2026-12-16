@@ -61,6 +61,11 @@ function running() {
   return ctx && ctx.state === 'running' && !resumeFailed;
 }
 
+/** Whether a clip asked for now starts now, rather than waiting for the next lift (audio not yet running). */
+export function audioReady() {
+  return !!running();
+}
+
 /** Call inside a user gesture. */
 export function unlock() {
   const AC = window.AudioContext || window.webkitAudioContext;

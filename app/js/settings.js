@@ -15,8 +15,9 @@ const KEY = 'toddler.settings.v1';
 // extra loose letters; find: number of word choices (0 turns Find off). Words live in IndexedDB (words.js).
 // match: 中文 matching's choices per round (2 or 3); matchink: the character inside its pictures (shown, faint or
 // hidden; screens/match.js).
+// buses: Bus stop's buses come on the bus button (button) or by themselves (own; screens/bus.js).
 const DEFAULTS = { lang: 'both', ease: 'easy', press: 'even', gate: 'any', voices: {}, bowl: 5, berries: 'count', bowlnext: 'any', pieces: 9, edges: 'classic', turn: 'off', join: 'frame', under: 'faint', lines: 'show', click: 'on', name: '', place: 'all', wordpics: 'show',
-  guide: 'faint', spare: 0, find: 0, match: 2, matchink: 'shown' };
+  guide: 'faint', spare: 0, find: 0, match: 2, matchink: 'shown', buses: 'button' };
 
 export function getSettings() {
   try {

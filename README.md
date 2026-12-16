@@ -58,7 +58,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   one duck comes in or goes out ("One more… four ducks"); Which has more?, two rows of pictures
   lined up, where tapping the row with more says so ("Four is more.") and turns it green; and Bus stop,
   waiting at a Taipei bus stop for the bus asked for ("Wait for bus two six two, then wave!") as other
-  buses come and go and an arrival board counts down, then waving to the driver when it comes. Each says
+  buses come and go (on a bus button, or by themselves, as a parent chooses) and an arrival board pages
+  through the stop's routes, then waving to the driver when it comes. Each says
   what happened. Nothing is scored.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
   a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
@@ -87,8 +88,9 @@ Home screen's corner shows ✓, it works with no connection at all.
 - **Apple Pencil palm rejection:** while the Pencil is in use, a hand resting on the screen draws
   nothing, doesn't count toward a trace, and doesn't press buttons.
 - **Calm by design:** sound plays only in answer to the child's touch. Nothing autoplays, and
-  motion follows the child's touch. There are no rewards, scores, timers, ads, accounts or analytics. The full calm
-  rules are in [CLAUDE.md](CLAUDE.md).
+  motion follows the child's touch, except at Bus stop, where buses drive and the arrival board turns its pages (a
+  parent can have buses come by themselves there). There are no rewards, scores, timers, ads, accounts or analytics.
+  The full calm rules are in [CLAUDE.md](CLAUDE.md).
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
   both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest

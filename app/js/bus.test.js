@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { advance, board, busStems, routes, startRound, stops, waitDeck } from './bus.js';
+import {
+  AT_STOP, advance, arrivals, boardOrder, busStems, crossing, pages, routes, startRound, stopAt, stops, waitDeck,
+} from './bus.js';
 import { seeded } from './random.js';
 
 test('both stops share 262 and every route has a sign and the clips it uses', () => {
@@ -19,6 +21,20 @@ test('both stops share 262 and every route has a sign and the clips it uses', ()
     ...wanted.flatMap((id) => [`bus.ask.${id}`, `bus.here.${id}`]),
   ].sort());
 });
+
+// The next n buses (the one coming now first) and their minutes from now, one advance at a time.
+function upcoming(state, n = 4) {
+  const rows = [];
+  let minutes = 0;
+  for (let i = 0; i < n; i++) {
+    if (i > 0) {
+      state = advance(state);
+      minutes += state.gap;
+    }
+    rows.push({ route: state.route, minutes });
+  }
+  return rows;
+}
 
 test('each stop deals every wanted route before refilling, with no repeat at the boundary', () => {
   for (const { id, wanted } of stops) {
@@ -44,7 +60,7 @@ for (const stop of stops) {
         const firstIndices = new Set();
         for (let round = 0; round < 80; round++) {
           const state = startRound({ stop: stop.id, wanted, soon, random });
-          const rows = board(state);
+          const rows = upcoming(state);
           const first = rows.findIndex((row) => row.route === wanted);
           firstIndices.add(first);
           assert.equal(new Set(rows.slice(0, first).map((row) => row.route)).size, first);
@@ -53,12 +69,14 @@ for (const stop of stops) {
       }
 
       let state = startRound({ stop: stop.id, wanted, random });
-      const seen = new Set(), returns = new Set(), gaps = new Set();
+      const seen = new Set(), returns = new Set(), gaps = new Set(), etas = new Set();
       const between = new Set();
-      for (let tap = 0; tap < 3000; tap++) {
-        const rows = board(state);
-        assert.equal(rows.length, 4);
-        assert.deepEqual(rows[0], { route: state.route, minutes: 0 });
+      for (let bus = 0; bus < 3000; bus++) {
+        const rows = arrivals(state);
+        assert.deepEqual(rows.map((r) => r.route), boardOrder(stop.id));
+        assert.deepEqual(rows.find((r) => r.route === state.route), { route: state.route, minutes: 0 });
+        assert.equal(rows.filter((r) => r.minutes === 0).length, 1);
+        for (const r of rows) etas.add(r.minutes);
         assert.equal(state.isWanted, state.route === wanted);
         if (state.isWanted) {
           if (seen.has(wanted)) returns.add(between.size);
@@ -69,29 +87,59 @@ for (const stop of stops) {
           assert.ok(between.size <= (seen.has(wanted) ? 2 : 3));
         }
         seen.add(state.route);
-        for (let i = 1; i < rows.length; i++) gaps.add(rows[i].minutes - rows[i - 1].minutes);
-
         const next = advance(state);
-        assert.deepEqual(board(state), rows);
-        assert.deepEqual(board(next, 3), rows.slice(1).map(({ route, minutes }) => ({
-          route, minutes: minutes - rows[1].minutes,
-        })));
+        gaps.add(next.gap);
+        assert.deepEqual(arrivals(state), rows);                  // looking ahead consumes nothing
+        // Each prediction counts down to the bus that really comes: every route but the one that just went
+        // is due the gap sooner.
+        for (const r of arrivals(next)) {
+          if (r.route !== state.route) assert.equal(r.minutes, rows.find((o) => o.route === r.route).minutes - next.gap);
+        }
         state = next;
       }
       assert.deepEqual(returns, new Set([1, 2]));
       assert.deepEqual(gaps, new Set([2, 3, 4]));
       assert.deepEqual(seen, new Set([...stop.wanted, ...stop.passing]));
+      assert.ok(Math.max(...etas) <= 80, Math.max(...etas));     // the furthest a board ever looks
     });
   }
 }
 
-test('a longer board predicts the same arrivals as advancing one bus at a time', () => {
-  const options = { stop: 'a', wanted: '299' };
-  let state = startRound({ ...options, random: seeded('long board') });
-  const rows = board(startRound({ ...options, random: seeded('long board') }), 40);
-  assert.equal(rows.length, 40);
-  for (const { route } of rows) {
-    assert.equal(state.route, route);
-    state = advance(state);
+test('the board lists every route in rough numerical order, the trunk lines last, four to a page', () => {
+  assert.deepEqual(boardOrder('a'), ['204', '212', '262', '299', '605', 'zhongxiao']);
+  assert.deepEqual(boardOrder('b'), ['254', '262', '630', '688', '707', '905', '913', 'dunhua']);
+  assert.deepEqual(pages(boardOrder('a')), [['204', '212', '262', '299'], ['605', 'zhongxiao']]);
+  assert.deepEqual(pages(boardOrder('b')).map((p) => p.length), [4, 4]);
+});
+
+test('a crossing comes in from off the left, is slowest at the stop, and leaves off the right', () => {
+  const lane = 840, bus = 550, stop = stopAt(lane, bus);
+  assert.equal(crossing(0, lane, bus), -bus);
+  assert.equal(crossing(AT_STOP, lane, bus), stop);
+  assert.equal(crossing(1, lane, bus), lane);
+  assert.equal(crossing(-1, lane, bus), -bus);
+  assert.equal(crossing(2, lane, bus), lane);
+  const steps = 200, speeds = [];
+  for (let i = 1; i <= steps; i++) {
+    const v = crossing(i / steps, lane, bus) - crossing((i - 1) / steps, lane, bus);
+    assert.ok(v > 0, `moving forward at ${i}`);                    // never stops, never backs up
+    speeds.push(v);
   }
+  const slowest = speeds.indexOf(Math.min(...speeds));
+  assert.ok(Math.abs(slowest / steps - AT_STOP) <= 1 / steps + 1e-9, slowest);
+  const average = (lane + bus) / steps;
+  assert.ok(Math.min(...speeds) >= 0.15 * average && Math.min(...speeds) <= 0.3 * average);
+});
+
+test('the arrivals match advancing one bus at a time', () => {
+  const options = { stop: 'b', wanted: '254' };
+  const rows = arrivals(startRound({ ...options, random: seeded('long board') }));
+  let state = startRound({ ...options, random: seeded('long board') }), minutes = 0;
+  const firsts = new Map();
+  while (firsts.size < rows.length) {
+    if (!firsts.has(state.route)) firsts.set(state.route, minutes);
+    state = advance(state);
+    minutes += state.gap;
+  }
+  assert.deepEqual(rows, boardOrder('b').map((route) => ({ route, minutes: firsts.get(route) })));
 });

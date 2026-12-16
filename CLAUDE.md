@@ -17,7 +17,10 @@ children of about 2 to 4. It runs two ways from one codebase:
 
 1. Muted, warm palette on an off-white "paper" background. No neon, no flashing.
 2. Motion only in direct response to the child's touch, at most 300 ms. No idle animation, bouncing,
-   particles or confetti, and no shaking on mistakes.
+   particles or confetti, and no shaking on mistakes. Bus stop's buses are the exception, at the owner's
+   asking (2026-12-16, Content decisions): a bus drives off and the next drives up in about 1.7 s after the
+   bus button, or, with Come by themselves (a parent setting), buses cross on their own, about 2 s each,
+   once the question has been said; its arrival board turns a page every 5 s while the child is about.
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
    clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
    short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
@@ -32,11 +35,14 @@ children of about 2 to 4. It runs two ways from one codebase:
    least 88 pt with wide spacing; for a puzzle piece that means its body, since overlapping pieces
    can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
    over without an adult, except at the end of Last one, which a parent sets (Content decisions).
+   Bus stop's board pages and its buses come by themselves (rule 2) until 45 s after the last tap.
 6. No fail states. Ink always appears, and ink off the path fades out. There is no "wrong" sound,
    and the child can make marks freely whether or not a trace completes. The exceptions are parents'
    choices: with Trace counts set to Bold line only, a light Pencil stretch doesn't count toward the
    trace (Content decisions, Pencil line), and with Bear's bowl set to After a match, › waits for
-   Bear's match (Home and Back still leave; Content decisions, Bear's bowl).
+   Bear's match (Home and Back still leave; Content decisions, Bear's bowl). Bus stop's › waits for the
+   catch (the owner's choice: quick taps kept changing the round), and with Come by themselves a bus not
+   waved at in time goes by; it comes again a bus or two later (Content decisions, Bus stop).
 7. Lessons need no network once the app is saved for offline use: their files come from the saved copy.
    A file the saved copy lacks is asked of the site: before installing finishes, a clip not yet saved,
    and during a release handover a file the new release doesn't have (Known limits).
@@ -292,22 +298,49 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       other; each once per deck, never the same twice running at a stop). The question ("Wait for bus two six
       two, then wave!" / 我們等二六二公車，來了就招手！) is said only after a tap (the tile, the card, the ear,
       ›). Route numbers are said digit by digit, as Taipei says them (二六二), in English too.
-    - **The buses:** one at a time stands short of the stop. The next-bus button sends it on (a 60 px slide and
-      fade) as the next comes in, 300 ms, silent. An arrival board, a picture rather than a target, shows the
-      next four: 即將進站 for the bus there, then minutes. It changes only on that tap: the rows move up, their
-      minutes count down, a new bus joins at the bottom. Its minutes are steps, not a clock. Other buses that
+    - **The buses** (asked for again the same day: "I actually want the buses to move across the screen", then
+      two modes) come one at a time, in a mode a parent chooses (`buses`):
+      - **Bus button** (default): a bus stands short of the stop. The bus button sends it on: it pulls away (1 s,
+        gathering speed) as the next drives in from the left 0.4 s later and slows to a stop (1.3 s), silently.
+        The button stays faded until that bus has stopped (asked for: quick taps changed the buses too fast).
+        Nothing else moves the road.
+      - **Come by themselves** (the owner chose it knowing it breaks calm rules 2, 5 and 6): once the question
+        has been said (or cut by a tap), buses come one at a time, each crossing the road in 2 s, slowest (about a
+        fifth of its average speed) as its front passes the stop, with 1–2 s of empty road between them (half a
+        second per minute on the board). They go still 45 s after the child's last tap (a question ending isn't
+        one; the bus then crossing finishes and no other starts), in the background (nothing restarts on the way
+        back) and at the catch. A tap starts them again; the hand on an empty road does it, asking the round's
+        question first if it hasn't been said (a reload), and leaving it to a question still playing. Before the
+        first question the road is empty and still.
+      - Positions come from the clock each frame (`crossing` in `bus.js`), so a slow frame doesn't slow a bus
+        and a turn of the iPad keeps it at the same point of its drive.
+    - **The board**, a picture rather than a target, pages through every route at the stop in rough numerical
+      order, as Taipei's boards do (the owner: "slowly pages through all the bus routes in rough numerical order
+      and shows when the next one of each bus is coming"): the numbered routes, then the trunk lines, four rows a
+      page (two pages at each stop), a page every 5 s while the child is about (a tap in the last 45 s, or buses
+      coming by themselves), never at the catch. Each row says when that route's next bus comes: 即將進站 for the
+      bus coming now, else minutes. The minutes step on as buses come, not with a clock. Every route comes by now
+      and then: the other buses are dealt from a shuffled pool of the stop's routes that refills when it runs
+      out, so a board says up to about an hour (median 8 minutes at one stop, 14 at the other). Other buses that
       really stop there pass too (the owner: "It's ok for other similar buses to pass"); a missed wanted bus
-      comes again one or two buses later, so the board can show it twice, as real boards do. In a visit's
-      first round the wanted bus is the first or second.
-    - **Waving:** a tap on a bus says its number. The hand waves to the driver, as riders in Taipei signal the
-      bus: at another bus it only says that bus's number; at the wanted bus the bus pulls up to the stop and
-      opens its front door (300 ms), says "Bus two six two is here!" / 二六二來了！, and the card fills in
-      softly. Next bus is then faded, so the caught bus can't be sent away; the hand and the bus say the line
-      again, and › starts a round at the other stop.
-    - **Motion:** a tap during a motion finishes it at once, then acts. A turn of the iPad moves nothing.
+      comes again one or two buses later. In a visit's first round the wanted bus is the first or second.
+    - **Waving:** a tap on the bus there (standing, coming or crossing; not one pulling away) says its number. The
+      hand waves to the driver, as riders in Taipei signal the bus: at another bus it only says that bus's number;
+      at the wanted bus it says "Bus two six two is here!" / 二六二來了！ and the card fills in softly, and the bus stops
+      and opens its front door: a standing or incoming bus goes on to the stop (300 ms from standing, else its own
+      slowing); one on its way out (Come by themselves) stops within 300 ms where it is, if at least half of it was
+      still in sight, never more than two thirds of a bus past the stop (so a third of it shows at any window
+      width). Later, the wave just says its number. The hand acts as the finger comes down (a keyboard's click
+      otherwise), so a slow lift can't miss the bus the child saw, nor catch one that came after: one finger at a
+      time, never a resting hand while the Pencil is in use (pen.js). A question it asks waits for the lift, since
+      iPadOS holds sound back until the first one; a question held back anyway (a keyboard before any touch) doesn't
+      start the buses, the next tap does. Then the bus button is faded; the hand and the bus say the line again; ›
+      (faded until the catch) starts a round at the other stop. Home and Back always leave.
+    - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the card) finishes them at
+      once, then acts. A bus driving isn't cut short, so the bus button's wait holds.
     - **Signs:** route digits are the glyphs' strokes; Chinese on the signs (忠孝幹線, 分, 即將進站) is the iPad's
       Taiwan font, a display-only exception to "never a font" (nothing there is traced).
-    - **Layout:** card and stop above, the road below, the hand and next-bus buttons beside them in landscape
+    - **Layout:** card and stop above, the road below, the hand (and bus button) beside them in landscape
       and under the road in portrait; a third of the screen (400 px or less) stacks into one column.
     - 600 was left out (六零零 or 六百 unsettled), as were routes that stop at neither stop.
   - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)

@@ -125,11 +125,19 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
               stays faded until Bear has counted the right number, and moving any strawberry fades it again
               until he counts a match (Home and Back still leave, and coming back brings a new request). In Which has more?, tapping the row
               with more says so ("Four is more.") and turns it green; the other row says its number.</p>
+            <h3 id="p-buses">Buses at Bus stop</h3>
+            <div class="seg" data-setting="buses" role="group" aria-labelledby="p-buses">
+              <button data-value="button">Bus button</button><button data-value="own">Come by themselves</button>
+            </div>
             <p class="voice-note">In Bus stop, your child waits for the bus on the card, at two stops modelled on
-              real Taipei ones, with their real routes. The bus button brings the next bus, and the board's minutes
-              count down only then. Tapping a bus says its number; the hand waves to the driver (in Taipei you
-              wave to stop a bus). The right bus pulls in and opens its door; waving at another just says its
-              number. › starts a new round.</p>
+              real Taipei ones, with their real routes. With Bus button, a bus waits by the stop; the bus button
+              sends it on and the next drives up, and the button stays faded until it stops. With Come by
+              themselves, buses start coming once the question has been said, each crossing in about 2 s, and
+              your child waves in time; a missed bus comes again a bus or two later. Tapping the bus there
+              says its number; the hand waves to the driver (in Taipei you wave to stop a bus). The right bus stops and
+              opens its door; waving at another just says its number. The board pages through every route at
+              the stop. › stays faded until the bus is caught, then starts a new round at the other stop. The
+              board, and buses coming by themselves, go still 45 s after the last tap.</p>
           </section>
           <section class="pcard" data-role="voices" hidden>
             <h2>Voices</h2>

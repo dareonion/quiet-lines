@@ -29,40 +29,88 @@ export function waitDeck(stopId, previous, random = Math.random) {
   return deck;
 }
 
-// Deal through the next wanted bus. A seed per visit lets the board look ahead any distance
-// without consuming future arrivals or keeping a growing history.
-function deal(stop, wanted, seed, visit, soon) {
+// Deal through the next wanted bus: one to three others first on a visit's first round (none or one when the
+// wanted bus should come soon), then one or two. The others come from a pool, a shuffled deck of the stop's other
+// routes that refills when it runs out, so every route at the stop comes by now and then and the board can say when.
+// A seed per visit lets the board look ahead any distance without consuming future arrivals.
+function deal(stop, wanted, seed, visit, soon, pool) {
   const random = seeded(`${seed}/${visit}`);
   const count = soon ? Math.floor(random() * 2) : 1 + Math.floor(random() * (visit === 0 ? 3 : 2));
   const station = stops.find((s) => s.id === stop);
   const others = [...station.wanted, ...station.passing].filter((id) => id !== wanted);
-  const buses = [...shuffle(others, random).slice(0, count), wanted];
-  return buses.map((route) => ({ route, gap: 2 + Math.floor(random() * 3) }));
+  const picked = [];
+  while (picked.length < count) {
+    // A refill puts the routes already picked this time at the back, so no route comes twice before the wanted one.
+    if (!pool.length) pool = [...shuffle(others.filter((id) => !picked.includes(id)), random), ...picked];
+    picked.push(pool[0]);
+    pool = pool.slice(1);
+  }
+  return { buses: [...picked, wanted].map((route) => ({ route, gap: 2 + Math.floor(random() * 3) })), pool };
 }
 
-function arrive(stop, wanted, seed, visit, [bus, ...remaining]) {
-  return { stop, wanted, seed, visit, ...bus, isWanted: bus.route === wanted, remaining };
+function arrive(stop, wanted, seed, visit, pool, [bus, ...remaining]) {
+  return { stop, wanted, seed, visit, pool, ...bus, isWanted: bus.route === wanted, remaining };
 }
 
 export function startRound({ stop, wanted, soon = false, random = Math.random }) {
   const seed = Math.floor(random() * 0x100000000);
-  return arrive(stop, wanted, seed, 0, deal(stop, wanted, seed, 0, soon));
+  const { buses, pool } = deal(stop, wanted, seed, 0, soon, []);
+  return arrive(stop, wanted, seed, 0, pool, buses);
 }
 
-export function advance({ stop, wanted, seed, visit, remaining }) {
-  if (remaining.length) return arrive(stop, wanted, seed, visit, remaining);
-  return arrive(stop, wanted, seed, visit + 1, deal(stop, wanted, seed, visit + 1, false));
+export function advance({ stop, wanted, seed, visit, pool, remaining }) {
+  if (remaining.length) return arrive(stop, wanted, seed, visit, pool, remaining);
+  const next = deal(stop, wanted, seed, visit + 1, false, pool);
+  return arrive(stop, wanted, seed, visit + 1, next.pool, next.buses);
 }
 
-export function board(state, n = 4) {
-  const rows = [];
+// The board lists every route at the stop in rough numerical order, as Taipei's boards do: the numbered routes
+// ascending, then the named trunk lines.
+export function boardOrder(stopId) {
+  const station = stops.find((s) => s.id === stopId);
+  const rank = (id) => (routes[id].digits ? Number(id) : 1e4 + Object.keys(signs).indexOf(id));
+  return [...station.wanted, ...station.passing].sort((a, b) => rank(a) - rank(b));
+}
+
+/** Every route at the stop, in board order, with the minutes until its next bus (0: the bus coming now). */
+export function arrivals(state) {
+  const order = boardOrder(state.stop);
+  const eta = new Map();
   let minutes = 0;
-  for (let i = 0; i < n; i++) {
-    if (i > 0) {
+  // Every route comes within two turns of the pool, so the look-ahead always ends; the cap is a backstop.
+  for (let i = 0; i < 400 && eta.size < order.length; i++) {
+    if (i) {
       state = advance(state);
       minutes += state.gap;
     }
-    rows.push({ route: state.route, minutes });
+    if (!eta.has(state.route)) eta.set(state.route, minutes);
   }
-  return rows;
+  return order.map((route) => ({ route, minutes: eta.get(route) }));
 }
+
+/** The board's pages: four rows each, in board order. */
+export function pages(rows, size = 4) {
+  return Array.from({ length: Math.ceil(rows.length / size) }, (_, i) => rows.slice(i * size, (i + 1) * size));
+}
+
+// A crossing (the owner's choice, 2026-12-16: buses come by themselves, about 2 s each). The bus comes in from
+// beyond the lane's left edge, slows as its front nears the stop, and pulls away off the right edge without
+// stopping: it is at its slowest, about a fifth of its average speed, at the stop.
+export const CROSSING_MS = 2000;
+export const AT_STOP = 0.55;          // the share of the crossing spent coming in to the stop
+const SLOW = 0.2;                     // the blend of steady speed that keeps it moving past the stop
+
+/** The bus's left edge, in px from the lane's left, at progress p (0 to 1) of its crossing. */
+export function crossing(p, lane, bus, inset = 12) {
+  const start = -bus, stop = lane - bus - inset, end = lane;
+  const q = Math.min(1, Math.max(0, p));
+  if (q <= AT_STOP) {
+    const u = q / AT_STOP;
+    return start + (stop - start) * ((1 - SLOW) * (1 - (1 - u) ** 2) + SLOW * u);
+  }
+  const u = (q - AT_STOP) / (1 - AT_STOP);
+  return stop + (end - stop) * ((1 - SLOW) * u * u + SLOW * u);
+}
+
+/** Where the stop is for a bus of that width: the left edge of a bus at the stop. */
+export const stopAt = (lane, bus, inset = 12) => lane - bus - inset;
