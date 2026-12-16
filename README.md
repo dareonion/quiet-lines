@@ -96,7 +96,9 @@ Home screen's corner shows ✓, it works with no connection at all.
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or
   both), how strict tracing is, which voice speaks each language (tap one to hear it), the largest
   number Bear asks for, whether strawberries are counted aloud as they go into his bowl, whether the ›
-  arrow to a new request waits until Bear has counted the right number, your child's name, the words to make, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
+  arrow to a new request waits until Bear has counted the right number, whether Bus stop's buses come on the bus
+  button or by themselves, 中文 matching's two or three choices and how clearly the middle game shows its characters,
+  your child's name, the words to make, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
 - **Last one:** a button in the parent area for ending a session at a natural stop. After it, the
   child picks one more thing on Home, and the Home button becomes a moon. A finished word, puzzle or
@@ -113,7 +115,7 @@ or an earlier take that the shipped file matches almost exactly.
 - **Taiwan Mandarin:** HsiaoChen (the default), Yunfan or YunJhe. YunJhe can't say three of the words
   (一, 魚, 人) cleanly on their own, so those play in HsiaoChen's voice (the parent screen says so).
   Yunfan is an HD voice, which says a clip differently each time it is made. For one-syllable clips
-  (the numbers to 10, the characters and 線), the kept take passed a pitch check of its tone, then a
+  (the numbers to 10, the characters, 線 and 樹), the kept take passed a pitch check of its tone, then a
   listen; longer words and phrases had the listen only.
 - The clips added for the numbers 11–40 and Number play are in every 中文 voice, and in Jenny's
   only for English: with Guy or Andrew chosen, those clips play in Jenny's voice (the parent screen

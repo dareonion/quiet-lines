@@ -21,8 +21,8 @@ children of about 2 to 4. It runs two ways from one codebase:
    particles or confetti, and no shaking on mistakes. Bus stop's buses are the exception, at the owner's
    asking (2026-12-16, Content decisions): a bus drives off and the next drives up in about 1.7 s after the
    bus button, or, with Come by themselves (a parent setting), buses cross on their own, about 2 s each,
-   once the question has been said. As each bus becomes the one coming now, the board leads its 即將進站 in
-   behind a bus icon, scrolling, then blinks it, about 5 s in all, as a real board does.
+   once the question has been said or has failed to play. As each bus becomes the one coming now, the
+   board leads its 即將進站 in behind a bus icon, scrolling, then blinks it, about 5 s in all, as a real board does.
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
    clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
    short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
@@ -67,7 +67,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     question `at: start|end`; the voice generator says the sound with SSML `<phoneme>`.
   - `items`: `{id, kind: shape|number|letter|hanzi, glyph: "latin:<name>"|"hanzi:<char>", label?,
     emoji?, word?, count_emoji? and count_clips? (numbers 1–40: {en, zh}, said after the last
-    object), teen_clips? (11–40: {en, zh}, "ten and four more", "twenty and four more", said after it), strokes? (hanzi), clips: {en?, zh?, word?}, trace}`. Letters add `lower`
+    object), teen_clips? (11–40: {en, zh}, "ten and four more", "twenty and four more", said after it), strokes? (hanzi), clips: {en?, zh?, word?, ask?, askword?, gloss?}, trace}`.
+    The 15 matched characters' `ask` is 中文 matching's question; 木 日 月 口 add `askword` (the question by the
+    everyday word) and `gloss` (the word). Letters add `lower`
     ("latin:a"–"latin:z"), `words` ({word, emoji or art, clip, ipa, first, last, quiz, also?}; `art` names a drawing in
     `app/js/art.js`, for a word with no emoji: igloo, quilt, zipper (drawn on 2026-11-29: the only
     zipper emoji, 🤐, is a face, and the owner found it odd); the first is
@@ -96,7 +98,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   bar. `app/debug/mnemonics.html` is the drawings' contact sheet (not in the offline release).
 - Number play (`app/js/play.js`, pure and tested; `app/js/screens/play.js`, `dots.js`, `bowl.js`,
   `pond.js`, `compare.js`, `bus.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
-  spoken question on the next screen (the letters quiz, Bear's bowl, Which has more? and Bus stop), so a direct load,
+  spoken question on the next screen (the letters quiz, Bear's bowl, Which has more?, Bus stop and 中文 matching's
+  spoken games), so a direct load,
   reload or history visit says nothing. Bus stop's stops, routes and bus sequence are in `app/js/bus.js` (pure and
   tested), its drawings in `app/js/bus-art.js`, and its signs' hand-drawn LED dot font in `app/js/led.js` (pure and
   tested).
@@ -307,14 +310,15 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
         gathering speed) as the next drives in from the left 0.4 s later and slows to a stop (1.3 s), silently.
         The button stays faded until that bus has stopped (asked for: quick taps changed the buses too fast).
         Nothing else moves the road.
-      - **Come by themselves** (the owner chose it knowing it breaks calm rules 2, 5 and 6): once the question
-        has been said (or cut by a tap), buses come one at a time, each crossing the road in 2 s, slowest (about a
-        fifth of its average speed) as its front passes the stop, with 1–2 s of empty road between them (half a
-        second per minute on the board). They go still 45 s after the child's last tap (a question ending isn't
-        one; the bus then crossing finishes and no other starts), in the background (nothing restarts on the way
-        back) and at the catch. A tap starts them again; the hand on an empty road does it, asking the round's
-        question first if it hasn't been said (a reload), and leaving it to a question still playing. Before the
-        first question the road is empty and still.
+      - **Come by themselves** (the owner chose it knowing it breaks calm rules 2, 5 and 6): once the question has
+        ended (said, or failed to play, as a clip that can't load does; asked again on the card or the ear while it
+        plays, the buses wait for the new one, but once a bus is due asking again doesn't hold it), buses come one at
+        a time, each crossing the road in 2 s, slowest (about a fifth of its average speed) as its front passes the
+        stop, with 1–2 s of empty road between them (half a second per minute on the board). They go still 45 s after
+        the child's last tap (a question ending isn't one; the bus then crossing finishes and no other starts), in the
+        background (nothing restarts on the way back) and at the catch. A tap starts them again; the hand on an empty
+        road does it, asking the round's question first if it hasn't been said (a reload), and leaving it to a
+        question still playing. Before the first question the road is empty and still.
       - Positions come from the clock each frame (`crossing` in `bus.js`), so a slow frame doesn't slow a bus
         and a turn of the iPad keeps it at the same point of its drive.
     - **The board**, a picture rather than a target, is an LED board (Signs, below) listing every route at the stop
@@ -330,7 +334,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       little", with the timing measured from the owner's video of a shelter board. That board then says it in
       English and starts over; the owner asked for Chinese only, and here it plays once per bus. The next bus starts
       it over: with Come by themselves a bus goes by every 3–4 s, so there the board scrolls most of the time and
-      the next bus always cuts the blinks short (one or two at most), and with the bus button a tap as soon as the
+      the next bus always cuts the blinks short (two at most, sometimes none), and with the bus button a tap as soon as the
       bus has stopped (1.7 s) cuts the scroll short. Going to the background finishes it. Its rows take turns in
       green, blue and amber, the route and its minutes alike, with statuses in red, as that video's board colours
       them (asked for the same day: "Also do the row colors"; both stops, though the pole board in the earlier photo
@@ -339,10 +343,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       the board changes only as the buses move on (with Come by themselves, as each passes, so the next route's 即將進站
       can show on an empty road while the buses are still). Every running route comes by now and then: the other
       buses are dealt from a shuffled pool of the stop's routes that refills when it runs out, so a route's next bus
-      can be up to about an hour off in the model (median 8 minutes at one stop, 14 at the other, all routes
-      running); the board shows minutes up to 30分. Special statuses, as real boards show them (asked for: "include
-      the 停了 or whatever and any other special statuses sometimes"): a bus over 30 minutes off says 尚未發車 (not yet
-      left its terminal; the model has no terminals, so this is the app's stand-in) and turns to minutes as it nears
+      can be up to about an hour off in the model at the curb stop and about 80 minutes at the island (the most seen
+      in two random samples on 17 Dec; median 8 minutes at one stop, 14 at the other, all routes running); the board
+      shows minutes up to 30分. Special statuses, as real boards show them (asked for: "include the 停了 or whatever
+      and any other special statuses sometimes"): a bus over 30 minutes off says 尚未發車 (not yet left its terminal;
+      the model has no terminals, so this is the app's stand-in) and turns to minutes as it nears
       (about one row in eight at the island stop, one in forty at the curb); and about half the rounds, one of the
       stop's passing routes (never one that can be the wanted bus) is out for the round, saying 末班車已過 or 今日未營運, and
       doesn't come. 交管不停靠 and clock times (17:27 到站) were left out. Other buses that really stop there pass too (the
@@ -354,8 +359,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       and opens its front door: a standing or incoming bus goes on to the stop (300 ms from standing, else its own
       slowing); one on its way out (Come by themselves) stops within 300 ms where it is, if at least half of it was
       still in sight, never more than two thirds of a bus past the stop (so a third of it shows at any window
-      width). Later, the wave just says its number. The hand acts as the finger comes down (a keyboard's click
-      otherwise), so a slow lift can't miss the bus the child saw, nor catch one that came after: one finger at a
+      width; in the narrowest Split View that third can be under 88 pt wide, about 84 px by Codex's 17 Dec estimate,
+      and the hand says the line too). Later, the wave just says its number. The hand acts as the finger comes down
+      (a keyboard's click otherwise), so a slow lift can't miss the bus the child saw, nor catch one that came after: one finger at a
       time, never a resting hand while the Pencil is in use (pen.js). A question it asks waits for the lift, since
       iPadOS holds sound back until the first one; a question held back anyway (a keyboard before any touch) doesn't
       start the buses, the next tap does. Then the bus button is faded; the hand and the bus say the line again; ›
@@ -383,10 +389,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     tiles, easiest first: hear → picture, character → picture, hear → character. Back returns to the 中文 page it
     came from, which rides in the address (`#/match/1`, `#/match/hear-pic/1`; page 0 is left out) so a reload or
     history visit keeps it. No Home tile (Home is full). The button, tiles and routes show only games that can
-    play. A self-hosted copy offers a character once its name, its everyday word (木 日 月 口) and the game's
-    question are recorded (the picture game's is the everyday one: without "哪一個是樹？" 木 sits out rather than
-    be asked for as 木). Every picker and the games menu keep 88 pt at the six iPad sizes and in Split View down to
-    320 px wide (the picker's columns were 86 px there until 2026-12-16; Codex's review). A smaller window, such as
+    play. A self-hosted copy offers a character once its name, its everyday word (木 日 月 口) and, in the spoken
+    games, the game's question are recorded (the picture game's is the everyday one: without "哪一個是樹？" 木 sits
+    out rather than be asked for as 木), and a game once two of those may share a round; a character with no such
+    partner (日 with only 口 and 月 beside it) never comes up, as the answer or a choice. Every picker and the games
+    menu keep 88 pt at the six iPad sizes and in Split View down to 320 px wide (the picker's columns were 86 px there until 2026-12-16; Codex's review). A smaller window, such as
     a Stage Manager one under about 400 px tall, still shrinks them (Codex measured 86 px at 900 × 390).
   - **The drawings** (`mnemonics.js`): 15 characters, each a flat picture in the glyph's own 1024 box whose parts
     follow its strokes (山's three uprights are peaks; 人's strokes a walker's legs; 木's trunk and roots; 一 二 三
@@ -488,7 +495,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       owner can ask for that to change. A Pencil that doesn't measure pressure reports a steady 0.5 and
       always counts (Firm included); the parent readout says when every reading was the same.
 - The parent area (UI pass asked for on 2026-12-10): cards by topic (Your child, Words to make, Tracing,
-  Number play, Voices, Puzzles, This copy of the app), two columns on a landscape iPad and one in portrait, Last one
+  Number play, Voices, 中文 matching, Puzzles, This copy of the app), two columns on a landscape iPad and one in portrait, Last one
   first, and a header with Done that stays at the top. Each note sits under the setting it explains.
 - The child's name (asked for on 2026-12-09; the owner's child recognises his name and knows letter names):
   - **Setting it:** a text field in the parent area. Only A–Z and a–z are kept, as typed (Sam or SAM), up
@@ -730,9 +737,10 @@ scripts/privacy_check.sh [HEAD [site]]   # before any push: private patterns, da
 The hosted build fails unless every clip in each pack matches that pack's `approved.json`. `--preview`
 skips that check and adds `voices.html` (every pack, every clip, with its hash), for review only. The
 Pages workflow also runs the release gate (`TODDLER_RELEASE=1`): every shipped clip must be approved and
-come from the paid tier. It runs pytest as four parallel jobs, each a quarter of the tests in collection order
-(`PYTEST_SHARD=k/4`, `tests/conftest.py`), beside a job that runs the unit tests and builds the site; it deploys
-once all five pass (asked for on 2026-12-16: one job took about 6.5 min from push to live).
+come from the paid tier. It runs pytest as four parallel jobs, the kth taking every fourth test from the kth
+in collection order (`PYTEST_SHARD=k/4`, `tests/conftest.py`), beside a job that runs the unit tests and
+builds the site; it deploys once all five pass (asked for on 2026-12-16: one job took about 6.5 min from push
+to live).
 
 Playwright is pinned to 1.63.0, whose Chromium build is 1243.
 
