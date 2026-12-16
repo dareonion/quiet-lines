@@ -3160,7 +3160,7 @@ def _plays(page):
 _LED_BOARD = """async () => {
   const { ledText } = await import(new URL('js/led.js', document.baseURI));
   const s = document.querySelector('.bus-stop svg'), boards = s.querySelectorAll(':scope > svg');
-  const leds = [...boards[0].querySelectorAll('[data-led]')].map((l) => {
+  const leds = [...boards[0].querySelectorAll('[data-led]')].filter((l) => !l.closest('.board-marquee')).map((l) => {
     const r = l.getBoundingClientRect(), d = [...l.querySelectorAll('path')].map((p) => p.getAttribute('d')).join('');
     return { text: l.dataset.led, dots: (d.match(/a/g) || []).length / 2, want: ledText(l.dataset.led).dots.length,
              left: r.left, right: r.right, top: r.top };
@@ -3179,6 +3179,23 @@ _LED_SIGNS = """async () => {
              colours: d.map((p) => p.getAttribute('fill')) };
   });
 }"""
+_SIGN = """() => {
+  const g = document.querySelector('.board-marquee > g'), t = document.querySelector('.bus-stop [data-arrive]');
+  if (!g || !t) return null;
+  const m = g.transform.baseVal.consolidate();
+  return { lead: g.getAttribute('visibility'), x: m ? m.matrix.e : null, lit: t.getAttribute('visibility') !== 'hidden',
+           row: t.transform.baseVal.consolidate().matrix.f / 20, marquees: document.querySelectorAll('.board-marquee').length };
+}"""
+
+
+def _sign(page):
+    """The board's sign for the bus coming now: the lead-in's visibility and x (dots from the status column's left),
+    whether 即將進站 is lit in its place, and its row."""
+    s = page.evaluate(_SIGN)
+    assert s and s["marquees"] == 1, s
+    return s
+
+
 _ROUTE_SIGN = {"zhongxiao": "✕忠孝幹線", "dunhua": "✕敦化幹線"}
 _ROUTE_LABEL = {"zhongxiao": "忠孝幹線", "dunhua": "敦化幹線"}
 
@@ -3257,11 +3274,13 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     assert r["wanted"] in first_two                               # a visit's first round: first or second
     one = _board_drawn(page)                                      # each row: the route, and its minutes or status
     assert one[1:] == _board_text(r["board"]), (one, r["board"])
+    s = _sign(page)                                               # opening the screen: 即將進站 lit, no lead-in
+    assert s["lead"] == "hidden" and s["lit"] and r["board"][int(s["row"])][0] == r["bus"]["route"], s
     page.clock.run_for(10000)                                     # no paging: it changes only when a bus comes
     assert _board_drawn(page) == one and _bus(page)["board"] == r["board"]
     wait_x = r["lane"] - r["bus"]["w"] - 12 - page.evaluate("Math.min(96, innerWidth * 0.1)")
     assert r["bus"]["x"] == pytest.approx(wait_x, abs=1)
-    seen_wanted, signs = 0, set()
+    seen_wanted, signs, blinked = 0, set(), False
     for _ in range(12):                                           # wave at every other bus, and let the wanted one go
         r = _bus(page)
         _signs_drawn(page, r["wanted"], [r["bus"]["route"]])      # the card and the bus, as the bus shows its route
@@ -3284,12 +3303,18 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
         assert all(a["eta"][k] == m - gap for k, m in r["eta"].items() if k != r["bus"]["route"]), (r, a)
         _tap(page, ".bus-next")                                   # quick taps while it drives do nothing
         assert _bus(page)["buses"] == a["buses"] and _bus(page)["bus"]["route"] == a["bus"]["route"]
-        xs, leaving = [], []
+        s = _sign(page)                                           # the board: the new bus coming now is led in
+        assert s["lead"] == "visible" and s["x"] == 80 and not s["lit"], s
+        assert a["board"][int(s["row"])][0] == a["bus"]["route"], (s, a)
+        xs, leaving, sx = [], [], []
         for _ in range(6):                                        # one leaves to the right, the other comes from the left
             page.clock.run_for(250)
             s = _bus(page)
             xs.append(s["bus"]["x"])
             leaving += [b["x"] for b in s["buses"] if b["leaving"]]
+            sx.append(_sign(page)["x"])
+        # right to left at 50 dots a second, a whole dot at a time: never ahead, behind by under a dot and a frame
+        assert all(x == int(x) and -2 < 80 - (k + 1) * 12.5 - x <= 0 for k, x in enumerate(sx)), sx
         assert _plays(page) == before
         assert leaving and leaving == sorted(leaving) and leaving[0] > a["buses"][0]["x"], leaving
         seen = [x for x in xs if x > -a["bus"]["w"]]             # in sight, and still coming
@@ -3301,8 +3326,20 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
         b = _bus(page)
         assert b["phase"] == "wait" and b["next_bus"] is False and len(b["buses"]) == 1
         assert b["bus"]["x"] == pytest.approx(wait_x, abs=1)
+        if not blinked:                                           # once: out at the left, then three blinks, then lit
+            blinked = True
+            lits = []
+            for _ in range(40):                                   # to 5.75 s from the tap
+                page.clock.run_for(100)
+                s = _sign(page)
+                if s["lead"] == "hidden" and (not lits or lits[-1] != s["lit"]):
+                    lits.append(s["lit"])
+            assert lits == [False, True, False, True, False, True, False, True], lits
+            page.clock.run_for(2000)
+            s = _sign(page)
+            assert s["lead"] == "hidden" and s["lit"], s
     assert seen_wanted >= 3                                       # a missed bus comes back, one or two buses later
-    assert any(k.isdigit() for k in signs) and len(signs) >= 4, signs
+    assert blinked and any(k.isdigit() for k in signs) and len(signs) >= 4, signs
     for _ in range(4):
         if _bus(page)["bus"]["route"] == _bus(page)["wanted"]:
             break
@@ -3402,7 +3439,8 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
             assert right <= vp["width"] + 0.5 and bottom <= vp["height"] + 0.5, (vp, c, left, top, right, bottom)
         # The whole board on screen: every row inside its dark panel, nothing scrolled away.
         fit = page.evaluate("""() => { const panel = document.querySelector('.bus-stop .board-panel').getBoundingClientRect();
-            const rows = [...document.querySelectorAll('.bus-stop [data-led]')].map((l) => l.getBoundingClientRect());
+            const rows = [...document.querySelectorAll('.bus-stop [data-led]')].filter((l) => !l.closest('.board-marquee'))
+                .map((l) => l.getBoundingClientRect());
             return { rows: rows.length, inside: rows.every((r) => r.left >= panel.left && r.right <= panel.right
                        && r.top >= panel.top && r.bottom <= panel.bottom && r.bottom <= innerHeight),
                      scrolls: document.scrollingElement.scrollHeight > innerHeight }; }""")
@@ -3593,13 +3631,20 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     page.clock.run_for(10000)                                     # a question that ends late isn't a tap
     page.evaluate("window.__release()")
     _until(page, "document.querySelector('.bus-lane').dataset.phase === 'pause'")
+    until(lambda s: s["phase"] == "drive")
+    p = until(lambda s: s["phase"] == "pause")                    # one has gone by: the next is led in on the board
+    s = _sign(page)
+    assert s["lead"] == "visible" and 76 <= s["x"] <= 80 and p["board"][int(s["row"])][1] == 0, (s, p)
     until(lambda s: s["phase"] == "still", step=100)
     stopped = page.evaluate("performance.now()") - tapped
     assert 45000 <= stopped <= 45000 + 2000 + 100, stopped
     r = _bus(page)
     assert r["buses"] == [], r
+    page.clock.run_for(6000)                                      # a sign started by the last bus finishes, no more
+    s = _sign(page)
+    assert s["lead"] == "hidden" and s["lit"], s
     page.clock.run_for(10000)
-    assert _bus(page) == r                                        # still: no bus, no page turning
+    assert _bus(page) == r and _sign(page) == s                   # still: no bus, nothing changing
     n = _plays(page)
     _tap(page, ".bus-wave")                                       # a tap starts them again (asked this round: at once)
     assert _plays(page) == n and _bus(page)["phase"] == "pause"

@@ -89,7 +89,8 @@ Home screen's corner shows ✓, it works with no connection at all.
   nothing, doesn't count toward a trace, and doesn't press buttons.
 - **Calm by design:** sound plays only in answer to the child's touch. Nothing autoplays, and
   motion follows the child's touch, except at Bus stop, where buses drive (a parent can have them come by
-  themselves there). There are no rewards, scores, timers, ads, accounts or analytics.
+  themselves there) and the arrival board scrolls in and blinks the bus coming now, as Taipei's boards do. There are
+  no rewards, scores, timers, ads, accounts or analytics.
   The full calm rules are in [CLAUDE.md](CLAUDE.md).
 - **For parents:** a press-and-hold of 3 seconds on the small corner icon opens the parent area. It
   shows the offline status and the settings: the language for numbers and shapes (English, 中文 or

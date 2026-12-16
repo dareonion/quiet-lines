@@ -3,16 +3,17 @@
 // Flat shapes in the app's muted palette. Every sign is a dot-matrix LED, as in photos of Taipei's buses and stops
 // (the owner asked for signs "more monospace" and like the real ones; the dots are app/js/led.js's hand-drawn font,
 // never a font file). On a bus and the card: a numbered route's big red number, or a trunk line's emblem and blue
-// name. On a board: amber routes and red minutes or statuses, in fixed columns.
+// name. On a board: amber routes and red minutes or statuses, in fixed columns; a bus coming now is led in by a bus
+// icon scrolling through the status column, then blinks a little (arriveSign).
 
 import { routes } from './bus.js';
-import { EMBLEM, ledText } from './led.js';
+import { BUS_ICON, EMBLEM, ledText } from './led.js';
 
 export const LED = '#3a3631';        // a sign's dark panel
 export const AMBER = '#e2a54f';      // a board's routes
 const RED = '#e2694f';               // a bus's number and a board's minutes: LED red, softened (calm rule 1)
 const BLUE = '#7ba5dc';              // a trunk line's name
-const EMBLEM_COLOURS = { g: '#8fbf72', o: '#e39a58', b: BLUE };
+const EMBLEM_COLOURS = { g: '#8fbf72', o: '#e39a58', b: BLUE, w: '#e4dcef' };   // and the bus icon's b and w
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -96,11 +97,34 @@ function board(rows, slots) {
     const r = routes[row.route];
     const name = ledMarks(r.digits ?? r.hanzi, AMBER);
     const status = ledMarks(statusText(row), RED);
+    const soon = row.minutes === 0 && !row.status;
+    // The bus coming now: its 即將進站 (data-arrive), and the same led in by the bus icon, hidden until the screen
+    // scrolls it through the status column, which clips it.
+    const lead = soon && ledMarks(BUS_ICON + statusText(row), RED);
     return `<g transform="translate(0 ${i * LINE})">${name.marks}</g>` +
-      `<g transform="translate(${BOARD_W - status.w} ${i * LINE})">${status.marks}</g>`;
+      `<g transform="translate(${BOARD_W - status.w} ${i * LINE})"${soon ? ' data-arrive' : ''}>${status.marks}</g>` +
+      (lead ? `<svg class="board-marquee" x="${BOARD_W - STATUS_W}" y="${i * LINE}" width="${STATUS_W}" height="16" overflow="hidden">` +
+        `<g data-w="${lead.w}" visibility="hidden">${lead.marks}</g></svg>` : '');
   }).join('');
   return { marks, x0: 0, y0: 0, w: BOARD_W, h: slots * LINE - (LINE - 16), pad: EDGE };
 }
+// A bus coming now, as a Taipei shelter board shows it (asked for on 2026-12-16, from the owner's video of one): the
+// bus icon and 即將進站 come in at the status column's right edge and scroll left through it, a dot at a time, and out
+// at its left; then 即將進站 shows in its place and blinks three times, and stays. (The real board then says it in
+// English and starts again; the owner asked for Chinese only, and here it plays once per bus.) Measured from the
+// video: about 50 dots a second, a blink about 0.3 s on and 0.3 s off.
+export const SCROLL_DOTS_PER_S = 50, ARRIVE_GAP_MS = 200, BLINK_MS = 300, BLINKS = 3;
+/** The sign `ms` after a bus became the one coming now, for a lead-in `leadW` dots wide: `x`, the lead-in's left edge
+ *  from the status column's left (null when it's hidden), whether 即將進站 is lit in its place, and whether it's done. */
+export function arriveSign(ms, leadW, columnW = STATUS_W) {
+  const scrollMs = (columnW + leadW) * 1000 / SCROLL_DOTS_PER_S;
+  if (ms < scrollMs) return { x: columnW - Math.floor(Math.max(0, ms) * SCROLL_DOTS_PER_S / 1000), lit: false, done: false };
+  const k = Math.floor((ms - scrollMs - ARRIVE_GAP_MS) / BLINK_MS);    // on, off, on, off, on, off, then on to stay
+  if (k < 0) return { x: null, lit: false, done: false };
+  if (k >= 2 * BLINKS) return { x: null, lit: true, done: true };
+  return { x: null, lit: k % 2 === 0, done: false };
+}
+
 /** The board's height for its width: the dots are square. */
 const boardH = (w, slots) => w * (slots * LINE - (LINE - 16) + 2 * EDGE) / (BOARD_W + 2 * EDGE);
 

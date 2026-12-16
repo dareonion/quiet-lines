@@ -4,7 +4,7 @@ import { palm } from '../pen.js';
 import { getSettings, langsFor } from '../settings.js';
 import { playClips } from '../play.js';
 import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, startRound, stopAt, stops, waitDeck } from '../bus.js';
-import { busSVG, nextBusIcon, routeSign, stopSVG } from '../bus-art.js';
+import { arriveSign, busSVG, nextBusIcon, routeSign, stopSVG } from '../bus-art.js';
 import { playScreen, roundButton } from './play.js';
 
 // Bus stop (asked for on 2026-12-16). The card shows the bus to wait for. Buses move as buses do (asked for the same
@@ -15,7 +15,9 @@ import { playScreen, roundButton } from './play.js';
 //   a time, each crossing the road in about 2 s and slowing as it passes the stop.
 // The arrival board lists every route at the stop, in rough numerical order, with the minutes to each one's next bus
 // (or 尚未發車, or a route out for the round); the minutes step on as buses come, not with a clock, so the board
-// changes only when a bus comes. A tap on the bus there says its number. The hand
+// changes only when a bus comes. As a bus becomes the one coming now, a bus icon leads its 即將進站 in, scrolling
+// through the status column, and it blinks a little (asked for from a video of a real board). A tap on the bus there
+// says its number. The hand
 // waves to the driver, as you do in Taipei: the wanted bus stops (at the stop if it hasn't passed it, else where it
 // is) and opens its door; any other bus just says its number. A missed bus comes again one or two buses later. ›
 // starts a new round at the other stop, once the bus has been caught (asked for: quick taps kept changing the round).
@@ -64,6 +66,7 @@ export function renderBus(root, { go, sayNow }) {
   let ride = null;            // the bus's own motion: {at, ms, path(u, w) → x, done(t)}
   let gone = null;            // Bus button: the bus pulling away, {el, at, ms, path}
   let pull = null;            // the caught bus stopping: {from, to, at, ms}, in bus widths from the stop
+  let sign = null;            // the board leading in the bus coming now: {at, lead, text, w, x, lit}
   let asking = 0;             // the latest question; only it may start buses on their own when it ends
   let asked = false;          // this round's question has been said (buses on their own wait for it)
   let pending = false;        // a question is playing that will start buses on their own
@@ -87,11 +90,33 @@ export function renderBus(root, { go, sayNow }) {
     nextRound.disabled = p !== 'caught';
   }
 
-  function drawBoard() {
+  // The board. `arrive` when a bus has just become the one coming now (the buses moved on): its row's sign plays.
+  // A first draw (opening the screen, a new round) shows it still.
+  function drawBoard(arrive = false) {
     const rows = arrivals(state);
     stopEl.innerHTML = stopSVG(state.kind, rows);
     // for the tests: every route's minutes (null for a route out) and status
     stopEl.dataset.board = rows.map((r) => `${r.route}:${r.minutes}:${r.status ?? ''}`).join(' ');
+    sign = null;
+    const lead = stopEl.querySelector('.board-marquee > g'), text = stopEl.querySelector('[data-arrive]');
+    if (!arrive || !lead || !text) return;
+    sign = { at: now(), lead, text, w: Number(lead.dataset.w), x: null, lit: true };
+    paintSign(sign.at);
+    loop();
+  }
+  // The sign from the clock, a whole dot at a time, touching the page only when it changes.
+  function paintSign(t) {
+    const s = arriveSign(t - sign.at, sign.w);
+    if (s.x !== sign.x) {
+      sign.lead.setAttribute('visibility', s.x === null ? 'hidden' : 'visible');
+      if (s.x !== null) sign.lead.setAttribute('transform', `translate(${s.x} 0)`);
+      sign.x = s.x;
+    }
+    if (s.lit !== sign.lit) {
+      sign.text.setAttribute('visibility', s.lit ? 'visible' : 'hidden');
+      sign.lit = s.lit;
+    }
+    if (s.done) sign = null;
   }
 
   // A tap of the child's (only a tap: a question ending isn't one) keeps buses on their own coming.
@@ -123,12 +148,14 @@ export function renderBus(root, { go, sayNow }) {
     return b;
   }
 
-  // One frame loop moves the buses: a crossing, a bus pulling away or driving up, a caught bus stopping. Positions
-  // come from the time, so a slow frame never slows a bus, and a turn of the iPad rescales the next frame.
+  // One frame loop moves the buses (a crossing, a bus pulling away or driving up, a caught bus stopping) and plays
+  // the board's sign. Positions come from the time, so a slow frame never slows a bus, and a turn of the iPad
+  // rescales the next frame.
   function loop() { if (!frame) frame = requestAnimationFrame(tick); }
   function tick() {
     frame = 0;
     const t = now();
+    if (sign) paintSign(t);
     if (phase === 'pause' && t >= due) {
       if (t - lastTap >= IDLE_MS) setPhase('still');      // 45 s with no tap: no more buses
       else {
@@ -152,7 +179,7 @@ export function renderBus(root, { go, sayNow }) {
       place(bus, atStop(pull.from + (pull.to - pull.from) * easeOut(u), width()));
       if (u >= 1) park();
     }
-    if (ride || gone || pull || phase === 'pause') loop();
+    if (ride || gone || pull || sign || phase === 'pause') loop();
   }
 
   // Buses on their own: one has gone by. The next comes after a pause, unless 45 s have passed with no tap.
@@ -160,8 +187,9 @@ export function renderBus(root, { go, sayNow }) {
     bus.remove();
     bus = null;
     state = { ...advance(state), kind: state.kind };
-    drawBoard();
-    if (t - lastTap >= IDLE_MS) { setPhase('still'); return; }
+    const idle = t - lastTap >= IDLE_MS;
+    drawBoard(!idle);                                      // going still: the board steps on, without its sign
+    if (idle) { setPhase('still'); return; }
     due = t + Math.min(2000, Math.max(500, state.gap * MINUTE_MS));
     setPhase('pause');
   }
@@ -220,7 +248,7 @@ export function renderBus(root, { go, sayNow }) {
     place(old, waitAt(w));
     place(bus, -w.bus);
     setPhase('arrive');
-    drawBoard();
+    drawBoard(true);
     loop();
   }
   function arrived() {
@@ -364,6 +392,7 @@ export function renderBus(root, { go, sayNow }) {
     still();
     if (gone) { gone.el.remove(); gone = null; }
     if (ride && !own) { ride = null; arrived(); }
+    if (sign) paintSign(Infinity);                         // the board's sign, finished
     cancelAnimationFrame(frame);
     frame = 0;
     lastTap = -Infinity;

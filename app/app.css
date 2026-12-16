@@ -696,11 +696,12 @@ button {
   grid-area: card; align-self: start; width: min(28vw, 260px); padding: 10px;
   border-radius: 24px; border: 3px solid var(--tile-edge); background: var(--tile); box-shadow: var(--shadow);
 }
-.bus-card svg { display: block; width: 100%; height: auto; }
+.bus-card > svg { display: block; width: 100%; height: auto; }
 /* Transitions only into the caught state: a new round's card, or a turn of the iPad, moves nothing. */
 .bus-card.found { border-color: var(--done); background: #dfe8dc; transition: background-color 250ms ease-out, border-color 250ms ease-out; }
 .bus-stop { grid-area: stop; position: relative; min-height: 0; }
-.bus-stop svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The outer drawing only: a nested <svg> (the board, its scrolling sign's clip) keeps its own x, y, width and height. */
+.bus-stop > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bus-road { grid-area: road; position: relative; height: calc(var(--bus-w) * 176 / 420 + 40px); }
 /* The kerb's paving at the top, then the road. The island stop's lane has yellow lines. */
 .bus-lane {
@@ -719,7 +720,7 @@ button {
    widths past the stop. Positions are from the lane's right, so a turn of the iPad keeps a standing bus in its place. */
 .bus-vehicle.driving { right: auto; left: 0; }
 .bus-vehicle.at-stop { right: calc(12px - var(--over, 0) * var(--bus-w)); }
-.bus-vehicle svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.bus-vehicle > svg { display: block; width: 100%; height: auto; pointer-events: none; }
 .bus-vehicle.leaving { pointer-events: none; }
 .bus-vehicle.open :is(.door-l, .door-r) { transition: transform 300ms ease-out; }
 .bus-vehicle.open .door-l { transform: translateX(-11px); }

@@ -1,12 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { EMBLEM, ROWS, ledText, scale2x } from './led.js';
+import { BUS_ICON, EMBLEM, ROWS, ledText, scale2x } from './led.js';
 import { routes } from './bus.js';
 
 test('every sign Bus stop draws has its glyphs, digits in 8-dot cells and characters in 16', () => {
   const texts = [...Object.values(routes).map((r) => r.digits ?? r.hanzi), EMBLEM + '忠孝幹線', EMBLEM + '敦化幹線',
-    '即將進站', '尚未發車', '末班車已過', '今日未營運', ...Array.from({ length: 99 }, (_, m) => `${m + 1}分`)];
+    '即將進站', BUS_ICON + '即將進站', '尚未發車', '末班車已過', '今日未營運', ...Array.from({ length: 99 }, (_, m) => `${m + 1}分`)];
   for (const t of texts) {
     const line = ledText(t), big = ledText(t, { big: true });
     const advance = [...t].reduce((n, ch) => n + (/\d/.test(ch) ? 8 : 16), 0);
@@ -19,7 +19,7 @@ test('every sign Bus stop draws has its glyphs, digits in 8-dot cells and charac
 });
 
 test('each glyph is lit, inside its cell, and distinct', () => {
-  const chars = [...'0123456789忠孝幹線敦化分即將進站尚未發車末班已過今日營運', EMBLEM];
+  const chars = [...'0123456789忠孝幹線敦化分即將進站尚未發車末班已過今日營運', EMBLEM, BUS_ICON];
   const seen = new Set();
   for (const ch of chars) {
     const { dots } = ledText(ch);
@@ -31,8 +31,9 @@ test('each glyph is lit, inside its cell, and distinct', () => {
     if (/\d/.test(ch)) assert.ok(dots.every(([x, y]) => x < 7 && y >= 1 && y <= 14), ch);
     else assert.ok(dots.every(([x, y]) => x < 15 && y < 15), ch);
   }
-  // the emblem's three colours; text is one colour
+  // the emblem's three colours, the bus icon's two; text is one colour
   assert.deepEqual([...new Set(ledText(EMBLEM).dots.map((d) => d[2]))].sort(), ['b', 'g', 'o']);
+  assert.deepEqual([...new Set(ledText(BUS_ICON).dots.map((d) => d[2]))].sort(), ['b', 'w']);
   assert.deepEqual([...new Set(ledText('262').dots.map((d) => d[2]))], ['#']);
 });
 
@@ -80,10 +81,11 @@ const APPROVED = {
   '營': 'f6c69c9194f5',
   '運': '1522d3bd1b04',
   [EMBLEM]: '8dd93f7f313b',
+  [BUS_ICON]: '6d6bde7d28a0',
 };
 
 test('every glyph is the approved bitmap', () => {
-  const pins = Object.fromEntries([...'0123456789忠孝幹線敦化分即將進站尚未發車末班已過今日營運', EMBLEM].map((ch) =>
+  const pins = Object.fromEntries([...'0123456789忠孝幹線敦化分即將進站尚未發車末班已過今日營運', EMBLEM, BUS_ICON].map((ch) =>
     [ch, createHash('sha256').update(JSON.stringify(ledText(ch).dots)).digest('hex').slice(0, 12)]));
   assert.deepEqual(pins, APPROVED);
 });

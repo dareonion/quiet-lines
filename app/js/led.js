@@ -2,12 +2,14 @@
 // life"): a dot-matrix font drawn by hand for this app, from photos of Taipei's buses and LED stop boards. A line is
 // 16 dots tall, as on those signs: half-width digits in 8-dot cells (bold, 7 × 14, two-dot strokes) and full-width
 // characters in 16-dot cells (15 × 15). Only the characters Bus stop shows are drawn: the trunk lines' names and
-// the board's 分, 即將進站 and its other statuses (尚未發車, 末班車已過, 今日未營運). Big signs (a bus, the card) are the
-// same bitmaps doubled with Scale2x, which smooths the diagonals as a finer real sign would. Pure; tested by node --test.
+// the board's 分, 即將進站 and its other statuses (尚未發車, 末班車已過, 今日未營運), and the bus icon that leads 即將進站 in.
+// Big signs (a bus, the card) are the same bitmaps doubled with Scale2x, which smooths the diagonals as a finer real
+// sign would. Pure; tested by node --test.
 
 export const ROWS = 16;
 
-// '#' is a lit dot in the text's colour; in the trunk lines' emblem, g, o and b are its green, orange and blue.
+// '#' is a lit dot in the text's colour; in the trunk lines' emblem, g, o and b are its green, orange and blue; in the
+// bus icon, b is its blue body and w its pale wheels.
 const DIGITS = {
   '0': [
     '.#####.',
@@ -567,6 +569,9 @@ const HANZI = {
 
 /** The trunk lines' emblem: an X in three colours, drawn before 忠孝幹線 on a trunk-line bus. */
 export const EMBLEM = '✕';
+/** A bus in outline with three windows and two wheels, as a board leads 即將進站 in with (drawn for the app after a
+ *  video of a Taipei shelter board). */
+export const BUS_ICON = '🚌';
 const SPECIAL = {
   [EMBLEM]: [
     'gg...........oo',
@@ -584,6 +589,23 @@ const SPECIAL = {
     '.bbb.......bbb.',
     'bbb.........bbb',
     'bb...........bb',
+  ],
+  [BUS_ICON]: [
+    '...............',
+    '.bbbbbbbbbbbbb.',
+    'b.............b',
+    'b.bbb.bbb.bbb.b',
+    'b.b.b.b.b.b.b.b',
+    'b.b.b.b.b.b.b.b',
+    'b.bbb.bbb.bbb.b',
+    'b.............b',
+    'b.............b',
+    'b.............b',
+    'b.www.....www.b',
+    'bw...wbbbw...wb',
+    '.w.w.w...w.w.w.',
+    '.w...w...w...w.',
+    '..www.....www..',
   ],
 };
 

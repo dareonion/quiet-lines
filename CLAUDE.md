@@ -15,12 +15,14 @@ children of about 2 to 4. It runs two ways from one codebase:
 
 ## Calm rules (every screen is checked against these)
 
-1. Muted, warm palette on an off-white "paper" background. No neon, no flashing.
+1. Muted, warm palette on an off-white "paper" background. No neon, no flashing, except Bus stop's board,
+   whose 即將進站 blinks three times as a bus comes (the owner's asking, 2026-12-16; rule 2).
 2. Motion only in direct response to the child's touch, at most 300 ms. No idle animation, bouncing,
    particles or confetti, and no shaking on mistakes. Bus stop's buses are the exception, at the owner's
    asking (2026-12-16, Content decisions): a bus drives off and the next drives up in about 1.7 s after the
    bus button, or, with Come by themselves (a parent setting), buses cross on their own, about 2 s each,
-   once the question has been said.
+   once the question has been said. As each bus becomes the one coming now, the board leads its 即將進站 in
+   behind a bus icon, scrolling, then blinks it, about 5 s in all, as a real board does.
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
    clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
    short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
@@ -320,19 +322,29 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       the same day: first "slowly pages through all the bus routes in rough numerical order and shows when the next
       one of each bus is coming", then, since real boards show only a few rows, "just show a complete list of every
       bus and its upcoming arrival time"). Each row says when that route's next bus comes: 即將進站 for the bus coming
-      now, else minutes. The minutes step on as buses come, not with a clock: the board changes only as the buses
-      move on (with Come by themselves, as each passes, so the next route's 即將進站 can show on an empty road while the
-      buses are still). Every running route comes by now and then: the other buses are dealt from a shuffled pool of
-      the stop's routes that refills when it runs out, so a route's next bus can be up to about an hour off in the
-      model (median 8 minutes at one stop, 14 at the other, all routes running); the board shows minutes up to 30分.
-      Special statuses, as real boards show them (asked for: "include the 停了 or whatever and any other special
-      statuses sometimes"): a bus over 30 minutes off says 尚未發車 (not yet left its terminal; the model has no
-      terminals, so this is the app's stand-in) and turns to minutes as it nears (about one row in eight at the
-      island stop, one in forty at the curb); and about half the rounds, one of the stop's passing routes (never one
-      that can be the wanted bus) is out for the round, saying 末班車已過 or 今日未營運, and doesn't come. 交管不停靠 and clock
-      times (17:27 到站) were left out. Other buses that really stop there pass too (the owner: "It's ok for other
-      similar buses to pass"); a missed wanted bus comes again one or two buses later. In a visit's first round the
-      wanted bus is the first or second.
+      now, else minutes. As a bus becomes the one coming now (the buses moving on, never on opening the screen or a
+      new round, nor as buses on their own go still), its 即將進站 comes in at the status column's right edge behind a
+      bus icon and scrolls left through the column, a dot at a time, about 50 dots a second, and out at its left
+      (3.2 s); then it shows in its place, blinks three times (0.3 s on, 0.3 s off) and stays (`arriveSign` in
+      `bus-art.js`). Asked for the same day: "It goes from right to left with a bus icon and then it blinks a
+      little", with the timing measured from the owner's video of a shelter board. That board then says it in
+      English and starts over; the owner asked for Chinese only, and here it plays once per bus. The next bus starts
+      it over: with Come by themselves a bus goes by every 3–4 s, so there the board scrolls most of the time and
+      the next bus always cuts the blinks short (one or two at most), and with the bus button a tap as soon as the
+      bus has stopped (1.7 s) cuts the scroll short. Going to the background finishes it. That video's board also
+      colours each row (green, blue, amber) and pages three rows at a time; neither was asked for. The minutes step
+      on as buses come, not with a clock: the board changes only as the buses move on (with Come by themselves, as
+      each passes, so the next route's 即將進站 can show on an empty road while the buses are still). Every running
+      route comes by now and then: the other buses are dealt from a shuffled pool of the stop's routes that refills
+      when it runs out, so a route's next bus can be up to about an hour off in the model (median 8 minutes at one
+      stop, 14 at the other, all routes running); the board shows minutes up to 30分. Special statuses, as real
+      boards show them (asked for: "include the 停了 or whatever and any other special statuses sometimes"): a bus
+      over 30 minutes off says 尚未發車 (not yet left its terminal; the model has no terminals, so this is the app's
+      stand-in) and turns to minutes as it nears (about one row in eight at the island stop, one in forty at the
+      curb); and about half the rounds, one of the stop's passing routes (never one that can be the wanted bus) is
+      out for the round, saying 末班車已過 or 今日未營運, and doesn't come. 交管不停靠 and clock times (17:27 到站) were left out.
+      Other buses that really stop there pass too (the owner: "It's ok for other similar buses to pass"); a missed
+      wanted bus comes again one or two buses later. In a visit's first round the wanted bus is the first or second.
     - **Waving:** a tap on the bus there (standing, coming or crossing; not one pulling away) says its number. The
       hand waves to the driver, as riders in Taipei signal the bus: at another bus it only says that bus's number;
       at the wanted bus it says "Bus two six two is here!" / 二六二來了！ and the card fills in softly, and the bus stops
@@ -664,11 +676,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   the stroke.
 - The Pencil line's pressures (0.25 and 0.5 for a full line) are guesses, untried on the iPad: tested in
   Chromium with emulated Pencil pressure. The parent area's readout is there to tune them.
-- Bus stop's LED characters (the trunk lines' names and the board's statuses) were drawn by Claude and judged from
-  screenshots against photos, not yet by the owner on the iPad. Their drawing cost there is unmeasured (a trunk
-  line's bus is about 1,450 dots, parsed once per route and copied after; the stop is redrawn as each bus comes). In
-  Split View the full board's characters are 10–13 pt tall (7.5 pt at 400 px wide, where the stop gets a short row),
-  against 22–31 pt full screen (measured 2026-12-16).
+- Bus stop's LED characters (the trunk lines' names, the board's statuses and its bus icon) were drawn by Claude and
+  judged from screenshots against photos, not yet by the owner on the iPad. Their drawing cost there is unmeasured
+  (a trunk line's bus is about 1,450 dots, parsed once per route and copied after; the stop is redrawn as each bus
+  comes). In Split View the full board's characters are 10–13 pt tall (7.5 pt at 400 px wide, where the stop gets a
+  short row), against 22–31 pt full screen (measured 2026-12-16).
 - 中文 matching's drawings were judged from screenshots by Claude, two reviewing models and the owner, not yet by a
   child: whether each reads as its meaning to a 3-year-old is untested.
 - A made word's iPad voice is tested in Chromium with a stand-in for speech synthesis, not on the iPad: how
