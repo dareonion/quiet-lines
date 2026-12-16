@@ -713,6 +713,7 @@ button {
 .bus-vehicle {
   --approach: min(96px, 10vw);
   position: absolute; bottom: 8px; right: calc(12px + var(--approach)); width: var(--bus-w);
+  will-change: transform;   /* moved every frame: composited, so its LED dots aren't repainted */
 }
 /* A bus that is moving is placed by the frame loop (screens/bus.js); one caught on its way out parks --over bus
    widths past the stop. Positions are from the lane's right, so a turn of the iPad keeps a standing bus in its place. */

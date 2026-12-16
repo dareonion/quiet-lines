@@ -20,7 +20,7 @@ children of about 2 to 4. It runs two ways from one codebase:
    particles or confetti, and no shaking on mistakes. Bus stop's buses are the exception, at the owner's
    asking (2026-12-16, Content decisions): a bus drives off and the next drives up in about 1.7 s after the
    bus button, or, with Come by themselves (a parent setting), buses cross on their own, about 2 s each,
-   once the question has been said; its arrival board turns a page every 5 s while the child is about.
+   once the question has been said.
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
    clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
    short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
@@ -35,7 +35,7 @@ children of about 2 to 4. It runs two ways from one codebase:
    least 88 pt with wide spacing; for a puzzle piece that means its body, since overlapping pieces
    can leave less of it exposed (Big puzzles). The child never has to read text to get around, and can always leave or start
    over without an adult, except at the end of Last one, which a parent sets (Content decisions).
-   Bus stop's board pages and its buses come by themselves (rule 2) until 45 s after the last tap.
+   Bus stop's buses come by themselves (rule 2) until 45 s after the last tap.
 6. No fail states. Ink always appears, and ink off the path fades out. There is no "wrong" sound,
    and the child can make marks freely whether or not a trace completes. The exceptions are parents'
    choices: with Trace counts set to Bold line only, a light Pencil stretch doesn't count toward the
@@ -96,7 +96,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   `pond.js`, `compare.js`, `bus.js`): a Home tile with a picker of activities. `app/js/prompt.js` lets a tap ask for one
   spoken question on the next screen (the letters quiz, Bear's bowl, Which has more? and Bus stop), so a direct load,
   reload or history visit says nothing. Bus stop's stops, routes and bus sequence are in `app/js/bus.js` (pure and
-  tested), its drawings in `app/js/bus-art.js`.
+  tested), its drawings in `app/js/bus-art.js`, and its signs' hand-drawn LED dot font in `app/js/led.js` (pure and
+  tested).
 - Tracing ink (`app/js/trace/ink.js`, pure and tested): how Pencil pressure sets the child's ink width, and
   the parent area's pressure readout (Content decisions, Pencil line).
 - Fitting the screen: the puzzle, tracing and drawing re-fit when their own element changes size
@@ -314,16 +315,24 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
         first question the road is empty and still.
       - Positions come from the clock each frame (`crossing` in `bus.js`), so a slow frame doesn't slow a bus
         and a turn of the iPad keeps it at the same point of its drive.
-    - **The board**, a picture rather than a target, pages through every route at the stop in rough numerical
-      order, as Taipei's boards do (the owner: "slowly pages through all the bus routes in rough numerical order
-      and shows when the next one of each bus is coming"): the numbered routes, then the trunk lines, four rows a
-      page (two pages at each stop), a page every 5 s while the child is about (a tap in the last 45 s, or buses
-      coming by themselves), never at the catch. Each row says when that route's next bus comes: 即將進站 for the
-      bus coming now, else minutes. The minutes step on as buses come, not with a clock. Every route comes by now
-      and then: the other buses are dealt from a shuffled pool of the stop's routes that refills when it runs
-      out, so a board says up to about an hour (median 8 minutes at one stop, 14 at the other). Other buses that
-      really stop there pass too (the owner: "It's ok for other similar buses to pass"); a missed wanted bus
-      comes again one or two buses later. In a visit's first round the wanted bus is the first or second.
+    - **The board**, a picture rather than a target, is an LED board (Signs, below) listing every route at the stop
+      at once, in rough numerical order as Taipei's boards do: the numbered routes, then the trunk line (asked for
+      the same day: first "slowly pages through all the bus routes in rough numerical order and shows when the next
+      one of each bus is coming", then, since real boards show only a few rows, "just show a complete list of every
+      bus and its upcoming arrival time"). Each row says when that route's next bus comes: 即將進站 for the bus coming
+      now, else minutes. The minutes step on as buses come, not with a clock: the board changes only as the buses
+      move on (with Come by themselves, as each passes, so the next route's 即將進站 can show on an empty road while the
+      buses are still). Every running route comes by now and then: the other buses are dealt from a shuffled pool of
+      the stop's routes that refills when it runs out, so a route's next bus can be up to about an hour off in the
+      model (median 8 minutes at one stop, 14 at the other, all routes running); the board shows minutes up to 30分.
+      Special statuses, as real boards show them (asked for: "include the 停了 or whatever and any other special
+      statuses sometimes"): a bus over 30 minutes off says 尚未發車 (not yet left its terminal; the model has no
+      terminals, so this is the app's stand-in) and turns to minutes as it nears (about one row in eight at the
+      island stop, one in forty at the curb); and about half the rounds, one of the stop's passing routes (never one
+      that can be the wanted bus) is out for the round, saying 末班車已過 or 今日未營運, and doesn't come. 交管不停靠 and clock
+      times (17:27 到站) were left out. Other buses that really stop there pass too (the owner: "It's ok for other
+      similar buses to pass"); a missed wanted bus comes again one or two buses later. In a visit's first round the
+      wanted bus is the first or second.
     - **Waving:** a tap on the bus there (standing, coming or crossing; not one pulling away) says its number. The
       hand waves to the driver, as riders in Taipei signal the bus: at another bus it only says that bus's number;
       at the wanted bus it says "Bus two six two is here!" / 二六二來了！ and the card fills in softly, and the bus stops
@@ -338,8 +347,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       (faded until the catch) starts a round at the other stop. Home and Back always leave.
     - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the card) finishes them at
       once, then acts. A bus driving isn't cut short, so the bus button's wait holds.
-    - **Signs:** route digits are the glyphs' strokes; Chinese on the signs (忠孝幹線, 分, 即將進站) is the iPad's
-      Taiwan font, a display-only exception to "never a font" (nothing there is traced).
+    - **Signs** (asked for the same day: "more monospace", and "try to even match what they look like in real life";
+      drawn from photos of Taipei buses and LED stop boards): every sign is a dot-matrix LED from `led.js`, a 16-dot
+      font drawn by hand for the app (bold digits in 8-dot cells; the 23 characters the signs use in 16-dot cells),
+      never a font file. A bus and the card show the route big, the same bitmaps doubled with Scale2x: a numbered
+      route in red, as on the electric 262's front sign, and a trunk line as its three-colour X emblem and its name
+      in blue, as on 忠孝幹線's. The board has amber routes left-aligned and red minutes or statuses right-aligned, in
+      fixed columns at one dot size, like the boards' amber and red. The digits are no longer the number cards'
+      glyph strokes (the first version's choice), and the signs no longer use the iPad's font.
     - **Layout:** card and stop above, the road below, the hand (and bus button) beside them in landscape
       and under the road in portrait; a third of the screen (400 px or less) stacks into one column.
     - 600 was left out (六零零 or 六百 unsettled), as were routes that stop at neither stop.
@@ -649,6 +664,11 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   the stroke.
 - The Pencil line's pressures (0.25 and 0.5 for a full line) are guesses, untried on the iPad: tested in
   Chromium with emulated Pencil pressure. The parent area's readout is there to tune them.
+- Bus stop's LED characters (the trunk lines' names and the board's statuses) were drawn by Claude and judged from
+  screenshots against photos, not yet by the owner on the iPad. Their drawing cost there is unmeasured (a trunk
+  line's bus is about 1,450 dots, parsed once per route and copied after; the stop is redrawn as each bus comes). In
+  Split View the full board's characters are 10–13 pt tall (7.5 pt at 400 px wide, where the stop gets a short row),
+  against 22–31 pt full screen (measured 2026-12-16).
 - 中文 matching's drawings were judged from screenshots by Claude, two reviewing models and the owner, not yet by a
   child: whether each reads as its meaning to a 3-year-old is untested.
 - A made word's iPad voice is tested in Chromium with a stand-in for speech synthesis, not on the iPad: how

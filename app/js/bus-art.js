@@ -1,56 +1,52 @@
 // Bus stop's drawings (asked for on 2026-12-16): a Taipei city bus from the side, the two stops (a box-pole sign on
 // a sidewalk, and a shelter on an island in a centre bus lane) with their arrival boards, and the route signs.
-// Flat shapes in the app's muted palette. Route digits are the app's own glyph strokes (latin.json), so the 2 on a
-// bus is the 2 on his number cards. The trunk lines' names (忠孝幹線) and the board's 分 and 即將進站 are set in the
-// iPad's Taiwan font (a display exception to "never a font": nothing here is traced), stretched to a fixed width
-// so the layout doesn't depend on which CJK font a browser has.
+// Flat shapes in the app's muted palette. Every sign is a dot-matrix LED, as in photos of Taipei's buses and stops
+// (the owner asked for signs "more monospace" and like the real ones; the dots are app/js/led.js's hand-drawn font,
+// never a font file). On a bus and the card: a numbered route's big red number, or a trunk line's emblem and blue
+// name. On a board: amber routes and red minutes or statuses, in fixed columns.
 
-import { letterBox } from './name.js';
 import { routes } from './bus.js';
+import { EMBLEM, ledText } from './led.js';
 
 export const LED = '#3a3631';        // a sign's dark panel
-export const AMBER = '#e2a54f';      // its lit text
-const ZH_FONT = `font-family="PingFang TC, Heiti TC, Noto Sans CJK TC, sans-serif" font-weight="600"`;
-const STROKE = 10;                    // a little bolder than a card's 8.5: lit dots read as a heavier line
-const GAP = 12;
+export const AMBER = '#e2a54f';      // a board's routes
+const RED = '#e2694f';               // a bus's number and a board's minutes: LED red, softened (calm rule 1)
+const BLUE = '#7ba5dc';              // a trunk line's name
+const EMBLEM_COLOURS = { g: '#8fbf72', o: '#e39a58', b: BLUE };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/** Digits as glyph strokes: the inner markup and its box (x0, y0, w, h) in glyph units. */
-function digitMarks(text, glyphs, color) {
-  const boxes = [...text].map((ch) => letterBox(ch, glyphs)).filter(Boolean);
-  const y0 = Math.min(...boxes.map((b) => b.y0)), y1 = Math.max(...boxes.map((b) => b.y1));
-  let pen = 0;
-  const marks = boxes.map((b) => {
-    const dx = pen - b.x0;
-    pen += b.x1 - b.x0 + GAP;
-    return `<g transform="translate(${dx.toFixed(2)} 0)">` + b.strokes.map((d) =>
-      `<path d="${esc(d)}" fill="none" stroke="${color}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round"/>`).join('') + '</g>';
-  }).join('');
-  return { marks, x0: 0, y0, w: pen - GAP, h: y1 - y0 };
+/** Text as round LED dots, one path per colour, in dot units: its markup and box (x0, y0, w, h). `tight` boxes the
+ *  lit dots alone (a sign centred on its text); otherwise the box is the whole line, so rows align. */
+function ledMarks(text, colour, { big = false, tight = false } = {}) {
+  const { dots, w, h } = ledText(text, { big });
+  const paths = new Map();
+  for (const [x, y, k] of dots) paths.set(k, (paths.get(k) ?? '') + `M${x}.08 ${y}.5a.42 .42 0 1 0 .84 0a.42 .42 0 1 0-.84 0`);
+  const marks = `<g data-led="${esc(text)}">` +
+    [...paths].map(([k, d]) => `<path d="${d}" fill="${k === '#' ? colour : EMBLEM_COLOURS[k]}"/>`).join('') + '</g>';
+  if (!tight) return { marks, x0: 0, y0: 0, w, h, pad: 0.5 };
+  const xs = dots.map((d) => d[0]), ys = dots.map((d) => d[1]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys);
+  return { marks, x0, y0, w: Math.max(...xs) + 1 - x0, h: Math.max(...ys) + 1 - y0, pad: 0.5 };
 }
 
-/** Chinese text at a fixed width (textLength), so every font fills the same box. */
-function zhText(text, color, width = 100 * text.length) {
-  return { marks: `<text x="0" y="88" font-size="100" ${ZH_FONT} fill="${color}" lang="zh-Hant-TW" textLength="${width}" lengthAdjust="spacingAndGlyphs">${esc(text)}</text>`,
-    x0: 0, y0: 0, w: width, h: 104 };
-}
-
-function routeMarks(route, glyphs, color) {
+/** A route as a bus shows it: a number big and red, or a trunk line's emblem and its name in blue. */
+function busSign(route) {
   const r = routes[route];
-  return r.digits ? digitMarks(r.digits, glyphs, color) : zhText(r.hanzi, color);
+  return r.digits ? ledMarks(r.digits, RED, { big: true, tight: true }) : ledMarks(EMBLEM + r.hanzi, BLUE, { big: true, tight: true });
 }
 
 /** A nested <svg> that fits `m` into the box at (x, y, w, h), centred. */
 function fit(m, x, y, w, h, align = 'xMidYMid') {
-  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${m.x0 - 4} ${m.y0 - 4} ${m.w + 8} ${m.h + 8}" preserveAspectRatio="${align} meet" overflow="visible">${m.marks}</svg>`;
+  const p = m.pad ?? 4;
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${m.x0 - p} ${m.y0 - p} ${m.w + 2 * p} ${m.h + 2 * p}" preserveAspectRatio="${align} meet" overflow="visible">${m.marks}</svg>`;
 }
 
-/** A route's sign on its own (the card): amber on the dark panel, filling the SVG. */
-export function routeSign(route, glyphs, label = '') {
+/** A route's sign on its own (the card), as its bus shows it, filling the SVG. */
+export function routeSign(route, label = '') {
   const aria = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
   return `<svg class="route-sign" viewBox="0 0 300 120" ${aria}><rect width="300" height="120" rx="14" fill="${LED}"/>` +
-    fit(routeMarks(route, glyphs, AMBER), 22, 16, 256, 88) + '</svg>';
+    fit(busSign(route), 22, 16, 256, 88) + '</svg>';
 }
 
 // Liveries: an off-white body with a coloured skirt and roof line. 262's is green, as the electric 262 is; the
@@ -65,7 +61,7 @@ function livery(route) {
 
 /** A bus from the side, nose to the right (it comes in from the left and stops at the stop, on the right). Its front
  *  door's two leaves slide open when the bus gets the class `open`. The route is large on the panel along its side. */
-export function busSVG(route, glyphs) {
+export function busSVG(route) {
   const c = livery(route);
   const glass = '#a9bcc6';
   const windows = [[30, 66], [100, 156], [218, 300]].map(([a, b]) =>
@@ -82,68 +78,71 @@ export function busSVG(route, glyphs) {
     <g class="door-l"><rect x="317" y="34" width="25" height="112" rx="3" fill="${glass}" stroke="#cbc1b2" stroke-width="2"/></g>
     <g class="door-r"><rect x="344" y="34" width="25" height="112" rx="3" fill="${glass}" stroke="#cbc1b2" stroke-width="2"/></g>
     <rect x="26" y="20" width="282" height="54" rx="8" fill="${LED}"/>
-    ${fit(routeMarks(route, glyphs, AMBER), 40, 25, 254, 44)}
+    ${fit(busSign(route), 40, 25, 254, 44)}
     <circle cx="86" cy="150" r="21" fill="#4a4036"/><circle cx="86" cy="150" r="8" fill="#cbc1b2"/>
     <circle cx="300" cy="150" r="21" fill="#4a4036"/><circle cx="300" cy="150" r="8" fill="#cbc1b2"/>
   </svg>`;
 }
 
-/** The arrival board's rows: route, then 即將進站 for the bus at the stop or its minutes ("6分"). */
-function boardRows(rows, glyphs, x, y, w, rowH) {
-  const routeW = w * 0.5;
-  return rows.map(({ route, minutes }, i) => {
-    const top = y + i * rowH;
-    const status = minutes === 0
-      ? fit(zhText('即將進站', AMBER), x + routeW + 6, top + rowH * 0.2, w - routeW - 14, rowH * 0.6)
-      : fit((() => {
-        const d = digitMarks(String(minutes), glyphs, AMBER);
-        // the minutes' digits, then 分 at the digits' height, a little apart
-        const fen = zhText('分', AMBER, 90);
-        const scale = d.h / fen.h;
-        return { marks: d.marks + `<g transform="translate(${d.w + 14} ${d.y0}) scale(${scale})">${fen.marks}</g>`,
-          x0: 0, y0: d.y0, w: d.w + 14 + 90 * scale, h: d.h };
-      })(), x + routeW + 6, top + rowH * 0.22, w - routeW - 14, rowH * 0.56, 'xMaxYMid');
-    return `${i ? `<line x1="${x + 6}" x2="${x + w - 6}" y1="${top}" y2="${top}" stroke="#55504a" stroke-width="1.5"/>` : ''}` +
-      fit(routeMarks(route, glyphs, AMBER), x + 10, top + rowH * 0.18, routeW - 16, rowH * 0.64, 'xMinYMid') + status;
+// The board, as Taipei's LED boards are laid out: amber routes left-aligned in a column four characters wide, red
+// minutes or a status right-aligned in one five wide, every row at one dot size. In dots. Unlike a real board, which
+// pages through a few rows, it lists every route at once (the owner's choice).
+const FIELD = 64, STATUS_W = 80, BOARD_W = FIELD + 8 + STATUS_W, LINE = 20, EDGE = 3;
+const STATUS = { notyet: '尚未發車', last: '末班車已過', none: '今日未營運' };
+/** What a board row says for a route: 即將進站 for the bus at the stop, its minutes, or its status. */
+export const statusText = ({ minutes, status }) => STATUS[status] ?? (minutes === 0 ? '即將進站' : `${minutes}分`);
+function board(rows, slots) {
+  const marks = rows.map((row, i) => {
+    const r = routes[row.route];
+    const name = ledMarks(r.digits ?? r.hanzi, AMBER);
+    const status = ledMarks(statusText(row), RED);
+    return `<g transform="translate(0 ${i * LINE})">${name.marks}</g>` +
+      `<g transform="translate(${BOARD_W - status.w} ${i * LINE})">${status.marks}</g>`;
   }).join('');
+  return { marks, x0: 0, y0: 0, w: BOARD_W, h: slots * LINE - (LINE - 16), pad: EDGE };
 }
+/** The board's height for its width: the dots are square. */
+const boardH = (w, slots) => w * (slots * LINE - (LINE - 16) + 2 * EDGE) / (BOARD_W + 2 * EDGE);
 
-/** The stop with its board: 'curb', a grey box-pole sign with a blue top and route cards; 'island', a glass shelter
- *  with a shallow curved roof, a bench and the board hanging under the roof. No stop name (kept off the public app).
- *  The board always has room for four rows, so a short last page leaves rows dark rather than resizing the sign. */
-export function stopSVG(kind, rows, glyphs, slots = 4) {
-  const n = slots;
+/** The stop with its board, a row for each of the stop's routes: 'curb', a grey box-pole sign with a blue top and
+ *  route cards; 'island', a glass shelter with a shallow curved roof, a bench and the board hanging under the roof.
+ *  No stop name (kept off the public app). */
+export function stopSVG(kind, rows) {
+  const slots = rows.length;
   const svg = (w, h, inner) => `<svg class="stop-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${inner}</svg>`;
   // Street trees behind the stop: still, soft canopies.
   const trees = (spots) => spots.map(([x, y, r]) => `<rect x="${x - 5}" y="${y}" width="10" height="${r * 2.2}" rx="4" fill="#b9a993"/>` +
     `<circle cx="${x}" cy="${y}" r="${r}" fill="#cdd9c3"/><circle cx="${x - r * 0.55}" cy="${y + r * 0.25}" r="${r * 0.7}" fill="#c4d2b9"/>` +
     `<circle cx="${x + r * 0.6}" cy="${y + r * 0.2}" r="${r * 0.65}" fill="#d3ddca"/>`).join('');
+  const b = board(rows, slots);
   if (kind === 'curb') {
-    const rowH = 44, top = 86, h = n * rowH, cardsTop = top + h + 18, bottom = cardsTop + 70;
+    // As wide as the island's board allows, so its dots are nearly as big.
+    const top = 84, bw = 220, bh = boardH(bw, slots), cardsTop = top + bh + 16, bottom = cardsTop + 70;
     const cards = [0, 1].map((i) => {
-      const x = 86 + i * 68, y = cardsTop + 8;
+      const x = 96 + i * 68, y = cardsTop + 8;
       return `<rect x="${x}" y="${y}" width="60" height="52" rx="3" fill="#f7f4ee"/><rect x="${x + 5}" y="${y + 5}" width="20" height="11" fill="#c9806f"/>` +
         `<path d="M${x + 6} ${y + 30} H${x + 54} M${x + 6} ${y + 40} H${x + 42}" stroke="#c8c0b4" stroke-width="2"/>`;
     }).join('');
-    return svg(320, bottom + 30, `${trees([[56, 70, 40], [268, 56, 38]])}
-      <rect x="70" y="16" width="180" height="${bottom - 6}" rx="12" fill="#d8d2c8" stroke="#b9b0a3" stroke-width="3"/>
-      <path d="M70 28 Q70 16 82 16 H238 Q250 16 250 28 V68 H70 Z" fill="#5f86aa"/>
+    return svg(320, bottom + 30, `${trees([[24, 70, 34], [296, 56, 34]])}
+      <rect x="40" y="16" width="240" height="${bottom - 6}" rx="12" fill="#d8d2c8" stroke="#b9b0a3" stroke-width="3"/>
+      <path d="M40 28 Q40 16 52 16 H268 Q280 16 280 28 V68 H40 Z" fill="#5f86aa"/>
       <rect x="134" y="26" width="52" height="30" rx="6" fill="#fbf8f2"/>
       <g fill="#5f86aa"><rect x="139" y="31" width="42" height="10" rx="2"/><circle cx="147" cy="54" r="5"/><circle cx="173" cy="54" r="5"/></g>
-      <rect x="78" y="${top - 6}" width="164" height="${h + 12}" rx="8" fill="${LED}"/>
-      ${boardRows(rows, glyphs, 80, top, 160, rowH)}
-      <rect x="80" y="${cardsTop}" width="160" height="66" rx="4" fill="#e9eef0"/>
+      <rect class="board-panel" x="48" y="${top - 2}" width="224" height="${bh + 4}" rx="6" fill="${LED}"/>
+      ${fit(b, 50, top, bw, bh)}
+      <rect x="50" y="${cardsTop}" width="220" height="66" rx="4" fill="#e9eef0"/>
       ${cards}
-      <rect x="86" y="${bottom + 10}" width="148" height="14" rx="4" fill="#a9a196"/>`);
+      <rect x="56" y="${bottom + 10}" width="208" height="14" rx="4" fill="#a9a196"/>`);
   }
-  const rowH = 44, top = 64, h = n * rowH;
-  return svg(400, 312, `${trees([[52, 48, 38], [200, 50, 44], [348, 48, 38]])}
-    <rect x="44" y="40" width="10" height="262" rx="4" fill="#b8b1a7"/><rect x="346" y="40" width="10" height="262" rx="4" fill="#b8b1a7"/>
-    <rect x="54" y="74" width="292" height="206" fill="#dfe8ec" opacity="0.75"/>
+  // The shelter is as tall as its board needs, with the bench under it.
+  const top = 64, bw = 240, bh = boardH(bw, slots), H = Math.max(312, Math.ceil(top + bh + 76));
+  return svg(400, H, `${trees([[52, 48, 38], [200, 50, 44], [348, 48, 38]])}
+    <rect x="44" y="40" width="10" height="${H - 50}" rx="4" fill="#b8b1a7"/><rect x="346" y="40" width="10" height="${H - 50}" rx="4" fill="#b8b1a7"/>
+    <rect x="54" y="74" width="292" height="${H - 106}" fill="#dfe8ec" opacity="0.75"/>
     <path d="M24 46 Q200 12 376 46 L376 58 Q200 26 24 58 Z" fill="#c4beb5" stroke="#a9a297" stroke-width="2"/>
-    <rect x="78" y="${top - 6}" width="244" height="${h + 12}" rx="8" fill="${LED}"/>
-    ${boardRows(rows, glyphs, 80, top, 240, rowH)}
-    <rect x="116" y="262" width="168" height="12" rx="4" fill="#b98f63"/><rect x="128" y="274" width="8" height="28" fill="#9c9488"/><rect x="264" y="274" width="8" height="28" fill="#9c9488"/>`);
+    <rect class="board-panel" x="78" y="${top - 2}" width="244" height="${bh + 4}" rx="6" fill="${LED}"/>
+    ${fit(b, 80, top, bw, bh)}
+    <rect x="116" y="${H - 50}" width="168" height="12" rx="4" fill="#b98f63"/><rect x="128" y="${H - 38}" width="8" height="28" fill="#9c9488"/><rect x="264" y="${H - 38}" width="8" height="28" fill="#9c9488"/>`);
 }
 
 /** The next-bus button: a small bus with an arrow pointing the way buses go. */

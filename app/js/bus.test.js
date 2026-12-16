@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AT_STOP, advance, arrivals, boardOrder, busStems, crossing, pages, routes, startRound, stopAt, stops, waitDeck,
+  AT_STOP, NOT_YET, advance, arrivals, boardOrder, busStems, crossing, routes, startRound, stopAt, stops, waitDeck,
 } from './bus.js';
 import { seeded } from './random.js';
 
@@ -68,15 +68,20 @@ for (const stop of stops) {
         assert.deepEqual(firstIndices, new Set(soon ? [0, 1] : [1, 2, 3]));
       }
 
+      // A long round with nothing out, so every route comes.
       let state = startRound({ stop: stop.id, wanted, random });
+      while (state.out) state = startRound({ stop: stop.id, wanted, random });
       const seen = new Set(), returns = new Set(), gaps = new Set(), etas = new Set();
       const between = new Set();
       for (let bus = 0; bus < 3000; bus++) {
         const rows = arrivals(state);
         assert.deepEqual(rows.map((r) => r.route), boardOrder(stop.id));
-        assert.deepEqual(rows.find((r) => r.route === state.route), { route: state.route, minutes: 0 });
+        assert.deepEqual(rows.find((r) => r.route === state.route), { route: state.route, minutes: 0, status: null });
         assert.equal(rows.filter((r) => r.minutes === 0).length, 1);
-        for (const r of rows) etas.add(r.minutes);
+        for (const r of rows) {
+          etas.add(r.minutes);
+          assert.equal(r.status, r.minutes > NOT_YET ? 'notyet' : null);   // far off: 尚未發車, still counting down
+        }
         assert.equal(state.isWanted, state.route === wanted);
         if (state.isWanted) {
           if (seen.has(wanted)) returns.add(between.size);
@@ -105,11 +110,55 @@ for (const stop of stops) {
   }
 }
 
-test('the board lists every route in rough numerical order, the trunk lines last, four to a page', () => {
+test('the board lists every route in rough numerical order, the trunk lines last', () => {
   assert.deepEqual(boardOrder('a'), ['204', '212', '262', '299', '605', 'zhongxiao']);
   assert.deepEqual(boardOrder('b'), ['254', '262', '630', '688', '707', '905', '913', 'dunhua']);
-  assert.deepEqual(pages(boardOrder('a')), [['204', '212', '262', '299'], ['605', 'zhongxiao']]);
-  assert.deepEqual(pages(boardOrder('b')).map((p) => p.length), [4, 4]);
+});
+
+test('some rounds one passing route is out: the board says so and it never comes', () => {
+  for (const stop of stops) {
+    const random = seeded(`out ${stop.id}`), kinds = new Set(), routesOut = new Set();
+    let none = 0;
+    for (let round = 0; round < 200; round++) {
+      const wanted = stop.wanted[round % stop.wanted.length];
+      let state = startRound({ stop: stop.id, wanted, random });
+      if (!state.out) { none++; continue; }
+      const { route, status } = state.out;
+      kinds.add(status);
+      routesOut.add(route);
+      assert.ok(stop.passing.includes(route) && !stop.wanted.includes(route), route);
+      for (let bus = 0; bus < 60; bus++) {
+        assert.notEqual(state.route, route);
+        const rows = arrivals(state);
+        assert.deepEqual(rows.find((r) => r.route === route), { route, minutes: null, status });
+        assert.ok(rows.every((r) => r.route === route || Number.isInteger(r.minutes)), rows);
+        assert.deepEqual(advance(state).out, state.out);                 // the same all round
+        state = advance(state);
+      }
+    }
+    assert.ok(none > 60 && none < 140, none);                          // about half the rounds
+    assert.deepEqual(kinds, new Set(['last', 'none']));
+    assert.deepEqual(routesOut, new Set(stop.passing));
+  }
+});
+
+test('a far-off bus says 尚未發車 until it is NOT_YET minutes away, then counts down in minutes', () => {
+  let changed = 0;
+  for (let round = 0; round < 50 && changed < 3; round++) {
+    let state = startRound({ stop: 'b', wanted: '254', random: seeded(`far ${round}`) });
+    for (let bus = 0; bus < 40; bus++) {
+      const before = arrivals(state), next = advance(state), after = arrivals(next);
+      for (const r of after) {
+        const was = before.find((o) => o.route === r.route);
+        if (was.status === 'notyet' && r.status === null) {
+          assert.ok(was.minutes > NOT_YET && r.minutes <= NOT_YET && r.minutes === was.minutes - next.gap, [was, r]);
+          changed++;
+        }
+      }
+      state = next;
+    }
+  }
+  assert.ok(changed >= 3, changed);
 });
 
 test('a crossing comes in from off the left, is slowest at the stop, and leaves off the right', () => {
@@ -136,10 +185,12 @@ test('the arrivals match advancing one bus at a time', () => {
   const rows = arrivals(startRound({ ...options, random: seeded('long board') }));
   let state = startRound({ ...options, random: seeded('long board') }), minutes = 0;
   const firsts = new Map();
-  while (firsts.size < rows.length) {
+  while (firsts.size < rows.filter((r) => r.minutes !== null).length) {
     if (!firsts.has(state.route)) firsts.set(state.route, minutes);
     state = advance(state);
     minutes += state.gap;
   }
-  assert.deepEqual(rows, boardOrder('b').map((route) => ({ route, minutes: firsts.get(route) })));
+  assert.deepEqual(rows, boardOrder('b').map((route) => route === state.out?.route
+    ? { route, minutes: null, status: state.out.status }
+    : { route, minutes: firsts.get(route), status: firsts.get(route) > NOT_YET ? 'notyet' : null }));
 });

@@ -135,9 +135,10 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
               themselves, buses start coming once the question has been said, each crossing in about 2 s, and
               your child waves in time; a missed bus comes again a bus or two later. Tapping the bus there
               says its number; the hand waves to the driver (in Taipei you wave to stop a bus). The right bus stops and
-              opens its door; waving at another just says its number. The board pages through every route at
-              the stop. › stays faded until the bus is caught, then starts a new round at the other stop. The
-              board, and buses coming by themselves, go still 45 s after the last tap.</p>
+              opens its door; waving at another just says its number. The board lists every route at the stop
+              and when its next bus comes (sometimes a route isn't running). › stays faded until the bus is
+              caught, then starts a new round at the other stop. Buses coming by themselves go still 45 s
+              after the last tap.</p>
           </section>
           <section class="pcard" data-role="voices" hidden>
             <h2>Voices</h2>

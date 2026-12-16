@@ -3,7 +3,7 @@ import { audioReady, playSequence, silence } from '../audio.js';
 import { palm } from '../pen.js';
 import { getSettings, langsFor } from '../settings.js';
 import { playClips } from '../play.js';
-import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, pages, startRound, stopAt, stops, waitDeck } from '../bus.js';
+import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, startRound, stopAt, stops, waitDeck } from '../bus.js';
 import { busSVG, nextBusIcon, routeSign, stopSVG } from '../bus-art.js';
 import { playScreen, roundButton } from './play.js';
 
@@ -13,20 +13,20 @@ import { playScreen, roundButton } from './play.js';
 //   drives up, and the button stays faded until that bus has stopped, so quick taps can't flick through buses.
 // - Come by themselves (the owner's choice over the calm rules): once the question has been said, buses come one at
 //   a time, each crossing the road in about 2 s and slowing as it passes the stop.
-// The arrival board pages through every route at the stop, in rough numerical order, with the minutes to each one's
-// next bus; the minutes step on as buses come, not with a clock. A tap on the bus there says its number. The hand
+// The arrival board lists every route at the stop, in rough numerical order, with the minutes to each one's next bus
+// (or 尚未發車, or a route out for the round); the minutes step on as buses come, not with a clock, so the board
+// changes only when a bus comes. A tap on the bus there says its number. The hand
 // waves to the driver, as you do in Taipei: the wanted bus stops (at the stop if it hasn't passed it, else where it
 // is) and opens its door; any other bus just says its number. A missed bus comes again one or two buses later. ›
 // starts a new round at the other stop, once the bus has been caught (asked for: quick taps kept changing the round).
-// The board, and buses that come by themselves, go still 45 s after the last tap, in the background, and at the
-// catch; a tap starts them again.
+// Buses that come by themselves go still 45 s after the last tap, in the background, and at the catch; a tap starts
+// them again.
 
 const MOTION = 300;           // the hand, a stop at the stop, the door, the card
 const LEAVE_MS = 1000;        // Bus button: the bus there pulls away…
 const ARRIVE_AFTER = 400;     // …and the next comes in this much later…
 const ARRIVE_MS = 1300;       // …taking this long to drive up and stop
-const PAGE_MS = 5000;         // the board turns a page
-const IDLE_MS = 45000;        // no tap for this long, and the board (and buses on their own) go still
+const IDLE_MS = 45000;        // no tap for this long, and buses on their own go still
 const FIRST_MS = 400;         // the pause before the first bus, once buses on their own start
 const MINUTE_MS = 500;        // the pause between buses on their own, per minute of the board's gap (2–4: 1–2 s)
 let stopIndex = 0;            // the next round's stop, kept across visits (rounds alternate)
@@ -36,7 +36,7 @@ const easeIn = (u) => u * u;
 const easeOut = (u) => 1 - (1 - u) ** 2;
 const clamp01 = (u) => Math.min(1, Math.max(0, u));
 
-export function renderBus(root, { go, sayNow, glyphs }) {
+export function renderBus(root, { go, sayNow }) {
   const langs = langsFor('number');
   const own = getSettings().buses === 'own';
   const el = playScreen(root, go, 'bus', `
@@ -57,7 +57,7 @@ export function renderBus(root, { go, sayNow, glyphs }) {
   const nextBus = el.querySelector('.bus-next');
   const nextRound = el.querySelector('[data-act="next"]');
 
-  let state, first = true, page = 0, pageCount = 1, pageTimer = 0, lastTap = -Infinity;
+  let state, first = true, lastTap = -Infinity;
   // The road: 'still' (empty, nothing coming), 'pause' (empty until `due`), 'drive' (crossing by itself), 'arrive'
   // (driving up to wait), 'wait' (standing short of the stop) or 'caught' (the wanted bus, stopping or stopped).
   let phase = 'still', due = 0, bus = null, frame = 0;
@@ -88,37 +88,33 @@ export function renderBus(root, { go, sayNow, glyphs }) {
   }
 
   function drawBoard() {
-    const all = pages(arrivals(state));
-    pageCount = all.length;
-    page %= pageCount;
-    stopEl.innerHTML = stopSVG(state.kind, all[page], glyphs);
-    // for the tests: the page as drawn, which page, and every route's minutes
-    stopEl.dataset.board = all[page].map((r) => `${r.route}:${r.minutes}`).join(' ');
-    stopEl.dataset.page = `${page + 1}/${pageCount}`;
-    stopEl.dataset.eta = all.flat().map((r) => `${r.route}:${r.minutes}`).join(' ');
+    const rows = arrivals(state);
+    stopEl.innerHTML = stopSVG(state.kind, rows);
+    // for the tests: every route's minutes (null for a route out) and status
+    stopEl.dataset.board = rows.map((r) => `${r.route}:${r.minutes}:${r.status ?? ''}`).join(' ');
   }
 
-  // The board turns a page every 5 s within 45 s of a tap, while buses on their own are coming (if they are the
-  // mode). Never at the catch or in the background.
-  const paging = () => !document.hidden && phase !== 'caught' && now() - lastTap < IDLE_MS &&
-    (!own || phase === 'pause' || phase === 'drive');
-  function turnPage() {
-    pageTimer = 0;
-    if (!paging()) return;
-    page = (page + 1) % pageCount;
-    drawBoard();
-    pageTimer = setTimeout(turnPage, PAGE_MS);
+  // A tap of the child's (only a tap: a question ending isn't one) keeps buses on their own coming.
+  function touched() { lastTap = now(); }
+
+  // Each route's drawing is parsed once and copied after: a trunk line's sign is over a thousand LED dots, and with
+  // buses coming by themselves a bus is made as its crossing starts, inside a frame.
+  const drawings = new Map();
+  function busDrawing(route) {
+    if (!drawings.has(route)) {
+      const t = document.createElement('template');
+      t.innerHTML = busSVG(route);
+      drawings.set(route, t);
+    }
+    return drawings.get(route).content.cloneNode(true);
   }
-  function armPaging() { if (!pageTimer && paging()) pageTimer = setTimeout(turnPage, PAGE_MS); }
-  // A tap of the child's (only a tap: a question ending isn't one) keeps the board and the buses going.
-  function touched() { lastTap = now(); armPaging(); }
 
   function makeBus(route) {
     const b = document.createElement('button');
     b.className = 'bus-vehicle';
     b.dataset.route = route;
     b.setAttribute('aria-label', 'The bus');
-    b.innerHTML = busSVG(route, glyphs);
+    b.append(busDrawing(route));
     b.onclick = () => {
       settle();
       touched();
@@ -176,7 +172,6 @@ export function renderBus(root, { go, sayNow, glyphs }) {
     pending = false;
     due = now() + FIRST_MS;
     setPhase('pause');
-    armPaging();
     loop();
   }
 
@@ -280,8 +275,6 @@ export function renderBus(root, { go, sayNow, glyphs }) {
     place(bus, s.x);
     setPhase('caught');
     card.classList.add('found');
-    clearTimeout(pageTimer);
-    pageTimer = 0;
     loop();
   }
 
@@ -323,11 +316,10 @@ export function renderBus(root, { go, sayNow, glyphs }) {
     state = { ...startRound({ stop: stop.id, wanted, soon: first }), kind: stop.kind };
     first = false;
     asked = false;
-    page = 0;
     body.dataset.stop = stop.kind;
     card.classList.remove('found');
     card.dataset.route = wanted;
-    card.innerHTML = routeSign(wanted, glyphs);
+    card.innerHTML = routeSign(wanted);
     if (own) setPhase('still');
     else {
       bus = makeBus(state.route);
@@ -374,8 +366,6 @@ export function renderBus(root, { go, sayNow, glyphs }) {
     if (ride && !own) { ride = null; arrived(); }
     cancelAnimationFrame(frame);
     frame = 0;
-    clearTimeout(pageTimer);
-    pageTimer = 0;
     lastTap = -Infinity;
     askOnClick = false;
   }

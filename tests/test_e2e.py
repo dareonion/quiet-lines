@@ -3121,18 +3121,20 @@ def test_the_pond_says_one_more_and_one_fewer_down_to_zero(server, page):
 
 
 def _bus(page):
-    """The round as drawn: the card's route, the road (its phase and buses, x from the lane's left), the board (the page
-    shown, which page, every route's minutes), the stop, and whether the bus button and › are faded."""
+    """The round as drawn: the card's route, the road (its phase and buses, x from the lane's left), the board (every
+    route's minutes, None for one out, and status; `eta` the running routes' minutes), the stop, and whether the bus
+    button and › are faded."""
     return page.evaluate("""() => {
         const lane = document.querySelector('.bus-lane'), l = lane.getBoundingClientRect();
         const buses = [...lane.querySelectorAll('.bus-vehicle')].map((b) => { const r = b.getBoundingClientRect();
             return { route: b.dataset.route, leaving: b.classList.contains('leaving'), x: r.left - l.left, w: r.width,
                      at: b.classList.contains('at-stop'), open: b.classList.contains('open') }; });
         const stop = document.querySelector('.bus-stop');
+        const board = stop.dataset.board.split(' ').map((r) => r.split(':'))
+            .map(([k, m, s]) => [k, m === 'null' ? null : Number(m), s || null]);
         return { phase: lane.dataset.phase, lane: l.width, wanted: document.querySelector('.bus-card').dataset.route,
                  buses, bus: buses.find((b) => !b.leaving) ?? null,
-                 board: stop.dataset.board.split(' ').map((r) => r.split(':')), page: stop.dataset.page,
-                 eta: Object.fromEntries(stop.dataset.eta.split(' ').map((r) => r.split(':')).map(([k, v]) => [k, +v])),
+                 board, eta: Object.fromEntries(board.filter(([, m]) => m !== null).map(([k, m]) => [k, m])),
                  stop: document.querySelector('.bus-body').dataset.stop,
                  found: document.querySelector('.bus-card').classList.contains('found'),
                  next_bus: document.querySelector('.bus-next')?.disabled ?? null,
@@ -3155,8 +3157,64 @@ def _plays(page):
     return page.evaluate("window.__plays.length")
 
 
-_STOP_PAGES = {"curb": [["204", "212", "262", "299"], ["605", "zhongxiao"]],
-               "island": [["254", "262", "630", "688"], ["707", "905", "913", "dunhua"]]}
+_LED_BOARD = """async () => {
+  const { ledText } = await import(new URL('js/led.js', document.baseURI));
+  const s = document.querySelector('.bus-stop svg'), boards = s.querySelectorAll(':scope > svg');
+  const leds = [...boards[0].querySelectorAll('[data-led]')].map((l) => {
+    const r = l.getBoundingClientRect(), d = [...l.querySelectorAll('path')].map((p) => p.getAttribute('d')).join('');
+    return { text: l.dataset.led, dots: (d.match(/a/g) || []).length / 2, want: ledText(l.dataset.led).dots.length,
+             left: r.left, right: r.right, top: r.top };
+  });
+  const m = boards[0].getScreenCTM();                              // the board's dot size and origin on screen
+  const rows = [...boards[0].querySelectorAll(':scope > g')].map((g) => g.transform.baseVal.consolidate().matrix.f);
+  return { view: s.getAttribute('viewBox'), boards: boards.length, leds, rows,
+           box: [m.a, m.d, m.e, m.f].map((n) => Math.round(n * 100) / 100) };
+}"""
+_LED_SIGNS = """async () => {
+  const { ledText } = await import(new URL('js/led.js', document.baseURI));
+  return [...document.querySelectorAll('.bus-card [data-led], .bus-vehicle [data-led]')].map((l) => {
+    const d = [...l.querySelectorAll('path')], n = d.map((p) => p.getAttribute('d')).join('');
+    return { where: l.closest('.bus-vehicle')?.dataset.route ?? 'card', text: l.dataset.led,
+             dots: (n.match(/a/g) || []).length / 2, want: ledText(l.dataset.led, { big: true }).dots.length,
+             colours: d.map((p) => p.getAttribute('fill')) };
+  });
+}"""
+_ROUTE_SIGN = {"zhongxiao": "✕忠孝幹線", "dunhua": "✕敦化幹線"}
+_ROUTE_LABEL = {"zhongxiao": "忠孝幹線", "dunhua": "敦化幹線"}
+
+
+def _board_drawn(page):
+    """The arrival board as drawn: its sign's viewBox, and each row's route and status as LED text. Every sign's dots
+    are its bitmap's (none blank or missing), routes share one left edge and statuses one right edge (fixed columns)."""
+    d = page.evaluate(_LED_BOARD)
+    names, status = d["leds"][0::2], d["leds"][1::2]
+    assert d["boards"] == 1 and all(x["dots"] == x["want"] > 0 for x in d["leds"]), d
+    assert max(x["left"] for x in names) - min(x["left"] for x in names) < 0.5, d
+    assert max(x["right"] for x in status) - min(x["right"] for x in status) < 0.5, d
+    assert d["rows"] == [20 * (i // 2) for i in range(len(d["leds"]))], d          # a row every 20 dots, from the top
+    return (d["view"], tuple(d["box"])), [x["text"] for x in names], [x["text"] for x in status]
+
+
+def _signs_drawn(page, card, buses):
+    """The card's and each bus's LED sign as drawn: the route as its bus shows it (a trunk line with its emblem), every
+    dot of its doubled bitmap, a number in one colour and a trunk line in its name's and the emblem's."""
+    signs = page.evaluate(_LED_SIGNS)
+    assert [(s["where"], s["text"]) for s in signs] == [(w, _ROUTE_SIGN.get(r, r)) for w, r in
+                                                       [("card", card)] + [(b, b) for b in buses]], signs
+    for s in signs:
+        assert s["dots"] == s["want"] > 0, s
+        assert len(set(s["colours"])) == (3 if s["text"].startswith("✕") else 1), s
+
+
+def _board_text(board):
+    """What the board should say for _bus()'s rows: the bus at the stop, minutes, or a status."""
+    status = {"notyet": "尚未發車", "last": "末班車已過", "none": "今日未營運"}
+    return ([_ROUTE_LABEL.get(k, k) for k, _, _ in board],
+            [status[s] if s else f"{m}分" if m else "即將進站" for _, m, s in board])
+
+
+_STOP_ROUTES = {"curb": ["204", "212", "262", "299", "605", "zhongxiao"],
+                "island": ["254", "262", "630", "688", "707", "905", "913", "dunhua"]}
 
 
 def _paused_on_the_picker(page, server, settings):
@@ -3167,9 +3225,11 @@ def _paused_on_the_picker(page, server, settings):
     _ready(page)
     page.wait_for_selector(".bus-card")
     page.clock.pause_at("2026-01-01T00:10:00Z")
-    page.clock.run_for(6000)                                      # no tap: the board doesn't page
+    board = _bus(page)["board"]
+    page.clock.run_for(6000)                                      # no tap: nothing changes
     r = _bus(page)
-    assert page.evaluate("window.__plays") == [] and r["page"] == "1/2" and r["next_round"], r
+    assert page.evaluate("window.__plays") == [] and r["board"] == board and r["next_round"], r
+    assert [k for k, _, _ in board] == _STOP_ROUTES[r["stop"]]    # every route at the stop, at once
     page.clock.resume()
     page.goto(server["base"] + "/#/")
     _ready(page)
@@ -3182,7 +3242,7 @@ def _paused_on_the_picker(page, server, settings):
 @static_host
 def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_again(server, page):
     """Bus button, the default (asked for on 2026-12-16): the bus there pulls away as the next drives up, and the
-    button stays faded until that bus has stopped. › waits for the catch. The board pages after a tap."""
+    button stays faded until that bus has stopped. › waits for the catch. The board lists every route at once."""
     page.add_init_script("window.__plays = []")
     r = _paused_on_the_picker(page, server, "{lang: 'en'}")
     assert r["phase"] == "wait" and r["bus"] and r["next_bus"] is False         # a bus standing by the stop
@@ -3191,24 +3251,21 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     r = _bus(page)
     assert _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"]
     assert r["phase"] == "wait" and r["next_round"] and r["next_bus"] is False
-    assert [k for k, _ in r["board"]] == _STOP_PAGES[r["stop"]][0] and r["page"] == "1/2"
+    assert [k for k, _, _ in r["board"]] == _STOP_ROUTES[r["stop"]]
     assert r["eta"][r["bus"]["route"]] == 0 and sorted(r["eta"].values()).count(0) == 1
     first_two = sorted(r["eta"], key=r["eta"].get)[:2]
     assert r["wanted"] in first_two                               # a visit's first round: first or second
-    drawn = "(() => { const s = document.querySelector('.bus-stop svg'); return [s.getAttribute('viewBox'), s.querySelectorAll(':scope > svg').length]; })()"
-    one = page.evaluate(drawn)
-    assert one[1] == 2 * 4                                        # each row: the route, and its minutes or 即將進站
-    page.clock.run_for(5000)                                      # a tap, so the board pages: every route in turn
-    assert [k for k, _ in _bus(page)["board"]] == _STOP_PAGES[r["stop"]][1] and _bus(page)["page"] == "2/2"
-    two = page.evaluate(drawn)
-    assert two == [one[0], 2 * len(_STOP_PAGES[r["stop"]][1])]   # the same sign, only the rows it has
-    page.clock.run_for(5000)
-    assert _bus(page)["page"] == "1/2"
+    one = _board_drawn(page)                                      # each row: the route, and its minutes or status
+    assert one[1:] == _board_text(r["board"]), (one, r["board"])
+    page.clock.run_for(10000)                                     # no paging: it changes only when a bus comes
+    assert _board_drawn(page) == one and _bus(page)["board"] == r["board"]
     wait_x = r["lane"] - r["bus"]["w"] - 12 - page.evaluate("Math.min(96, innerWidth * 0.1)")
     assert r["bus"]["x"] == pytest.approx(wait_x, abs=1)
-    seen_wanted = 0
+    seen_wanted, signs = 0, set()
     for _ in range(12):                                           # wave at every other bus, and let the wanted one go
         r = _bus(page)
+        _signs_drawn(page, r["wanted"], [r["bus"]["route"]])      # the card and the bus, as the bus shows its route
+        signs.add(r["bus"]["route"])
         n = _plays(page)
         _tap(page, ".bus-vehicle")                                # a tap on the bus says its number
         assert _plays(page) == n + 1 and _plays_en(page)[-1] == [f"bus.num.{r['bus']['route']}.en"]
@@ -3245,6 +3302,7 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
         assert b["phase"] == "wait" and b["next_bus"] is False and len(b["buses"]) == 1
         assert b["bus"]["x"] == pytest.approx(wait_x, abs=1)
     assert seen_wanted >= 3                                       # a missed bus comes back, one or two buses later
+    assert any(k.isdigit() for k in signs) and len(signs) >= 4, signs
     for _ in range(4):
         if _bus(page)["bus"]["route"] == _bus(page)["wanted"]:
             break
@@ -3295,7 +3353,7 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     r = _bus(page)
     assert r["found"] and r["bus"]["at"] and r["bus"]["open"] and r["next_bus"] and not r["next_round"]
     page.clock.run_for(6000)
-    assert _bus(page)["page"] == r["page"]                        # still at the catch
+    assert _bus(page)["board"] == r["board"]                      # still at the catch
     for target in (".bus-vehicle", ".bus-wave"):                  # both replay the line, the bus not moving again
         n = _plays(page)
         _tap(page, target)
@@ -3308,16 +3366,16 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     n = _plays(page)
     _tap(page, '[data-act="next"]')                               # faded: quick taps don't change the round
     assert _plays(page) == n and _bus(page)["wanted"] == r["wanted"]
-    # Both stops' boards as drawn: the same sign on each page, only the rows the page has, trunk lines on the last.
-    zh = "[...document.querySelectorAll('.bus-stop text')].map((e) => e.textContent).filter((s) => s.length > 1 && s !== '即將進站')"
+    # Both stops' boards as drawn: every route at once, the trunk line last, and nothing changes while no bus comes.
+    kinds = set()
     for _ in range(2):
-        first = page.evaluate(drawn), page.evaluate(zh), _bus(page)
-        page.clock.run_for(5000)
-        second = page.evaluate(drawn), page.evaluate(zh), _bus(page)
-        kind = first[2]["stop"]
-        assert first[0] == [first[0][0], 8] and second[0] == [first[0][0], 2 * len(_STOP_PAGES[kind][1])], (first, second)
-        assert first[1] == [] and second[1] == [{"curb": "忠孝幹線", "island": "敦化幹線"}[kind]], (first, second)
-        page.clock.run_for(5000)
+        first = _board_drawn(page), _bus(page)
+        kind = first[1]["stop"]
+        kinds.add(kind)
+        assert first[0][1:] == _board_text(first[1]["board"]), first
+        assert len(first[0][1]) == len(_STOP_ROUTES[kind]) and first[0][1][-1] == _ROUTE_LABEL[_STOP_ROUTES[kind][-1]]
+        page.clock.run_for(10000)
+        assert _board_drawn(page) == first[0], first
         _tap(page, ".bus-wave")                                   # catch here (a tap, too), and on to the other stop
         page.clock.run_for(400)
         if _bus(page)["phase"] != "caught":
@@ -3329,9 +3387,10 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
             _tap(page, ".bus-wave")
             page.clock.run_for(400)
         _tap(page, '[data-act="next"]')
-    assert {first[2]["stop"], second[2]["stop"]} <= {"curb", "island"}
+    assert kinds == {"curb", "island"}
     # Split View: every target 88 pt or more, and on screen (a third of the screen stacks into one column).
-    for vp in ({"width": 459, "height": 752}, {"width": 320, "height": 768}):
+    for vp in ({"width": 459, "height": 752}, {"width": 401, "height": 752}, {"width": 400, "height": 752},
+               {"width": 320, "height": 768}):
         page.set_viewport_size(vp)
         page.clock.run_for(100)
         assert page.evaluate("document.querySelector('.bus-body').getAnimations({subtree: true}).length") == 0
@@ -3341,6 +3400,13 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
         for c, left, top, right, bottom in boxes:
             assert right - left >= 87.5 and bottom - top >= 87.5 and left >= 0 and top >= 0, (vp, c, left, top, right, bottom)
             assert right <= vp["width"] + 0.5 and bottom <= vp["height"] + 0.5, (vp, c, left, top, right, bottom)
+        # The whole board on screen: every row inside its dark panel, nothing scrolled away.
+        fit = page.evaluate("""() => { const panel = document.querySelector('.bus-stop .board-panel').getBoundingClientRect();
+            const rows = [...document.querySelectorAll('.bus-stop [data-led]')].map((l) => l.getBoundingClientRect());
+            return { rows: rows.length, inside: rows.every((r) => r.left >= panel.left && r.right <= panel.right
+                       && r.top >= panel.top && r.bottom <= panel.bottom && r.bottom <= innerHeight),
+                     scrolls: document.scrollingElement.scrollHeight > innerHeight }; }""")
+        assert fit == {"rows": 2 * len(_STOP_ROUTES[_bus(page)["stop"]]), "inside": True, "scrolls": False}, (vp, fit)
     page.set_viewport_size({"width": 1024, "height": 768})
     page.clock.resume()
     page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'both'}))")
@@ -3408,8 +3474,8 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     assert _plays(page) == n + 1 and _plays_en(page)[-1] == [f"bus.num.{route}.en"]
     _drive_to(page, 0.95)
     assert _bus(page)["bus"]["x"] > xs[4]
-    page.clock.run_for(5000)
-    assert _bus(page)["page"] == "2/2"                            # the board pages while buses come
+    s = _bus(page)
+    assert [k for k, _, _ in s["board"]] == _STOP_ROUTES[s["stop"]]   # the whole board, whatever comes
 
     def until(cond, step=50):
         for _ in range(600):
@@ -3460,7 +3526,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
             assert c["lane"] - c["bus"]["x"] - c["bus"]["w"] == pytest.approx(12, abs=0.5)
             break
     page.clock.run_for(8000)                                      # the road and the board stay as they are
-    assert _bus(page)["buses"] == c["buses"] and _bus(page)["page"] == c["page"] and _bus(page)["phase"] == "caught"
+    assert _bus(page)["buses"] == c["buses"] and _bus(page)["board"] == c["board"] and _bus(page)["phase"] == "caught"
     # › starts the other stop. There, the wanted bus waved at on its way out stops as the finger comes down, where it
     # is, more than a third in sight, and stays so through a slow lift and a turn of the iPad.
     page.evaluate("window.__looping = true")
