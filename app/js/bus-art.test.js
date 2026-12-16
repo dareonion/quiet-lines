@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BLINK_MS, LED, arriveSign, busSVG, routeSign, statusText, stopSVG } from './bus-art.js';
+import { BLINK_MS, LED, ROW_COLOURS, arriveSign, busSVG, routeSign, statusText, stopSVG } from './bus-art.js';
 import { routes } from './bus.js';
 import { BUS_ICON, EMBLEM, ledText } from './led.js';
 
@@ -46,6 +46,11 @@ test('the board draws each row as LED text, the minutes or status right-aligned'
       .map((m) => [+m[1], +m[2], !!m[3]]);
     assert.deepEqual(shifts.map(([, y]) => y), [0, 0, 20, 20, 40, 40, 60, 60, 80, 80, 100, 100]);
     assert.deepEqual(shifts.map(([, , a]) => a).flatMap((a, i) => (a ? [i] : [])), [1]);   // only the bus coming now
+    // each row in its colour, green, blue, amber in turn, the minutes too; a status red
+    const [green, blue, amber, red] = ['#8fbf72', '#7ba5dc', '#e2a54f', '#e2694f'];
+    assert.deepEqual(ROW_COLOURS, [green, blue, amber]);
+    assert.deepEqual(signs.map((s) => [...new Set(s.dots.values())]), [
+      [green], [red], [blue], [blue], [amber], [red], [green], [red], [blue], [red], [amber], [amber]]);
     shifts.filter((_, i) => i % 2).forEach(([x], i) => assert.equal(x + ledText(signs[2 * i + 1].text).w, 152));
     assert.ok(shifts.filter((_, i) => i % 2 === 0).every(([x]) => x === 0));
   }

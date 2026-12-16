@@ -3,17 +3,21 @@
 // Flat shapes in the app's muted palette. Every sign is a dot-matrix LED, as in photos of Taipei's buses and stops
 // (the owner asked for signs "more monospace" and like the real ones; the dots are app/js/led.js's hand-drawn font,
 // never a font file). On a bus and the card: a numbered route's big red number, or a trunk line's emblem and blue
-// name. On a board: amber routes and red minutes or statuses, in fixed columns; a bus coming now is led in by a bus
-// icon scrolling through the status column, then blinks a little (arriveSign).
+// name. On a board: each row's route and minutes in its own colour (green, blue, amber in turn) and statuses in red,
+// in fixed columns; a bus coming now is led in by a bus icon scrolling through the status column, then blinks a
+// little (arriveSign).
 
 import { routes } from './bus.js';
 import { BUS_ICON, EMBLEM, ledText } from './led.js';
 
 export const LED = '#3a3631';        // a sign's dark panel
-export const AMBER = '#e2a54f';      // a board's routes
-const RED = '#e2694f';               // a bus's number and a board's minutes: LED red, softened (calm rule 1)
-const BLUE = '#7ba5dc';              // a trunk line's name
-const EMBLEM_COLOURS = { g: '#8fbf72', o: '#e39a58', b: BLUE, w: '#e4dcef' };   // and the bus icon's b and w
+const RED = '#e2694f';               // a bus's number and a board's statuses: LED red, softened (calm rule 1)
+const BLUE = '#7ba5dc';              // a trunk line's name, and a board's second row
+const GREEN = '#8fbf72', AMBER = '#e2a54f';
+const EMBLEM_COLOURS = { g: GREEN, o: '#e39a58', b: BLUE, w: '#e4dcef' };   // and the bus icon's b and w
+/** A board's rows take turns in these, the route and its minutes alike, as on the owner's video of a Taipei shelter
+ *  board (asked for on 2026-12-16, "do the row colors"); a status (即將進站, 尚未發車, …) is red on any row. */
+export const ROW_COLOURS = [GREEN, BLUE, AMBER];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -85,9 +89,9 @@ export function busSVG(route) {
   </svg>`;
 }
 
-// The board, as Taipei's LED boards are laid out: amber routes left-aligned in a column four characters wide, red
-// minutes or a status right-aligned in one five wide, every row at one dot size. In dots. Unlike a real board, which
-// pages through a few rows, it lists every route at once (the owner's choice).
+// The board, as Taipei's LED boards are laid out: routes left-aligned in a column four characters wide, minutes or a
+// status right-aligned in one five wide, every row at one dot size and in its colour (ROW_COLOURS). In dots. Unlike a
+// real board, which pages through a few rows, it lists every route at once (the owner's choice).
 const FIELD = 64, STATUS_W = 80, BOARD_W = FIELD + 8 + STATUS_W, LINE = 20, EDGE = 3;
 const STATUS = { notyet: '尚未發車', last: '末班車已過', none: '今日未營運' };
 /** What a board row says for a route: 即將進站 for the bus at the stop, its minutes, or its status. */
@@ -95,8 +99,9 @@ export const statusText = ({ minutes, status }) => STATUS[status] ?? (minutes ==
 function board(rows, slots) {
   const marks = rows.map((row, i) => {
     const r = routes[row.route];
-    const name = ledMarks(r.digits ?? r.hanzi, AMBER);
-    const status = ledMarks(statusText(row), RED);
+    const colour = ROW_COLOURS[i % ROW_COLOURS.length];
+    const name = ledMarks(r.digits ?? r.hanzi, colour);
+    const status = ledMarks(statusText(row), row.minutes > 0 && !row.status ? colour : RED);
     const soon = row.minutes === 0 && !row.status;
     // The bus coming now: its 即將進站 (data-arrive), and the same led in by the bus icon, hidden until the screen
     // scrolls it through the status column, which clips it.
