@@ -164,5 +164,8 @@
   "bus.num.306.en": {"skip": true},
   "bus.num.307.en": {"skip": true},
   "bus.num.652.en": {"skip": true},
-  "bus.num.675.en": {"skip": true}
+  "bus.num.675.en": {"skip": true},
+  "bus.ask.262-shuttle.en": {"skip": true},
+  "bus.here.262-shuttle.en": {"skip": true},
+  "bus.num.262-shuttle.en": {"skip": true}
 }

@@ -8,8 +8,9 @@ import { seeded } from './random.js';
 
 test('the first two stops share 262, the third waits for 668, and every route has a sign and its clips', () => {
   assert.deepEqual(stops, [
-    { id: 'a', kind: 'curb', wanted: ['262', '299', '204', 'zhongxiao'], passing: ['212', '605'] },
-    { id: 'b', kind: 'island', wanted: ['262', '254', '630'], passing: ['688', '707', '905', '913', 'dunhua'] },
+    { id: 'a', kind: 'curb', wanted: ['262', '299', '204', 'zhongxiao', '262-shuttle'], passing: ['212', '605'] },
+    { id: 'b', kind: 'island', wanted: ['262', '254', '630', '262-shuttle'],
+      passing: ['688', '707', '905', '913', 'dunhua'] },
     { id: 'c', kind: 'island', wanted: ['668'], passing: ['279', '282', '288', '306', '307', '652', '675'] },
   ]);
   // A every other round, B and C in turn between: every stop gets its turn.
@@ -20,8 +21,9 @@ test('the first two stops share 262, the third waits for 668, and every route ha
   assert.deepEqual(routes, {
     ...Object.fromEntries(digits.map((id) => [id, { digits: id }])),
     zhongxiao: { hanzi: '忠孝幹線' }, dunhua: { hanzi: '敦化幹線' },
+    '262-shuttle': { digits: '262區' },                            // the 262's short-turn run, 區 after its number
   });
-  const wanted = ['262', '299', '204', 'zhongxiao', '254', '630', '668'];
+  const wanted = ['262', '299', '204', 'zhongxiao', '254', '630', '262-shuttle', '668'];
   assert.deepEqual(busStems().sort(), [
     ...Object.keys(routes).map((id) => `bus.num.${id}`),
     ...wanted.flatMap((id) => [`bus.ask.${id}`, `bus.here.${id}`]),
@@ -118,8 +120,8 @@ for (const stop of stops) {
 }
 
 test('the board lists every route in rough numerical order, the trunk lines last', () => {
-  assert.deepEqual(boardOrder('a'), ['204', '212', '262', '299', '605', 'zhongxiao']);
-  assert.deepEqual(boardOrder('b'), ['254', '262', '630', '688', '707', '905', '913', 'dunhua']);
+  assert.deepEqual(boardOrder('a'), ['204', '212', '262', '262-shuttle', '299', '605', 'zhongxiao']);
+  assert.deepEqual(boardOrder('b'), ['254', '262', '262-shuttle', '630', '688', '707', '905', '913', 'dunhua']);
   assert.deepEqual(boardOrder('c'), ['279', '282', '288', '306', '307', '652', '668', '675']);
 });
 

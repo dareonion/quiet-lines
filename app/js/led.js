@@ -1,8 +1,9 @@
 // Bus stop's LED signs (asked for on 2026-12-16: "more monospace", "try to even match what they look like in real
 // life"): a dot-matrix font drawn by hand for this app, from photos of Taipei's buses and LED stop boards. A line is
 // 16 dots tall, as on those signs: half-width digits in 8-dot cells (bold, 7 × 14, two-dot strokes) and full-width
-// characters in 16-dot cells (15 × 15). Only the characters Bus stop shows are drawn: the trunk lines' names and
-// the board's 分, 即將進站 and its other statuses (尚未發車, 末班車已過, 今日未營運), and the bus icon that leads 即將進站 in.
+// characters in 16-dot cells (15 × 15). Only the characters Bus stop shows are drawn: the trunk lines' names, 區 for a
+// short-turn run (262區), the board's 分, 即將進站 and its other statuses (尚未發車, 末班車已過, 今日未營運), and the bus
+// icon that leads 即將進站 in.
 // Big signs (a bus, the card) are the same bitmaps doubled with Scale2x, which smooths the diagonals as a finer real
 // sign would. Pure; tested by node --test.
 
@@ -275,6 +276,24 @@ const HANZI = {
     '...#.....#....#',
     '...#.....#....#',
     '...#......#####',
+  ],
+  // 區: 匚 round 品, as a short-turn run (區間車) shows after its number on Taipei's boards and buses.
+  '區': [
+    '###############',
+    '#..............',
+    '#...#######....',
+    '#...#.....#....',
+    '#...#.....#....',
+    '#...#.....#....',
+    '#...#######....',
+    '#..............',
+    '#.#####.#####..',
+    '#.#...#.#...#..',
+    '#.#...#.#...#..',
+    '#.#...#.#...#..',
+    '#.#####.#####..',
+    '#..............',
+    '###############',
   ],
   '分': [
     '.....#...#.....',

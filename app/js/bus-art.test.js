@@ -33,6 +33,17 @@ test('the card and every bus show the route as its bus does, dot for dot', () =>
   }
 });
 
+test('liveries: 262 and its short-turn run in the electric 262 green, trunk lines blue, the rest as they were', () => {
+  const skirt = (id) => busSVG(id).match(/<path d="M8 120 [^"]*" fill="(#[0-9a-f]{6})"/)[1];
+  // Pinned on 2026-12-17 (262區 joined without shifting any other route's colour).
+  assert.deepEqual(Object.fromEntries(Object.keys(routes).map((id) => [id, skirt(id)])), {
+    204: '#c98b6b', 212: '#6f8fad', 254: '#d4b36a', 262: '#7f9f7b', 279: '#8f9f88', 282: '#c98b6b', 288: '#6f8fad',
+    299: '#d4b36a', 306: '#a8705a', 307: '#8f9f88', 605: '#c98b6b', 630: '#6f8fad', 652: '#d4b36a', 668: '#a8705a',
+    675: '#8f9f88', 688: '#c98b6b', 707: '#6f8fad', 905: '#d4b36a', 913: '#a8705a', zhongxiao: '#5f82a3',
+    '262-shuttle': '#7f9f7b', dunhua: '#5f82a3',
+  });
+});
+
 test('the board draws each row as LED text, the minutes or status right-aligned', () => {
   const rows = [{ route: '262', minutes: 0, status: null }, { route: 'zhongxiao', minutes: 7, status: null },
     { route: '905', minutes: 42, status: 'notyet' }, { route: '688', minutes: null, status: 'last' },

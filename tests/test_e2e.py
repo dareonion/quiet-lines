@@ -3196,8 +3196,8 @@ def _sign(page):
     return s
 
 
-_ROUTE_SIGN = {"zhongxiao": "✕忠孝幹線", "dunhua": "✕敦化幹線"}
-_ROUTE_LABEL = {"zhongxiao": "忠孝幹線", "dunhua": "敦化幹線"}
+_ROUTE_SIGN = {"zhongxiao": "✕忠孝幹線", "dunhua": "✕敦化幹線", "262-shuttle": "262區"}
+_ROUTE_LABEL = {"zhongxiao": "忠孝幹線", "dunhua": "敦化幹線", "262-shuttle": "262區"}
 
 
 def _board_drawn(page):
@@ -3230,8 +3230,8 @@ def _board_text(board):
             [status[s] if s else f"{m}分" if m else "即將進站" for _, m, s in board])
 
 
-_STOP_ROUTES = {"a": ["204", "212", "262", "299", "605", "zhongxiao"],
-                "b": ["254", "262", "630", "688", "707", "905", "913", "dunhua"],
+_STOP_ROUTES = {"a": ["204", "212", "262", "262-shuttle", "299", "605", "zhongxiao"],
+                "b": ["254", "262", "262-shuttle", "630", "688", "707", "905", "913", "dunhua"],
                 "c": ["279", "282", "288", "306", "307", "652", "668", "675"]}
 
 

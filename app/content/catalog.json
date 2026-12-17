@@ -3054,6 +3054,36 @@
       "text": "六七五。",
       "prompt": "請說：六七五。（liù qī wǔ）"
     },
+    "bus.ask.262-shuttle.en": {
+      "lang": "en",
+      "text": "Wait for the two six two shuttle, then wave!",
+      "prompt": "Say: Wait for the two six two shuttle, then wave!"
+    },
+    "bus.ask.262-shuttle.zh": {
+      "lang": "zh",
+      "text": "我們等二六二區間車，來了就招手！",
+      "prompt": "請說：我們等二六二區間車，來了就招手！（wǒmen děng èr liù èr qūjiān chē, lái le jiù zhāoshǒu）"
+    },
+    "bus.here.262-shuttle.en": {
+      "lang": "en",
+      "text": "The two six two shuttle is here!",
+      "prompt": "Say: The two six two shuttle is here!"
+    },
+    "bus.here.262-shuttle.zh": {
+      "lang": "zh",
+      "text": "二六二區間車來了！",
+      "prompt": "請說：二六二區間車來了！（èr liù èr qūjiān chē lái le）"
+    },
+    "bus.num.262-shuttle.en": {
+      "lang": "en",
+      "text": "Two six two shuttle.",
+      "prompt": "Say: Two six two shuttle."
+    },
+    "bus.num.262-shuttle.zh": {
+      "lang": "zh",
+      "text": "二六二區間車。",
+      "prompt": "請說：二六二區間車。（èr liù èr qūjiān chē）"
+    },
     "bus.num.dunhua.en": {
       "lang": "en",
       "text": "Dunhua.",

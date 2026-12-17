@@ -249,6 +249,16 @@
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
+ "bus.ask.262-shuttle.en": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 2.941,
+  "generated_at": "2026-12-17T10:12:25+00:00",
+  "sha256": "bf6b988def98e2649c19fb502d0542681e21ca0c83a73e1dc294c9b45fb31785",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Wait for the two six two shuttle, then wave!</prosody></voice></speak>",
+  "text": "Wait for the two six two shuttle, then wave!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
  "bus.ask.262.en": {
   "approval": "direct listening 2026-12-16",
   "duration": 2.847,
@@ -321,6 +331,16 @@
   "sha256": "f79ff6c25116b2e0dab591f5e54ec22633b7e810648cfadd512da739a7fd4de5",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Bus two five four is here!</prosody></voice></speak>",
   "text": "Bus two five four is here!",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.here.262-shuttle.en": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.99,
+  "generated_at": "2026-12-17T10:12:28+00:00",
+  "sha256": "d7d4fd23d6abb9cad9284238fd2455258119275b30b9aa1ba219f1743c8f2686",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>The two six two shuttle is here!</prosody></voice></speak>",
+  "text": "The two six two shuttle is here!",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },
@@ -406,6 +426,16 @@
   "sha256": "5bc9930662b6e502c1b58a007488751dcb801ea4c869bc3b93991f778bb9380f",
   "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two five four.</prosody></voice></speak>",
   "text": "Two five four.",
+  "tier": "S0",
+  "voice": "en-US-JennyNeural"
+ },
+ "bus.num.262-shuttle.en": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.414,
+  "generated_at": "2026-12-17T10:12:31+00:00",
+  "sha256": "85e4060f9ce1986b551c8569d6f8390c038edaf52400112a2be844c41fd3c4af",
+  "ssml": "<speak version='1.0' xml:lang='en-US'><voice name='en-US-JennyNeural'><prosody rate='-10%'>Two six two shuttle.</prosody></voice></speak>",
+  "text": "Two six two shuttle.",
   "tier": "S0",
   "voice": "en-US-JennyNeural"
  },

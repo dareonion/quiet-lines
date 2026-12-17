@@ -249,6 +249,16 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "bus.ask.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 3.113,
+  "generated_at": "2026-12-17T10:12:50+00:00",
+  "sha256": "3d26349b3ced780ebfd623ffb0f7e7bfc1060bcb4d608d0975ea2696e5f40d51",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>我們等二六二區間車，來了就招手！</prosody></lang></voice></speak>",
+  "text": "我們等二六二區間車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "bus.ask.262.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 2.839,
@@ -316,6 +326,16 @@
   "sha256": "9bcc4b27199c834402abfc96d5656db9049339e65da2019d0dc0ca91141b803c",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二五四來了！</prosody></lang></voice></speak>",
   "text": "二五四來了！",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.here.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 2.067,
+  "generated_at": "2026-12-17T10:12:53+00:00",
+  "sha256": "e29d79f9fe900492cee84cab59c463d879511bc065cb34cd2dba6469e15a5eb2",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二六二區間車來了！</prosody></lang></voice></speak>",
+  "text": "二六二區間車來了！",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -396,6 +416,16 @@
   "sha256": "358421d26de6c6c73b7ac6ad625153e9191ca48115affb6a1b94b0fbfc19fe4f",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二五四。</prosody></lang></voice></speak>",
   "text": "二五四。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.787,
+  "generated_at": "2026-12-17T10:12:56+00:00",
+  "sha256": "9bed7cbf9c02ba4830ed651a569a81d892e668ff32862c7db7753f742228f577",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二六二區間車。</prosody></lang></voice></speak>",
+  "text": "二六二區間車。",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },

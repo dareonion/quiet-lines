@@ -19,7 +19,7 @@ test('every sign Bus stop draws has its glyphs, digits in 8-dot cells and charac
 });
 
 test('each glyph is lit, inside its cell, and distinct', () => {
-  const chars = [...'0123456789忠孝幹線敦化分即將進站尚未發車末班已過今日營運', EMBLEM, BUS_ICON];
+  const chars = [...'0123456789忠孝幹線敦化區分即將進站尚未發車末班已過今日營運', EMBLEM, BUS_ICON];
   const seen = new Set();
   for (const ch of chars) {
     const { dots } = ledText(ch);
@@ -80,12 +80,13 @@ const APPROVED = {
   '日': '1918bdf02e92',
   '營': 'f6c69c9194f5',
   '運': '1522d3bd1b04',
+  '區': '3ed9f0b936e0',                   // 262區 (2026-12-17)
   [EMBLEM]: '8dd93f7f313b',
   [BUS_ICON]: '6d6bde7d28a0',
 };
 
 test('every glyph is the approved bitmap', () => {
-  const pins = Object.fromEntries([...'0123456789忠孝幹線敦化分即將進站尚未發車末班已過今日營運', EMBLEM, BUS_ICON].map((ch) =>
+  const pins = Object.fromEntries([...'0123456789忠孝幹線敦化區分即將進站尚未發車末班已過今日營運', EMBLEM, BUS_ICON].map((ch) =>
     [ch, createHash('sha256').update(JSON.stringify(ledText(ch).dots)).digest('hex').slice(0, 12)]));
   assert.deepEqual(pins, APPROVED);
 });

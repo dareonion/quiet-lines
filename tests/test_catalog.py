@@ -72,6 +72,11 @@ def activity_phrases():
             phrases[f"bus.ask.{r}"] = (f"Wait for the {en} bus, then wave!" if trunk else f"Wait for bus {en}, then wave!",
                                        f"我們等{zh}，來了就招手！" if trunk else f"我們等{zh}公車，來了就招手！")
             phrases[f"bus.here.{r}"] = f"The {en} bus is here!" if trunk else f"Bus {en} is here!", f"{zh}來了！"
+    # The 262's short-turn run (區間車, asked for on 2026-12-17), a bus to wait for: "shuttle" in English.
+    en, zh = "two six two shuttle", "二六二區間車"
+    phrases["bus.num.262-shuttle"] = f"{en.capitalize()}.", f"{zh}。"
+    phrases["bus.ask.262-shuttle"] = f"Wait for the {en}, then wave!", f"我們等{zh}，來了就招手！"
+    phrases["bus.here.262-shuttle"] = f"The {en} is here!", f"{zh}來了！"
     return phrases
 
 

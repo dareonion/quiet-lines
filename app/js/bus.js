@@ -3,12 +3,14 @@
 // on 2026-12-17 for 668, which stops at neither), each with routes that really stop there. Any
 // of a stop's buses can pass while another is wanted, near look-alikes included (the owner's call). Route numbers are
 // said digit by digit, as Taipei says them. 600 was left out: its Mandarin reading (六零零 or 六百) wasn't settled, as
-// were route variants (262區 and the like), two-digit routes and, at C, its trunk lines. Pure, so node:test covers it.
+// were route variants other than 262區 (asked for on 2026-12-17), two-digit routes and, at C, its trunk lines. Pure,
+// so node:test covers it.
 import { seeded, shuffle } from './random.js';
 
 export const stops = [
-  { id: 'a', kind: 'curb', wanted: ['262', '299', '204', 'zhongxiao'], passing: ['212', '605'] },
-  { id: 'b', kind: 'island', wanted: ['262', '254', '630'], passing: ['688', '707', '905', '913', 'dunhua'] },
+  { id: 'a', kind: 'curb', wanted: ['262', '299', '204', 'zhongxiao', '262-shuttle'], passing: ['212', '605'] },
+  { id: 'b', kind: 'island', wanted: ['262', '254', '630', '262-shuttle'],
+    passing: ['688', '707', '905', '913', 'dunhua'] },
   { id: 'c', kind: 'island', wanted: ['668'], passing: ['279', '282', '288', '306', '307', '652', '675'] },
 ];
 
@@ -17,8 +19,14 @@ export const stops = [
 export const rotation = ['a', 'b', 'a', 'c'];
 
 const signs = { zhongxiao: '忠孝幹線', dunhua: '敦化幹線' };
+// A short-turn run (區間車) shows its number and 區 in red, as on Taipei's boards and buses: 262區 ("two six two
+// shuttle" in English, after the 262Sh. on the owner's video of a board's English page).
+const shortTurns = { '262-shuttle': '262區' };
 const routeIds = [...new Set(stops.flatMap((s) => [...s.wanted, ...s.passing]))];
-export const routes = Object.fromEntries(routeIds.map((id) => [id, signs[id] ? { hanzi: signs[id] } : { digits: id }]));
+/** Each route's sign: `digits`, a numbered route's red text (with 區 for a short-turn run), or `hanzi`, a trunk line's
+ *  name in blue after its emblem. */
+export const routes = Object.fromEntries(routeIds.map((id) => [id,
+  signs[id] ? { hanzi: signs[id] } : { digits: shortTurns[id] ?? id }]));
 
 export function busStems() {
   const wanted = [...new Set(stops.flatMap((s) => s.wanted))];
@@ -84,13 +92,17 @@ export function advance({ stop, wanted, seed, out, visit, pool, remaining }) {
 // ascending, then the named trunk lines.
 export function boardOrder(stopId) {
   const station = stops.find((s) => s.id === stopId);
-  const rank = (id) => (routes[id].digits ? Number(id) : 1e4 + Object.keys(signs).indexOf(id));
+  const rank = (id) => {
+    const { digits } = routes[id];
+    if (!digits) return 1e4 + Object.keys(signs).indexOf(id);
+    return Number.parseInt(digits, 10) + (/\D/.test(digits) ? 0.5 : 0);      // 262區 just after 262
+  };
   return [...station.wanted, ...station.passing].sort((a, b) => rank(a) - rank(b));
 }
 
 // A bus more than this many minutes off shows 尚未發車 (not yet left its terminal), as Taipei's boards say before a
 // bus sets out. The model has no terminals: this is the app's stand-in, so far-off buses read that way now and then
-// (about one row in eight at the island stops, one in forty at the curb) and turn to minutes as they near.
+// (about one row in five at B, one in seven at C, one in thirteen at the curb) and turn to minutes as they near.
 export const NOT_YET = 30;
 
 /** Every route at the stop, in board order: `minutes` until its next bus (0: the bus coming now), and `status`:

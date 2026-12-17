@@ -249,6 +249,16 @@
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
+ "bus.ask.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 2.809,
+  "generated_at": "2026-12-17T10:12:42+00:00",
+  "sha256": "d0b3755553cb7791df863a922e57ec74f9f3d289bbcbd06ce449646500618576",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等二六二區間車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等二六二區間車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
  "bus.ask.262.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 2.677,
@@ -316,6 +326,16 @@
   "sha256": "66c72533f0ad99ac981100723f58a5173b9dd58d886335c25ea481f176468c28",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二五四來了！</prosody></voice></speak>",
   "text": "二五四來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.584,
+  "generated_at": "2026-12-17T10:12:44+00:00",
+  "sha256": "31f44bb3184981bd358cc523e17c92f6101976ddf8052cccce91efa087dfbc18",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二六二區間車來了！</prosody></voice></speak>",
+  "text": "二六二區間車來了！",
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
@@ -396,6 +416,16 @@
   "sha256": "84f340aaf3da8926d0f4c4f34eb98c45e99f0e400af7ba9273232bb8c1451d19",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二五四。</prosody></voice></speak>",
   "text": "二五四。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.38,
+  "generated_at": "2026-12-17T10:12:47+00:00",
+  "sha256": "a5fdfc98e766ecf554dde4ece435e125d56910b0659aae2a89f89467823e442b",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二六二區間車。</prosody></voice></speak>",
+  "text": "二六二區間車。",
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },

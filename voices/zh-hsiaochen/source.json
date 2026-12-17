@@ -249,6 +249,16 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "bus.ask.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 3.502,
+  "generated_at": "2026-12-17T10:12:33+00:00",
+  "sha256": "231871203826c86b60a3e0700d25592bc99b726df22dccda7bce67ae87501756",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>我們等二六二區間車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等二六二區間車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "bus.ask.262.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 3.332,
@@ -316,6 +326,16 @@
   "sha256": "d15269501e3a4c0df0bc350bc6236807fba67cea6d020a1dec894461add10924",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二五四來了！</prosody></voice></speak>",
   "text": "二五四來了！",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.here.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.875,
+  "generated_at": "2026-12-17T10:12:36+00:00",
+  "sha256": "9382f5d999e3967c216dc6baffd8878d2884aff9b7d7cb5f5c1aebf238f60fd6",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二六二區間車來了！</prosody></voice></speak>",
+  "text": "二六二區間車來了！",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -396,6 +416,16 @@
   "sha256": "00c0032fac145823e73f04a3182edad92f901194eac4f66dab5dd868a51582cd",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二五四。</prosody></voice></speak>",
   "text": "二五四。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.262-shuttle.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.523,
+  "generated_at": "2026-12-17T10:12:39+00:00",
+  "sha256": "d57fbe7a58bff92b8a7aeea8bca405c7c69cc4856b71740d1c7717c4181773d4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二六二區間車。</prosody></voice></speak>",
+  "text": "二六二區間車。",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },

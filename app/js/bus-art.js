@@ -59,9 +59,9 @@ export function routeSign(route, label = '') {
 // trunk lines share a blue badge. The rest take the palette in turn.
 const SKIRTS = ['#c98b6b', '#6f8fad', '#d4b36a', '#a8705a', '#8f9f88'];
 function livery(route) {
-  if (route === '262') return '#7f9f7b';
+  if (Number.parseInt(routes[route]?.digits, 10) === 262) return '#7f9f7b';     // 262區 runs the same buses
   if (routes[route]?.hanzi) return '#5f82a3';
-  const ids = Object.keys(routes);
+  const ids = Object.keys(routes).filter((id) => !/\D/.test(routes[id].digits ?? ''));
   return SKIRTS[ids.indexOf(route) % SKIRTS.length];
 }
 
