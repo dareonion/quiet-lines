@@ -34,3 +34,5 @@ voices = [
 testpaths = ["tests"]
 # In parallel (pytest-xdist): one worker per core, at most 8 (tests/conftest.py). `-n 0` runs serially.
 addopts = "-n auto"
+# Keep only failed tests' temp folders: a full run copies the app into many of them (1.8 GB), and /tmp is RAM.
+tmp_path_retention_policy = "failed"
