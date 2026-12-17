@@ -135,8 +135,10 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
               themselves, buses start coming once the question has been said, each crossing in about 2 s, and
               your child waves in time; a missed bus comes again a bus or two later. Tapping the bus there
               says its number; the hand waves to the driver (in Taipei you wave to stop a bus). The right bus stops and
-              opens its door; waving at another just says its number. The board lists every route at the stop
-              and when its next bus comes (sometimes a route isn't running); as each bus comes, its 即將進站
+              opens its door; waving at another just says its number. When your child catches the right bus, a
+              card reader appears: one tap puts the card on it, with a soft beep, as you tap your card getting on
+              (it doesn't hold up ›). The board lists every route the game has at the stop and when its next bus
+              comes (sometimes a route isn't running); as each bus comes, its 即將進站
               scrolls in behind a little bus and blinks, as real boards do. › stays faded until the bus is
               caught, then starts a new round at the next stop. Buses coming by themselves go still 45 s
               after the last tap.</p>

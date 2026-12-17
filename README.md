@@ -59,8 +59,9 @@ Home screen's corner shows ✓, it works with no connection at all.
   lined up, where tapping the row with more says so ("Four is more.") and turns it green; and Bus stop,
   waiting at a Taipei bus stop for the bus asked for ("Wait for bus two six two, then wave!") as other
   buses come and go (on a bus button, or by themselves, as a parent chooses) under an LED arrival board
-  listing when each of the stop's routes comes, then waving to the driver when it comes. Each says
-  what happened. Nothing is scored.
+  listing when each of the stop's routes in the game comes, then waving to the driver when it comes
+  and tapping a fare card on the bus's reader (one soft beep). Each says what happened. Nothing is
+  scored.
 - **Tracing:** every shape, digit, letter (capital and lowercase) and character can be traced with
   a finger; the dots on i and j are a tap. Tracing is very forgiving: wobbly is fine, and progress
   stays when the finger lifts. Digits, letters and

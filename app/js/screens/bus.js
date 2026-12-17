@@ -1,10 +1,10 @@
 import { icons } from '../icons.js';
-import { audioReady, playSequence, silence } from '../audio.js';
+import { audioReady, beep, playSequence, silence } from '../audio.js';
 import { palm } from '../pen.js';
 import { getSettings, langsFor } from '../settings.js';
 import { playClips } from '../play.js';
 import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, rotation, startRound, stopAt, stops, waitDeck } from '../bus.js';
-import { arriveSign, busSVG, nextBusIcon, routeSign, stopSVG } from '../bus-art.js';
+import { arriveSign, busSVG, fareSVG, nextBusIcon, routeSign, stopSVG } from '../bus-art.js';
 import { playScreen, roundButton } from './play.js';
 
 // Bus stop (asked for on 2026-12-16). The card shows the bus to wait for. Buses move as buses do (asked for the same
@@ -22,7 +22,7 @@ import { playScreen, roundButton } from './play.js';
 // is) and opens its door; any other bus just says its number. A missed bus comes again one or two buses later. ›
 // starts a new round at the next stop, once the bus has been caught (asked for: quick taps kept changing the round).
 // Buses that come by themselves go still 45 s after the last tap, in the background, and at the catch; a tap starts
-// them again.
+// them again. At the catch the fare reader comes (asked for on 2026-12-17): one tap puts the card on it, with a beep.
 
 const MOTION = 300;           // the hand, a stop at the stop, the door, the card
 const LEAVE_MS = 1000;        // Bus button: the bus there pulls away…
@@ -41,14 +41,18 @@ const clamp01 = (u) => Math.min(1, Math.max(0, u));
 export function renderBus(root, { go, sayNow }) {
   const langs = langsFor('number');
   const own = getSettings().buses === 'own';
+  // The fare reader shows at the catch: in the bus button's place, or (buses on their own, no bus button) before the
+  // hand, so the hand stays where it is.
+  const reader = `<button class="bus-fare" data-act="fare" aria-label="Tap the card on the reader" hidden>${fareSVG}</button>`;
   const el = playScreen(root, go, 'bus', `
     <div class="bus-body">
       <button class="bus-card" data-act="card" aria-label="Hear which bus to wait for"></button>
       <div class="bus-stop"></div>
       <div class="bus-road"><div class="bus-lane"></div></div>
       <div class="bus-actions">
+        ${own ? reader : ''}
         <button class="bus-wave" data-act="wave" aria-label="Wave to the driver"><span aria-hidden="true">✋</span></button>
-        ${own ? '' : `<button class="bus-next" data-act="next-bus" aria-label="Next bus">${nextBusIcon}</button>`}
+        ${own ? '' : `<button class="bus-next" data-act="next-bus" aria-label="Next bus">${nextBusIcon}</button>${reader}`}
       </div>
     </div>`, roundButton('ask', 'Hear which bus to wait for', icons.ear) + roundButton('next', 'Wait for another bus', icons.next));
   const body = el.querySelector('.bus-body');
@@ -57,6 +61,7 @@ export function renderBus(root, { go, sayNow }) {
   const lane = el.querySelector('.bus-lane');
   const wave = el.querySelector('.bus-wave');
   const nextBus = el.querySelector('.bus-next');
+  const fare = el.querySelector('.bus-fare');
   const nextRound = el.querySelector('[data-act="next"]');
 
   let state, first = true, lastTap = -Infinity;
@@ -71,6 +76,7 @@ export function renderBus(root, { go, sayNow }) {
   let asked = false;          // this round's question has been said (buses on their own wait for it)
   let pending = false;        // a question is playing that will start buses on their own
   let askOnClick = false;     // the hand came down on a still road with nothing said: its click asks
+  let paid = false;           // this round's card has been tapped on the reader
 
   const now = () => performance.now();
   const say = (stem) => playSequence(playClips(stem, langs));
@@ -86,7 +92,11 @@ export function renderBus(root, { go, sayNow }) {
   function setPhase(p) {
     phase = p;
     lane.dataset.phase = p;   // for the tests
-    if (nextBus) nextBus.disabled = p !== 'wait';
+    if (nextBus) {
+      nextBus.disabled = p !== 'wait';
+      nextBus.hidden = p === 'caught';                     // the fare reader takes its place
+    }
+    fare.hidden = p !== 'caught';
     nextRound.disabled = p !== 'caught';
   }
 
@@ -331,9 +341,27 @@ export function renderBus(root, { go, sayNow }) {
     say(`bus.here.${state.wanted}`);
   }
 
+  // The fare reader: one tap puts the card on it, with one soft beep, and its green light stays on, as boarding a
+  // Taipei bus (the family's card, which the owner sometimes gives the child to tap). Once a round; › doesn't wait for
+  // it. A plain click, so the lift has woken sound first, and the palm guard (pen.js) drops a resting hand's; the
+  // finger that waved can't pay, since its click goes where it came down.
+  function payFare() {
+    settle();
+    touched();
+    if (phase !== 'caught' || paid) return;
+    paid = true;
+    silence();
+    beep();
+    fare.classList.add('paid');
+    fare.dataset.paid = '1';                               // for the tests
+  }
+
   function newRound() {
     settle();
     still();
+    paid = false;
+    fare.classList.remove('paid');
+    delete fare.dataset.paid;
     for (const b of lane.querySelectorAll('.bus-vehicle')) b.remove();
     bus = ride = gone = pull = null;
     const stop = stops.find((s) => s.id === rotation[stopIndex]);
@@ -373,6 +401,7 @@ export function renderBus(root, { go, sayNow }) {
     askThenStart();
   };
   if (nextBus) nextBus.onclick = bringNext;
+  fare.onclick = payFare;
   // One finger at a time, never a resting hand while the Pencil is in use (pen.js), and a left button for a mouse.
   wave.onpointerdown = (e) => {
     askOnClick = false;

@@ -191,3 +191,23 @@ export const busTile = `<svg viewBox="0 0 100 100" aria-hidden="true">
   <rect x="14" y="45" width="36" height="10" rx="2" fill="${LED}"/><rect x="54" y="45" width="8" height="21" rx="2" fill="#a9bcc6"/>
   <circle cx="20" cy="78" r="6" fill="#4a4036"/><circle cx="54" cy="78" r="6" fill="#4a4036"/>
 </svg>`;
+
+/** The fare reader (asked for on 2026-12-17: a step where the child taps a payment card, as on boarding a Taipei bus):
+ *  an upright reader, yellow as Taipei's are, with three lights on top, a dark screen and a paler pad, and an original
+ *  transit card beside it (a plain card of the app's own, no real card's design). When the tile gets the class `paid`
+ *  the card moves onto the pad, the green light comes on and the screen lights (app.css): no text, no fare, no balance. */
+export const fareSVG = `<svg class="fare-svg" viewBox="0 0 100 100" aria-hidden="true">
+  <rect x="48" y="4" width="44" height="92" rx="9" fill="#d8b86a" stroke="#b8974f" stroke-width="2"/>
+  <circle cx="60" cy="13" r="3.2" fill="#b98a78"/><circle cx="70" cy="13" r="3.2" fill="#cfae6e"/>
+  <circle class="fare-green" cx="80" cy="13" r="3.2" fill="#9aa58a"/>
+  <rect x="55" y="21" width="30" height="22" rx="3" fill="${LED}"/>
+  <g class="fare-lit"><rect x="59" y="27" width="22" height="3.4" rx="1.7" fill="${GREEN}"/>
+    <rect x="59" y="34" width="14" height="3.4" rx="1.7" fill="${GREEN}"/></g>
+  <rect x="53" y="50" width="34" height="40" rx="6" fill="#efe3c2"/>
+  <rect x="58" y="60" width="24" height="16" rx="3" fill="none" stroke="#c8ab68" stroke-width="1.6"/>
+  <g class="fare-card">
+    <rect x="-19" y="-12" width="38" height="24" rx="4" fill="#86a9c4" stroke="#6f8fad" stroke-width="1"/>
+    <path d="M-19 3.5 Q-7 -2 5 3.5 T19 2.5 V8 Q19 12 15 12 H-15 Q-19 12 -19 8 Z" fill="#f4f0e8" opacity="0.9"/>
+    <circle cx="-11" cy="-5" r="3.6" fill="#f4f0e8"/><rect x="-4" y="-6.6" width="15" height="3.2" rx="1.6" fill="#f4f0e8"/>
+  </g>
+</svg>`;

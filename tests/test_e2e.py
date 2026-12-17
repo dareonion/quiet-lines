@@ -3482,6 +3482,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     """Come by themselves (the owner's choice, 2026-12-16): after the question buses cross on their own, slowing at the
     stop. A wave stops the wanted bus while it's coming or half in sight; later just says its number."""
     page.add_init_script(_HOLD_AUDIO)                             # a question can be held playing, then released
+    page.add_init_script("window.__beeps = []")
     r = _paused_on_the_picker(page, server, "{lang: 'en', buses: 'own'}")
     assert r["phase"] == "still" and r["buses"] == [] and r["next_bus"] is None   # no bus button, nothing on the road
     page.evaluate("window.__looping = true")
@@ -3593,6 +3594,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     page.clock.run_for(1000)
     page.mouse.up()
     assert _plays(page) == n + 1                                  # the lift adds nothing
+    assert page.evaluate("[window.__beeps.length, document.querySelector('.bus-fare').dataset.paid ?? null]") == [0, None]
     parked = []
     for vp in ({"width": 459, "height": 752}, {"width": 1024, "height": 768}):
         page.set_viewport_size(vp)
@@ -3698,6 +3700,112 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     page.evaluate("window.__release()")
     page.wait_for_timeout(1500)
     assert page.evaluate("window.__oldLane.dataset.phase") == "still" and page.evaluate("window.__oldLane.isConnected") is False
+
+
+@static_host
+@pytest.mark.parametrize("mode", ["button", "own"])
+def test_bus_stop_fare_reader_after_the_catch(server, page, mode):
+    """The fare reader (asked for on 2026-12-17): at the catch it shows, in the bus button's place or (buses on their
+    own) before the hand, which stays put. One tap puts the card on it (a 200 ms glide) with one beep, cutting the
+    catch's line, and lights it; › doesn't wait for it; another tap adds nothing; a new round brings a fresh one.
+    Every target stays 88 pt, nothing scrolls."""
+    page.add_init_script(_HOLD_AUDIO)                             # a clip can be held playing (the catch's line)
+    page.add_init_script("window.__beeps = []")
+    _paused_on_the_picker(page, server, "{lang: 'en'}" if mode == "button" else "{lang: 'en', buses: 'own'}")
+    _tap(page, '.tile[data-activity="bus"]')
+    _until(page, "!!document.querySelector('.bus-lane')")
+    beeps = lambda: page.evaluate("window.__beeps.length")      # noqa: E731
+
+    def reader():
+        return page.evaluate("""() => {
+            const box = (e) => { if (!e || getComputedStyle(e).display === 'none') return null;
+                const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; };
+            const f = document.querySelector('.bus-fare'), card = getComputedStyle(f.querySelector('.fare-card'));
+            return { box: box(f), next: box(document.querySelector('.bus-next')), wave: box(document.querySelector('.bus-wave')),
+                     paid: f.dataset.paid ?? null, card: new DOMMatrix(card.transform).e,
+                     glide: [card.transitionProperty, card.transitionDuration],
+                     lit: getComputedStyle(f.querySelector('.fare-lit')).opacity, moving: f.getAnimations({subtree: true}).length };
+        }""")
+
+    def wanted_coming():
+        """The round's bus, standing by the stop (bus button) or just coming in (on their own)."""
+        if mode == "button":
+            for _ in range(12):
+                if _bus(page)["bus"]["route"] == _bus(page)["wanted"]:
+                    break
+                _tap(page, ".bus-next")
+                page.clock.run_for(1800)
+        else:
+            _until(page, "['pause', 'drive'].includes(document.querySelector('.bus-lane').dataset.phase)")   # asked
+            for _ in range(600):
+                page.clock.run_for(50)
+                r = _bus(page)
+                if r["phase"] == "drive" and r["bus"]["route"] == r["wanted"]:
+                    break
+            _drive_to(page, 0.3)
+        r = _bus(page)
+        assert r["bus"]["route"] == r["wanted"] and r["phase"] in ("wait", "drive"), r
+        return r["wanted"]
+
+    before = reader()
+    assert before["box"] is None and before["paid"] is None                       # no reader before the catch
+    assert (before["next"] is not None) == (mode == "button")
+    # By touch: the wave catches the bus, whose line is held playing; that tap pays nothing.
+    wanted = wanted_coming()
+    page.evaluate("window.__looping = true")
+    _tap(page, ".bus-wave")
+    page.clock.run_for(2000)
+    _until(page, f"window.__started.some((c) => c.endsWith('bus.here.{wanted}.en'))")
+    r = reader()
+    assert _bus(page)["phase"] == "caught" and _bus(page)["bus"]["at"] and r["paid"] is None and beeps() == 0, r
+    assert r["card"] == pytest.approx(25) and r["box"] is not None and not _bus(page)["next_round"]
+    assert r["wave"] == pytest.approx(before["wave"], abs=0.5)                     # the hand stays put
+    if mode == "button":
+        assert r["next"] is None and r["box"] == pytest.approx(before["next"], abs=0.5)   # in the bus button's place
+    n = _plays(page)
+    box = page.locator(".bus-fare").bounding_box()
+    page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)   # a finger: one beep, the line cut, no voice
+    r = reader()
+    assert beeps() == 1 and r["paid"] == "1" and r["lit"] == "1" and _plays(page) == n, r
+    assert any(c.endswith(f"bus.here.{wanted}.en") for c in page.evaluate("window.__cut")), page.evaluate("window.__cut")
+    assert r["glide"] == ["transform", "0.2s"], r                 # the card glides onto the pad
+    page.evaluate("window.__release()")
+    _tap(page, ".bus-fare")                                       # again: nothing more; the card is on the pad
+    r = reader()
+    assert beeps() == 1 and _plays(page) == n and r["moving"] == 0 and r["card"] == pytest.approx(70), r
+    assert not _bus(page)["next_round"]                           # › never waited for the card
+    _tap(page, '[data-act="next"]')                               # a new round: no reader until the catch, unpaid
+    r = reader()
+    assert r["box"] is None and r["paid"] is None, r
+    assert (r["next"] is not None) == (mode == "button")
+    # The wave and, in the same task, the reader (a click with no pointer, as a keyboard's): the bus is at the stop
+    # with its doors open at once, and it pays.
+    wanted_coming()
+    c = page.evaluate("""() => {
+        document.querySelector('.bus-wave').click();
+        document.querySelector('.bus-fare').click();
+        const bus = document.querySelector('.bus-vehicle'), lane = document.querySelector('.bus-lane');
+        return { at: bus.classList.contains('at-stop'), open: bus.classList.contains('open'),
+                 gap: lane.getBoundingClientRect().right - bus.getBoundingClientRect().right,
+                 doors: [...bus.querySelectorAll('.door-l, .door-r')].map((d) => new DOMMatrix(getComputedStyle(d).transform).e),
+                 moving: bus.getAnimations({subtree: true}).length }; }""")
+    assert c["at"] and c["open"] and c["gap"] == pytest.approx(12, abs=0.5) and c["doors"] == [-11, 11], c
+    assert c["moving"] == 0 and reader()["paid"] == "1" and beeps() == 2, c
+    for vp in ({"width": 1024, "height": 768}, {"width": 768, "height": 1024}, {"width": 459, "height": 752},
+               {"width": 400, "height": 752}, {"width": 320, "height": 768}):
+        page.set_viewport_size(vp)
+        page.clock.run_for(100)
+        boxes = page.evaluate("""() => [...document.querySelectorAll('.bus .round, .bus-card, .bus-wave, .bus-fare, .bus-next, .bus-vehicle')]
+            .filter((e) => getComputedStyle(e).display !== 'none')
+            .map((e) => { const b = e.getBoundingClientRect(); return [e.className, b.left, b.top, b.right, b.bottom]; })""")
+        assert len(boxes) == 8 and not any("bus-next" in b[0] for b in boxes), (vp, boxes)
+        for k, left, top, right, bottom in boxes:
+            assert right - left >= 87.5 and bottom - top >= 87.5 and left >= 0 and top >= 0, (vp, k, left, top, right, bottom)
+            assert right <= vp["width"] + 0.5 and bottom <= vp["height"] + 0.5, (vp, k, left, top, right, bottom)
+        fits = page.evaluate("""() => { const b = document.querySelector('.bus-body');
+            return [b.scrollHeight <= b.clientHeight, b.scrollWidth <= b.clientWidth,
+                    document.scrollingElement.scrollHeight <= innerHeight]; }""")
+        assert fits == [True, True, True], (vp, fits)
 
 
 @static_host

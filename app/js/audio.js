@@ -121,6 +121,14 @@ function decode(data) {
 }
 
 function stopCurrent() {
+  if (beeping) {                       // the fare reader's beep, cut short with a quick fade (no click)
+    const { osc, gain, at } = beeping, t = osc.context.currentTime, g = gain.gain;   // its own context's clock
+    beeping = null;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(beepLevel(t - at), t);            // from where the envelope is, so nothing jumps
+    g.setTargetAtTime(0, t, 0.004);
+    try { osc.stop(t + 0.03); } catch { /* already stopped */ }
+  }
   if (current) {
     const { src, resolve, id } = current;
     current = null;
@@ -176,6 +184,41 @@ export async function playSequence(ids, { onClip, onNext } = {}) {
     onNext?.(logical(id));
     if (!(await playOne(id, mine, onClip && (() => onClip(logical(id)))))) return;
   }
+}
+
+/**
+ * The fare reader's beep (Bus stop, asked for on 2026-12-17): one soft, short, flat tone, as a Taipei bus's reader
+ * gives an ordinary fare, never a rising chime (that would read as a reward). Made here, not a file. It comes inside
+ * the child's click; if sound is still waking up (the lift's unlock has asked it to resume), it waits for that, up to
+ * 300 ms, and otherwise doesn't play rather than beep late. Not a clip, but like one it gives way: a clip asked for
+ * after it, or silence(), cancels one still waiting and cuts one sounding.
+ */
+let beeping = null;      // {osc, gain, at}: the beep sounding now, and when it started (its context's time)
+// The beep's envelope: up to 0.12 in 8 ms, held, down to nothing from 110 to 140 ms.
+const beepLevel = (s) => (s < 0 ? 0 : s < 0.008 ? 0.12 * s / 0.008 : s < 0.11 ? 0.12 : s < 0.14 ? 0.12 * (0.14 - s) / 0.03 : 0);
+export function beep() {
+  const mine = token;
+  const play = () => {
+    const t = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 1500;
+    gain.gain.setValueAtTime(beepLevel(0), t);
+    gain.gain.linearRampToValueAtTime(beepLevel(0.008), t + 0.008);
+    gain.gain.setValueAtTime(beepLevel(0.11), t + 0.11);
+    gain.gain.linearRampToValueAtTime(beepLevel(0.14), t + 0.14);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.15);
+    beeping = { osc, gain, at: t };
+    osc.onended = () => { if (beeping?.osc === osc) beeping = null; };
+    window.__beeps?.push(Date.now());   // test hook: a beep that actually started
+  };
+  if (running()) { play(); return; }
+  if (!ctx || ctx.state === 'closed') return;
+  const c = ctx, asked = performance.now();
+  c.resume().then(() => {
+    if (mine === token && c === ctx && running() && performance.now() - asked < 300) play();
+  }).catch(() => {});
 }
 
 /**

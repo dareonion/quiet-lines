@@ -726,12 +726,21 @@ button {
 .bus-vehicle.open .door-l { transform: translateX(-11px); }
 .bus-vehicle.open .door-r { transform: translateX(11px); }
 .bus-actions { grid-area: act; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; }
-.bus-wave, .bus-next {
+.bus-actions > [hidden] { display: none; }   /* the tiles' display: grid would otherwise show a hidden one */
+.bus-wave, .bus-next, .bus-fare {
   width: var(--act); height: var(--act); display: grid; place-items: center;
   border-radius: 28px; border: 3px solid var(--tile-edge); background: var(--tile); box-shadow: var(--shadow);
 }
 .bus-wave span { display: block; font-size: calc(var(--act) * 0.58); line-height: 1; pointer-events: none; }
 .bus-next svg { width: 82%; pointer-events: none; }
+/* The fare reader (bus-art.js): the card moves onto the pad as it's tapped, the only transition (a new round's
+   reader, or a turn of the iPad, moves nothing); the green light and the screen come on and stay. */
+.bus-fare svg { width: 86%; pointer-events: none; }
+.bus-fare .fare-card { transform: translate(25px, 60px) rotate(-14deg); }
+.bus-fare.paid .fare-card { transform: translate(70px, 68px); transition: transform 200ms ease-out; }
+.bus-fare .fare-lit { opacity: 0; }
+.bus-fare.paid .fare-lit { opacity: 1; }
+.bus-fare.paid .fare-green { fill: #8fd06f; }
 @media (orientation: portrait) {
   .bus-body {
     --bus-w: min(80vw, 44vh, calc(100vw - 72px - min(96px, 10vw)));   /* never wider than the road */

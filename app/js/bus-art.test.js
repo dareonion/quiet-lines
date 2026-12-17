@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BLINK_MS, LED, ROW_COLOURS, arriveSign, busSVG, routeSign, statusText, stopSVG } from './bus-art.js';
+import { BLINK_MS, LED, ROW_COLOURS, arriveSign, busSVG, fareSVG, routeSign, statusText, stopSVG } from './bus-art.js';
 import { routes } from './bus.js';
 import { BUS_ICON, EMBLEM, ledText } from './led.js';
 
@@ -31,6 +31,11 @@ test('the card and every bus show the route as its bus does, dot for dot', () =>
       assert.ok(![...fills].includes(LED), id);
     }
   }
+});
+
+test('the fare reader: lights, a screen and a pad, and a card to move onto it; nothing to read', () => {
+  for (const part of ['class="fare-card"', 'class="fare-green"', 'class="fare-lit"']) assert.ok(fareSVG.includes(part), part);
+  assert.ok(!/<text|data-led/.test(fareSVG));          // no fare, no balance (calm rule 4): the light says it's done
 });
 
 test('liveries: 262 and its short-turn run in the electric 262 green, trunk lines blue, the rest as they were', () => {

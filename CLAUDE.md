@@ -26,7 +26,8 @@ children of about 2 to 4. It runs two ways from one codebase:
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
    clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
    short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
-   b"), a consonant card's letter ("B… b") and 中文 matching's 木 日 月 口 ("木… 樹").
+   b"), a consonant card's letter ("B… b") and 中文 matching's 木 日 月 口 ("木… 樹"). The tones are the puzzles' and
+   Words to make's click as a piece or letter lands, and Bus stop's fare reader's one beep (2026-12-17).
 4. No rewards economy: no stars, points, streaks, stickers, scores, timers or unlocks. When a trace is
    finished, the glyph fills in softly and the voice says its name once. Then the app waits.
 5. Nothing autoplays or auto-advances. A screen offers at most 12 content choices (6 until
@@ -297,7 +298,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     the pictures shrink to fit a row of six; the row stays at least 88 pt tall. Scattered rows, rows whose
     spread misleads, and "fewer" wait until the child has tried this.
   - **Bus stop** (asked for on 2026-12-16: a bus to wait for at a Taipei stop, and a signal to the driver when it
-    comes; getting on and tapping a fare card wait for a later version). Real routes at three real Taipei stops the
+    comes; getting on waits for a later version, and tapping a fare card came on 2026-12-17, Fare card below). Real routes at three real Taipei stops the
     owner chose, with no stop name anywhere in the app or the repo (the owner's choice: each stop's route list
     could still identify it). Stop A is a curbside pole sign, B an island shelter in a centre bus lane. C (asked for
     on 2026-12-17, with 630 at B) is a real stop for 668, which stops at neither of the others: another island in a
@@ -311,8 +312,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     - **Truth to life:** the owner, 17 Dec, adding 262區 at A: "ideally these stops are as true to reality as
       possible". Each stop shows only some of the routes the city's boards list there (7 of 12 at A's side, 9 of 22 at
       B, 8 of 18 at C on 16–17 Dec): the rest are variants, two-digit and colour-named routes, more trunk lines, and
-      600 and 711 (above). Adding them is the owner's call (each needs clips, most new LED characters, and the boards
-      more rows than fit).
+      600 and 711 (above). Told the full lists would need boards of up to 22 rows, the owner chose (17 Dec): "let's
+      just leave it at around 7 max on the board for now". So no more routes; B's nine rows and C's eight stay as
+      built.
     - **The round:** a card shows the bus to wait for (262, 299, 204, 忠孝幹線 or 262區 at A; 262, 254, 630 or 262區 at B; 668 at
       C; each once per deck, never the same twice running at a stop that has more than one). Rounds go A, B, A, C
       (Codex's plan critique), so 668 is a quarter of the rounds. The question ("Wait for bus two six
@@ -380,10 +382,24 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       (a keyboard's click otherwise), so a slow lift can't miss the bus the child saw, nor catch one that came after: one finger at a
       time, never a resting hand while the Pencil is in use (pen.js). A question it asks waits for the lift, since
       iPadOS holds sound back until the first one; a question held back anyway (a keyboard before any touch) doesn't
-      start the buses, the next tap does. Then the bus button is faded; the hand and the bus say the line again; ›
-      (faded until the catch) starts a round at the next stop. Home and Back always leave.
-    - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the card) finishes them at
-      once, then acts. A bus driving isn't cut short, so the bus button's wait holds.
+      start the buses, the next tap does. Then the bus button gives way to the fare reader (below); the hand and the
+      bus say the line again; › (faded until the catch) starts a round at the next stop. Home and Back always leave.
+    - **Fare card** (asked for on 2026-12-17: "an extra step where [the child] can simulate tapping a payment card";
+      options from Codex and a Claude agent, which independently chose this one; the family uses an EasyCard-type
+      card, and the owner sometimes gives it to the child to tap on and off). At the catch a reader tile shows: in the
+      bus button's place, or with Come by themselves before the hand, which stays where it is. It is a yellow upright
+      reader, as Taipei's are, with three lights, a screen and a pad, and a plain blue card of the app's own beside it
+      (no real card's design). A tap (a plain click: the lift has woken sound, and the palm guard drops a resting
+      hand's) puts the card on the pad (200 ms), gives one soft flat beep (`beep()` in `audio.js`, a 1.5 kHz sine of
+      about 140 ms; cutting the line still playing), and the green light and screen come on and stay. Once a round:
+      another tap does nothing more. › doesn't wait for it, and there's no parent setting (the step can just be
+      left). No voice clip, so a self-hosted copy has it too. Left out: tapping off (the game has no ride: the next
+      round is another stop, which the caught bus mostly doesn't serve), a fare or balance on the screen (a balance
+      is a counter, calm rule 4; LED text in the tile would be under 2 px a dot), a declined card or low balance (fail
+      states), holding or dragging the card. Real readers (Codex's research, 17 Dec): one per door, the front one by
+      the driver; tap on and off on every fare-paying Taipei city bus; one beep for an ordinary card.
+    - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the card, the fare card)
+      finishes them at once, then acts. A bus driving isn't cut short, so the bus button's wait holds.
     - **Signs** (asked for the same day: "more monospace", and "try to even match what they look like in real life";
       drawn from photos of Taipei buses and LED stop boards): every sign is a dot-matrix LED from `led.js`, a 16-dot
       font drawn by hand for the app (bold digits in 8-dot cells; the 24 characters the signs use in 16-dot cells),
@@ -392,7 +408,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       in blue, as on 忠孝幹線's. The board has routes left-aligned and minutes or statuses right-aligned, in fixed
       columns at one dot size, each row in its colour (The board, above). The digits are no longer the number cards'
       glyph strokes (the first version's choice), and the signs no longer use the iPad's font.
-    - **Layout:** card and stop above, the road below, the hand (and bus button) beside them in landscape
+    - **Layout:** card and stop above, the road below, the hand (and the bus button or fare reader) beside them in landscape
       and under the road in portrait; a third of the screen (400 px or less) stacks into one column.
     - 600 was left out (六零零 or 六百 unsettled), as were routes that stop at none of the three.
   - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)
