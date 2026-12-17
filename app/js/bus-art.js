@@ -1,5 +1,6 @@
-// Bus stop's drawings (asked for on 2026-12-16): a Taipei city bus from the side, the two stops (a box-pole sign on
-// a sidewalk, and a shelter on an island in a centre bus lane) with their arrival boards, and the route signs.
+// Bus stop's drawings (asked for on 2026-12-16): a Taipei city bus from the side, the stops (a box-pole sign on
+// a sidewalk, and a shelter on an island in a centre bus lane, which two stops share) with their arrival boards, and
+// the route signs.
 // Flat shapes in the app's muted palette. Every sign is a dot-matrix LED, as in photos of Taipei's buses and stops
 // (the owner asked for signs "more monospace" and like the real ones; the dots are app/js/led.js's hand-drawn font,
 // never a font file). On a bus and the card: a numbered route's big red number, or a trunk line's emblem and blue

@@ -269,6 +269,26 @@
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
+ "bus.ask.630.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 2.72,
+  "generated_at": "2026-12-17T09:41:09+00:00",
+  "sha256": "5a3f36fc7dec2af9fb352b06f4587cb8691395c7bcf2a8056e77b3b28d4bebde",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等六三零公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等六三零公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.ask.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 2.7,
+  "generated_at": "2026-12-17T09:41:16+00:00",
+  "sha256": "41ec38b783183f8ac2d288f3012287801258ac48bb2f43731c49bf7225719d0a",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>我們等六六八公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等六六八公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
  "bus.ask.zhongxiao.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 2.742,
@@ -316,6 +336,26 @@
   "sha256": "e3bdbe94fae927389d3ce182233d07a7b0c8cfac90666ef2a146ab0b745a4c71",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二九九來了！</prosody></voice></speak>",
   "text": "二九九來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.630.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.103,
+  "generated_at": "2026-12-17T09:41:12+00:00",
+  "sha256": "19185c2df871a5ab98cd6b3f2347e999ab10e4b166bdc6315329c9bf26b27b31",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六三零來了！</prosody></voice></speak>",
+  "text": "六三零來了！",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.here.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.081,
+  "generated_at": "2026-12-17T09:41:18+00:00",
+  "sha256": "47959bf0e6f38083d235f1063bea5d9d2a7623934baa846458457cf81c6841f3",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六六八來了！</prosody></voice></speak>",
+  "text": "六六八來了！",
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
@@ -369,6 +409,36 @@
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
+ "bus.num.279.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.914,
+  "generated_at": "2026-12-17T09:41:24+00:00",
+  "sha256": "f5deb849f3ef3054bfa5614d0260dfa5d2adda09ba310fe13276e3a606af5bfd",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二七九。</prosody></voice></speak>",
+  "text": "二七九。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.282.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.009,
+  "generated_at": "2026-12-17T09:41:28+00:00",
+  "sha256": "f479c4780d5576c7b2356485f88f6fa4e229614d68ab9d53ade050754090aa94",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二八二。</prosody></voice></speak>",
+  "text": "二八二。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.288.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.956,
+  "generated_at": "2026-12-17T09:41:31+00:00",
+  "sha256": "d0f37b740e13ecbef5bbe5dbaeddd63435a3c69f19057723a32207d6d87bc744",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二八八。</prosody></voice></speak>",
+  "text": "二八八。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
  "bus.num.299.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 0.888,
@@ -376,6 +446,26 @@
   "sha256": "8a18de24e0e191c02e71f89d9a81f827a386f96331b6f1a62324964d4522e98a",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>二九九。</prosody></voice></speak>",
   "text": "二九九。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.306.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.051,
+  "generated_at": "2026-12-17T09:41:34+00:00",
+  "sha256": "5bb77836c7d560e0e37dd0189946da56130a397e23a40b5e4574ce0c69a793d1",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>三零六。</prosody></voice></speak>",
+  "text": "三零六。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.307.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.017,
+  "generated_at": "2026-12-17T09:41:37+00:00",
+  "sha256": "9ed57fbee20dc1d5d5f9b614077420b9d67c78bd27602cde13b7fe4c631a47e4",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>三零七。</prosody></voice></speak>",
+  "text": "三零七。",
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },
@@ -396,6 +486,36 @@
   "sha256": "116a6337f2a2671ced0a7d5043b3b4f296ad90cab56b85a9c3347157fbb41230",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六三零。</prosody></voice></speak>",
   "text": "六三零。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.652.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.971,
+  "generated_at": "2026-12-17T09:41:40+00:00",
+  "sha256": "38b2659d689f5ae470a04071a1c08a503e9e94b19d0e1552f800f5a6a1b8abe0",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六五二。</prosody></voice></speak>",
+  "text": "六五二。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.901,
+  "generated_at": "2026-12-17T09:41:21+00:00",
+  "sha256": "e1c9b8d2d3b1960afb6af309789ec90401ab3fefc7d411fe3cba265679c87536",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六六八。</prosody></voice></speak>",
+  "text": "六六八。",
+  "tier": "S0",
+  "voice": "zh-TW-YunJheNeural"
+ },
+ "bus.num.675.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.958,
+  "generated_at": "2026-12-17T09:45:57+00:00",
+  "sha256": "630eecbb0bceaa702fd5b73d3c8718215310c082687366cb1c11693df4ac5450",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-YunJheNeural'><prosody rate='-10%'>六七五。</prosody></voice></speak>",
+  "text": "六七五。",
   "tier": "S0",
   "voice": "zh-TW-YunJheNeural"
  },

@@ -129,7 +129,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             <div class="seg" data-setting="buses" role="group" aria-labelledby="p-buses">
               <button data-value="button">Bus button</button><button data-value="own">Come by themselves</button>
             </div>
-            <p class="voice-note">In Bus stop, your child waits for the bus on the card, at two stops modelled on
+            <p class="voice-note">In Bus stop, your child waits for the bus on the card, at three stops modelled on
               real Taipei ones, with their real routes. With Bus button, a bus waits by the stop; the bus button
               sends it on and the next drives up, and the button stays faded until it stops. With Come by
               themselves, buses start coming once the question has been said, each crossing in about 2 s, and
@@ -138,7 +138,7 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
               opens its door; waving at another just says its number. The board lists every route at the stop
               and when its next bus comes (sometimes a route isn't running); as each bus comes, its 即將進站
               scrolls in behind a little bus and blinks, as real boards do. › stays faded until the bus is
-              caught, then starts a new round at the other stop. Buses coming by themselves go still 45 s
+              caught, then starts a new round at the next stop. Buses coming by themselves go still 45 s
               after the last tap.</p>
           </section>
           <section class="pcard" data-role="voices" hidden>

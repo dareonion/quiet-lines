@@ -2934,6 +2934,126 @@
       "text": "九一三。",
       "prompt": "請說：九一三。（jiǔ yī sān）"
     },
+    "bus.ask.630.en": {
+      "lang": "en",
+      "text": "Wait for bus six three zero, then wave!",
+      "prompt": "Say: Wait for bus six three zero, then wave!"
+    },
+    "bus.ask.630.zh": {
+      "lang": "zh",
+      "text": "我們等六三零公車，來了就招手！",
+      "prompt": "請說：我們等六三零公車，來了就招手！（wǒmen děng liù sān líng gōngchē, lái le jiù zhāoshǒu）"
+    },
+    "bus.here.630.en": {
+      "lang": "en",
+      "text": "Bus six three zero is here!",
+      "prompt": "Say: Bus six three zero is here!"
+    },
+    "bus.here.630.zh": {
+      "lang": "zh",
+      "text": "六三零來了！",
+      "prompt": "請說：六三零來了！（liù sān líng lái le）"
+    },
+    "bus.ask.668.en": {
+      "lang": "en",
+      "text": "Wait for bus six six eight, then wave!",
+      "prompt": "Say: Wait for bus six six eight, then wave!"
+    },
+    "bus.ask.668.zh": {
+      "lang": "zh",
+      "text": "我們等六六八公車，來了就招手！",
+      "prompt": "請說：我們等六六八公車，來了就招手！（wǒmen děng liù liù bā gōngchē, lái le jiù zhāoshǒu）"
+    },
+    "bus.here.668.en": {
+      "lang": "en",
+      "text": "Bus six six eight is here!",
+      "prompt": "Say: Bus six six eight is here!"
+    },
+    "bus.here.668.zh": {
+      "lang": "zh",
+      "text": "六六八來了！",
+      "prompt": "請說：六六八來了！（liù liù bā lái le）"
+    },
+    "bus.num.668.en": {
+      "lang": "en",
+      "text": "Six six eight.",
+      "prompt": "Say: Six six eight."
+    },
+    "bus.num.668.zh": {
+      "lang": "zh",
+      "text": "六六八。",
+      "prompt": "請說：六六八。（liù liù bā）"
+    },
+    "bus.num.279.en": {
+      "lang": "en",
+      "text": "Two seven nine.",
+      "prompt": "Say: Two seven nine."
+    },
+    "bus.num.279.zh": {
+      "lang": "zh",
+      "text": "二七九。",
+      "prompt": "請說：二七九。（èr qī jiǔ）"
+    },
+    "bus.num.282.en": {
+      "lang": "en",
+      "text": "Two eight two.",
+      "prompt": "Say: Two eight two."
+    },
+    "bus.num.282.zh": {
+      "lang": "zh",
+      "text": "二八二。",
+      "prompt": "請說：二八二。（èr bā èr）"
+    },
+    "bus.num.288.en": {
+      "lang": "en",
+      "text": "Two eight eight.",
+      "prompt": "Say: Two eight eight."
+    },
+    "bus.num.288.zh": {
+      "lang": "zh",
+      "text": "二八八。",
+      "prompt": "請說：二八八。（èr bā bā）"
+    },
+    "bus.num.306.en": {
+      "lang": "en",
+      "text": "Three zero six.",
+      "prompt": "Say: Three zero six."
+    },
+    "bus.num.306.zh": {
+      "lang": "zh",
+      "text": "三零六。",
+      "prompt": "請說：三零六。（sān líng liù）"
+    },
+    "bus.num.307.en": {
+      "lang": "en",
+      "text": "Three zero seven.",
+      "prompt": "Say: Three zero seven."
+    },
+    "bus.num.307.zh": {
+      "lang": "zh",
+      "text": "三零七。",
+      "prompt": "請說：三零七。（sān líng qī）"
+    },
+    "bus.num.652.en": {
+      "lang": "en",
+      "text": "Six five two.",
+      "prompt": "Say: Six five two."
+    },
+    "bus.num.652.zh": {
+      "lang": "zh",
+      "text": "六五二。",
+      "prompt": "請說：六五二。（liù wǔ èr）"
+    },
+    "bus.num.675.en": {
+      "lang": "en",
+      "text": "Six seven five.",
+      "prompt": "Say: Six seven five."
+    },
+    "bus.num.675.zh": {
+      "lang": "zh",
+      "text": "六七五。",
+      "prompt": "請說：六七五。（liù qī wǔ）"
+    },
     "bus.num.dunhua.en": {
       "lang": "en",
       "text": "Dunhua.",

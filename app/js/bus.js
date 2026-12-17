@@ -1,14 +1,20 @@
 // Bus stop (asked for on 2026-12-16): the child waits at a Taipei bus stop for the bus on the card and waves when it
-// comes. Two stops modelled on real ones (a curbside stop and an island in a centre bus lane), each with routes that
-// really stop there. Any of a stop's buses can pass while another is wanted, near look-alikes included (the owner's
-// call). Route numbers are said digit by digit, as Taipei says them. 600 was left out: its Mandarin reading
-// (六零零 or 六百) wasn't settled. Pure, so node:test covers it.
+// comes. Three stops modelled on real ones (a curbside stop, an island in a centre bus lane, and a second island added
+// on 2026-12-17 for 668, which stops at neither), each with routes that really stop there. Any
+// of a stop's buses can pass while another is wanted, near look-alikes included (the owner's call). Route numbers are
+// said digit by digit, as Taipei says them. 600 was left out: its Mandarin reading (六零零 or 六百) wasn't settled, as
+// were route variants (262區 and the like), two-digit routes and, at C, its trunk lines. Pure, so node:test covers it.
 import { seeded, shuffle } from './random.js';
 
 export const stops = [
   { id: 'a', kind: 'curb', wanted: ['262', '299', '204', 'zhongxiao'], passing: ['212', '605'] },
-  { id: 'b', kind: 'island', wanted: ['262', '254'], passing: ['630', '688', '707', '905', '913', 'dunhua'] },
+  { id: 'b', kind: 'island', wanted: ['262', '254', '630'], passing: ['688', '707', '905', '913', 'dunhua'] },
+  { id: 'c', kind: 'island', wanted: ['668'], passing: ['279', '282', '288', '306', '307', '652', '675'] },
 ];
+
+// The stops in the order rounds visit them: A every other round, B and C in turn between. C has one bus to wait for,
+// so every round there is 668: a quarter of the rounds.
+export const rotation = ['a', 'b', 'a', 'c'];
 
 const signs = { zhongxiao: '忠孝幹線', dunhua: '敦化幹線' };
 const routeIds = [...new Set(stops.flatMap((s) => [...s.wanted, ...s.passing]))];
@@ -84,7 +90,7 @@ export function boardOrder(stopId) {
 
 // A bus more than this many minutes off shows 尚未發車 (not yet left its terminal), as Taipei's boards say before a
 // bus sets out. The model has no terminals: this is the app's stand-in, so far-off buses read that way now and then
-// (about one row in eight at the island stop, one in forty at the curb) and turn to minutes as they near.
+// (about one row in eight at the island stops, one in forty at the curb) and turn to minutes as they near.
 export const NOT_YET = 30;
 
 /** Every route at the stop, in board order: `minutes` until its next bus (0: the bus coming now), and `status`:

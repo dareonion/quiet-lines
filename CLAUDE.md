@@ -146,14 +146,14 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 
 ## Content decisions
 
-- 111 items and 596 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
+- 111 items and 620 clips: 13 shapes (the balloon and ice cream came on 2026-11-23; the ice cream's
   English reuses the letter I's "ice cream"), 0–40, A–Z with a–z and 107 picture words, and 31
   characters. The 2026-11-27 letters work added 126 English clips (74 words, 26 sounds, 26
   questions; words that already had a clip reuse it, e.g. 9️⃣ nine is `num.9.en`), and igloo,
   quilt, iguana and ladybug, less insect, three more (2026-11-28). The 2026-11-29 number work
   added 130 (65 per language: 11–20, "ten and … more", Bear's bowl, the pond), Which has more? 12
-  (2026-12-10), 21–40 120 (2026-12-11; 60 per language), Bus stop 46 (2026-12-16; 23 per language), and 中文 matching 23
-  (2026-12-16; 中文 only). Every item is
+  (2026-12-10), 21–40 120 (2026-12-11; 60 per language), Bus stop 46 (2026-12-16; 23 per language), 中文 matching 23
+  (2026-12-16; 中文 only), and Bus stop's 24 of 2026-12-17 (12 per language: 20 for the third stop, 4 for 630 at B). Every item is
   traceable: 魚 鳥 馬 雨 (8 to 11 strokes) were look-and-listen until 2026-11-23, when they were
   asked for.
 - 花 was replaced by 耳: the data has the mainland 7-stroke form (3-stroke 艹), and Taiwan's
@@ -297,11 +297,17 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     the pictures shrink to fit a row of six; the row stays at least 88 pt tall. Scattered rows, rows whose
     spread misleads, and "fewer" wait until the child has tried this.
   - **Bus stop** (asked for on 2026-12-16: a bus to wait for at a Taipei stop, and a signal to the driver when it
-    comes; getting on and tapping a fare card wait for a later version). Real routes at two real Taipei stops the
+    comes; getting on and tapping a fare card wait for a later version). Real routes at three real Taipei stops the
     owner chose, with no stop name anywhere in the app or the repo (the owner's choice: each stop's route list
-    could still identify it). One stop is a curbside pole sign, the other an island shelter in a centre bus lane.
-    - **The round:** a card shows the bus to wait for (262, 299, 204 or 忠孝幹線 at one stop, 262 or 254 at the
-      other; each once per deck, never the same twice running at a stop). The question ("Wait for bus two six
+    could still identify it). Stop A is a curbside pole sign, B an island shelter in a centre bus lane. C (asked for
+    on 2026-12-17, with 630 at B) is a real stop for 668, which stops at neither of the others: another island in a
+    centre bus lane, drawn as B is, with seven of its own routes passing (Codex's research from the city's boards).
+    The owner chose a third stop over adding 668 to B, where it doesn't stop. Short-turn runs (262區間車) play as
+    plain 262: the app has no variants. 711 passes there too but was left out: two of the three 中文 voices garbled
+    七一一 (by a Whisper transcript), so 675 took its place.
+    - **The round:** a card shows the bus to wait for (262, 299, 204 or 忠孝幹線 at A; 262, 254 or 630 at B; 668 at
+      C; each once per deck, never the same twice running at a stop that has more than one). Rounds go A, B, A, C
+      (Codex's plan critique), so 668 is a quarter of the rounds. The question ("Wait for bus two six
       two, then wave!" / 我們等二六二公車，來了就招手！) is said only after a tap (the tile, the card, the ear,
       ›). Route numbers are said digit by digit, as Taipei says them (二六二), in English too.
     - **The buses** (asked for again the same day: "I actually want the buses to move across the screen", then
@@ -337,18 +343,19 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       the next bus always cuts the blinks short (two at most, sometimes none), and with the bus button a tap as soon as the
       bus has stopped (1.7 s) cuts the scroll short. Going to the background finishes it. Its rows take turns in
       green, blue and amber, the route and its minutes alike, with statuses in red, as that video's board colours
-      them (asked for the same day: "Also do the row colors"; both stops, though the pole board in the earlier photo
+      them (asked for the same day: "Also do the row colors"; every stop, though the pole board in the earlier photo
       had amber routes and red minutes). That board also pages three rows at a time, and its statuses include a
       terminal departure time (15:30發車); neither was asked for. The minutes step on as buses come, not with a clock:
       the board changes only as the buses move on (with Come by themselves, as each passes, so the next route's 即將進站
       can show on an empty road while the buses are still). Every running route comes by now and then: the other
       buses are dealt from a shuffled pool of the stop's routes that refills when it runs out, so a route's next bus
-      can be up to about an hour off in the model at the curb stop and about 80 minutes at the island (the most seen
-      in two random samples on 17 Dec; median 8 minutes at one stop, 14 at the other, all routes running); the board
+      can be up to about an hour off in the model at the curb stop and about 80 minutes at the islands (the most seen
+      in 400 sampled rounds a stop on 17 Dec was 56, 73 and 79 minutes at A, B and C, and Codex's search found 82 at
+      C; median 7 minutes at A, 12 at B and C); the board
       shows minutes up to 30分. Special statuses, as real boards show them (asked for: "include the 停了 or whatever
       and any other special statuses sometimes"): a bus over 30 minutes off says 尚未發車 (not yet left its terminal;
       the model has no terminals, so this is the app's stand-in) and turns to minutes as it nears
-      (about one row in eight at the island stop, one in forty at the curb); and about half the rounds, one of the
+      (about one row in eight at the island stops, one in forty at the curb); and about half the rounds, one of the
       stop's passing routes (never one that can be the wanted bus) is out for the round, saying 末班車已過 or 今日未營運, and
       doesn't come. 交管不停靠 and clock times (17:27 到站) were left out. Other buses that really stop there pass too (the
       owner: "It's ok for other similar buses to pass"); a missed wanted bus comes again one or two buses later. In
@@ -365,7 +372,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       time, never a resting hand while the Pencil is in use (pen.js). A question it asks waits for the lift, since
       iPadOS holds sound back until the first one; a question held back anyway (a keyboard before any touch) doesn't
       start the buses, the next tap does. Then the bus button is faded; the hand and the bus say the line again; ›
-      (faded until the catch) starts a round at the other stop. Home and Back always leave.
+      (faded until the catch) starts a round at the next stop. Home and Back always leave.
     - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the card) finishes them at
       once, then acts. A bus driving isn't cut short, so the bus button's wait holds.
     - **Signs** (asked for the same day: "more monospace", and "try to even match what they look like in real life";
@@ -378,7 +385,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       glyph strokes (the first version's choice), and the signs no longer use the iPad's font.
     - **Layout:** card and stop above, the road below, the hand (and bus button) beside them in landscape
       and under the road in portrait; a third of the screen (400 px or less) stacks into one column.
-    - 600 was left out (六零零 or 六百 unsettled), as were routes that stop at neither stop.
+    - 600 was left out (六零零 or 六百 unsettled), as were routes that stop at none of the three.
   - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)
     (a self-hosted copy offers them once they're recorded, as the quiz does).
   - Later strands (patterns, length, five as two parts, a number path) wait until the child has tried
@@ -642,7 +649,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   HsiaoChen at 11, all 131 of these 中文 clips (11–40 and Number play) were made in YunJhe and Yunfan
   HD too (one take each; their skips removed; approved after the owner's listening page, `--direct`):
   only Guy and Andrew still skip them. Bus stop's 46 (2026-12-16) are in Jenny and every 中文 voice, one take each (approved
-  after the owner's listening page, `--direct`); Guy and Andrew skip them, and Jenny says 忠孝 and 敦化 by IPA (the `phonemes` recipe). 中文 matching's 23 (2026-12-16) are in the three
+  after the owner's listening page, `--direct`); Guy and Andrew skip them, and Jenny says 忠孝 and 敦化 by IPA (the `phonemes` recipe). The 24 of 2026-12-17 (the third stop and 630) are made the
+  same way, one take each (approved after the owner's listening page, `--direct`); a Whisper transcript of each
+  matched its text (after 711 was swapped for 675, Bus stop). 中文 matching's 23 (2026-12-16) are in the three
   中文 voices only, one take each (approved after the owner's listening page, `--direct`). The 69 clips added on 2026-11-23 (counting phrases, balloon, ice
   cream, in all six packs) were approved by a listen to their S0 files, one take each. `check_tones.py` judges single
   syllables only, so none of Yunfan HD's multi-syllable clips was screened by pitch: these phrases,

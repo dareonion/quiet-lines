@@ -3,7 +3,7 @@ import { audioReady, playSequence, silence } from '../audio.js';
 import { palm } from '../pen.js';
 import { getSettings, langsFor } from '../settings.js';
 import { playClips } from '../play.js';
-import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, startRound, stopAt, stops, waitDeck } from '../bus.js';
+import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, rotation, startRound, stopAt, stops, waitDeck } from '../bus.js';
 import { arriveSign, busSVG, nextBusIcon, routeSign, stopSVG } from '../bus-art.js';
 import { playScreen, roundButton } from './play.js';
 
@@ -20,7 +20,7 @@ import { playScreen, roundButton } from './play.js';
 // says its number. The hand
 // waves to the driver, as you do in Taipei: the wanted bus stops (at the stop if it hasn't passed it, else where it
 // is) and opens its door; any other bus just says its number. A missed bus comes again one or two buses later. ›
-// starts a new round at the other stop, once the bus has been caught (asked for: quick taps kept changing the round).
+// starts a new round at the next stop, once the bus has been caught (asked for: quick taps kept changing the round).
 // Buses that come by themselves go still 45 s after the last tap, in the background, and at the catch; a tap starts
 // them again.
 
@@ -31,7 +31,7 @@ const ARRIVE_MS = 1300;       // …taking this long to drive up and stop
 const IDLE_MS = 45000;        // no tap for this long, and buses on their own go still
 const FIRST_MS = 400;         // the pause before the first bus, once buses on their own start
 const MINUTE_MS = 500;        // the pause between buses on their own, per minute of the board's gap (2–4: 1–2 s)
-let stopIndex = 0;            // the next round's stop, kept across visits (rounds alternate)
+let stopIndex = 0;            // the next round's place in the rotation, kept across visits
 const decks = {}, lastWanted = {};
 
 const easeIn = (u) => u * u;
@@ -336,15 +336,16 @@ export function renderBus(root, { go, sayNow }) {
     still();
     for (const b of lane.querySelectorAll('.bus-vehicle')) b.remove();
     bus = ride = gone = pull = null;
-    const stop = stops[stopIndex];
-    stopIndex = (stopIndex + 1) % stops.length;
+    const stop = stops.find((s) => s.id === rotation[stopIndex]);
+    stopIndex = (stopIndex + 1) % rotation.length;
     if (!decks[stop.id]?.length) decks[stop.id] = waitDeck(stop.id, lastWanted[stop.id]);
     const wanted = decks[stop.id].shift();
     lastWanted[stop.id] = wanted;
     state = { ...startRound({ stop: stop.id, wanted, soon: first }), kind: stop.kind };
     first = false;
     asked = false;
-    body.dataset.stop = stop.kind;
+    body.dataset.stop = stop.kind;                       // the layout keys on the kind (two stops are islands)
+    body.dataset.stopId = stop.id;
     card.classList.remove('found');
     card.dataset.route = wanted;
     card.innerHTML = routeSign(wanted);

@@ -269,6 +269,26 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "bus.ask.630.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 3.432,
+  "generated_at": "2026-12-17T09:40:34+00:00",
+  "sha256": "fd53f6e873b59df9e7a68b1bc24110365b8e4d35530d367f55d874e76dc409d0",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>我們等六三零公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等六三零公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.ask.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 3.423,
+  "generated_at": "2026-12-17T09:40:40+00:00",
+  "sha256": "20fe8fd3e2929f6e7925d4f35679924a813da20da83e2fe2622f568df76885b5",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>我們等六六八公車，來了就招手！</prosody></voice></speak>",
+  "text": "我們等六六八公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "bus.ask.zhongxiao.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 3.175,
@@ -316,6 +336,26 @@
   "sha256": "2dcc576f71e3a81c6257ef50983686142cba3a70de4f772796e193b25283012b",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二九九來了！</prosody></voice></speak>",
   "text": "二九九來了！",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.here.630.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.267,
+  "generated_at": "2026-12-17T09:40:36+00:00",
+  "sha256": "9372f7ba6fd1bc7ac2e121089d30df58de874248fe60380dcde7ecd0240e6140",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六三零來了！</prosody></voice></speak>",
+  "text": "六三零來了！",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.here.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.278,
+  "generated_at": "2026-12-17T09:40:43+00:00",
+  "sha256": "bb5c6eddf0664060799033248328765133ff810eabe219d09ba0681d519fb8ad",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六六八來了！</prosody></voice></speak>",
+  "text": "六六八來了！",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -369,6 +409,36 @@
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
+ "bus.num.279.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.892,
+  "generated_at": "2026-12-17T09:40:48+00:00",
+  "sha256": "ce30f5488ee5a46d84a31aa1130d6328e2409031d0d847d84d78aaf5c8bf7407",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二七九。</prosody></voice></speak>",
+  "text": "二七九。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.282.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.789,
+  "generated_at": "2026-12-17T09:40:51+00:00",
+  "sha256": "5399c4526caf0f70308256f2abec0f6f9cc299adca1ac8429afda28c2ca2d6a0",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二八二。</prosody></voice></speak>",
+  "text": "二八二。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.288.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.829,
+  "generated_at": "2026-12-17T09:40:55+00:00",
+  "sha256": "7dde58da3f77a51f4b16538a84148bd379d54ac5d9d01ad0f0cf1a390d95ac45",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二八八。</prosody></voice></speak>",
+  "text": "二八八。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
  "bus.num.299.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 0.915,
@@ -376,6 +446,26 @@
   "sha256": "4d5bda886de08cb95b667f539df188a0dab4d2a9052675ca439551dc0d190a9a",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>二九九。</prosody></voice></speak>",
   "text": "二九九。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.306.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.965,
+  "generated_at": "2026-12-17T09:40:58+00:00",
+  "sha256": "7d8c780bd42e34a44aec0d43db9d1218d51cb52578a6d60f6327796f93fe7e97",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三零六。</prosody></voice></speak>",
+  "text": "三零六。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.307.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.007,
+  "generated_at": "2026-12-17T09:41:01+00:00",
+  "sha256": "7a847e44275843eabf034e5cbfe024527c5ea34445ddde092e9bd9b197b44cee",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>三零七。</prosody></voice></speak>",
+  "text": "三零七。",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },
@@ -396,6 +486,36 @@
   "sha256": "55167a24c214ad58cbef7d7abb2379913d2cd67bff237522c6b90876b0152a12",
   "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六三零。</prosody></voice></speak>",
   "text": "六三零。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.652.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.84,
+  "generated_at": "2026-12-17T09:41:04+00:00",
+  "sha256": "7269fba510566c80dc7036a1050ec33fcfbb952752406c2893fbddd522dbb2cb",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六五二。</prosody></voice></speak>",
+  "text": "六五二。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.88,
+  "generated_at": "2026-12-17T09:40:46+00:00",
+  "sha256": "281552323b2e3991b55192f15136f86cef23c52965564d5622582bbf62cf4a88",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六六八。</prosody></voice></speak>",
+  "text": "六六八。",
+  "tier": "S0",
+  "voice": "zh-TW-HsiaoChenNeural"
+ },
+ "bus.num.675.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.872,
+  "generated_at": "2026-12-17T09:45:55+00:00",
+  "sha256": "85dcb7e40cd1d1fd5e4cc5e403080d096b09ca03e9d9366ec3768f32acb026da",
+  "ssml": "<speak version='1.0' xml:lang='zh-TW'><voice name='zh-TW-HsiaoChenNeural'><prosody rate='-10%'>六七五。</prosody></voice></speak>",
+  "text": "六七五。",
   "tier": "S0",
   "voice": "zh-TW-HsiaoChenNeural"
  },

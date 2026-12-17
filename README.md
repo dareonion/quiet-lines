@@ -122,8 +122,8 @@ or an earlier take that the shipped file matches almost exactly.
   says so). The 130 for 11–20 and Number play, added to Jenny and HsiaoChen on 29 November 2026, were
   released without anyone listening to them first, by the owner's choice; their approval notes say so.
   The 120 for 21–40 (11 December 2026), and YunJhe's and Yunfan's 131 each (12 December 2026, one take
-  each), were approved after a listen. Bus stop's (16 December 2026) are in Jenny for English and every
-  中文 voice, one take each, approved after a listen.
+  each), were approved after a listen. Bus stop's (16 and 17 December 2026) are in Jenny for English and
+  every 中文 voice, one take each, approved after a listen.
 - 中文 matching's 23 clips (16 December 2026: its questions and four everyday words) are in all three 中文
   voices, one take each, approved after a listen; the one single syllable, 樹, passed the pitch check in each.
 

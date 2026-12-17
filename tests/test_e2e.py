@@ -3135,7 +3135,7 @@ def _bus(page):
         return { phase: lane.dataset.phase, lane: l.width, wanted: document.querySelector('.bus-card').dataset.route,
                  buses, bus: buses.find((b) => !b.leaving) ?? null,
                  board, eta: Object.fromEntries(board.filter(([, m]) => m !== null).map(([k, m]) => [k, m])),
-                 stop: document.querySelector('.bus-body').dataset.stop,
+                 stop: document.querySelector('.bus-body').dataset.stopId,
                  found: document.querySelector('.bus-card').classList.contains('found'),
                  next_bus: document.querySelector('.bus-next')?.disabled ?? null,
                  next_round: document.querySelector('[data-act="next"]').disabled };
@@ -3230,8 +3230,9 @@ def _board_text(board):
             [status[s] if s else f"{m}分" if m else "即將進站" for _, m, s in board])
 
 
-_STOP_ROUTES = {"curb": ["204", "212", "262", "299", "605", "zhongxiao"],
-                "island": ["254", "262", "630", "688", "707", "905", "913", "dunhua"]}
+_STOP_ROUTES = {"a": ["204", "212", "262", "299", "605", "zhongxiao"],
+                "b": ["254", "262", "630", "688", "707", "905", "913", "dunhua"],
+                "c": ["279", "282", "288", "306", "307", "652", "668", "675"]}
 
 
 def _paused_on_the_picker(page, server, settings):
@@ -3363,7 +3364,7 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     hand.fingers("touchEnd", [])
     page.clock.run_for(400)
     assert _plays(page) == n + 1 and _bus(page)["bus"]["at"]
-    # A new round at the other stop, to catch the bus there by the ear's tap during its stop.
+    # A new round at the next stop, to catch the bus there by the ear's tap during its stop.
     _tap(page, '[data-act="next"]')
     for _ in range(12):
         if _bus(page)["bus"]["route"] == _bus(page)["wanted"]:
@@ -3396,24 +3397,24 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
         _tap(page, target)
         assert _plays(page) == n + 1 and _plays_en(page)[-1] == [f"bus.here.{r['wanted']}.en"]
     stop = r["stop"]
-    _tap(page, '[data-act="next"]')                               # a new round at the other stop, and its question
+    _tap(page, '[data-act="next"]')                               # a new round at the next stop, and its question
     r = _bus(page)
     assert _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"] and r["stop"] != stop and not r["found"]
     assert r["next_round"] and r["phase"] == "wait"
     n = _plays(page)
     _tap(page, '[data-act="next"]')                               # faded: quick taps don't change the round
     assert _plays(page) == n and _bus(page)["wanted"] == r["wanted"]
-    # Both stops' boards as drawn: every route at once, the trunk line last, and nothing changes while no bus comes.
-    kinds = set()
-    for _ in range(2):
+    # Every stop's board as drawn: every route at once, a trunk line last, and nothing changes while no bus comes.
+    seen = [stop]                                                 # the first round's stop
+    for _ in range(3):
         first = _board_drawn(page), _bus(page)
-        kind = first[1]["stop"]
-        kinds.add(kind)
+        stop = first[1]["stop"]
+        seen.append(stop)
         assert first[0][1:] == _board_text(first[1]["board"]), first
-        assert len(first[0][1]) == len(_STOP_ROUTES[kind]) and first[0][1][-1] == _ROUTE_LABEL[_STOP_ROUTES[kind][-1]]
+        assert first[0][1] == [_ROUTE_LABEL.get(k, k) for k in _STOP_ROUTES[stop]], first
         page.clock.run_for(10000)
         assert _board_drawn(page) == first[0], first
-        _tap(page, ".bus-wave")                                   # catch here (a tap, too), and on to the other stop
+        _tap(page, ".bus-wave")                                   # catch here (a tap, too), and on to the next stop
         page.clock.run_for(400)
         if _bus(page)["phase"] != "caught":
             for _ in range(12):
@@ -3424,7 +3425,8 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
             _tap(page, ".bus-wave")
             page.clock.run_for(400)
         _tap(page, '[data-act="next"]')
-    assert kinds == {"curb", "island"}
+    # A every other round, B and C in turn between (the rotation carries on from earlier visits, wherever it is).
+    assert "".join(seen) in "abac" * 3 and set(seen) == {"a", "b", "c"}, seen
     # Split View: every target 88 pt or more, and on screen (a third of the screen stacks into one column).
     for vp in ({"width": 459, "height": 752}, {"width": 401, "height": 752}, {"width": 400, "height": 752},
                {"width": 320, "height": 768}):
@@ -3565,7 +3567,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
             break
     page.clock.run_for(8000)                                      # the road and the board stay as they are
     assert _bus(page)["buses"] == c["buses"] and _bus(page)["board"] == c["board"] and _bus(page)["phase"] == "caught"
-    # › starts the other stop. There, the wanted bus waved at on its way out stops as the finger comes down, where it
+    # › starts the next stop. There, the wanted bus waved at on its way out stops as the finger comes down, where it
     # is, more than a third in sight, and stays so through a slow lift and a turn of the iPad.
     page.evaluate("window.__looping = true")
     _tap(page, '[data-act="next"]')

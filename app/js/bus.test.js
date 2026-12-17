@@ -1,21 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AT_STOP, NOT_YET, advance, arrivals, boardOrder, busStems, crossing, routes, startRound, stopAt, stops, waitDeck,
+  AT_STOP, NOT_YET, advance, arrivals, boardOrder, busStems, crossing, rotation, routes, startRound, stopAt, stops,
+  waitDeck,
 } from './bus.js';
 import { seeded } from './random.js';
 
-test('both stops share 262 and every route has a sign and the clips it uses', () => {
+test('the first two stops share 262, the third waits for 668, and every route has a sign and its clips', () => {
   assert.deepEqual(stops, [
     { id: 'a', kind: 'curb', wanted: ['262', '299', '204', 'zhongxiao'], passing: ['212', '605'] },
-    { id: 'b', kind: 'island', wanted: ['262', '254'], passing: ['630', '688', '707', '905', '913', 'dunhua'] },
+    { id: 'b', kind: 'island', wanted: ['262', '254', '630'], passing: ['688', '707', '905', '913', 'dunhua'] },
+    { id: 'c', kind: 'island', wanted: ['668'], passing: ['279', '282', '288', '306', '307', '652', '675'] },
   ]);
-  const digits = ['262', '299', '204', '212', '605', '254', '630', '688', '707', '905', '913'];
+  // A every other round, B and C in turn between: every stop gets its turn.
+  assert.deepEqual(rotation, ['a', 'b', 'a', 'c']);
+  assert.deepEqual(new Set(rotation), new Set(stops.map((s) => s.id)));
+  const digits = ['262', '299', '204', '212', '605', '254', '630', '688', '707', '905', '913',
+    '668', '279', '282', '288', '306', '307', '652', '675'];
   assert.deepEqual(routes, {
     ...Object.fromEntries(digits.map((id) => [id, { digits: id }])),
     zhongxiao: { hanzi: '忠孝幹線' }, dunhua: { hanzi: '敦化幹線' },
   });
-  const wanted = ['262', '299', '204', 'zhongxiao', '254'];
+  const wanted = ['262', '299', '204', 'zhongxiao', '254', '630', '668'];
   assert.deepEqual(busStems().sort(), [
     ...Object.keys(routes).map((id) => `bus.num.${id}`),
     ...wanted.flatMap((id) => [`bus.ask.${id}`, `bus.here.${id}`]),
@@ -44,7 +50,7 @@ test('each stop deals every wanted route before refilling, with no repeat at the
     for (let i = 0; i < 100; i++) {
       const deck = waitDeck(id, previous, random);
       assert.deepEqual([...deck].sort(), [...wanted].sort());
-      assert.notEqual(deck[0], previous);
+      if (wanted.length > 1) assert.notEqual(deck[0], previous);   // a stop with one bus to wait for repeats it
       orders.add(deck.join());
       previous = deck.at(-1);
     }
@@ -105,7 +111,8 @@ for (const stop of stops) {
       assert.deepEqual(returns, new Set([1, 2]));
       assert.deepEqual(gaps, new Set([2, 3, 4]));
       assert.deepEqual(seen, new Set([...stop.wanted, ...stop.passing]));
-      assert.ok(Math.max(...etas) <= 80, Math.max(...etas));     // the furthest a board ever looks
+      // Every running route has a time, however far off (82 minutes has been seen at C; the board says 尚未發車).
+      assert.ok([...etas].every((m) => Number.isInteger(m) && m >= 0), [...etas]);
     });
   }
 }
@@ -113,6 +120,7 @@ for (const stop of stops) {
 test('the board lists every route in rough numerical order, the trunk lines last', () => {
   assert.deepEqual(boardOrder('a'), ['204', '212', '262', '299', '605', 'zhongxiao']);
   assert.deepEqual(boardOrder('b'), ['254', '262', '630', '688', '707', '905', '913', 'dunhua']);
+  assert.deepEqual(boardOrder('c'), ['279', '282', '288', '306', '307', '652', '668', '675']);
 });
 
 test('some rounds one passing route is out: the board says so and it never comes', () => {

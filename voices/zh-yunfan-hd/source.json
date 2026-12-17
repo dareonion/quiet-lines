@@ -269,6 +269,26 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "bus.ask.630.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 2.778,
+  "generated_at": "2026-12-17T09:41:45+00:00",
+  "sha256": "2f39413e76a562d264785d8cbc725298d7bacba3cf6765734a6ee4c828ff03f7",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>我們等六三零公車，來了就招手！</prosody></lang></voice></speak>",
+  "text": "我們等六三零公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.ask.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 2.767,
+  "generated_at": "2026-12-17T09:41:52+00:00",
+  "sha256": "9a43b6e9ca283e2a95f6177dc76bb3862089b3a7bf65c076e9a9922d54abd2ff",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>我們等六六八公車，來了就招手！</prosody></lang></voice></speak>",
+  "text": "我們等六六八公車，來了就招手！",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "bus.ask.zhongxiao.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 2.718,
@@ -316,6 +336,26 @@
   "sha256": "86bfe0868debd47c5f95fe9bee3be20204471592d701b7608c2568a24a6f3817",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二九九來了！</prosody></lang></voice></speak>",
   "text": "二九九來了！",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.here.630.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.283,
+  "generated_at": "2026-12-17T09:41:48+00:00",
+  "sha256": "b28494adb4acebf0c7263dcb34ebb4dc3ea57c5c4b2e13b099af1b1ddafa9992",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六三零來了！</prosody></lang></voice></speak>",
+  "text": "六三零來了！",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.here.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 1.197,
+  "generated_at": "2026-12-17T09:41:54+00:00",
+  "sha256": "a7f03a8b3f46253952713f7b515f2bc3928a838a3b943d536813a5ab3b1a9c19",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六六八來了！</prosody></lang></voice></speak>",
+  "text": "六六八來了！",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -369,6 +409,36 @@
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
+ "bus.num.279.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.872,
+  "generated_at": "2026-12-17T09:42:00+00:00",
+  "sha256": "6436e229b39df79d1eefc2bda16542e39e86a9205e4763a6509ceff1d7e671e6",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二七九。</prosody></lang></voice></speak>",
+  "text": "二七九。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.282.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.806,
+  "generated_at": "2026-12-17T09:42:04+00:00",
+  "sha256": "456794a053857bfa36f0c522de45a8eed16e617eb92822a9036e8d0601fe71ed",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二八二。</prosody></lang></voice></speak>",
+  "text": "二八二。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.288.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.779,
+  "generated_at": "2026-12-17T09:42:07+00:00",
+  "sha256": "e0e217e83267c3d97ad75384a423202fae4a597b7359fcde8b5c581dd8f44adc",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二八八。</prosody></lang></voice></speak>",
+  "text": "二八八。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
  "bus.num.299.zh": {
   "approval": "direct listening 2026-12-16",
   "duration": 0.773,
@@ -376,6 +446,26 @@
   "sha256": "521602f8901eff684208caacac539ac31c63eef8a5194c3885818de814aebc34",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>二九九。</prosody></lang></voice></speak>",
   "text": "二九九。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.306.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.932,
+  "generated_at": "2026-12-17T09:42:10+00:00",
+  "sha256": "d648a8be8b8924b5859c7dea98e658a15b22eab0f12442b9b2b563d5fd89f538",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三零六。</prosody></lang></voice></speak>",
+  "text": "三零六。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.307.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.916,
+  "generated_at": "2026-12-17T09:42:13+00:00",
+  "sha256": "d626eb1f051d38203df1ee898911705a60aba70f23837c65d9a8b1042203b56b",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>三零七。</prosody></lang></voice></speak>",
+  "text": "三零七。",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },
@@ -396,6 +486,36 @@
   "sha256": "201a9faa4a1a9ea9ce64cf9ffd4f69dbfc553fe0b628e4475c17cc2531760abe",
   "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六三零。</prosody></lang></voice></speak>",
   "text": "六三零。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.652.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.842,
+  "generated_at": "2026-12-17T09:42:16+00:00",
+  "sha256": "73fc30beb06cd483ceae8fbc10e5316a1f49498a26f2e2d9ec8b082a8bb0ee76",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六五二。</prosody></lang></voice></speak>",
+  "text": "六五二。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.668.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.842,
+  "generated_at": "2026-12-17T09:41:57+00:00",
+  "sha256": "a3531fd8741dec97aebd342f6627a9138aa801847dfdf0e5a61170d274b5c935",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六六八。</prosody></lang></voice></speak>",
+  "text": "六六八。",
+  "tier": "S0",
+  "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
+ },
+ "bus.num.675.zh": {
+  "approval": "direct listening 2026-12-17",
+  "duration": 0.804,
+  "generated_at": "2026-12-17T09:45:59+00:00",
+  "sha256": "38504be3dc3beafe609ffb483207b9a1c526e1b94114f8fa86b177c746de9034",
+  "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-TW'><voice name='zh-CN-Yunfan:DragonHDLatestNeural'><lang xml:lang='zh-TW'><prosody rate='-10%'>六七五。</prosody></lang></voice></speak>",
+  "text": "六七五。",
   "tier": "S0",
   "voice": "zh-CN-Yunfan:DragonHDLatestNeural"
  },

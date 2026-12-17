@@ -63,12 +63,12 @@ def activity_phrases():
     # Bus stop: route numbers said digit by digit, as Taipei says them (二六二), and in English to match
     # ("two six two"); the trunk lines by name.
     routes = {r: (" ".join(EN[int(d)] for d in r), "".join(ZH[int(d)] for d in r))
-              for r in "262 299 204 212 605 254 630 688 707 905 913".split()}
+              for r in "262 299 204 212 605 254 630 688 707 905 913 668 279 282 288 306 307 652 675".split()}
     trunks = {"zhongxiao": ("Zhongxiao", "忠孝幹線"), "dunhua": ("Dunhua", "敦化幹線")}
     for r, (en, zh) in {**routes, **trunks}.items():
         trunk = r in trunks
         phrases[f"bus.num.{r}"] = f"{en}." if trunk else f"{en.capitalize()}.", f"{zh}。"
-        if r in ("262", "299", "204", "254", "zhongxiao"):
+        if r in ("262", "299", "204", "254", "630", "668", "zhongxiao"):
             phrases[f"bus.ask.{r}"] = (f"Wait for the {en} bus, then wave!" if trunk else f"Wait for bus {en}, then wave!",
                                        f"我們等{zh}，來了就招手！" if trunk else f"我們等{zh}公車，來了就招手！")
             phrases[f"bus.here.{r}"] = f"The {en} bus is here!" if trunk else f"Bus {en} is here!", f"{zh}來了！"
