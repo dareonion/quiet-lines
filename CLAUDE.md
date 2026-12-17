@@ -16,13 +16,14 @@ children of about 2 to 4. It runs two ways from one codebase:
 ## Calm rules (every screen is checked against these)
 
 1. Muted, warm palette on an off-white "paper" background. No neon, no flashing, except Bus stop's board,
-   whose 即將進站 blinks three times as a bus comes (the owner's asking, 2026-12-16; rule 2).
+   whose 即將進站 blinks up to three times as a bus comes (the owner's asking, 2026-12-16; rule 2).
 2. Motion only in direct response to the child's touch, at most 300 ms. No idle animation, bouncing,
    particles or confetti, and no shaking on mistakes. Bus stop's buses are the exception, at the owner's
    asking (2026-12-16, Content decisions): a bus drives off and the next drives up in about 1.7 s after the
    bus button, or, with Come by themselves (a parent setting), buses cross on their own, about 2 s each,
    once the question has been said or has failed to play. As each bus becomes the one coming now, the
-   board leads its 即將進站 in behind a bus icon, scrolling, then blinks it, about 5 s in all, as a real board does.
+   board leads its 即將進站 in behind a bus icon, scrolling, then blinks it up to three times, about 5 s in all if
+   uninterrupted, as a real board does.
 3. Sound only when the child does something: the item's voice clip and at most one soft tone. A new
    clip stops the previous one; clips never overlap. No music and no per-tap effects. A tap may say a
    short sequence where the owner chose one: counting's last object, the quiz's right picture ("ball…
@@ -44,8 +45,8 @@ children of about 2 to 4. It runs two ways from one codebase:
    choices: with Trace counts set to Bold line only, a light Pencil stretch doesn't count toward the
    trace (Content decisions, Pencil line), and with Bear's bowl set to After a match, › waits for
    Bear's match (Home and Back still leave; Content decisions, Bear's bowl). Bus stop's › waits for the
-   catch (the owner's choice: quick taps kept changing the round), and with Come by themselves a bus not
-   waved at in time goes by; it comes again a bus or two later (Content decisions, Bus stop).
+   catch (the owner's choice: quick taps kept changing the round), and with Come by themselves the wanted bus,
+   not waved at in time, goes by; it comes again a bus or two later (Content decisions, Bus stop).
 7. Lessons need no network once the app is saved for offline use: their files come from the saved copy.
    A file the saved copy lacks is asked of the site: before installing finishes, a clip not yet saved,
    and during a release handover a file the new release doesn't have (Known limits).
@@ -337,12 +338,12 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
         question still playing. Before the first question the road is empty and still.
       - Positions come from the clock each frame (`crossing` in `bus.js`), so a slow frame doesn't slow a bus
         and a turn of the iPad keeps it at the same point of its drive.
-    - **The board**, a picture rather than a target, is an LED board (Signs, below) listing every route at the stop
-      at once, in rough numerical order as Taipei's boards do: the numbered routes, then the trunk line (asked for
+    - **The board**, a picture rather than a target, is an LED board (Signs, below) listing every route the game has
+      at the stop at once, in rough numerical order as Taipei's boards do: the numbered routes, then the trunk line where there is one (asked for
       the same day: first "slowly pages through all the bus routes in rough numerical order and shows when the next
       one of each bus is coming", then, since real boards show only a few rows, "just show a complete list of every
-      bus and its upcoming arrival time"). Each row says when that route's next bus comes: 即將進站 for the bus coming
-      now, else minutes. As a bus becomes the one coming now (the buses moving on, never on opening the screen or a
+      bus and its upcoming arrival time"). Each row shows 即將進站 for the bus coming now, the minutes until the
+      route's next bus, or a special status (below). As a bus becomes the one coming now (the buses moving on, never on opening the screen or a
       new round, nor as buses on their own go still), its 即將進站 comes in at the status column's right edge behind a
       bus icon and scrolls left through the column, a dot at a time, about 50 dots a second, and out at its left
       (3.2 s); then it shows in its place, blinks three times (0.3 s on, 0.3 s off) and stays (`arriveSign` in
@@ -388,16 +389,20 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       options from Codex and a Claude agent, which independently chose this one; the family uses an EasyCard-type
       card, and the owner sometimes gives it to the child to tap on and off). At the catch a reader tile shows: in the
       bus button's place, or with Come by themselves before the hand, which stays where it is. It is a yellow upright
-      reader, as Taipei's are, with three lights, a screen and a pad, and a plain blue card of the app's own beside it
-      (no real card's design). A tap (a plain click: the lift has woken sound, and the palm guard drops a resting
-      hand's) puts the card on the pad (200 ms), gives one soft flat beep (`beep()` in `audio.js`, a 1.5 kHz sine of
-      about 140 ms; cutting the line still playing), and the green light and screen come on and stay. Once a round:
+      reader, as in a Taipei workbook's photo (a 2026 guide illustrates three designs for Greater Taipei), with three
+      lights, a screen and a pad, and a plain blue card of the app's own beside it
+      (no real card's design). A tap (a plain click: the lift has asked sound to wake, and the palm guard drops a
+      resting hand's) puts the card on the pad (200 ms), cuts the line still playing and gives one soft flat beep
+      (`beep()` in `audio.js`, a 1.5 kHz sine of about 140 ms): at once if sound is running, else only if it resumes
+      within 300 ms and no newer sound or silence has come meanwhile. Either way the card counts as tapped, and the
+      green light and screen come on and stay. Once a round:
       another tap does nothing more. › doesn't wait for it, and there's no parent setting (the step can just be
       left). No voice clip, so a self-hosted copy has it too. Left out: tapping off (the game has no ride: the next
       round is another stop, which the caught bus mostly doesn't serve), a fare or balance on the screen (a balance
       is a counter, calm rule 4; LED text in the tile would be under 2 px a dot), a declined card or low balance (fail
-      states), holding or dragging the card. Real readers (Codex's research, 17 Dec): one per door, the front one by
-      the driver; tap on and off on every fare-paying Taipei city bus; one beep for an ordinary card.
+      states), holding or dragging the card. Real readers (Codex's research, 17 Dec): one per door by the city's
+      policy (minibuses have only the front one), the front one by the driver; tap on and off on ordinary fare-paying
+      Taipei city-bus services; one beep for an ordinary card (dated riders' accounts).
     - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the card, the fare card)
       finishes them at once, then acts. A bus driving isn't cut short, so the bus button's wait holds.
     - **Signs** (asked for the same day: "more monospace", and "try to even match what they look like in real life";
@@ -727,7 +732,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   comes). In Split View the full board's characters are 10–13 pt tall (7.5 pt at 400 px wide, where the stop gets a
   short row), against 22–31 pt full screen (measured 2026-12-16). B's board has nine rows and A's seven since 262區
   joined (17 Dec): measured by the rows' boxes, 17–26 px full screen, 10 px at 459 px wide and 6 px at 400 px; every
-  row stays inside its panel.
+  row stays inside its panel. The fare reader's beep is tested only for starting, in Chromium (the test counts beep
+  starts); its pitch and loudness are guesses, and a tap made as the iPad's sound is still waking (the 300 ms wait) has no test.
 - 中文 matching's drawings were judged from screenshots by Claude, two reviewing models and the owner, not yet by a
   child: whether each reads as its meaning to a 3-year-old is untested.
 - A made word's iPad voice is tested in Chromium with a stand-in for speech synthesis, not on the iPad: how
