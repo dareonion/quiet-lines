@@ -54,7 +54,8 @@ children of about 2 to 4. It runs two ways from one codebase:
    when the app comes back on screen, mid-lesson included. No ads, external links, accounts or analytics.
 8. The parent area sits behind a 3-second press-and-hold on a small corner icon. Use iPadOS Guided
    Access, which has its own time limit, to keep the child in the app and to end sessions. The app
-   has no timer of its own; its Last one button ends a session at a finished activity instead.
+   has no timer of its own; Last one (the same hold on any screen's Home button, or a button in the parent
+   area) ends a session at a finished activity instead.
 
 Basis (inference from commonly cited OT pre-writing norms, Beery VMI): vertical line about 2 y,
 horizontal about 2.5 y, circle about 3 y, cross about 4 y, square and triangle 4.5–5 y. Tracing is
@@ -122,7 +123,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   until a word can be recorded).
 - Last one (`app/js/lastone.js`, `app/js/screens/goodnight.js`, `app/js/hold.js` for the parent hold that
   Home and the goodnight screen share): its state is in sessionStorage and changes only on taps, never on a
-  route (Content decisions).
+  route (Content decisions). The hold on Home is there too, on the document, so a new screen gets it with its
+  `data-act="home"` button.
 - `app/debug/glyphs.html` is the contact sheet: every glyph with numbered starts and direction arrows.
   It isn't part of the offline release.
 - `src/toddler_ipad/`: FastAPI. Serves `app/` at `/`, the release-stamped `/sw.js`, `/release.json`,
@@ -647,16 +649,30 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 - Last one (asked for on 2026-12-01: the owner's child gets angry when the iPad is taken away). The
   basis is one diary study (Hiniker et al., CHI 2016; parent-rated): endings went easier as a routine
   and when the technology ended things rather than a parent.
-  - **Setting it:** a button at the top of the parent area, which goes straight back to Home for the
-    child to pick. The parent gear is only on Home (and the goodnight screen), so mid-activity the parent goes Home first.
-  - **The moon:** from the child's tap on a Home tile, every Home button is a moon. A finished puzzle,
+  - **Setting it, in the middle of something** (asked for on 2026-12-28, "to give [him] a chance to finish what
+    he's doing and prepare him to come to a stop"; until then the parent had to take him Home first): a parent holds
+    any screen's Home button for 3 seconds. The button turns into the moon, the whole button and not only the icon under
+    the finger, and nothing else changes: the puzzle, trace, word or round goes on, and is his last.
+    - A press of 1.5 seconds or more that falls short does nothing on lifting. Otherwise a parent letting go at 2.8 s
+      would go Home and lose what he was doing (Codex's plan critique). A shorter press is his tap and goes Home. The
+      lift after a full hold isn't a tap on the moon.
+    - It is one way: holding the moon doesn't bring the house back. The parent turns it off as below.
+    - Something already finished when the moon comes (during the hold included) keeps Back and Start over, for one
+      more or the moon, as he likes.
+    - It counts a touch the palm guard takes for a resting hand (the gear's hold doesn't): while he uses the Pencil,
+      that is every touch, the parent's finger too. So his other hand, still on Home for 3 seconds, would set it.
+    - Bus stop's hand can be waved while a parent's finger is on Home (it otherwise takes one finger at a time).
+  - **Setting it, for one more thing of his choice:** a button at the top of the parent area, which goes straight back
+    to Home for the child to pick.
+  - **The moon:** from that hold, or from the child's tap on a Home tile, every Home button is a moon. A finished puzzle,
     trace or made word hides its other buttons (Back, Start over), so the moon is all that's left. Nothing else
-    finishes here (counting, the quiz, Bear's bowl, dots, the pond, drawing, Find the word): the moon is their end.
+    finishes here (counting, the quiz, Bear's bowl, dots, the pond, Which has more?, Bus stop, 中文 matching, drawing,
+    Find the word): the moon is their end.
   - **Goodnight:** the moon shows a still crescent on the paper, with no sound and nothing to tap.
     Nothing moves on by itself: the child taps the tile and the moon. Only the parent hold leaves it
     (opening the parent area turns Last one off), or closing the app.
   - **State:** in sessionStorage (memory where storage throws, which a reload then loses). It changes
-    only on those taps, never on a route, so history, a reload or a screen's own redirect can't start
+    only on those holds and taps, never on a route, so history, a reload or a screen's own redirect can't start
     or end it. While it's on, Home's corner tag adds "· last one".
   - No voice yet: there's no "bye bye" clip.
 
@@ -724,6 +740,9 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
   - A finger used within 1.5 s of putting the Pencil down does nothing.
   - Tested in Chromium with emulated pen and touch input, not yet on the iPad.
 
+- Last one's hold on Home is tested in Chromium with emulated touch, mouse and Pencil, not on the iPad. Unknown
+  there: whether a long press makes a click (handled either way), and whether his taps on ordinary buttons register
+  while a parent's finger is down on Home.
 - Tracing is tested (`app/js/trace/glyphs.test.js`) at four iPad sizes with finger samples up to
   64 px apart. At 96 px apart, a swipe of about 5,000 px/s that is nothing like tracing, sharp
   shapes (star, 3, 9, B, W) can stall, because a chord cutting a sharp tip moves more than 105° off

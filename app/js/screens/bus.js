@@ -1,6 +1,7 @@
 import { icons } from '../icons.js';
 import { audioReady, beep, playSequence, silence } from '../audio.js';
 import { palm } from '../pen.js';
+import { homeHeld } from '../lastone.js';
 import { getSettings, langsFor } from '../settings.js';
 import { playClips } from '../play.js';
 import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, rotation, startRound, stopAt, stops, waitDeck } from '../bus.js';
@@ -397,10 +398,11 @@ export function renderBus(root, { go, sayNow }) {
   };
   if (nextBus) nextBus.onclick = bringNext;
   fare.onclick = payFare;
-  // One finger at a time, never a resting hand while the Pencil is in use (pen.js), and a left button for a mouse.
+  // One finger at a time (not counting a parent's, holding Home to make this the last one), never a resting hand while
+  // the Pencil is in use (pen.js), and a left button for a mouse.
   wave.onpointerdown = (e) => {
     askOnClick = false;
-    if (!e.isPrimary || palm.isPalm(e.pointerId) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if ((!e.isPrimary && !homeHeld()) || palm.isPalm(e.pointerId) || (e.pointerType === 'mouse' && e.button !== 0)) return;
     waveHand(true);
   };
   wave.onpointercancel = () => { askOnClick = false; };

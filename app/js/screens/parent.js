@@ -20,10 +20,16 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
     <div class="parent-body">
       <section class="pcard lastone-card">
         <button class="pbtn lastone" data-act="lastone">Last one</button>
-        <p class="voice-note">Tap it, then tell your child the next thing is the last one. Home comes back
-          for them to choose. After that, the Home button is a moon, and when a word, puzzle or trace is finished
-          the moon is the only button left. Tapping it shows a goodnight screen, which stays until you hold
-          the corner again or the app is closed. Opening this screen turns Last one off.</p>
+        <div>
+          <p class="voice-note"><strong>In the middle of something?</strong> You don't need to come here: hold that
+            screen's Home button for 3 seconds. It turns into a moon and nothing else changes, so your child can
+            finish. Show them the moon and say this is the last one.</p>
+          <p class="voice-note"><strong>To let them choose one more thing,</strong> tap Last one here. Home comes
+            back, and the Home button is a moon once they've chosen.</p>
+          <p class="voice-note">When they finish a word, puzzle or trace with the moon up, it's the only button left.
+            Anything else goes on until your child taps the moon. That shows a goodnight screen, which stays until you hold the
+            corner again or the app is closed. Opening this screen turns Last one off.</p>
+        </div>
       </section>
       <div class="pcols">
         <div class="pcol">

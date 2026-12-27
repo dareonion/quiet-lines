@@ -1323,6 +1323,203 @@ def test_last_one_after_a_puzzle_leaves_only_the_moon(server, page):
     _screen_is(page, "goodnight")
 
 
+def _last_one(page):
+    return page.evaluate("sessionStorage.getItem('toddler.lastone.v1')")
+
+
+def _is_moon(page, moon=True):
+    expect(page.locator('[data-act="home"]')).to_have_attribute("aria-label", "Goodnight" if moon else "Home")
+
+
+def _open_puzzle(page, server, pieces: int = 4) -> str:
+    """A puzzle opened from Home by his taps, no Last one set."""
+    _home(page, server)
+    photo = _add_photo(page)
+    page.evaluate(f"localStorage.setItem('toddler.settings.v1', JSON.stringify({{pieces: {pieces}}}))")
+    page.evaluate("location.hash = '#/area/letters/0'")         # Home again, with the Puzzles tile
+    page.evaluate("location.hash = '#/'")
+    _screen_is(page, "home")
+    page.locator('.tile[data-area="puzzles"]').click()
+    page.locator(f'.photo-tile[data-photo="{photo}"]').click()
+    page.wait_for_function("window.__puzzle?.ready()")
+    return photo
+
+
+def _place_piece(page, hand, i):
+    p = _pieces(page)[i]
+    _drag_exposed(page, hand, p, p["home"]["x"], p["home"]["y"])
+
+
+# The hold on Home, without its three seconds.
+_SHORT_HOLD = """(() => { const real = window.setTimeout;
+    window.setTimeout = (f, ms, ...rest) => real(f, ms === 3000 ? 30 : ms, ...rest); })()"""
+
+
+def test_holding_home_mid_puzzle_makes_it_the_last_one_and_he_finishes_it(server, page):
+    _open_puzzle(page, server)
+    hand = _Hand(page)
+    _place_piece(page, hand, 0)
+    home = _centre(page, '[data-act="home"]')
+    before = _pieces(page)
+    hand.touch("touchStart", *home)
+    page.wait_for_timeout(2500)
+    _is_moon(page, False)                                       # not before the three seconds
+    page.wait_for_function("document.querySelector('.round.moon')")
+    assert _last_one(page) == "out"
+    hand.touch("touchEnd")
+    page.wait_for_timeout(400)
+    _screen_is(page, "puzzle")                                  # his puzzle, just as it was
+    assert _last_one(page) == "out" and _pieces(page) == before
+    expect(page.locator('[data-act="back"]')).to_be_visible()
+    # Safari can bring the page back from its back-forward cache: still the same puzzle, not a new deal.
+    page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
+    assert _pieces(page) == before
+    for i in range(1, 4):
+        _place_piece(page, hand, i)
+    assert page.evaluate("window.__puzzle.done()")
+    expect(page.locator(".puzzle.last-done")).to_have_count(1)  # finished: only the moon is left
+    expect(page.locator('[data-act="back"]')).not_to_be_visible()
+    expect(page.locator('[data-act="restart"]')).not_to_be_visible()
+    page.locator('[data-act="home"]').click()
+    _screen_is(page, "goodnight")
+    assert _last_one(page) == "asleep"
+
+
+def test_a_hold_on_home_that_falls_short_or_slides_off_loses_nothing(server, page):
+    """A parent who lets go early mustn't throw away what he was in the middle of. A mouse's lift always makes a
+    click, so it stands for an iPad that makes one after a long press."""
+    _open_puzzle(page, server)
+    before = _pieces(page)
+    x, y = _centre(page, '[data-act="home"]')
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.wait_for_timeout(2300)
+    page.mouse.up()                                             # short of the three seconds: nothing
+    page.wait_for_timeout(300)
+    _screen_is(page, "puzzle")
+    page.mouse.down()
+    page.mouse.move(x + 200, y + 10, steps=4)                   # off the button, and back
+    page.mouse.move(x, y, steps=4)
+    page.wait_for_timeout(3300)
+    page.mouse.up()
+    page.wait_for_timeout(300)
+    _screen_is(page, "puzzle")
+    _is_moon(page, False)
+    assert _last_one(page) is None and _pieces(page) == before
+    page.mouse.down()                                           # an unhurried tap still goes Home
+    page.wait_for_timeout(700)
+    page.mouse.up()
+    _screen_is(page, "home")
+    assert _last_one(page) is None
+
+
+@static_host
+def test_every_screen_with_a_home_button_can_be_made_the_last_one(server, page):
+    page.add_init_script(_SPEECH)
+    page.add_init_script(_SHORT_HOLD)
+    _home(page, server)
+    photo = _add_photo(page)
+    page.evaluate("""async () => {
+        localStorage.setItem('toddler.settings.v1', JSON.stringify({name: 'Kiki', find: 2}));
+        const m = await import('./js/words.js');
+        await m.addWord('Bo');
+    }""")
+    screens = ["area/letters/0", "area/hanzi/0", "card/letter.a", "card/num.14", "trace/letter.a", "quiz/letter.b", "play",
+               "play/dots", "play/bowl", "play/pond", "play/compare", "play/bus", "match", "match/hear-pic", "match/char-pic",
+               "match/hear-char", "draw", "photos/0", f"puzzle/{photo}", "words", "make/name", "find"]
+    for screen in screens:
+        page.evaluate("sessionStorage.clear()")
+        page.evaluate("h => { location.hash = h; }", f"#/{screen}")
+        page.wait_for_function("h => document.querySelector('#app').dataset.screen === h.split('/')[0]", arg=screen)
+        _is_moon(page, False)                                   # one Home button, and it's the house
+        # Near its edge, off the icon: the hold redraws the icon, and only a click on what's still there arrives.
+        b = page.locator('[data-act="home"]').bounding_box()
+        page.mouse.move(b["x"] + 8, b["y"] + b["height"] / 2)
+        page.mouse.down()
+        page.wait_for_function("document.querySelector('.round.moon')")
+        page.mouse.up()                                         # the lift's click isn't a tap on the moon
+        page.wait_for_timeout(50)
+        assert _last_one(page) == "out", screen
+        assert page.evaluate("location.hash") == f"#/{screen}"
+        _is_moon(page)
+        page.mouse.down()                                       # the next one is
+        page.mouse.up()
+        _screen_is(page, "goodnight")
+        assert _last_one(page) == "asleep", screen
+
+
+def test_a_finished_puzzle_made_the_last_one_leaves_him_one_more(server, page):
+    page.add_init_script(_SHORT_HOLD)
+    _open_puzzle(page, server)
+    hand = _Hand(page)
+    for i in range(4):
+        _place_piece(page, hand, i)
+    assert page.evaluate("window.__puzzle.done()")
+    home = _centre(page, '[data-act="home"]')
+    hand.touch("touchStart", *home)
+    page.wait_for_function("document.querySelector('.round.moon')")
+    hand.touch("touchEnd")
+    for viewport in (LANDSCAPE, PORTRAIT, LANDSCAPE):           # turning the iPad doesn't finish it again
+        page.set_viewport_size(viewport)
+        page.wait_for_timeout(300)
+        expect(page.locator('[data-act="back"]')).to_be_visible()
+        expect(page.locator('[data-act="restart"]')).to_be_visible()
+    hand.tap(*_centre(page, '[data-act="restart"]'))
+    page.wait_for_function("!window.__puzzle.done()")
+    page.wait_for_timeout(500)
+    for i in range(4):
+        _place_piece(page, hand, i)
+    expect(page.locator(".puzzle.last-done")).to_have_count(1)
+    _is_moon(page)
+
+
+@pytest.mark.parametrize("pencil_first", [True, False])
+def test_a_parent_can_hold_home_while_he_draws_with_the_pencil(server, page, pencil_first):
+    """Every touch counts as a resting hand while the Pencil is in use (pen.js), a parent's finger included."""
+    page.goto(server["base"] + "/#/draw")
+    _ready(page)
+    c = page.locator(".draw-stage canvas").bounding_box()
+    home = _centre(page, '[data-act="home"]')
+    hand = _Hand(page)
+    if not pencil_first:
+        hand.touch("touchStart", *home)
+    hand.pen("mousePressed", c["x"] + 100, c["y"] + 100)
+    if pencil_first:
+        hand.touch("touchStart", *home)
+    for i in range(1, 40):
+        hand.pen("mouseMoved", c["x"] + 100 + i * 10, c["y"] + 100 + (i % 2) * 20)
+        page.wait_for_timeout(90)
+    page.wait_for_function("document.querySelector('.round.moon')")
+    hand.touch("touchEnd")
+    hand.pen("mouseReleased", c["x"] + 500, c["y"] + 100)
+    page.wait_for_timeout(300)
+    _screen_is(page, "draw")
+    assert _last_one(page) == "out"
+    assert page.evaluate("window.__draw.strokes.map((s) => s.pts.length > 30)") == [True]   # his line, whole
+
+
+@static_host
+def test_the_bus_can_be_waved_at_while_a_parent_holds_home(server, page):
+    page.add_init_script("window.__plays = []")
+    _home(page, server)
+    page.evaluate("localStorage.setItem('toddler.settings.v1', JSON.stringify({lang: 'en'}))")
+    page.evaluate("location.hash = '#/play/bus'")
+    page.wait_for_selector(".bus-lane .bus-vehicle")
+    hand, home, wave = _Hand(page), _centre(page, '[data-act="home"]'), _centre(page, ".bus-wave")
+    hand.fingers("touchStart", [(700, 60)])                     # a finger resting elsewhere: one at a time, as before
+    hand.fingers("touchStart", [(700, 60), wave])
+    hand.fingers("touchEnd", [])
+    assert page.evaluate("window.__plays") == []
+    hand.fingers("touchStart", [home])
+    hand.fingers("touchStart", [home, wave])
+    page.wait_for_function("window.__plays.length === 1")       # his wave, under the parent's hold
+    page.wait_for_function("document.querySelector('.round.moon')")
+    hand.fingers("touchEnd", [])
+    page.wait_for_timeout(300)
+    _screen_is(page, "play")
+    assert _last_one(page) == "out"
+
+
 def test_free_puzzle_pieces_join_each_other_and_move_together(server, page):
     page.add_init_script("window.__plays = []; window.__clicks = []")
     _home(page, server)

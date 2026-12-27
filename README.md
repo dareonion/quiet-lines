@@ -101,10 +101,11 @@ Home screen's corner shows ✓, it works with no connection at all.
   button or by themselves, 中文 matching's two or three choices and how clearly the middle game shows its characters,
   your child's name, the words to make, and the puzzle photos, piece count, edges, turning and how the pieces fit. Use iPadOS **Guided Access** (Settings → Accessibility) to keep
   your child in the app and to end sessions after a set time.
-- **Last one:** a button in the parent area for ending a session at a natural stop. After it, the
-  child picks one more thing on Home, and the Home button becomes a moon. A finished word, puzzle or
-  trace leaves only the moon, and the moon shows a quiet goodnight screen that stays until a parent opens
-  the parent area again.
+- **Last one:** for ending a session at a natural stop. While your child is in the middle of something, hold
+  that screen's Home button for 3 seconds: it becomes a moon, and nothing else changes, so they can finish. Or
+  tap Last one in the parent area, and they pick one more thing on Home. Finishing a word, puzzle or
+  trace then leaves only the moon; anything else goes on until they tap it. The moon shows a quiet goodnight screen that
+  stays until a parent opens the parent area again.
 
 ## Voices
 

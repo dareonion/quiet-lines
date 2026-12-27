@@ -161,12 +161,13 @@ document.addEventListener('pointerup', unlock, { capture: true });
 document.addEventListener('touchend', unlock, { capture: true, passive: true });
 // Apple Pencil: a hand resting on the screen draws nothing and presses nothing (pen.js).
 installPalmGuard();
-// Last one watches for his tile and moon taps; after the palm guard, so a hand's tap doesn't count.
-installLastOne();
+// Last one watches for his tile and moon taps, after the palm guard, so a hand's tap doesn't count; and for a
+// parent's hold on Home, which turns this screen's Home button into the moon and leaves the rest as it is.
+installLastOne(() => { markScreen(root); shownLastOne = lastOne(); });
 // Safari's back-forward cache can bring back an earlier page of this tab, with its screen drawn for an
 // older Last one (a house where there should be a moon, or a lesson after goodnight). A restored Find
 // page, like a hash history visit, also needs a fresh, silent round from the current list.
-let shownLastOne = null;   // Last one's state when the current screen was drawn (route)
+let shownLastOne = null;   // Last one's state as the current screen shows it (route, or a hold on Home)
 window.addEventListener('pageshow', (e) => {
   if (e.persisted && ctx && (lastOne() !== shownLastOne || location.hash === '#/find')) route();
 });

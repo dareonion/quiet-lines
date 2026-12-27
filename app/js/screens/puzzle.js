@@ -178,8 +178,9 @@ export function renderPuzzle(root, { go, id }) {
     // Finished: the board and pieces grow together to fill the tray (300 ms, app.css); then the
     // pieces give way to the whole photo, drawn at that size.
     layer.style.transform = done ? grown(at) : '';
+    const just = done && !el.classList.contains('done');   // not again when a finished photo refits
     el.classList.toggle('done', done);
-    if (done) finished(el);   // Last one: only the moon is left (lastone.js)
+    if (just) finished(el);   // Last one: only the moon is left (lastone.js)
   }
   const placeGroup = (i) => { for (const j of groupOf(state, i)) place(j); };
 

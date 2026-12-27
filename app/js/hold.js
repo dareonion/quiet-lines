@@ -1,6 +1,6 @@
 import { palm } from './pen.js';
 
-const HOLD_MS = 3000;
+export const HOLD_MS = 3000;
 
 /**
  * The parent gate (calm rule 8): press and hold `gear` for 3 s without sliding off it. A tap does
