@@ -4,11 +4,12 @@ import { palm } from '../pen.js';
 import { getSettings, langsFor } from '../settings.js';
 import { playClips } from '../play.js';
 import { AT_STOP, CROSSING_MS, advance, arrivals, crossing, rotation, startRound, stopAt, stops, waitDeck } from '../bus.js';
-import { arriveSign, busSVG, fareSVG, nextBusIcon, routeSign, stopSVG } from '../bus-art.js';
+import { arriveSign, busSVG, fareSVG, nextBusIcon, stopSVG } from '../bus-art.js';
 import { playScreen, roundButton } from './play.js';
 
-// Bus stop (asked for on 2026-12-16). The card shows the bus to wait for. Buses move as buses do (asked for the same
-// day), in one of two ways a parent chooses:
+// Bus stop (asked for on 2026-12-16). The question says which bus to wait for, and nothing shows it: until 2026-12-27 a
+// card at the top left did, and the owner took it out so the child listens for the number. The ear says it again. Buses
+// move as buses do (asked for on the first day), in one of two ways a parent chooses:
 // - Bus button (the default): a bus stands short of the stop. The bus button sends it on: it pulls away as the next
 //   drives up, and the button stays faded until that bus has stopped, so quick taps can't flick through buses.
 // - Come by themselves (the owner's choice over the calm rules): once the question has been said, buses come one at
@@ -24,7 +25,7 @@ import { playScreen, roundButton } from './play.js';
 // Buses that come by themselves go still 45 s after the last tap, in the background, and at the catch; a tap starts
 // them again. At the catch the fare reader comes (asked for on 2026-12-17): one tap puts the card on it, with a beep.
 
-const MOTION = 300;           // the hand, a stop at the stop, the door, the card
+const MOTION = 300;           // the hand, a stop at the stop, the door
 const LEAVE_MS = 1000;        // Bus button: the bus there pulls away…
 const ARRIVE_AFTER = 400;     // …and the next comes in this much later…
 const ARRIVE_MS = 1300;       // …taking this long to drive up and stop
@@ -46,7 +47,6 @@ export function renderBus(root, { go, sayNow }) {
   const reader = `<button class="bus-fare" data-act="fare" aria-label="Tap the card on the reader" hidden>${fareSVG}</button>`;
   const el = playScreen(root, go, 'bus', `
     <div class="bus-body">
-      <button class="bus-card" data-act="card" aria-label="Hear which bus to wait for"></button>
       <div class="bus-stop"></div>
       <div class="bus-road"><div class="bus-lane"></div></div>
       <div class="bus-actions">
@@ -56,7 +56,6 @@ export function renderBus(root, { go, sayNow }) {
       </div>
     </div>`, roundButton('ask', 'Hear which bus to wait for', icons.ear) + roundButton('next', 'Wait for another bus', icons.next));
   const body = el.querySelector('.bus-body');
-  const card = el.querySelector('.bus-card');
   const stopEl = el.querySelector('.bus-stop');
   const lane = el.querySelector('.bus-lane');
   const wave = el.querySelector('.bus-wave');
@@ -279,7 +278,7 @@ export function renderBus(root, { go, sayNow }) {
   }
 
   // A tap during a motion of the child's ends it at once, then acts: the hand, a caught bus stopping, its door and the
-  // card. A bus driving (by itself, or up after the bus button) isn't cut short, so the button's wait holds.
+  // fare card. A bus driving (by itself, or up after the bus button) isn't cut short, so the button's wait holds.
   function settle() {
     park();
     for (const a of body.getAnimations?.({ subtree: true }) ?? []) a.finish();
@@ -312,7 +311,6 @@ export function renderBus(root, { go, sayNow }) {
     bus.classList.add('driving');
     place(bus, s.x);
     setPhase('caught');
-    card.classList.add('found');
     loop();
   }
 
@@ -374,9 +372,7 @@ export function renderBus(root, { go, sayNow }) {
     asked = false;
     body.dataset.stop = stop.kind;                       // the layout keys on the kind (two stops are islands)
     body.dataset.stopId = stop.id;
-    card.classList.remove('found');
-    card.dataset.route = wanted;
-    card.innerHTML = routeSign(wanted);
+    body.dataset.wanted = wanted;                        // for the tests: nothing on screen shows it
     if (own) setPhase('still');
     else {
       bus = makeBus(state.route);
@@ -392,7 +388,6 @@ export function renderBus(root, { go, sayNow }) {
     if (own && phase === 'still') askThenStart();
     else { asked = true; ask(); }
   }
-  card.onclick = askAgain;
   el.querySelector('[data-act="ask"]').onclick = askAgain;
   nextRound.onclick = () => {
     if (phase !== 'caught') return;

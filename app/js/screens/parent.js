@@ -129,8 +129,9 @@ export function renderParent(root, { go, release, catalog, swStatus, onSwStatus,
             <div class="seg" data-setting="buses" role="group" aria-labelledby="p-buses">
               <button data-value="button">Bus button</button><button data-value="own">Come by themselves</button>
             </div>
-            <p class="voice-note">In Bus stop, your child waits for the bus on the card, at three stops modelled on
-              real Taipei ones, with their real routes. With Bus button, a bus waits by the stop; the bus button
+            <p class="voice-note">In Bus stop, your child listens for which bus to wait for, at three stops modelled on
+              real Taipei ones, with their real routes. Nothing on screen shows which one; the ear says it
+              again. With Bus button, a bus waits by the stop; the bus button
               sends it on and the next drives up, and the button stays faded until it stops. With Come by
               themselves, buses start coming once the question has been said, each crossing in about 2 s, and
               your child waves in time; a missed bus comes again a bus or two later. Tapping the bus there

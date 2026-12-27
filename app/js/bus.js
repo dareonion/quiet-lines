@@ -1,4 +1,4 @@
-// Bus stop (asked for on 2026-12-16): the child waits at a Taipei bus stop for the bus on the card and waves when it
+// Bus stop (asked for on 2026-12-16): the child waits at a Taipei bus stop for the bus asked for and waves when it
 // comes. Three stops modelled on real ones (a curbside stop, an island in a centre bus lane, and a second island added
 // on 2026-12-17 for 668, which stops at neither), each with routes that really stop there. Any
 // of a stop's buses can pass while another is wanted, near look-alikes included (the owner's call). Route numbers are

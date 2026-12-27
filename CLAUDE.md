@@ -306,7 +306,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
     centre bus lane, drawn as B is, with seven of its own routes passing (Codex's research from the city's boards).
     The owner chose a third stop over adding 668 to B, where it doesn't stop. The 262's short-turn run
     (262區間車, asked for the same day, at B and then at A) is a bus to wait for at both, as it stops at both: 262區 in
-    red on its bus and the card, and on the board in its row's colour like every route, as Taipei's boards show it,
+    red on its bus, and on the board in its row's colour like every route, as Taipei's boards show it,
     said "two six two shuttle" / 二六二區間車 (the English is an inference from the "262Sh." on the owner's board video;
     Taipei's English names use Shuttle for some 區間 runs). No other variant is in the app. 711 passes at C too but was
     left out: two of the three 中文 voices garbled 七一一 (by a Whisper transcript), so 675 took its place.
@@ -316,11 +316,15 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       600 and 711 (above). Told the full lists would need boards of up to 22 rows, the owner chose (17 Dec): "let's
       just leave it at around 7 max on the board for now". So no more routes; B's nine rows and C's eight stay as
       built.
-    - **The round:** a card shows the bus to wait for (262, 299, 204, 忠孝幹線 or 262區 at A; 262, 254, 630 or 262區 at B; 668 at
+    - **The round:** the question says which bus to wait for (262, 299, 204, 忠孝幹線 or 262區 at A; 262, 254, 630 or 262區 at B; 668 at
       C; each once per deck, never the same twice running at a stop that has more than one). Rounds go A, B, A, C
       (Codex's plan critique), so 668 is a quarter of the rounds. The question ("Wait for bus two six
-      two, then wave!" / 我們等二六二公車，來了就招手！) is said only after a tap (the tile, the card, the ear,
-      ›). Route numbers are said digit by digit, as Taipei says them (二六二), in English too.
+      two, then wave!" / 我們等二六二公車，來了就招手！) is said only after a tap (the tile, the ear,
+      ›). Route numbers are said digit by digit, as Taipei says them (二六二), in English too. Nothing on screen shows
+      which bus it is: until 2026-12-27 a card at the top left did (and repeated the question when tapped), and the owner
+      took it out "so that he is relying more on hearing the audio". The buses keep their numbers and the board every
+      route: the child hears the number, then finds it. The ear says the question again, and asks it after a
+      reload, when nothing has been said (as the hand does with Come by themselves).
     - **The buses** (asked for again the same day: "I actually want the buses to move across the screen", then
       two modes) come one at a time, in a mode a parent chooses (`buses`):
       - **Bus button** (default): a bus stands short of the stop. The bus button sends it on: it pulls away (1 s,
@@ -328,7 +332,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
         The button stays faded until that bus has stopped (asked for: quick taps changed the buses too fast).
         Nothing else moves the road.
       - **Come by themselves** (the owner chose it knowing it breaks calm rules 2, 5 and 6): once the question has
-        ended (said, or failed to play, as a clip that can't load does; asked again on the card or the ear while it
+        ended (said, or failed to play, as a clip that can't load does; asked again on the ear while it
         plays, the buses wait for the new one, but once a bus is due asking again doesn't hold it), buses come one at
         a time, each crossing the road in 2 s, slowest (about a fifth of its average speed) as its front passes the
         stop, with 1–2 s of empty road between them (half a second per minute on the board). They go still 45 s after
@@ -374,7 +378,7 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       a visit's first round the wanted bus is the first or second.
     - **Waving:** a tap on the bus there (standing, coming or crossing; not one pulling away) says its number. The
       hand waves to the driver, as riders in Taipei signal the bus: at another bus it only says that bus's number;
-      at the wanted bus it says "Bus two six two is here!" / 二六二來了！ and the card fills in softly, and the bus stops
+      at the wanted bus it says "Bus two six two is here!" / 二六二來了！, and the bus stops
       and opens its front door: a standing or incoming bus goes on to the stop (300 ms from standing, else its own
       slowing); one on its way out (Come by themselves) stops within 300 ms where it is, if at least half of it was
       still in sight, never more than two thirds of a bus past the stop (so a third of it shows at any window
@@ -403,18 +407,18 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
       states), holding or dragging the card. Real readers (Codex's research, 17 Dec): one per door by the city's
       policy (minibuses have only the front one), the front one by the driver; tap on and off on ordinary fare-paying
       Taipei city-bus services; one beep for an ordinary card (dated riders' accounts).
-    - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the card, the fare card)
+    - **Motion:** a tap during the child's own motions (the hand, the catch, the door, the fare card)
       finishes them at once, then acts. A bus driving isn't cut short, so the bus button's wait holds.
     - **Signs** (asked for the same day: "more monospace", and "try to even match what they look like in real life";
       drawn from photos of Taipei buses and LED stop boards): every sign is a dot-matrix LED from `led.js`, a 16-dot
       font drawn by hand for the app (bold digits in 8-dot cells; the 24 characters the signs use in 16-dot cells),
-      never a font file. A bus and the card show the route big, the same bitmaps doubled with Scale2x: a numbered
+      never a font file. A bus shows its route big, the same bitmaps doubled with Scale2x: a numbered
       route in red, as on the electric 262's front sign, and a trunk line as its three-colour X emblem and its name
       in blue, as on 忠孝幹線's. The board has routes left-aligned and minutes or statuses right-aligned, in fixed
       columns at one dot size, each row in its colour (The board, above). The digits are no longer the number cards'
       glyph strokes (the first version's choice), and the signs no longer use the iPad's font.
-    - **Layout:** card and stop above, the road below, the hand (and the bus button or fare reader) beside them in landscape
-      and under the road in portrait; a third of the screen (400 px or less) stacks into one column.
+    - **Layout:** the stop above, the road below, the hand (and the bus button or fare reader) beside them in landscape
+      and under the road in portrait.
     - 600 was left out (六零零 or 六百 unsettled), as were routes that stop at none of the three.
   - Each activity, and the Home tile, shows only when its clips can play in the chosen language(s)
     (a self-hosted copy offers them once they're recorded, as the quiz does).
@@ -729,10 +733,8 @@ big, very forgiving finger tracing. Letters and characters are exposure, not han
 - Bus stop's LED characters (the trunk lines' names, the board's statuses and its bus icon) were drawn by Claude and
   judged from screenshots against photos, not yet by the owner on the iPad. Their drawing cost there is unmeasured
   (a trunk line's bus is about 1,450 dots, parsed once per route and copied after; the stop is redrawn as each bus
-  comes). In Split View the full board's characters are 10–13 pt tall (7.5 pt at 400 px wide, where the stop gets a
-  short row), against 22–31 pt full screen (measured 2026-12-16). B's board has nine rows and A's seven since 262區
-  joined (17 Dec): measured by the rows' boxes, 17–26 px full screen, 10 px at 459 px wide and 6 px at 400 px; every
-  row stays inside its panel. The fare reader's beep is tested only for starting, in Chromium (the test counts beep
+  comes). The boards (A seven rows, B nine, C eight) measured by the tallest row's box in seven sizes on 2026-12-27, once the
+  card had gone: 19–37 px full screen and 11–15 px in Split View (320 to 459 px wide); every row stays inside its panel. The fare reader's beep is tested only for starting, in Chromium (the test counts beep
   starts); its pitch and loudness are guesses, and a tap made as the iPad's sound is still waking (the 300 ms wait) has no test.
 - 中文 matching's drawings were judged from screenshots by Claude, two reviewing models and the owner, not yet by a
   child: whether each reads as its meaning to a 3-year-old is untested.

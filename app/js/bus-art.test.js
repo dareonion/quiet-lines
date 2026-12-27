@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BLINK_MS, LED, ROW_COLOURS, arriveSign, busSVG, fareSVG, routeSign, statusText, stopSVG } from './bus-art.js';
+import { BLINK_MS, LED, ROW_COLOURS, arriveSign, busSVG, fareSVG, statusText, stopSVG } from './bus-art.js';
 import { routes } from './bus.js';
 import { BUS_ICON, EMBLEM, ledText } from './led.js';
 
@@ -16,20 +16,18 @@ function leds(svg) {
 }
 const want = (text, big) => ledText(text, { big }).dots.map(([x, y, k]) => [`${x},${y}`, k]);
 
-test('the card and every bus show the route as its bus does, dot for dot', () => {
+test('every bus shows its route in the LED font, dot for dot', () => {
   for (const [id, r] of Object.entries(routes)) {
     const text = r.digits ?? EMBLEM + r.hanzi;
-    for (const svg of [routeSign(id), busSVG(id)]) {
-      const [sign, ...rest] = leds(svg);
-      assert.equal(rest.length, 0, id);
-      assert.equal(sign.text, text, id);
-      const dots = want(text, true);
-      assert.deepEqual([...sign.dots.keys()].sort(), dots.map(([p]) => p).sort(), id);
-      const fills = new Set(dots.map(([p]) => sign.dots.get(p)));
-      // a number in one lit colour; a trunk line's name in one, its emblem in three (blue shared): never the panel's
-      assert.equal(fills.size, r.digits ? 1 : 3, id);
-      assert.ok(![...fills].includes(LED), id);
-    }
+    const [sign, ...rest] = leds(busSVG(id));
+    assert.equal(rest.length, 0, id);
+    assert.equal(sign.text, text, id);
+    const dots = want(text, true);
+    assert.deepEqual([...sign.dots.keys()].sort(), dots.map(([p]) => p).sort(), id);
+    const fills = new Set(dots.map(([p]) => sign.dots.get(p)));
+    // a number in one lit colour; a trunk line's name in one, its emblem in three (blue shared): never the panel's
+    assert.equal(fills.size, r.digits ? 1 : 3, id);
+    assert.ok(![...fills].includes(LED), id);
   }
 });
 

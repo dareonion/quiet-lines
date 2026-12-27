@@ -1,9 +1,8 @@
 // Bus stop's drawings (asked for on 2026-12-16): a Taipei city bus from the side, the stops (a box-pole sign on
-// a sidewalk, and a shelter on an island in a centre bus lane, which two stops share) with their arrival boards, and
-// the route signs.
+// a sidewalk, and a shelter on an island in a centre bus lane, which two stops share) with their arrival boards.
 // Flat shapes in the app's muted palette. Every sign is a dot-matrix LED, as in photos of Taipei's buses and stops
 // (the owner asked for signs "more monospace" and like the real ones; the dots are app/js/led.js's hand-drawn font,
-// never a font file). On a bus and the card: a numbered route's big red number, or a trunk line's emblem and blue
+// never a font file). On a bus: a numbered route's big red number, or a trunk line's emblem and blue
 // name. On a board: each row's route and minutes in its own colour (green, blue, amber in turn) and statuses in red,
 // in fixed columns; a bus coming now is led in by a bus icon scrolling through the status column, then blinks a
 // little (arriveSign).
@@ -46,13 +45,6 @@ function busSign(route) {
 function fit(m, x, y, w, h, align = 'xMidYMid') {
   const p = m.pad ?? 4;
   return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${m.x0 - p} ${m.y0 - p} ${m.w + 2 * p} ${m.h + 2 * p}" preserveAspectRatio="${align} meet" overflow="visible">${m.marks}</svg>`;
-}
-
-/** A route's sign on its own (the card), as its bus shows it, filling the SVG. */
-export function routeSign(route, label = '') {
-  const aria = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
-  return `<svg class="route-sign" viewBox="0 0 300 120" ${aria}><rect width="300" height="120" rx="14" fill="${LED}"/>` +
-    fit(busSign(route), 22, 16, 256, 88) + '</svg>';
 }
 
 // Liveries: an off-white body with a coloured skirt and roof line. 262's is green, as the electric 262 is; the

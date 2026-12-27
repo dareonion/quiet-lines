@@ -1850,7 +1850,7 @@ def test_a_puzzle_opens_offline(server, page):
 VIEWPORTS = [{"width": 820, "height": 1180}, {"width": 768, "height": 1024}, {"width": 744, "height": 1133},
              {"width": 1180, "height": 820}, {"width": 1024, "height": 768}, {"width": 1133, "height": 744}]
 CHILD_TARGETS = (".round, .tile, .crayon, .count-obj, .card-glyph, .card-emoji, .quiz-pic, .berry, "
-                 ".bear-and-sign button, .duck-control, .duck-pond, .compare-row, .make-letter, .bus-card, .bus-wave, "
+                 ".bear-and-sign button, .duck-control, .duck-pond, .compare-row, .make-letter, .bus-wave, "
                  ".bus-next, .bus-vehicle, .match-choice")
 
 
@@ -1924,8 +1924,8 @@ def test_child_targets_are_at_least_88pt_and_fit(server, page, vp):
         if h == "#/play":
             assert sum("tile" in b["c"].split() for b in boxes) == 5, boxes
         if h == "#/play/bus":
-            assert [sum(c in b["c"].split() for b in boxes) for c in ("bus-card", "bus-wave", "bus-next", "bus-vehicle")] \
-                == [1, 1, 1, 1], boxes
+            assert [sum(c in b["c"].split() for b in boxes) for c in ("bus-wave", "bus-next", "bus-vehicle")] \
+                == [1, 1, 1], boxes
         if h.startswith("#/match"):
             assert page.evaluate("location.hash") == h                         # not sent elsewhere
             assert sum(("match-choice" if h != "#/match" else "tile") in b["c"].split() for b in boxes) == \
@@ -3121,9 +3121,9 @@ def test_the_pond_says_one_more_and_one_fewer_down_to_zero(server, page):
 
 
 def _bus(page):
-    """The round as drawn: the card's route, the road (its phase and buses, x from the lane's left), the board (every
-    route's minutes, None for one out, and status; `eta` the running routes' minutes), the stop, and whether the bus
-    button and › are faded."""
+    """The round: the route asked for (kept for the tests; nothing shows it), the road as drawn (its phase and buses, x
+    from the lane's left), the board (every route's minutes, None for one out, and status; `eta` the running routes'
+    minutes), the stop, and whether the bus button and › are faded."""
     return page.evaluate("""() => {
         const lane = document.querySelector('.bus-lane'), l = lane.getBoundingClientRect();
         const buses = [...lane.querySelectorAll('.bus-vehicle')].map((b) => { const r = b.getBoundingClientRect();
@@ -3132,11 +3132,10 @@ def _bus(page):
         const stop = document.querySelector('.bus-stop');
         const board = stop.dataset.board.split(' ').map((r) => r.split(':'))
             .map(([k, m, s]) => [k, m === 'null' ? null : Number(m), s || null]);
-        return { phase: lane.dataset.phase, lane: l.width, wanted: document.querySelector('.bus-card').dataset.route,
+        return { phase: lane.dataset.phase, lane: l.width, wanted: document.querySelector('.bus-body').dataset.wanted,
                  buses, bus: buses.find((b) => !b.leaving) ?? null,
                  board, eta: Object.fromEntries(board.filter(([, m]) => m !== null).map(([k, m]) => [k, m])),
                  stop: document.querySelector('.bus-body').dataset.stopId,
-                 found: document.querySelector('.bus-card').classList.contains('found'),
                  next_bus: document.querySelector('.bus-next')?.disabled ?? null,
                  next_round: document.querySelector('[data-act="next"]').disabled };
     }""")
@@ -3172,9 +3171,9 @@ _LED_BOARD = """async () => {
 }"""
 _LED_SIGNS = """async () => {
   const { ledText } = await import(new URL('js/led.js', document.baseURI));
-  return [...document.querySelectorAll('.bus-card [data-led], .bus-vehicle [data-led]')].map((l) => {
+  return [...document.querySelectorAll('.bus [data-led]')].filter((l) => !l.closest('.bus-stop')).map((l) => {
     const d = [...l.querySelectorAll('path')], n = d.map((p) => p.getAttribute('d')).join('');
-    return { where: l.closest('.bus-vehicle')?.dataset.route ?? 'card', text: l.dataset.led,
+    return { where: l.closest('.bus-vehicle')?.dataset.route ?? null, text: l.dataset.led,
              dots: (n.match(/a/g) || []).length / 2, want: ledText(l.dataset.led, { big: true }).dots.length,
              colours: d.map((p) => p.getAttribute('fill')) };
   });
@@ -3212,12 +3211,20 @@ def _board_drawn(page):
     return (d["view"], tuple(d["box"])), [x["text"] for x in names], [x["text"] for x in status]
 
 
-def _signs_drawn(page, card, buses):
-    """The card's and each bus's LED sign as drawn: the route as its bus shows it (a trunk line with its emblem), every
-    dot of its doubled bitmap, a number in one colour and a trunk line in its name's and the emblem's."""
+_BUS_LABELS = {"Home", "Back to Number play", "Hear which bus to wait for", "Wait for another bus", "The bus", "Wave to the driver",
+               "Next bus", "Tap the card on the reader"}
+
+
+def _signs_drawn(page, buses):
+    """Each bus's LED sign as drawn: the route as its bus shows it (a trunk line with its emblem), every dot of its
+    doubled bitmap, a number in one colour and a trunk line in its name's and the emblem's. No other sign but the
+    board's (_board_drawn), and only these words and labels: the round's bus is heard, not shown (2026-12-27)."""
     signs = page.evaluate(_LED_SIGNS)
-    assert [(s["where"], s["text"]) for s in signs] == [(w, _ROUTE_SIGN.get(r, r)) for w, r in
-                                                       [("card", card)] + [(b, b) for b in buses]], signs
+    assert [(s["where"], s["text"]) for s in signs] == [(b, _ROUTE_SIGN.get(b, b)) for b in buses], signs
+    words = page.evaluate("""() => { const el = document.querySelector('.bus');
+        return { text: el.innerText.trim(), titles: el.querySelectorAll('[title], title, desc, [alt]').length,
+                 labels: [...new Set([...el.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')))].sort() }; }""")
+    assert words["text"] == "✋" and words["titles"] == 0 and set(words["labels"]) <= _BUS_LABELS, words
     for s in signs:
         assert s["dots"] == s["want"] > 0, s
         assert len(set(s["colours"])) == (3 if s["text"].startswith("✕") else 1), s
@@ -3241,7 +3248,7 @@ def _paused_on_the_picker(page, server, settings):
     page.evaluate(f"localStorage.setItem('toddler.settings.v1', JSON.stringify({settings}))")
     page.goto(server["base"] + "/#/play/bus")                     # straight to the address: silent and still
     _ready(page)
-    page.wait_for_selector(".bus-card")
+    page.wait_for_selector(".bus-lane")
     page.clock.pause_at("2026-01-01T00:10:00Z")
     board = _bus(page)["board"]
     page.clock.run_for(6000)                                      # no tap: nothing changes
@@ -3284,7 +3291,7 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     seen_wanted, signs, blinked = 0, set(), False
     for _ in range(12):                                           # wave at every other bus, and let the wanted one go
         r = _bus(page)
-        _signs_drawn(page, r["wanted"], [r["bus"]["route"]])      # the card and the bus, as the bus shows its route
+        _signs_drawn(page, [r["bus"]["route"]])                   # only the bus there shows a route, not the one asked for
         signs.add(r["bus"]["route"])
         n = _plays(page)
         _tap(page, ".bus-vehicle")                                # a tap on the bus says its number
@@ -3292,7 +3299,7 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
         if r["bus"]["route"] != r["wanted"]:
             _tap(page, ".bus-wave")                               # the wrong bus: its number, nothing else
             assert _plays(page) == n + 2 and _plays_en(page)[-1] == [f"bus.num.{r['bus']['route']}.en"]
-            assert _bus(page)["phase"] == "wait" and not _bus(page)["found"]
+            assert _bus(page)["phase"] == "wait"
         else:
             seen_wanted += 1
         before = _plays(page)
@@ -3389,7 +3396,7 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     assert catch["gap"] == pytest.approx(12, abs=0.5) and catch["doors"] == [-11, 11], catch
     assert _plays_en(page)[-2:] == [[f"bus.here.{r['wanted']}.en"], [f"bus.ask.{r['wanted']}.en"]]
     r = _bus(page)
-    assert r["found"] and r["bus"]["at"] and r["bus"]["open"] and r["next_bus"] and not r["next_round"]
+    assert r["phase"] == "caught" and r["bus"]["at"] and r["bus"]["open"] and r["next_bus"] and not r["next_round"]
     page.clock.run_for(6000)
     assert _bus(page)["board"] == r["board"]                      # still at the catch
     for target in (".bus-vehicle", ".bus-wave"):                  # both replay the line, the bus not moving again
@@ -3399,7 +3406,7 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     stop = r["stop"]
     _tap(page, '[data-act="next"]')                               # a new round at the next stop, and its question
     r = _bus(page)
-    assert _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"] and r["stop"] != stop and not r["found"]
+    assert _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"] and r["stop"] != stop
     assert r["next_round"] and r["phase"] == "wait"
     n = _plays(page)
     _tap(page, '[data-act="next"]')                               # faded: quick taps don't change the round
@@ -3427,15 +3434,15 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
         _tap(page, '[data-act="next"]')
     # A every other round, B and C in turn between (the rotation carries on from earlier visits, wherever it is).
     assert "".join(seen) in "abac" * 3 and set(seen) == {"a", "b", "c"}, seen
-    # Split View: every target 88 pt or more, and on screen (a third of the screen stacks into one column).
+    # Split View: every target 88 pt or more, and on screen.
     for vp in ({"width": 459, "height": 752}, {"width": 401, "height": 752}, {"width": 400, "height": 752},
                {"width": 320, "height": 768}):
         page.set_viewport_size(vp)
         page.clock.run_for(100)
         assert page.evaluate("document.querySelector('.bus-body').getAnimations({subtree: true}).length") == 0
-        boxes = page.evaluate("""() => [...document.querySelectorAll('.bus .round, .bus-card, .bus-wave, .bus-next, .bus-vehicle')]
+        boxes = page.evaluate("""() => [...document.querySelectorAll('.bus .round, .bus-wave, .bus-next, .bus-vehicle')]
             .map((e) => { const b = e.getBoundingClientRect(); return [e.className, b.left, b.top, b.right, b.bottom]; })""")
-        assert len(boxes) == 8, boxes
+        assert len(boxes) == 7, boxes
         for c, left, top, right, bottom in boxes:
             assert right - left >= 87.5 and bottom - top >= 87.5 and left >= 0 and top >= 0, (vp, c, left, top, right, bottom)
             assert right <= vp["width"] + 0.5 and bottom <= vp["height"] + 0.5, (vp, c, left, top, right, bottom)
@@ -3460,16 +3467,6 @@ def test_bus_stop_bus_button_drives_a_bus_off_and_the_next_up_before_it_works_ag
     assert [c.split("/")[-1] for c in page.evaluate("window.__plays.at(-1)")] == [f"bus.num.{bus}.en", f"bus.num.{bus}.zh"]
 
 
-def _until(page, js, seconds=5):
-    """Poll the page in real time (the page clock may be paused, which would stop wait_for_function's frames)."""
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
-        if page.evaluate(js):
-            return
-        page.wait_for_timeout(30)
-    raise AssertionError(f"never: {js}")
-
-
 def _drive_to(page, p):
     """Run the clock until the bus crossing now is p of the way (0–1) across, to the nearest frame."""
     since = page.evaluate("+document.querySelector('.bus-lane').dataset.since")
@@ -3492,7 +3489,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     assert _plays_en(page)[-1] == [f"bus.ask.{r['wanted']}.en"] and r["phase"] == "still"
     n = _plays(page)
     _tap(page, ".bus-wave")                                       # the hand while the question plays: it will start them
-    _tap(page, ".bus-card")                                       # a newer question: only it starts them
+    _tap(page, '[data-act="ask"]')                                # the ear, a newer question: only it starts them
     assert _plays(page) == n + 1 and _bus(page)["phase"] == "still"
     page.clock.run_for(1000)
     assert _bus(page)["phase"] == "still"
@@ -3501,6 +3498,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     page.clock.run_for(450)
     r = _bus(page)
     assert r["phase"] == "drive" and r["bus"]["x"] < 0 and r["eta"][r["bus"]["route"]] == 0
+    _signs_drawn(page, [r["bus"]["route"]])                       # only the bus crossing shows a route
     assert r["wanted"] in sorted(r["eta"], key=r["eta"].get)[:2]  # a visit's first round: first or second
     xs = []
     for p in (0.2, 0.4, 0.55, 0.7, 0.9):
@@ -3560,7 +3558,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
             _drive_to(page, 0.3)                                  # coming in: it goes on to the stop and stops
             _tap(page, ".bus-wave")
             assert _plays_en(page)[-1] == [f"bus.here.{s['wanted']}.en"] and _plays(page) == n + 1
-            assert _bus(page)["phase"] == "caught" and _bus(page)["found"] and not _bus(page)["next_round"]
+            assert _bus(page)["phase"] == "caught" and not _bus(page)["next_round"]
             page.clock.run_for(600)
             c = _bus(page)
             assert c["bus"]["at"] and c["bus"]["open"]
@@ -3679,7 +3677,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     page.clock.resume()
     page.reload()
     _ready(page)
-    page.wait_for_selector(".bus-card")
+    page.wait_for_selector(".bus-lane")
     page.focus(".bus-wave")
     page.keyboard.press("Space")                                  # before any touch: sound is held back
     wanted = _bus(page)["wanted"]
@@ -3690,7 +3688,7 @@ def test_bus_stop_buses_that_come_by_themselves_cross_and_stop_for_a_wave(server
     _until(page, "document.querySelector('.bus-lane').dataset.phase !== 'still'")
     page.reload()
     _ready(page)
-    page.wait_for_selector(".bus-card")
+    page.wait_for_selector(".bus-lane")
     page.evaluate("window.__looping = true")
     _tap(page, ".bus-wave")
     wanted = _bus(page)["wanted"]
@@ -3795,10 +3793,10 @@ def test_bus_stop_fare_reader_after_the_catch(server, page, mode):
                {"width": 400, "height": 752}, {"width": 320, "height": 768}):
         page.set_viewport_size(vp)
         page.clock.run_for(100)
-        boxes = page.evaluate("""() => [...document.querySelectorAll('.bus .round, .bus-card, .bus-wave, .bus-fare, .bus-next, .bus-vehicle')]
+        boxes = page.evaluate("""() => [...document.querySelectorAll('.bus .round, .bus-wave, .bus-fare, .bus-next, .bus-vehicle')]
             .filter((e) => getComputedStyle(e).display !== 'none')
             .map((e) => { const b = e.getBoundingClientRect(); return [e.className, b.left, b.top, b.right, b.bottom]; })""")
-        assert len(boxes) == 8 and not any("bus-next" in b[0] for b in boxes), (vp, boxes)
+        assert len(boxes) == 7 and not any("bus-next" in b[0] for b in boxes), (vp, boxes)
         for k, left, top, right, bottom in boxes:
             assert right - left >= 87.5 and bottom - top >= 87.5 and left >= 0 and top >= 0, (vp, k, left, top, right, bottom)
             assert right <= vp["width"] + 0.5 and bottom <= vp["height"] + 0.5, (vp, k, left, top, right, bottom)
@@ -3806,6 +3804,28 @@ def test_bus_stop_fare_reader_after_the_catch(server, page, mode):
             return [b.scrollHeight <= b.clientHeight, b.scrollWidth <= b.clientWidth,
                     document.scrollingElement.scrollHeight <= innerHeight]; }""")
         assert fits == [True, True, True], (vp, fits)
+    # Nothing shows which bus to wait for (2026-12-27), so the ear must say it: after a silent reload, with a first
+    # try held back because sound isn't awake yet (a keyboard before any touch), a tap on the ear is heard.
+    page.set_viewport_size({"width": 1024, "height": 768})
+    page.clock.resume()
+    page.reload()
+    _ready(page)
+    page.wait_for_selector(".bus-lane")
+    ask = f"bus.ask.{_bus(page)['wanted']}.en"
+    page.focus('[data-act="ask"]')
+    page.keyboard.press("Space")
+    page.wait_for_timeout(1000)
+    assert _plays_en(page) == [[ask]] and page.evaluate("window.__started") == []
+    _tap(page, '[data-act="ask"]')
+    _until(page, f"window.__started.some((c) => c.endsWith('{ask}'))")
+    if mode == "own":                                             # and, heard, it starts the buses
+        _until(page, "document.querySelector('.bus-lane').dataset.phase !== 'still'")
+    # That lift also woke the held question; with nothing held, the ear alone says it again.
+    page.wait_for_timeout(500)
+    n, heard = _plays(page), page.evaluate("window.__started.length")
+    _tap(page, '[data-act="ask"]')
+    _until(page, f"window.__started.length > {heard}")
+    assert _plays(page) == n + 1 and page.evaluate("window.__started.at(-1)").endswith(ask)
 
 
 @static_host
@@ -4521,8 +4541,9 @@ def test_the_make_bar_keeps_88_pt_buttons_in_a_narrow_window(server, page):
 
 
 def _until(page, js, timeout=10000):
-    """Poll a page expression, awaiting it, until it's true. wait_for_function counts a returned promise as
-    true at once, so an import(...) or async check there doesn't wait at all."""
+    """Poll a page expression, awaiting it, until it's true, in real time (timeout in ms). wait_for_function counts a
+    returned promise as true at once, so an import(...) or async check there doesn't wait at all, and a paused page
+    clock stops its frames."""
     deadline = time.monotonic() + timeout / 1000
     while not page.evaluate(js):
         assert time.monotonic() < deadline, js

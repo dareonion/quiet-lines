@@ -4,7 +4,7 @@
 // characters in 16-dot cells (15 × 15). Only the characters Bus stop shows are drawn: the trunk lines' names, 區 for a
 // short-turn run (262區), the board's 分, 即將進站 and its other statuses (尚未發車, 末班車已過, 今日未營運), and the bus
 // icon that leads 即將進站 in.
-// Big signs (a bus, the card) are the same bitmaps doubled with Scale2x, which smooths the diagonals as a finer real
+// Big signs (a bus's) are the same bitmaps doubled with Scale2x, which smooths the diagonals as a finer real
 // sign would. Pure; tested by node --test.
 
 export const ROWS = 16;

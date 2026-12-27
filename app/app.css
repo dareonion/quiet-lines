@@ -681,24 +681,17 @@ button {
 .bus .bar { flex-wrap: wrap; row-gap: 12px; column-gap: 24px; }
 .bus .bar .round { flex: none; }
 .bus .bar > .bar-group:last-child { margin-left: auto; }
-/* Landscape: the card and the stop above, the road below, the two buttons beside them by the stop. Portrait and
-   narrow windows: the buttons go in a row under the road. The board is a picture, not a target. */
+/* Landscape: the stop above, the road below, the two buttons beside them by the stop. Portrait and narrow windows:
+   the buttons go in a row under the road. The board is a picture, not a target. */
 .bus-body {
   --bus-w: min(54vw, 62vh);
   --act: clamp(88px, 15vmin, 128px);
   flex: 1; min-height: 0; overflow: auto;
   display: grid; gap: 16px 24px; padding: 12px 24px 20px;
-  grid-template-columns: auto minmax(0, 1fr) var(--act);
+  grid-template-columns: minmax(0, 1fr) var(--act);
   grid-template-rows: minmax(150px, 1fr) auto;
-  grid-template-areas: "card stop act" "road road act";
+  grid-template-areas: "stop act" "road act";
 }
-.bus-card {
-  grid-area: card; align-self: start; width: min(28vw, 260px); padding: 10px;
-  border-radius: 24px; border: 3px solid var(--tile-edge); background: var(--tile); box-shadow: var(--shadow);
-}
-.bus-card > svg { display: block; width: 100%; height: auto; }
-/* Transitions only into the caught state: a new round's card, or a turn of the iPad, moves nothing. */
-.bus-card.found { border-color: var(--done); background: #dfe8dc; transition: background-color 250ms ease-out, border-color 250ms ease-out; }
 .bus-stop { grid-area: stop; position: relative; min-height: 0; }
 /* The outer drawing only: a nested <svg> (the board, its scrolling sign's clip) keeps its own x, y, width and height. */
 .bus-stop > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -744,18 +737,11 @@ button {
 @media (orientation: portrait) {
   .bus-body {
     --bus-w: min(80vw, 44vh, calc(100vw - 72px - min(96px, 10vw)));   /* never wider than the road */
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(140px, 1fr) auto auto;
-    grid-template-areas: "card stop" "road road" "act act";
+    grid-template-areas: "stop" "road" "act";
   }
-  .bus-card { width: clamp(190px, 36vw, 240px); }   /* 190: the card stays 88 pt tall */
   .bus-actions { flex-direction: row; justify-content: flex-end; }
-}
-/* A third of the screen (Split View): one column, the stop under the card; the body scrolls under the bar
-   if it must. */
-@media (orientation: portrait) and (max-width: 400px) {
-  .bus-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(120px, 1fr) auto auto;
-    grid-template-areas: "card" "stop" "road" "act"; }
 }
 
 /* ---------- 中文 matching (screens/match.js) ---------- */

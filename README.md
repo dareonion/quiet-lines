@@ -57,7 +57,7 @@ Home screen's corner shows ✓, it works with no connection at all.
   the bowl turns green when it's what he asked for, and otherwise he asks again); a pond where
   one duck comes in or goes out ("One more… four ducks"); Which has more?, two rows of pictures
   lined up, where tapping the row with more says so ("Four is more.") and turns it green; and Bus stop,
-  waiting at a Taipei bus stop for the bus asked for ("Wait for bus two six two, then wave!") as other
+  waiting at a Taipei bus stop for the bus asked for ("Wait for bus two six two, then wave!": heard, not shown) as other
   buses come and go (on a bus button, or by themselves, as a parent chooses) under an LED arrival board
   showing each of the stop's routes in the game with its next bus or a status, then waving to the driver when it comes
   and tapping a fare card on the bus's reader (one soft beep). Each says what happened. Nothing is
